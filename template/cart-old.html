@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Your shopping cart — Loom Indica handwoven Indian clothing.">
+  <title>Cart — Loom Indica</title>
+  <link rel="icon" href="../assets/images/logo/loom-logo.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com/"><link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500;600;700&display=swap">
+  <link id="bootstrap-style" rel="stylesheet" href="../assets/css/vendors/bootstrap/bootstrap.css">
+  <link rel="stylesheet" href="../assets/css/fontawesome.css">
+  <link rel="stylesheet" href="../assets/css/vendors/iconsax.css">
+  <link rel="stylesheet" href="../assets/css/remixicon.css">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="../assets/css/loom-indica.css">
+  <style>
+    .cart-table{background:#fff;border-radius:16px;overflow:hidden;box-shadow:var(--shadow-sm)}
+    .cart-table table{width:100%;border-collapse:collapse}
+    .cart-table thead{background:var(--loom-bg)}
+    .cart-table th{padding:14px 20px;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--loom-text-muted);border-bottom:1px solid var(--loom-border)}
+    .cart-table td{padding:20px;border-bottom:1px solid var(--loom-border);vertical-align:middle}
+    .cart-table tr:last-child td{border-bottom:none}
+    .cart-img{width:80px;height:80px;object-fit:cover;border-radius:10px;border:1px solid var(--loom-border)}
+    .cart-qty{display:flex;align-items:center;border:1.5px solid var(--loom-border);border-radius:8px;overflow:hidden;width:fit-content}
+    .cart-qty button{width:34px;height:36px;background:none;border:none;font-size:17px;cursor:pointer}
+    .cart-qty button:hover{background:var(--loom-bg)}
+    .cart-qty input{width:46px;height:36px;border:none;border-left:1px solid var(--loom-border);border-right:1px solid var(--loom-border);text-align:center;font-weight:700;font-size:14px}
+    .btn-remove{background:none;border:none;color:var(--loom-text-light);cursor:pointer;font-size:18px;transition:color .2s}
+    .btn-remove:hover{color:var(--loom-error)}
+    .summary-card{background:#fff;border-radius:16px;padding:28px;box-shadow:var(--shadow-sm);position:sticky;top:88px}
+    .s-row{display:flex;justify-content:space-between;padding:10px 0;font-size:14px;border-bottom:1px solid var(--loom-border)}
+    .s-row:last-child{border-bottom:none}
+    .s-row.total{font-weight:700;font-size:17px;padding-top:14px}
+    .s-row.total span:last-child{color:var(--loom-primary);font-family:var(--font-heading);font-size:1.3rem}
+    .coupon-wrap{display:flex;gap:8px;margin:16px 0}
+    .c-input{flex:1;border:1.5px solid var(--loom-border);border-radius:8px;padding:10px 14px;font-size:13px}
+    .c-input:focus{outline:none;border-color:var(--loom-primary)}
+    .c-btn{background:var(--loom-primary);color:#fff;border:none;border-radius:8px;padding:10px 18px;font-weight:700;font-size:13px;cursor:pointer;white-space:nowrap}
+    .btn-checkout-main{width:100%;background:var(--loom-primary);color:#fff;border:none;border-radius:12px;padding:15px;font-weight:700;font-size:15px;transition:all .3s;display:block;text-align:center;text-decoration:none}
+    .btn-checkout-main:hover{background:var(--loom-primary-light);box-shadow:0 6px 20px rgba(61,43,107,.3);transform:translateY(-2px);color:#fff}
+    .ship-bar{background:var(--loom-bg);border:1.5px solid var(--loom-border);border-radius:10px;padding:14px 18px;margin-bottom:16px}
+    .ship-progress{height:6px;background:var(--loom-border);border-radius:3px;overflow:hidden;margin-top:8px}
+    .ship-fill{height:100%;background:linear-gradient(90deg,var(--loom-primary),var(--loom-accent));border-radius:3px;transition:width .5s}
+    .empty-cart{text-align:center;padding:80px 20px}
+    .empty-cart i{font-size:64px;color:var(--loom-border);display:block;margin-bottom:20px}
+  </style>
+</head>
+<body class="color-5">
+<div class="page-loader" id="pageLoader"><div class="custom-loader"></div></div>
+
+<header class="header-5">
+  <div class="container"><div class="header-wrapper">
+    <button class="navbar-toggler d-lg-none" type="button" data-bs-toggle="collapse" data-bs-target="#cNav">
+      <i class="ri-menu-line"></i>
+    </button>
+    <a href="index.html" class="logo"><img class="img-fluid" src="../assets/images/logo/loom-logo.jpg" alt="Loom Indica"></a>
+    <nav class="navbar navbar-expand-lg p-0">
+      <div class="collapse navbar-collapse" id="cNav">
+        <div class="side-menu-header"><h3 class="d-lg-none">menu</h3><button type="button" class="close-btn d-lg-none"><i class="ri-close-line"></i></button></div>
+        <ul class="navbar-nav m-auto">
+          <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="shop.html">Shop</a></li>
+          <li class="nav-item"><a class="nav-link" href="about-us.html">Our Story</a></li>
+          <li class="nav-item"><a class="nav-link" href="contact-us.html">Contact</a></li>
+        </ul>
+      </div>
+    </nav>
+    <ul class="header-option">
+      <li><a href="search.html"><i class="iconsax" data-icon="search-normal-2"></i></a></li>
+      <li class="cart-option" style="position:relative"><a href="wishlist.html"><i class="iconsax" data-icon="heart"></i><span class="loom-wishlist-count" style="display:none">0</span></a></li>
+      <li class="cart-option" style="position:relative"><a href="cart.html"><i class="iconsax" data-icon="shopping-cart"></i><span class="loom-cart-count" style="display:none">0</span></a></li>
+      <li><a href="sign-in.html" class="loom-header-user-link"><i class="iconsax" data-icon="user-2"></i></a></li>
+    </ul>
+  </div></div>
+</header>
+
+<div style="border-bottom:1px solid var(--loom-border);padding:12px 0">
+  <div class="container">
+    <ol class="breadcrumb mb-0" style="font-size:13px">
+      <li class="breadcrumb-item"><a href="index.html" style="color:var(--loom-primary)">Home</a></li>
+      <li class="breadcrumb-item active">Cart</li>
+    </ol>
+  </div>
+</div>
+
+<section class="section-t-space section-b-space">
+  <div class="container">
+    <h1 style="font-family:var(--font-heading);font-size:2.2rem;margin-bottom:28px">Shopping Cart <span id="loom-cart-item-count" style="font-size:1rem;color:var(--loom-text-muted);font-family:var(--font-body);font-weight:400"></span></h1>
+
+    <div id="loom-empty-cart" class="empty-cart" style="display:none">
+      <i class="ri-shopping-cart-line"></i>
+      <h3 style="font-family:var(--font-heading);font-size:1.8rem;margin-bottom:8px">Your cart is empty</h3>
+      <p style="color:var(--loom-text-muted);margin-bottom:24px">Explore our handwoven collection!</p>
+      <a href="shop.html" class="btn btn-cart px-5">Start Shopping</a>
+    </div>
+
+    <div id="loom-cart-content">
+      <div class="row g-4">
+        <div class="col-lg-8">
+          <div class="cart-table">
+            <table>
+              <thead><tr><th>Product</th><th>Price</th><th>Qty</th><th>Total</th><th></th></tr></thead>
+              <tbody id="loom-cart-items">
+                <tr><td colspan="5"><div class="skeleton-line pulse" style="height:80px;border-radius:8px;margin:8px 0"></div></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="d-flex justify-content-between mt-3 flex-wrap gap-2">
+            <a href="shop.html" class="btn btn-outline-secondary btn-sm"><i class="ri-arrow-left-line me-1"></i>Continue Shopping</a>
+            <button id="loom-clear-cart-btn" class="btn btn-sm" style="border:1.5px solid var(--loom-error);color:var(--loom-error);border-radius:8px;font-size:13px;font-weight:600"><i class="ri-delete-bin-line me-1"></i>Clear Cart</button>
+          </div>
+          <div id="loom-rv-section" class="mt-5" style="display:none">
+            <h5 style="font-family:var(--font-heading);font-size:1.4rem;margin-bottom:16px">Recently Viewed</h5>
+            <div class="row g-3" id="loom-rv-grid"></div>
+          </div>
+        </div>
+
+        <div class="col-lg-4">
+          <div class="summary-card">
+            <div class="ship-bar">
+              <div style="display:flex;justify-content:space-between;font-size:12px;font-weight:600">
+                <span id="loom-ship-msg">Calculating...</span>
+                <span style="color:var(--loom-primary)">₹1499 free</span>
+              </div>
+              <div class="ship-progress"><div class="ship-fill" id="loom-ship-fill" style="width:0%"></div></div>
+            </div>
+            <h5 style="font-family:var(--font-heading);font-size:1.2rem;margin-bottom:16px">Order Summary</h5>
+            <div class="s-row"><span>Subtotal</span><span id="loom-cs">—</span></div>
+            <div class="s-row" id="loom-disc-row" style="color:var(--loom-success);display:none"><span>Discount</span><span id="loom-cd">—</span></div>
+            <div class="s-row"><span>Shipping</span><span id="loom-csh">—</span></div>
+            <div class="s-row total"><span>Total</span><span id="loom-ct">—</span></div>
+            <div class="coupon-wrap">
+              <input type="text" id="loom-coupon-input" class="c-input" placeholder="Coupon code">
+              <button class="c-btn" id="loom-apply-coupon-btn">Apply</button>
+            </div>
+            <div id="loom-coupon-msg" style="font-size:12px;margin-top:-8px;margin-bottom:10px"></div>
+            <a href="checkout.html" class="btn-checkout-main"><i class="ri-shield-check-line me-2"></i>Proceed to Checkout</a>
+            <p style="text-align:center;font-size:11px;color:var(--loom-text-light);margin-top:12px"><i class="ri-lock-line me-1"></i>Secure &amp; Encrypted Checkout</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="menu-mobile-box"><ul>
+  <li><a href="index.html"><i class="iconsax" data-icon="home-2"></i> Home</a></li>
+  <li class="active"><a href="cart.html"><i class="iconsax" data-icon="shopping-cart"></i> Cart</a></li>
+  <li><a href="shop.html"><i class="iconsax" data-icon="grid-apps"></i> Shop</a></li>
+  <li><a href="wishlist.html"><i class="iconsax" data-icon="heart"></i> Wishlist</a></li>
+  <li><a href="sign-in.html" class="loom-header-user-link"><i class="iconsax" data-icon="user-1"></i> Account</a></li>
+</ul></div>
+
+<div class="tap-to-top"><svg class="progress-circle" width="100%" height="100%" viewBox="-1 -1 102 102"><path d="M50,1 a49,49 0 0,1 0,98 a49,49 0 0,1 0,-98" class="progress-background"/><path d="M50,1 a49,49 0 0,1 0,98 a49,49 0 0,1 0,-98" class="progress-path"/></svg><i class="ri-arrow-up-line"></i></div>
+
+<script src="../assets/js/vendors/bootstrap/bootstrap.bundle.js"></script>
+<script src="../assets/js/vendors/iconsax.js"></script>
+<script src="../assets/js/script.js"></script>
+<script src="../assets/js/theme-setting.js"></script>
+<script src="../assets/js/loom-cache.js"></script>
+<script src="../assets/js/loom-utils.js"></script>
+<script src="../assets/js/loom-api.js"></script>
+<script src="../assets/js/loom-auth.js"></script>
+<script src="../assets/js/loom-cart.js"></script>
+<script src="../assets/js/loom-wishlist.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', async () => {
+  let couponDiscount = 0;
+  const FREE_SHIP = 1499;
+
+  async function render() {
+    const data  = await LoomCart.getCart();
+    const items = data?.items || [];
+    const countEl   = document.getElementById('loom-cart-item-count');
+    const emptyEl   = document.getElementById('loom-empty-cart');
+    const contentEl = document.getElementById('loom-cart-content');
+
+    if (!items.length) { emptyEl.style.display='block'; contentEl.style.display='none'; if(countEl) countEl.textContent=''; return; }
+    emptyEl.style.display='none'; contentEl.style.display='block';
+    if (countEl) countEl.textContent = `(${items.length} item${items.length>1?'s':''})`;
+
+    document.getElementById('loom-cart-items').innerHTML = items.map((item,idx) => `
+      <tr>
+        <td><div class="d-flex align-items-center gap-3">
+          <a href="product.html?slug=${item.slug||''}"><img src="${item.image||'../assets/images/placeholder.jpg'}" class="cart-img" alt="${item.product_name||item.name}"></a>
+          <div>
+            <p class="mb-0" style="font-size:14px;font-weight:600"><a href="product.html?slug=${item.slug||''}" style="color:inherit;text-decoration:none">${item.product_name||item.name}</a></p>
+            <p class="mb-0" style="font-size:12px;color:var(--loom-text-muted)">${[item.size,item.color].filter(Boolean).join(' · ')}</p>
+          </div>
+        </div></td>
+        <td style="font-weight:600;color:var(--loom-primary)">${LoomUtils.formatPrice(item.price)}</td>
+        <td><div class="cart-qty">
+          <button class="q-minus" data-idx="${idx}" data-id="${item.id||''}">−</button>
+          <input type="number" value="${item.quantity}" min="1" max="10" readonly class="q-input" data-idx="${idx}" data-id="${item.id||''}">
+          <button class="q-plus" data-idx="${idx}" data-id="${item.id||''}">+</button>
+        </div></td>
+        <td style="font-weight:700">${LoomUtils.formatPrice(item.subtotal||item.price*item.quantity)}</td>
+        <td><button class="btn-remove q-remove" data-idx="${idx}" data-id="${item.id||''}"><i class="ri-delete-bin-2-line"></i></button></td>
+      </tr>`).join('');
+
+    updateSummary(items);
+    loadRV();
+    bindActions();
+  }
+
+  function updateSummary(items) {
+    const sub  = items.reduce((s,i)=>s+(parseFloat(i.subtotal||i.price*i.quantity)||0),0);
+    const ship  = sub >= FREE_SHIP ? 0 : 99;
+    const total = sub + ship - couponDiscount;
+    document.getElementById('loom-cs').textContent  = LoomUtils.formatPrice(sub);
+    document.getElementById('loom-csh').textContent = ship===0?'FREE 🎉':LoomUtils.formatPrice(ship);
+    document.getElementById('loom-ct').textContent  = LoomUtils.formatPrice(total);
+    if (couponDiscount>0) { document.getElementById('loom-disc-row').style.display='flex'; document.getElementById('loom-cd').textContent=`-${LoomUtils.formatPrice(couponDiscount)}`; }
+    const pct = Math.min((sub/FREE_SHIP)*100,100);
+    document.getElementById('loom-ship-fill').style.width = pct+'%';
+    const rem = FREE_SHIP - sub;
+    document.getElementById('loom-ship-msg').textContent = rem>0?`Add ${LoomUtils.formatPrice(rem)} for FREE shipping`:'🎉 FREE shipping unlocked!';
+  }
+
+  function bindActions() {
+    document.querySelectorAll('.q-minus').forEach(b=>b.addEventListener('click',async()=>{
+      const inp=b.nextElementSibling, nq=parseInt(inp.value)-1; if(nq<1) return;
+      inp.value=nq; await LoomCart.update(b.dataset.id||parseInt(b.dataset.idx),nq); render();
+    }));
+    document.querySelectorAll('.q-plus').forEach(b=>b.addEventListener('click',async()=>{
+      const inp=b.previousElementSibling, nq=parseInt(inp.value)+1;
+      inp.value=nq; await LoomCart.update(b.dataset.id||parseInt(b.dataset.idx),nq); render();
+    }));
+    document.querySelectorAll('.q-remove').forEach(b=>b.addEventListener('click',async()=>{
+      b.closest('tr').style.opacity='0.3';
+      await LoomCart.remove(b.dataset.id||parseInt(b.dataset.idx)); render();
+    }));
+  }
+
+  document.getElementById('loom-clear-cart-btn')?.addEventListener('click',async()=>{
+    if(!confirm('Clear your entire cart?')) return; await LoomCart.clear(); render();
+  });
+
+  document.getElementById('loom-apply-coupon-btn')?.addEventListener('click',async()=>{
+    const code=document.getElementById('loom-coupon-input').value.trim(); if(!code) return;
+    const msgEl=document.getElementById('loom-coupon-msg');
+    const data=await LoomCart.getCart(); const items=data?.items||[];
+    const sub=items.reduce((s,i)=>s+(parseFloat(i.subtotal||i.price*i.quantity)||0),0);
+    try {
+      const res=await LoomAPI.Coupons.validate(code,sub);
+      if(res?.valid) {
+        couponDiscount=res.discount_type==='percent'?(sub*res.discount_value/100):res.discount_value;
+        msgEl.innerHTML=`<span style="color:var(--loom-success)"><i class="ri-checkbox-circle-line me-1"></i>Saved ${LoomUtils.formatPrice(couponDiscount)}!</span>`;
+        updateSummary(items);
+      } else { msgEl.innerHTML=`<span style="color:var(--loom-error)"><i class="ri-error-warning-line me-1"></i>${res?.message||'Invalid coupon'}</span>`; }
+    } catch { msgEl.innerHTML=`<span style="color:var(--loom-error)">Failed to apply</span>`; }
+  });
+
+  function loadRV() {
+    const list=JSON.parse(localStorage.getItem('loom_recently_viewed')||'[]'); if(!list.length) return;
+    document.getElementById('loom-rv-section').style.display='block';
+    document.getElementById('loom-rv-grid').innerHTML=list.slice(0,4).map(p=>`
+      <div class="col-6 col-md-3"><a href="product.html?slug=${p.slug}" style="text-decoration:none">
+        <div style="border:1px solid var(--loom-border);border-radius:12px;overflow:hidden;transition:box-shadow .2s" onmouseover="this.style.boxShadow='var(--shadow-md)'" onmouseout="this.style.boxShadow='none'">
+          <img src="${p.image}" alt="${p.name}" class="img-fluid w-100" style="height:140px;object-fit:cover">
+          <div class="p-2"><p class="mb-1" style="font-size:13px;font-weight:600;color:var(--loom-text)">${LoomUtils.truncate(p.name,38)}</p>
+          <p class="mb-0" style="font-size:13px;color:var(--loom-primary);font-weight:700">${LoomUtils.formatPrice(p.price)}</p></div>
+        </div></a></div>`).join('');
+  }
+
+  await render();
+});
+</script>
+</body>
+</html>
+
+

@@ -1,0 +1,856 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Loom Indica | We're Weaving Something New</title>
+  <link rel="icon" href="../assets/images/favicon/favicon.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <meta name="robots" content="noindex,nofollow">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Cinzel:wght@400;600&family=Raleway:wght@300;400;500&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --ink: #0f0a05;
+      --cream: #f5ede0;
+      --saffron: #e8932a;
+      --gold: #c9902c;
+      --rust: #9b3a1a;
+      --deep: #1a0f08;
+      --thread: #d4a85a;
+      --silk: #f0dfc0;
+      --maroon: #6b1f1f;
+      --teal: #1d5c5c;
+    }
+
+    *, *::before, *::after {
+      margin: 0; padding: 0; box-sizing: border-box;
+    }
+
+    html, body {
+      width: 100%; height: 100%;
+      overflow-x: hidden;
+    }
+
+    body {
+      background-color: var(--ink);
+      color: var(--cream);
+      font-family: 'Raleway', sans-serif;
+      min-height: 100vh;
+      position: relative;
+    }
+
+    /* ── WOVEN GRID BACKGROUND ── */
+    .weave-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      background-color: var(--ink);
+      overflow: hidden;
+    }
+
+    .weave-bg::before {
+      content: '';
+      position: absolute;
+      inset: -50%;
+      background-image:
+        repeating-linear-gradient(0deg, transparent, transparent 28px, rgba(201,144,44,0.07) 28px, rgba(201,144,44,0.07) 30px),
+        repeating-linear-gradient(90deg, transparent, transparent 28px, rgba(201,144,44,0.07) 28px, rgba(201,144,44,0.07) 30px);
+      animation: weave-drift 40s linear infinite;
+    }
+
+    .weave-bg::after {
+      content: '';
+      position: absolute;
+      inset: -50%;
+      background-image:
+        repeating-linear-gradient(45deg, transparent, transparent 56px, rgba(155,58,26,0.05) 56px, rgba(155,58,26,0.05) 58px),
+        repeating-linear-gradient(-45deg, transparent, transparent 56px, rgba(232,147,42,0.04) 56px, rgba(232,147,42,0.04) 58px);
+      animation: weave-drift 60s linear infinite reverse;
+    }
+
+    @keyframes weave-drift {
+      from { transform: translate(0, 0); }
+      to   { transform: translate(30px, 30px); }
+    }
+
+    /* ── RADIAL GLOW ── */
+    .glow-center {
+      position: fixed;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      width: 800px; height: 800px;
+      background: radial-gradient(circle, rgba(201,144,44,0.12) 0%, rgba(155,58,26,0.06) 40%, transparent 70%);
+      border-radius: 50%;
+      z-index: 0;
+      animation: pulse-glow 6s ease-in-out infinite;
+    }
+
+    @keyframes pulse-glow {
+      0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+      50%       { transform: translate(-50%, -50%) scale(1.15); opacity: 0.7; }
+    }
+
+    /* ── FLOATING THREAD PARTICLES ── */
+    .particles {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .particle {
+      position: absolute;
+      width: 1px;
+      background: linear-gradient(to bottom, transparent, var(--thread), transparent);
+      opacity: 0;
+      animation: thread-fall linear infinite;
+    }
+
+    @keyframes thread-fall {
+      0%   { opacity: 0; transform: translateY(-20px) rotate(var(--angle)); }
+      10%  { opacity: 0.6; }
+      90%  { opacity: 0.4; }
+      100% { opacity: 0; transform: translateY(110vh) rotate(var(--angle)); }
+    }
+
+    /* ── MAIN WRAPPER ── */
+    .page {
+      position: relative;
+      z-index: 2;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 60px 24px;
+    }
+
+    /* ── ORNAMENTAL BORDER FRAME ── */
+    .frame {
+      position: relative;
+      max-width: 820px;
+      width: 100%;
+      padding: 64px 72px;
+      text-align: center;
+    }
+
+    .frame::before, .frame::after,
+    .frame .corner-tl, .frame .corner-tr,
+    .frame .corner-bl, .frame .corner-br {
+      content: '';
+      position: absolute;
+      border-color: var(--gold);
+      border-style: solid;
+    }
+
+    /* Corner accents */
+    .frame .corner-tl { top: 0; left: 0; width: 50px; height: 50px; border-width: 2px 0 0 2px; }
+    .frame .corner-tr { top: 0; right: 0; width: 50px; height: 50px; border-width: 2px 2px 0 0; }
+    .frame .corner-bl { bottom: 0; left: 0; width: 50px; height: 50px; border-width: 0 0 2px 2px; }
+    .frame .corner-br { bottom: 0; right: 0; width: 50px; height: 50px; border-width: 0 2px 2px 0; }
+
+    /* Horizontal center lines */
+    .frame::before {
+      top: 25px; left: 60px; right: 60px; height: 1px;
+      background: linear-gradient(to right, transparent, var(--gold), transparent);
+      border: none;
+    }
+    .frame::after {
+      bottom: 25px; left: 60px; right: 60px; height: 1px;
+      background: linear-gradient(to right, transparent, var(--gold), transparent);
+      border: none;
+    }
+
+    /* ── LOGO / BRAND ── */
+    .brand-mark {
+      margin-bottom: 36px;
+      animation: fade-down 1s ease both;
+    }
+
+    .loom-icon {
+      width: 80px;
+      height: 80px;
+      margin: 0 auto 20px;
+    }
+
+    .brand-name {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(2.4rem, 6vw, 4rem);
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      color: var(--cream);
+      line-height: 1;
+    }
+
+    .brand-name span {
+      color: var(--saffron);
+    }
+
+    .brand-tagline {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1.05rem;
+      letter-spacing: 0.22em;
+      color: var(--thread);
+      margin-top: 8px;
+      text-transform: uppercase;
+    }
+
+    /* ── DIVIDER ── */
+    .divider {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      margin: 32px auto;
+      width: 100%;
+      max-width: 400px;
+    }
+
+    .divider-line {
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(to right, transparent, var(--gold));
+    }
+
+    .divider-line.right {
+      background: linear-gradient(to left, transparent, var(--gold));
+    }
+
+    .divider-gem {
+      width: 8px; height: 8px;
+      background: var(--saffron);
+      transform: rotate(45deg);
+      box-shadow: 0 0 10px var(--saffron);
+    }
+
+    /* ── HEADLINE ── */
+    .headline {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 300;
+      font-size: clamp(1.6rem, 4vw, 2.6rem);
+      line-height: 1.3;
+      color: var(--cream);
+      margin-bottom: 20px;
+      animation: fade-up 1s 0.3s ease both;
+    }
+
+    .headline em {
+      font-style: italic;
+      color: var(--saffron);
+    }
+
+    .subtext {
+      font-size: 0.95rem;
+      font-weight: 300;
+      letter-spacing: 0.06em;
+      line-height: 1.9;
+      color: rgba(245,237,224,0.65);
+      max-width: 520px;
+      margin: 0 auto 40px;
+      animation: fade-up 1s 0.5s ease both;
+    }
+
+    /* ── LOOM ANIMATION ── */
+    .loom-container {
+      margin: 40px auto;
+      width: 220px;
+      height: 160px;
+      position: relative;
+      animation: fade-up 1s 0.6s ease both;
+    }
+
+    .loom-svg {
+      width: 100%; height: 100%;
+    }
+
+    .warp-thread {
+      stroke: rgba(201,144,44,0.3);
+      stroke-width: 1;
+      stroke-dasharray: 160;
+      stroke-dashoffset: 160;
+      animation: draw-thread 2s ease forwards;
+    }
+
+    .weft-thread {
+      stroke: var(--saffron);
+      stroke-width: 1.5;
+      opacity: 0;
+      animation: weave-in 0.4s ease forwards;
+    }
+
+    @keyframes draw-thread {
+      to { stroke-dashoffset: 0; }
+    }
+
+    @keyframes weave-in {
+      from { opacity: 0; transform: translateX(-30px); }
+      to   { opacity: 0.9; transform: translateX(0); }
+    }
+
+    /* ── COUNTDOWN ── */
+    .countdown-section {
+      margin: 36px 0;
+      animation: fade-up 1s 0.7s ease both;
+    }
+
+    .countdown-label {
+      font-family: 'Cinzel', serif;
+      font-size: 0.7rem;
+      letter-spacing: 0.3em;
+      color: var(--thread);
+      text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+
+    .countdown-grid {
+      display: flex;
+      gap: 24px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .count-block {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .count-value {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 3.2rem;
+      font-weight: 300;
+      line-height: 1;
+      color: var(--cream);
+      min-width: 72px;
+      text-align: center;
+      position: relative;
+    }
+
+    .count-value::after {
+      content: '';
+      display: block;
+      height: 1px;
+      width: 100%;
+      background: linear-gradient(to right, transparent, var(--gold), transparent);
+      margin-top: 8px;
+    }
+
+    .count-unit {
+      font-size: 0.65rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--thread);
+      font-weight: 400;
+    }
+
+    .count-sep {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.5rem;
+      color: var(--gold);
+      opacity: 0.5;
+      align-self: flex-start;
+      padding-top: 8px;
+    }
+
+    /* ── PROGRESS BAR ── */
+    .progress-section {
+      margin: 36px 0;
+      animation: fade-up 1s 0.8s ease both;
+    }
+
+    .progress-label {
+      font-family: 'Cinzel', serif;
+      font-size: 0.65rem;
+      letter-spacing: 0.28em;
+      color: var(--thread);
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+
+    .progress-track {
+      width: 100%;
+      max-width: 440px;
+      height: 4px;
+      background: rgba(201,144,44,0.15);
+      border-radius: 2px;
+      margin: 0 auto;
+      position: relative;
+      overflow: visible;
+    }
+
+    .progress-fill {
+      height: 100%;
+      border-radius: 2px;
+      background: linear-gradient(to right, var(--rust), var(--saffron));
+      box-shadow: 0 0 12px rgba(232,147,42,0.5);
+      position: relative;
+      animation: progress-grow 2.5s 1.5s ease both;
+    }
+
+    @keyframes progress-grow {
+      from { width: 0%; }
+      to   { width: 78%; }
+    }
+
+    .progress-fill::after {
+      content: '78%';
+      position: absolute;
+      right: -4px;
+      top: -28px;
+      font-family: 'Cinzel', serif;
+      font-size: 0.65rem;
+      color: var(--saffron);
+      letter-spacing: 0.1em;
+    }
+
+    /* ── NOTIFY FORM ── */
+    .notify-section {
+      margin: 36px 0;
+      animation: fade-up 1s 0.9s ease both;
+    }
+
+    .notify-label {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1.1rem;
+      color: rgba(245,237,224,0.7);
+      margin-bottom: 18px;
+    }
+
+    .notify-form {
+      display: flex;
+      gap: 0;
+      max-width: 440px;
+      margin: 0 auto;
+      border: 1px solid rgba(201,144,44,0.35);
+    }
+
+    .notify-input {
+      flex: 1;
+      background: rgba(255,255,255,0.04);
+      border: none;
+      outline: none;
+      padding: 14px 20px;
+      color: var(--cream);
+      font-family: 'Raleway', sans-serif;
+      font-size: 0.85rem;
+      letter-spacing: 0.08em;
+    }
+
+    .notify-input::placeholder {
+      color: rgba(245,237,224,0.3);
+      letter-spacing: 0.1em;
+    }
+
+    .notify-btn {
+      background: var(--saffron);
+      border: none;
+      padding: 14px 28px;
+      color: var(--ink);
+      font-family: 'Cinzel', serif;
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      cursor: pointer;
+      text-transform: uppercase;
+      transition: background 0.3s, transform 0.15s;
+      white-space: nowrap;
+    }
+
+    .notify-btn:hover {
+      background: var(--gold);
+    }
+
+    .notify-btn:active {
+      transform: scale(0.97);
+    }
+
+    .notify-success {
+      display: none;
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      color: var(--thread);
+      font-size: 1rem;
+      letter-spacing: 0.05em;
+      margin-top: 10px;
+    }
+
+    /* ── STATUS PILLS ── */
+    .status-row {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin: 30px 0;
+      animation: fade-up 1s 1s ease both;
+    }
+
+    .status-pill {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 18px;
+      border: 1px solid rgba(201,144,44,0.2);
+      font-size: 0.72rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: rgba(245,237,224,0.6);
+    }
+
+    .pill-dot {
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: var(--saffron);
+      box-shadow: 0 0 6px var(--saffron);
+      animation: dot-pulse 2s ease-in-out infinite;
+    }
+
+    @keyframes dot-pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50%       { opacity: 0.4; transform: scale(0.6); }
+    }
+
+    /* ── SOCIAL ICONS ── */
+    .social-row {
+      display: flex;
+      gap: 20px;
+      justify-content: center;
+      margin: 28px 0 0;
+      animation: fade-up 1s 1.1s ease both;
+    }
+
+    .social-link {
+      width: 42px; height: 42px;
+      border: 1px solid rgba(201,144,44,0.25);
+      display: flex; align-items: center; justify-content: center;
+      color: rgba(245,237,224,0.5);
+      text-decoration: none;
+      font-size: 0.8rem;
+      letter-spacing: 0.05em;
+      transition: border-color 0.3s, color 0.3s, box-shadow 0.3s;
+    }
+
+    .social-link:hover {
+      border-color: var(--saffron);
+      color: var(--saffron);
+      box-shadow: 0 0 14px rgba(232,147,42,0.2);
+    }
+
+    /* ── FOOTER NOTE ── */
+    .footer-note {
+      margin-top: 48px;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 0.82rem;
+      letter-spacing: 0.12em;
+      color: rgba(245,237,224,0.3);
+      animation: fade-up 1s 1.2s ease both;
+    }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fade-up {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fade-down {
+      from { opacity: 0; transform: translateY(-20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 600px) {
+      .frame { padding: 48px 28px; }
+      .notify-form { flex-direction: column; }
+      .notify-btn { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Background layer -->
+  <div class="weave-bg"></div>
+  <div class="glow-center"></div>
+
+  <!-- Floating thread particles (JS-generated) -->
+  <div class="particles" id="particles"></div>
+
+  <main class="page">
+    <div class="frame">
+      <!-- Corner ornaments -->
+      <div class="corner-tl"></div>
+      <div class="corner-tr"></div>
+      <div class="corner-bl"></div>
+      <div class="corner-br"></div>
+
+      <!-- Brand Mark -->
+      <div class="brand-mark">
+        <!-- Loom Indica SVG icon -->
+        <svg class="loom-icon" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- Outer ring -->
+          <circle cx="40" cy="40" r="36" stroke="#c9902c" stroke-width="1.2" stroke-dasharray="4 3" opacity="0.6"/>
+          <!-- Inner loom frame -->
+          <rect x="18" y="22" width="44" height="36" rx="2" stroke="#c9902c" stroke-width="1.5" fill="none"/>
+          <!-- Warp threads -->
+          <line x1="26" y1="22" x2="26" y2="58" stroke="rgba(201,144,44,0.35)" stroke-width="0.8"/>
+          <line x1="32" y1="22" x2="32" y2="58" stroke="rgba(201,144,44,0.35)" stroke-width="0.8"/>
+          <line x1="40" y1="22" x2="40" y2="58" stroke="rgba(201,144,44,0.5)" stroke-width="0.8"/>
+          <line x1="48" y1="22" x2="48" y2="58" stroke="rgba(201,144,44,0.35)" stroke-width="0.8"/>
+          <line x1="54" y1="22" x2="54" y2="58" stroke="rgba(201,144,44,0.35)" stroke-width="0.8"/>
+          <!-- Weft thread — highlighted -->
+          <path d="M18 34 Q26 30 32 34 Q40 38 48 34 Q54 30 62 34" stroke="#e8932a" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+          <path d="M18 42 Q26 46 32 42 Q40 38 48 42 Q54 46 62 42" stroke="#e8932a" stroke-width="1.8" fill="none" stroke-linecap="round" opacity="0.7"/>
+          <!-- Shuttle -->
+          <ellipse cx="40" cy="34" rx="10" ry="4" fill="#9b3a1a" opacity="0.7"/>
+          <ellipse cx="40" cy="34" rx="7" ry="2.5" fill="#e8932a" opacity="0.9"/>
+        </svg>
+
+        <div class="brand-name">LOOM <span>INDICA</span></div>
+        <div class="brand-tagline">Artisanal Textile Heritage</div>
+      </div>
+
+      <!-- Divider -->
+      <div class="divider">
+        <div class="divider-line"></div>
+        <div class="divider-gem"></div>
+        <div class="divider-line right"></div>
+      </div>
+
+      <!-- Headline -->
+      <h1 class="headline">
+        We're <em>weaving</em> something<br>extraordinary for you
+      </h1>
+
+      <p class="subtext">
+        Our artisans are at the loom, threading together a richer, more beautiful experience. Every thread is being placed with intention — we'll be back shortly, more vibrant than ever.
+      </p>
+
+      <!-- Animated Loom SVG -->
+      <div class="loom-container">
+        <svg class="loom-svg" viewBox="0 0 220 160" xmlns="http://www.w3.org/2000/svg">
+          <!-- Loom frame -->
+          <rect x="10" y="10" width="200" height="140" rx="4" stroke="rgba(201,144,44,0.25)" stroke-width="1.5" fill="none"/>
+          <rect x="20" y="20" width="180" height="120" rx="2" stroke="rgba(201,144,44,0.15)" stroke-width="1" fill="none"/>
+          <!-- Heddles (top bar) -->
+          <rect x="10" y="10" width="200" height="16" rx="4" fill="rgba(26,15,8,0.8)" stroke="rgba(201,144,44,0.3)" stroke-width="1"/>
+          <rect x="10" y="134" width="200" height="16" rx="4" fill="rgba(26,15,8,0.8)" stroke="rgba(201,144,44,0.3)" stroke-width="1"/>
+
+          <!-- Warp threads -->
+          <line x1="35" y1="26" x2="35" y2="134" class="warp-thread" style="animation-delay:0.1s"/>
+          <line x1="50" y1="26" x2="50" y2="134" class="warp-thread" style="animation-delay:0.15s"/>
+          <line x1="65" y1="26" x2="65" y2="134" class="warp-thread" style="animation-delay:0.2s"/>
+          <line x1="80" y1="26" x2="80" y2="134" class="warp-thread" style="animation-delay:0.25s"/>
+          <line x1="95" y1="26" x2="95" y2="134" class="warp-thread" style="animation-delay:0.3s"/>
+          <line x1="110" y1="26" x2="110" y2="134" class="warp-thread" style="animation-delay:0.35s"/>
+          <line x1="125" y1="26" x2="125" y2="134" class="warp-thread" style="animation-delay:0.4s"/>
+          <line x1="140" y1="26" x2="140" y2="134" class="warp-thread" style="animation-delay:0.45s"/>
+          <line x1="155" y1="26" x2="155" y2="134" class="warp-thread" style="animation-delay:0.5s"/>
+          <line x1="170" y1="26" x2="170" y2="134" class="warp-thread" style="animation-delay:0.55s"/>
+          <line x1="185" y1="26" x2="185" y2="134" class="warp-thread" style="animation-delay:0.6s"/>
+
+          <!-- Weft threads (weaving in) -->
+          <path d="M20 45 Q35 41 50 45 Q65 49 80 45 Q95 41 110 45 Q125 49 140 45 Q155 41 170 45 Q185 49 200 45"
+            class="weft-thread" stroke="#e8932a" stroke-width="2" fill="none" style="animation-delay:0.8s"/>
+          <path d="M20 56 Q35 60 50 56 Q65 52 80 56 Q95 60 110 56 Q125 52 140 56 Q155 60 170 56 Q185 52 200 56"
+            class="weft-thread" stroke="#c9902c" stroke-width="1.5" fill="none" style="animation-delay:1s"/>
+          <path d="M20 67 Q35 63 50 67 Q65 71 80 67 Q95 63 110 67 Q125 71 140 67 Q155 63 170 67 Q185 71 200 67"
+            class="weft-thread" stroke="#e8932a" stroke-width="2" fill="none" style="animation-delay:1.2s"/>
+          <path d="M20 78 Q35 82 50 78 Q65 74 80 78 Q95 82 110 78 Q125 74 140 78 Q155 82 170 78 Q185 74 200 78"
+            class="weft-thread" stroke="#9b3a1a" stroke-width="1.5" fill="none" style="animation-delay:1.4s"/>
+          <path d="M20 89 Q35 85 50 89 Q65 93 80 89 Q95 85 110 89 Q125 93 140 89 Q155 85 170 89 Q185 93 200 89"
+            class="weft-thread" stroke="#e8932a" stroke-width="2" fill="none" style="animation-delay:1.6s"/>
+          <path d="M20 100 Q35 104 50 100 Q65 96 80 100 Q95 104 110 100 Q125 96 140 100 Q155 104 170 100 Q185 96 200 100"
+            class="weft-thread" stroke="#c9902c" stroke-width="1.5" fill="none" style="animation-delay:1.8s"/>
+          <path d="M20 111 Q35 107 50 111 Q65 115 80 111 Q95 107 110 111 Q125 115 140 111 Q155 107 170 111 Q185 115 200 111"
+            class="weft-thread" stroke="#e8932a" stroke-width="2" fill="none" style="animation-delay:2s"/>
+
+          <!-- Shuttle moving across -->
+          <g id="shuttle">
+            <ellipse cx="40" cy="89" rx="18" ry="6" fill="#1a0f08" stroke="rgba(201,144,44,0.4)" stroke-width="1"/>
+            <ellipse cx="40" cy="89" rx="14" ry="3.5" fill="#9b3a1a" opacity="0.8"/>
+            <ellipse cx="40" cy="89" rx="9" ry="2" fill="#e8932a"/>
+            <line x1="22" y1="89" x2="0" y2="89" stroke="#e8932a" stroke-width="0.8" opacity="0.5"/>
+          </g>
+        </svg>
+      </div>
+
+      <!-- Countdown Timer -->
+      <div class="countdown-section">
+        <div class="countdown-label">✦ returning in ✦</div>
+        <div class="countdown-grid">
+          <div class="count-block">
+            <div class="count-value" id="days">00</div>
+            <div class="count-unit">Days</div>
+          </div>
+          <div class="count-sep">:</div>
+          <div class="count-block">
+            <div class="count-value" id="hours">00</div>
+            <div class="count-unit">Hours</div>
+          </div>
+          <div class="count-sep">:</div>
+          <div class="count-block">
+            <div class="count-value" id="minutes">00</div>
+            <div class="count-unit">Minutes</div>
+          </div>
+          <div class="count-sep">:</div>
+          <div class="count-block">
+            <div class="count-value" id="seconds">00</div>
+            <div class="count-unit">Seconds</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Progress -->
+      <div class="progress-section">
+        <div class="progress-label">✦ restoration progress ✦</div>
+        <div class="progress-track">
+          <div class="progress-fill"></div>
+        </div>
+      </div>
+
+      <!-- Divider -->
+      <div class="divider">
+        <div class="divider-line"></div>
+        <div class="divider-gem"></div>
+        <div class="divider-line right"></div>
+      </div>
+
+      <!-- Notify Form -->
+      <div class="notify-section">
+        <div class="notify-label">Be the first to know when we return</div>
+        <div class="notify-form">
+          <input class="notify-input" type="email" id="emailInput" placeholder="Your email address" />
+          <button class="notify-btn" onclick="handleNotify()">Notify Me</button>
+        </div>
+        <div class="notify-success" id="notifySuccess">
+          ✦ &nbsp; You'll be the first to know, thank you.
+        </div>
+      </div>
+
+      <!-- Status row -->
+      <div class="status-row">
+        <div class="status-pill"><span class="pill-dot"></span> Maintenance Underway</div>
+        <div class="status-pill"><span class="pill-dot" style="animation-delay:0.5s"></span> Products Intact</div>
+        <div class="status-pill"><span class="pill-dot" style="animation-delay:1s"></span> Back Soon</div>
+      </div>
+
+      <!-- Social links -->
+      <div class="social-row">
+        <a href="https://www.instagram.com/loomindica/" class="social-link" title="Instagram">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+            <circle cx="12" cy="12" r="4"/>
+            <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/>
+          </svg>
+        </a>
+        <a href="https://www.facebook.com/people/Loomindicacom/100071138139551/?notif_id=1630906577319560&notif_t=page_user_activity&ref=notif" target="_blank" class="social-link" title="Facebook">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>
+          </svg>
+        </a>
+        <a href="https://www.pinterest.com/loomin​dica/" target="_blank" class="social-link" title="Pinterest">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M12 2C6.477 2 2 6.477 2 12c0 4.236 2.636 7.855 6.356 9.312-.088-.791-.167-2.005.035-2.868.181-.78 1.172-4.97 1.172-4.97s-.299-.598-.299-1.482c0-1.388.806-2.428 1.808-2.428.853 0 1.267.641 1.267 1.408 0 .858-.546 2.141-.828 3.329-.236.995.499 1.806 1.476 1.806 1.772 0 3.138-1.868 3.138-4.566 0-2.387-1.716-4.057-4.164-4.057-2.837 0-4.502 2.128-4.502 4.328 0 .857.33 1.775.742 2.278a.3.3 0 0 1 .069.286c-.076.311-.244.995-.276 1.134-.044.183-.146.222-.336.134-1.249-.581-2.03-2.407-2.03-3.874 0-3.154 2.292-6.052 6.608-6.052 3.469 0 6.165 2.473 6.165 5.776 0 3.447-2.173 6.22-5.19 6.22-1.013 0-1.966-.527-2.292-1.148l-.623 2.378c-.226.869-.835 1.958-1.244 2.621.937.29 1.931.446 2.962.446 5.522 0 10-4.477 10-10S17.522 2 12 2z"/>
+          </svg>
+        </a>
+        <a href="mailto:Loomindicaa@gmail.com" class="social-link" title="Email">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+            <polyline points="22,6 12,13 2,6"/>
+          </svg>
+        </a>
+      </div>
+
+    </div><!-- .frame -->
+
+    <div class="footer-note">
+      © 2025 Loom Indica &nbsp;·&nbsp; Crafted with thread &amp; tradition
+    </div>
+  </main>
+
+  <script>
+    /* ── PARTICLES ── */
+    const container = document.getElementById('particles');
+    const count = 28;
+    for (let i = 0; i < count; i++) {
+      const p = document.createElement('div');
+      p.className = 'particle';
+      const left = Math.random() * 100;
+      const height = 60 + Math.random() * 120;
+      const dur = 6 + Math.random() * 10;
+      const delay = Math.random() * 10;
+      const angle = -15 + Math.random() * 30;
+      p.style.cssText = `
+        left: ${left}%;
+        height: ${height}px;
+        animation-duration: ${dur}s;
+        animation-delay: ${delay}s;
+        --angle: ${angle}deg;
+      `;
+      container.appendChild(p);
+    }
+
+    /* ── SHUTTLE ANIMATION ── */
+    const shuttle = document.getElementById('shuttle');
+    let pos = 40, dir = 1, tick = 0;
+    function animateShuttle() {
+      tick++;
+      pos += dir * 1.2;
+      if (pos > 180) { dir = -1; }
+      if (pos < 40)  { dir = 1;  }
+      const y = 89 + Math.sin(tick * 0.15) * 8;
+      shuttle.setAttribute('transform', `translate(${pos - 40}, ${y - 89})`);
+      requestAnimationFrame(animateShuttle);
+    }
+    animateShuttle();
+
+    /* ── COUNTDOWN ── */
+    const target = new Date();
+    target.setDate(target.getDate() + 1);
+    target.setHours(target.getHours() + 14);
+    target.setMinutes(target.getMinutes() + 27);
+
+    function pad(n) { return String(n).padStart(2, '0'); }
+
+    function updateTimer() {
+      const diff = target - Date.now();
+      if (diff <= 0) {
+        document.getElementById('days').textContent    = '00';
+        document.getElementById('hours').textContent   = '00';
+        document.getElementById('minutes').textContent = '00';
+        document.getElementById('seconds').textContent = '00';
+        return;
+      }
+      const d = Math.floor(diff / 86400000);
+      const h = Math.floor((diff % 86400000) / 3600000);
+      const m = Math.floor((diff % 3600000) / 60000);
+      const s = Math.floor((diff % 60000) / 1000);
+      document.getElementById('days').textContent    = pad(d);
+      document.getElementById('hours').textContent   = pad(h);
+      document.getElementById('minutes').textContent = pad(m);
+      document.getElementById('seconds').textContent = pad(s);
+    }
+    updateTimer();
+    setInterval(updateTimer, 1000);
+
+    /* ── NOTIFY ── */
+    function handleNotify() {
+      const input = document.getElementById('emailInput');
+      const success = document.getElementById('notifySuccess');
+      const val = input.value.trim();
+      if (!val || !val.includes('@')) {
+        input.style.borderBottom = '1px solid #9b3a1a';
+        input.focus();
+        return;
+      }
+      input.closest('.notify-form').style.display = 'none';
+      success.style.display = 'block';
+    }
+
+    document.getElementById('emailInput').addEventListener('keydown', e => {
+      if (e.key === 'Enter') handleNotify();
+    });
+  </script>
+</body>
+</html>

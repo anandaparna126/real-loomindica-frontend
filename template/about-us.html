@@ -1,0 +1,2064 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Our Story — Loom Indica. Celebrating India's handwoven heritage. From a small studio in Bhopal to 500+ artisan families across 12 states.">
+  <meta name="theme-color" content="#3D2B6B">
+  <title>Our Journey | Loom Indica</title>
+  <link rel="icon" href="../assets/images/favicon/favicon.ico" type="image/x-icon">
+  <link rel="preconnect" href="https://fonts.googleapis.com/">
+  <link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,600&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/4.2.0/remixicon.min.css">
+  <link id="bootstrap-style" rel="stylesheet" href="../assets/css/vendors/bootstrap/bootstrap.css">
+  <link rel="stylesheet" href="../assets/css/fontawesome.css">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="../assets/css/loom-indica.css">
+  <link rel="stylesheet" href="../assets/css/loom-nav.css">
+  <link rel="stylesheet" href="../assets/css/loom-nav-fix.css">
+
+  <style>
+  /* ═══════════════════════════════════════════════════════════════════
+     LOOM INDICA — ABOUT US / OUR JOURNEY
+     Deep Indigo #3D2B6B · Saffron Gold #D4A017 · Ivory #FAF7F2
+  ═══════════════════════════════════════════════════════════════════ */
+  :root {
+    --loom-primary:#3D2B6B; --loom-primary-light:#5A4090; --loom-primary-dark:#291B4A;
+    --loom-accent:#D4A017;  --loom-accent-light:#F0BF3A;  --loom-secondary:#B85C38;
+    --loom-success:#2a9b55; --loom-bg:#FAF7F2; --loom-bg-warm:#F3EDE1;
+    --loom-text:#1A1A2E; --loom-text-muted:#6C6C80; --loom-border:#E8E2D8;
+    --font-heading:'Cormorant Garamond',serif; --font-body:'DM Sans',sans-serif;
+    --shadow-sm:0 2px 8px rgba(61,43,107,.08);
+    --shadow-md:0 4px 20px rgba(61,43,107,.12);
+    --shadow-lg:0 8px 40px rgba(61,43,107,.18);
+  }
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:var(--font-body);background:var(--loom-bg);color:var(--loom-text);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  img{max-width:100%;display:block}
+  a{text-decoration:none;color:inherit}
+
+  /* ── PAGE LOADER ── */
+  .page-loader{position:fixed;inset:0;background:var(--loom-bg);display:flex;align-items:center;justify-content:center;z-index:9999;transition:opacity .5s,visibility .5s}
+  .page-loader.hidden{opacity:0;visibility:hidden;pointer-events:none}
+  .li-loader-brand{font-family:var(--font-heading);font-size:1.8rem;color:var(--loom-primary);text-align:center;margin-bottom:16px}
+  .li-loader-dots{display:flex;gap:8px;justify-content:center}
+  .li-loader-dot{width:10px;height:10px;border-radius:50%;animation:dotB 1.2s infinite ease-in-out both}
+  .li-loader-dot:nth-child(1){background:var(--loom-primary)}
+  .li-loader-dot:nth-child(2){background:var(--loom-accent);animation-delay:.2s}
+  .li-loader-dot:nth-child(3){background:var(--loom-secondary);animation-delay:.4s}
+  @keyframes dotB{0%,80%,100%{transform:scale(0)}40%{transform:scale(1)}}
+
+  /* ── PROMO BAR ── */
+  .promo-bar{background:var(--loom-primary);color:rgba(255,255,255,.88);font-size:12.5px;padding:8px 0;text-align:center;letter-spacing:.04em}
+  .promo-bar a{color:var(--loom-accent-light);font-weight:600}
+
+  /* Header */
+.li-header {
+      background: #fff;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 2px 16px rgba(61, 43, 107, 0.09);
+    }
+
+    .li-header-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 0;
+      gap: 20px;
+    }
+
+    .li-logo {
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+    }
+
+    .li-logo img {
+      height: 48px;
+      width: auto;
+    }
+
+    .li-logo-text {
+      font-family: var(--font-heading);
+      font-size: 1.7rem;
+      font-weight: 700;
+      color: var(--loom-primary);
+      letter-spacing: 0.02em;
+      line-height: 1;
+    }
+
+    .li-logo-text span {
+      color: var(--loom-accent);
+    }
+
+    /* Search */
+    .li-search-wrap {
+      flex: 1;
+      max-width: 540px;
+      display: flex;
+      align-items: center;
+      border: 1.5px solid var(--loom-border);
+      border-radius: 8px;
+      overflow: hidden;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      background: #fff;
+    }
+
+    .li-search-wrap:focus-within {
+      border-color: var(--loom-primary);
+      box-shadow: 0 0 0 3px rgba(61, 43, 107, 0.08);
+    }
+
+    .li-search-cat {
+      border: none;
+      background: var(--loom-bg-warm);
+      padding: 10px 12px;
+      font-size: 13px;
+      font-family: var(--font-body);
+      color: var(--loom-text);
+      cursor: pointer;
+      outline: none;
+      border-right: 1.5px solid var(--loom-border);
+      min-width: 90px;
+      max-width: 130px;
+    }
+
+    .li-search-input {
+      flex: 1;
+      border: none;
+      padding: 10px 14px;
+      font-size: 14px;
+      font-family: var(--font-body);
+      background: #fff;
+      outline: none;
+      color: var(--loom-text);
+    }
+
+    .li-search-input::placeholder {
+      color: var(--loom-text-muted);
+    }
+
+    .li-search-btn {
+      background: var(--loom-primary);
+      border: none;
+      color: #fff;
+      padding: 10px 20px;
+      cursor: pointer;
+      font-size: 18px;
+      transition: background 0.2s;
+      display: flex;
+      align-items: center;
+    }
+
+    .li-search-btn:hover {
+      background: var(--loom-primary-light);
+    }
+
+    /* Header actions */
+    .li-header-actions {
+      display: flex;
+      align-items: center;
+      gap: 2px;
+      flex-shrink: 0;
+    }
+
+    .li-action-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      padding: 7px 12px;
+      color: var(--loom-text);
+      border-radius: 8px;
+      transition: background 0.2s, color 0.2s;
+      position: relative;
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+    }
+
+    .li-action-btn:hover {
+      background: var(--loom-bg-warm);
+      color: var(--loom-primary);
+    }
+
+    .li-action-btn i {
+      font-size: 22px;
+      line-height: 1;
+    }
+
+    .li-badge {
+      position: absolute;
+      top: 4px;
+      right: 8px;
+      background: var(--loom-secondary);
+      color: #fff;
+      font-size: 9px;
+      font-weight: 700;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid #fff;
+    }
+
+    .li-btn-menu {
+      display: none;
+      background: none;
+      border: none;
+      font-size: 26px;
+      color: var(--loom-text);
+      cursor: pointer;
+      padding: 4px;
+    }
+
+    /* ── MEGA NAV ────────────────────────────────────── */
+    .li-nav-bar {
+      background: var(--loom-primary);
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      overflow: visible !important;
+    }
+
+    .li-nav-bar .container {
+      position: relative;
+    }
+
+    .li-nav-list {
+      display: flex;
+      list-style: none;
+      gap: 0;
+      flex-wrap: wrap;
+      overflow: visible !important;
+      margin-bottom: 0;
+    }
+
+    .li-nav-item {
+      position: relative;
+    }
+
+    .li-nav-item.mega-parent {
+      position: static;
+    }
+
+    .li-nav-item>a {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      padding: 13px 16px;
+      color: rgba(255, 255, 255, 0.88);
+      font-size: 13.5px;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+      transition: background 0.2s, color 0.2s;
+      position: relative;
+    }
+
+    /* Bridge to prevent hover loss between nav item and dropdown */
+    .li-nav-item>a::after {
+      content: '';
+      position: absolute;
+      top: 100%;
+      left: 0;
+      width: 100%;
+      height: 40px;
+      background: transparent;
+      z-index: 10;
+    }
+
+    .li-nav-item>a i {
+      font-size: 13px;
+      opacity: 0.7;
+      transition: transform 0.2s;
+    }
+
+    .li-nav-item:hover>a {
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+    }
+
+    .li-nav-item:hover>a i {
+      transform: rotate(180deg);
+      opacity: 1;
+    }
+
+    .li-nav-item>a.nav-accent {
+      color: var(--loom-accent-light);
+      font-weight: 700;
+    }
+
+    .li-nav-item>a.nav-sale {
+      color: #ff9a6c;
+      font-weight: 700;
+    }
+
+    /* Mega Menu */
+    .li-mega-wrapper {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      width: 100%;
+      background: #fff;
+      border-top: 3px solid var(--loom-accent);
+      box-shadow: 0 16px 48px rgba(0, 0, 0, 0.14);
+      border-radius: 0 0 14px 14px;
+      padding: 0;
+      display: none;
+      z-index: 9999;
+      flex-direction: row;
+    }
+
+    .li-mega-wrapper::before {
+      content: '';
+      position: absolute;
+      top: -20px;
+      left: 0;
+      right: 0;
+      height: 20px;
+      background: transparent;
+    }
+
+    .li-nav-item:hover .li-mega-wrapper {
+      display: flex;
+    }
+
+    /* Mega left sidebar (sub-category groups) */
+    .li-mega-sidebar {
+      width: 200px;
+      flex-shrink: 0;
+      background: var(--loom-bg-warm);
+      border-radius: 0 0 0 14px;
+      padding: 12px 0;
+      border-right: 1px solid var(--loom-border);
+    }
+
+    .li-mega-sidebar ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .li-mega-side-item {
+      padding: 10px 18px;
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--loom-text);
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s;
+      border-left: 3px solid transparent;
+    }
+
+    .li-mega-side-toggle {
+      width: 100%;
+      text-align: left;
+      background: none;
+      border: none;
+      font: inherit;
+      color: inherit;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+      padding: 0;
+    }
+
+    .li-mega-side-item:hover,
+    .li-mega-side-item.active {
+      background: #fff;
+      color: var(--loom-primary);
+      border-left-color: var(--loom-accent);
+    }
+
+    .li-mega-side-item i {
+      font-size: 12px;
+      opacity: 0.5;
+    }
+
+    /* Mega right panel */
+    .li-mega-panel {
+      flex: 1;
+      display: none;
+      padding: 24px 28px;
+      gap: 0;
+      animation: fadeInPanel 0.15s ease;
+    }
+
+    .li-mega-panel.active {
+      display: flex;
+      gap: 20px;
+    }
+
+    @keyframes fadeInPanel {
+      from {
+        opacity: 0;
+        transform: translateX(6px)
+      }
+
+      to {
+        opacity: 1;
+        transform: none
+      }
+    }
+
+    .li-mega-col {
+      flex: 1;
+      min-width: 140px;
+    }
+
+    .li-mega-col+.li-mega-col {
+      padding-left: 20px;
+      border-left: 1px solid var(--loom-border);
+    }
+
+    .li-mega-col-title {
+      font-family: var(--font-body);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--loom-accent);
+      margin-bottom: 14px;
+      padding-bottom: 8px;
+      border-bottom: 1.5px solid var(--loom-border);
+    }
+
+    .li-mega-col ul {
+      list-style: none;
+    }
+
+    .li-mega-col ul li a {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 0;
+      font-size: 13.5px;
+      color: var(--loom-text);
+      transition: color 0.2s, padding-left 0.2s;
+    }
+
+    .li-mega-col ul li a::before {
+      content: '';
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: var(--loom-border);
+      flex-shrink: 0;
+      transition: background 0.2s;
+    }
+
+    .li-mega-col ul li a:hover {
+      color: var(--loom-primary);
+      padding-left: 4px;
+    }
+
+    .li-mega-col ul li a:hover::before {
+      background: var(--loom-accent);
+    }
+
+    .li-mega-banner {
+      width: 160px;
+      flex-shrink: 0;
+      padding-left: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .li-mega-banner-img {
+      width: 100%;
+      aspect-ratio: 2/3;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .li-mega-banner-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .li-mega-banner p {
+      font-size: 12px;
+      color: var(--loom-text-muted);
+      line-height: 1.5;
+    }
+
+    .li-mega-banner a {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--loom-primary);
+      letter-spacing: 0.04em;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .li-mega-banner a:hover {
+      color: var(--loom-accent);
+    }
+
+    /* Simple dropdown */
+    .li-dropdown {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      min-width: 210px;
+      background: #fff;
+      border-top: 3px solid var(--loom-accent);
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.12);
+      border-radius: 0 0 12px 12px;
+      padding: 10px 0;
+      display: none;
+      z-index: 999;
+    }
+
+    .li-dropdown::before {
+      content: '';
+      position: absolute;
+      top: -20px;
+      left: 0;
+      right: 0;
+      height: 20px;
+      background: transparent;
+    }
+
+    .li-nav-item:hover .li-dropdown {
+      display: block;
+    }
+
+    .li-dropdown a {
+      display: block;
+      padding: 9px 20px;
+      font-size: 13.5px;
+      color: var(--loom-text);
+      transition: background 0.15s, color 0.15s, padding 0.15s;
+    }
+
+    .li-dropdown a:hover {
+      background: var(--loom-bg-warm);
+      color: var(--loom-primary);
+      padding-left: 26px;
+    }
+
+    /* Nav skeleton for loading state */
+    .li-nav-skeleton {
+      display: flex;
+      gap: 2px;
+      padding: 6px 0;
+    }
+
+    .li-nav-skel-item {
+      height: 30px;
+      border-radius: 4px;
+      background: rgba(255, 255, 255, 0.15);
+      animation: navShimmer 1.4s infinite;
+    }
+
+    @keyframes navShimmer {
+
+      0%,
+      100% {
+        opacity: 0.4
+      }
+
+      50% {
+        opacity: 0.9
+      }
+    }
+  
+   /* ── MOBILE DRAWER ───────────────────────────────── */
+    .li-mobile-drawer {
+      position: fixed;
+      top: 0;
+      left: -100%;
+      width: 320px;
+      height: 100vh;
+      background: #fff;
+      z-index: 10000;
+      overflow-y: auto;
+      transition: left 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+      box-shadow: 4px 0 32px rgba(0, 0, 0, 0.18);
+    }
+
+    .li-mobile-drawer.open {
+      left: 0;
+    }
+
+    .li-drawer-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.45);
+      z-index: 9999;
+    }
+
+    .li-drawer-overlay.open {
+      display: block;
+    }
+
+    .li-drawer-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--loom-border);
+      background: var(--loom-primary);
+    }
+
+    .li-drawer-header .li-logo-text {
+      color: #fff;
+    }
+
+    .li-drawer-header .li-logo-text span {
+      color: var(--loom-accent);
+    }
+
+    .li-drawer-close {
+      background: none;
+      border: none;
+      color: #fff;
+      font-size: 24px;
+      cursor: pointer;
+    }
+
+    .li-drawer-body {
+      padding: 16px 0;
+    }
+
+    .li-drawer-cat {
+      border-bottom: 1px solid var(--loom-border);
+    }
+
+    .li-drawer-cat-toggle {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 13px 20px;
+      font-size: 14.5px;
+      font-weight: 600;
+      color: var(--loom-text);
+      cursor: pointer;
+      background: none;
+      border: none;
+      width: 100%;
+      text-align: left;
+    }
+
+    .li-drawer-cat-toggle i {
+      font-size: 16px;
+      color: var(--loom-text-muted);
+      transition: transform 0.2s;
+    }
+
+    .li-drawer-cat-toggle.open i {
+      transform: rotate(180deg);
+      color: var(--loom-primary);
+    }
+
+    .li-drawer-sub {
+      display: none;
+      background: var(--loom-bg-warm);
+      padding: 8px 0;
+    }
+
+    .li-drawer-sub.open {
+      display: block;
+    }
+
+    .li-drawer-sub a {
+      display: block;
+      padding: 8px 32px;
+      font-size: 13.5px;
+      color: var(--loom-text-muted);
+      transition: color 0.15s;
+    }
+
+    .li-drawer-sub a:hover {
+      color: var(--loom-primary);
+    }
+
+    .li-drawer-sub .li-drawer-sub-title {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--loom-accent);
+      padding: 10px 20px 4px;
+      display: block;
+    }
+
+    .li-drawer-links {
+      padding: 12px 0;
+    }
+
+    .li-drawer-links a {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 20px;
+      font-size: 14px;
+      color: var(--loom-text);
+      transition: color 0.15s;
+    }
+
+    .li-drawer-links a:hover {
+      color: var(--loom-primary);
+    }
+
+    .li-drawer-links a i {
+      font-size: 18px;
+      color: var(--loom-text-muted);
+    }
+
+
+  /* Drawer */
+  .li-drawer-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:9999}
+  .li-drawer-overlay.open{display:block}
+  .li-mobile-drawer{position:fixed;top:0;left:-100%;width:320px;height:100vh;background:#fff;z-index:10000;overflow-y:auto;transition:left .35s cubic-bezier(.4,0,.2,1);box-shadow:4px 0 32px rgba(0,0,0,.18)}
+  .li-mobile-drawer.open{left:0}
+  .li-drawer-header{display:flex;align-items:center;justify-content:space-between;padding:16px 20px;background:var(--loom-primary)}
+  .li-drawer-logo{font-family:var(--font-heading);font-size:1.5rem;font-weight:700;color:#fff}
+  .li-drawer-logo span{color:var(--loom-accent)}
+  .li-drawer-close{background:none;border:none;color:#fff;font-size:24px;cursor:pointer}
+  .li-drawer-body{padding:8px 0}
+  .li-drawer-link{display:flex;align-items:center;justify-content:space-between;padding:14px 20px;font-size:14px;color:var(--loom-text);border-bottom:1px solid var(--loom-border);cursor:pointer;background:none;border-left:none;border-right:none;border-top:none;width:100%;font-family:var(--font-body);text-align:left;transition:color .2s,background .2s}
+  .li-drawer-link:hover{color:var(--loom-primary);background:var(--loom-bg-warm)}
+
+  /* ── BREADCRUMB ── */
+  .li-breadcrumb{padding:13px 0;border-bottom:1px solid var(--loom-border);background:#fff}
+  .li-breadcrumb ol{display:flex;align-items:center;gap:6px;list-style:none;font-size:13px;flex-wrap:wrap;margin:0;padding:0}
+  .li-breadcrumb li{display:flex;align-items:center;gap:6px;color:var(--loom-text-muted)}
+  .li-breadcrumb li a{color:var(--loom-primary);transition:color .2s}
+  .li-breadcrumb li a:hover{color:var(--loom-accent)}
+  .li-breadcrumb li::after{content:'/';color:var(--loom-border)}
+  .li-breadcrumb li:last-child::after{display:none}
+  .li-breadcrumb li:last-child{color:var(--loom-text);font-weight:600}
+
+  /* ── NAV SKELETON ── */
+  .li-nav-skeleton{display:flex;gap:4px;padding:8px 0}
+  .li-nav-skel-item{height:28px;border-radius:4px;background:rgba(255,255,255,.15);animation:navShimmer 1.4s infinite}
+  @keyframes navShimmer{0%,100%{opacity:.4}50%{opacity:.9}}
+
+  /* ─────────────────────────────────────────────────────────────────
+     SECTION UTILITIES
+  ───────────────────────────────────────────────────────────────── */
+  .section-eyebrow{
+    display:inline-flex;align-items:center;gap:10px;
+    font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;
+    color:var(--loom-accent);margin-bottom:14px;
+  }
+  .section-eyebrow::before,.section-eyebrow::after{
+    content:'';height:1px;width:28px;background:var(--loom-accent);opacity:.6;
+  }
+  .section-title{
+    font-family:var(--font-heading);font-size:clamp(2rem,4vw,3.2rem);
+    font-weight:700;color:var(--loom-text);line-height:1.15;margin-bottom:18px;
+  }
+  .section-desc{font-size:15px;color:var(--loom-text-muted);line-height:1.8;max-width:580px}
+
+  /* ─────────────────────────────────────────────────────────────────
+     1. HERO
+  ───────────────────────────────────────────────────────────────── */
+  .about-hero{
+    position:relative;min-height:92vh;
+    display:flex;align-items:center;overflow:hidden;
+    background:var(--loom-primary-dark);
+  }
+  /* Layered background: weave texture + colour gradient */
+  .about-hero-bg{
+    position:absolute;inset:0;
+    background-image:url('https://images.unsplash.com/photo-1558769132-cb1aea458c5e?w=1800&q=80');
+    background-size:cover;background-position:center;
+    opacity:.18;
+  }
+  .about-hero-gradient{
+    position:absolute;inset:0;
+    background:linear-gradient(115deg,
+      rgba(20,8,50,.97) 0%,
+      rgba(40,20,90,.82) 42%,
+      rgba(61,43,107,.35) 75%,
+      rgba(61,43,107,.05) 100%);
+  }
+  /* Textile stripe at bottom */
+  .about-hero::after{
+    content:'';position:absolute;bottom:0;left:0;right:0;height:6px;z-index:5;
+    background:repeating-linear-gradient(90deg,
+      var(--loom-accent) 0,var(--loom-accent) 30px,
+      var(--loom-primary) 30px,var(--loom-primary) 60px,
+      var(--loom-secondary) 60px,var(--loom-secondary) 90px,
+      var(--loom-accent-light) 90px,var(--loom-accent-light) 120px
+    );
+  }
+  /* Decorative circle */
+  .about-hero-decor{
+    position:absolute;right:-120px;top:-120px;
+    width:550px;height:550px;border-radius:50%;
+    background:rgba(212,160,23,.06);pointer-events:none;
+  }
+  .about-hero-inner{position:relative;z-index:2;padding:100px 0 120px;display:grid;grid-template-columns:1fr 420px;gap:64px;align-items:center}
+  /* Left text */
+  .ah-text{}
+  .ah-badge{
+    display:inline-flex;align-items:center;gap:7px;
+    background:rgba(212,160,23,.15);border:1px solid rgba(212,160,23,.35);
+    color:var(--loom-accent-light);font-size:10.5px;font-weight:700;
+    letter-spacing:.16em;text-transform:uppercase;padding:6px 16px;border-radius:50px;
+    margin-bottom:24px;
+  }
+  .ah-badge i{font-size:13px}
+  .about-hero h1{
+    font-family:var(--font-heading);
+    font-size:clamp(3rem,6vw,5.4rem);
+    font-weight:700;color:#fff;line-height:1.06;
+    margin-bottom:22px;letter-spacing:-.01em;
+  }
+  .about-hero h1 em{font-style:italic;color:var(--loom-accent-light)}
+  .ah-desc{font-size:16px;color:rgba(255,255,255,.72);line-height:1.8;max-width:500px;margin-bottom:40px}
+  .ah-actions{display:flex;gap:14px;flex-wrap:wrap}
+  .ah-btn-primary{
+    display:inline-flex;align-items:center;gap:8px;
+    background:var(--loom-accent);color:#1A1A2E;
+    border:none;border-radius:10px;padding:14px 32px;
+    font-weight:700;font-size:14.5px;cursor:pointer;
+    font-family:var(--font-body);transition:all .25s;
+  }
+  .ah-btn-primary:hover{background:var(--loom-accent-light);transform:translateY(-2px);box-shadow:0 8px 24px rgba(212,160,23,.3)}
+  .ah-btn-ghost{
+    display:inline-flex;align-items:center;gap:8px;
+    background:rgba(255,255,255,.1);color:#fff;
+    border:1.5px solid rgba(255,255,255,.3);border-radius:10px;padding:14px 32px;
+    font-weight:500;font-size:14.5px;cursor:pointer;font-family:var(--font-body);transition:all .25s;
+  }
+  .ah-btn-ghost:hover{background:rgba(255,255,255,.18);border-color:rgba(255,255,255,.55)}
+  /* Right: image stack */
+  .ah-img-stack{position:relative;height:460px}
+  .ah-img-main{
+    position:absolute;top:0;left:0;right:0;bottom:40px;
+    border-radius:18px;overflow:hidden;
+    box-shadow:0 30px 80px rgba(0,0,0,.5);
+  }
+  .ah-img-main img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+  .ah-img-main:hover img{transform:scale(1.04)}
+  .ah-img-float{
+    position:absolute;bottom:0;right:-28px;
+    width:160px;height:185px;border-radius:14px;overflow:hidden;
+    border:4px solid rgba(255,255,255,.15);
+    box-shadow:0 16px 40px rgba(0,0,0,.35);
+  }
+  .ah-img-float img{width:100%;height:100%;object-fit:cover}
+  /* Float badge */
+  .ah-float-badge{
+    position:absolute;top:20px;right:-14px;
+    background:var(--loom-accent);color:#1A1A2E;
+    font-family:var(--font-heading);font-size:1.5rem;font-weight:700;
+    padding:14px 20px;border-radius:14px;line-height:1.1;
+    box-shadow:0 8px 24px rgba(0,0,0,.25);white-space:nowrap;
+  }
+  .ah-float-badge small{display:block;font-family:var(--font-body);font-size:10px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;opacity:.75}
+  /* Scroll indicator */
+  .ah-scroll{
+    position:absolute;bottom:40px;left:50%;transform:translateX(-50%);z-index:3;
+    display:flex;flex-direction:column;align-items:center;gap:7px;
+    color:rgba(255,255,255,.4);font-size:10px;letter-spacing:.14em;text-transform:uppercase;
+  }
+  .ah-scroll-line{
+    width:1px;height:42px;
+    background:linear-gradient(to bottom,rgba(255,255,255,.5),transparent);
+    animation:scrollLine 1.6s ease-in-out infinite;
+  }
+  @keyframes scrollLine{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+  /* ─────────────────────────────────────────────────────────────────
+     2. STATS STRIP
+  ───────────────────────────────────────────────────────────────── */
+  .stats-strip{background:#fff;border-bottom:2px solid var(--loom-accent)}
+  .stats-inner{display:grid;grid-template-columns:repeat(5,1fr)}
+  .stat-item{
+    text-align:center;padding:36px 20px;
+    border-right:1px solid var(--loom-border);position:relative;
+    transition:background .25s;
+  }
+  .stat-item:last-child{border-right:none}
+  .stat-item:hover{background:var(--loom-bg-warm)}
+  .stat-num{
+    font-family:var(--font-heading);font-size:3rem;font-weight:700;
+    color:var(--loom-primary);line-height:1;margin-bottom:8px;
+    background:linear-gradient(135deg,var(--loom-primary),var(--loom-primary-light));
+    -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  }
+  .stat-label{font-size:13px;color:var(--loom-text-muted);font-weight:500;line-height:1.4}
+  .stat-icon{font-size:28px;color:var(--loom-accent);margin-bottom:10px;display:block}
+
+  /* ─────────────────────────────────────────────────────────────────
+     3. ORIGIN STORY
+  ───────────────────────────────────────────────────────────────── */
+  .origin-section{padding:96px 0}
+  .origin-grid{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center}
+  .origin-img-wrap{position:relative}
+  .origin-img-main{border-radius:20px;overflow:hidden;box-shadow:var(--shadow-lg);aspect-ratio:4/5}
+  .origin-img-main img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+  .origin-img-main:hover img{transform:scale(1.04)}
+  /* Decorative frame */
+  .origin-img-frame{
+    position:absolute;top:-18px;left:-18px;right:18px;bottom:18px;
+    border:2px solid var(--loom-accent);border-radius:22px;
+    opacity:.35;pointer-events:none;z-index:-1;
+  }
+  .origin-img-quote{
+    position:absolute;bottom:-24px;right:-24px;
+    background:var(--loom-primary);color:#fff;
+    padding:20px 24px;border-radius:16px;
+    max-width:220px;font-family:var(--font-heading);
+    font-size:1rem;font-style:italic;line-height:1.5;
+    box-shadow:var(--shadow-lg);
+  }
+  .origin-img-quote cite{
+    display:block;font-family:var(--font-body);font-size:11px;
+    font-style:normal;font-weight:700;letter-spacing:.08em;
+    text-transform:uppercase;color:var(--loom-accent-light);margin-top:10px;
+  }
+  .origin-text{}
+  .origin-text h2{font-family:var(--font-heading);font-size:clamp(1.9rem,3.5vw,3rem);font-weight:700;color:var(--loom-text);line-height:1.15;margin-bottom:24px}
+  .origin-text h2 em{font-style:italic;color:var(--loom-primary)}
+  .origin-para{font-size:15.5px;color:var(--loom-text-muted);line-height:1.85;margin-bottom:20px}
+  .origin-blockquote{
+    border-left:4px solid var(--loom-accent);
+    padding:18px 26px;background:rgba(212,160,23,.06);
+    border-radius:0 14px 14px 0;margin:32px 0;
+    font-family:var(--font-heading);font-size:1.3rem;font-style:italic;
+    color:var(--loom-primary);line-height:1.55;
+  }
+  .origin-founder{
+    display:flex;align-items:center;gap:14px;margin-top:32px;
+    padding:18px 20px;background:var(--loom-bg-warm);border-radius:14px;
+  }
+  .origin-founder-img{
+    width:60px;height:60px;border-radius:50%;overflow:hidden;flex-shrink:0;
+    border:3px solid var(--loom-accent);
+  }
+  .origin-founder-img img{width:100%;height:100%;object-fit:cover}
+  .origin-founder-name{font-size:15px;font-weight:700;color:var(--loom-text);margin-bottom:3px}
+  .origin-founder-role{font-size:12.5px;color:var(--loom-text-muted)}
+
+  /* ─────────────────────────────────────────────────────────────────
+     4. MISSION STRIP (Full bleed dark)
+  ───────────────────────────────────────────────────────────────── */
+  .mission-strip{
+    background:linear-gradient(110deg,var(--loom-primary-dark),var(--loom-primary),#4a3280);
+    padding:80px 0;position:relative;overflow:hidden;
+  }
+  .mission-strip::before{
+    content:'';position:absolute;inset:0;
+    background-image:url('https://images.unsplash.com/photo-1524117074681-31bd4de22ad3?w=1400&q=40');
+    background-size:cover;background-position:center;opacity:.07;
+  }
+  .mission-inner{position:relative;z-index:1;text-align:center;max-width:800px;margin:0 auto}
+  .mission-inner .section-eyebrow::before,.mission-inner .section-eyebrow::after{background:var(--loom-accent-light)}
+  .mission-inner .section-eyebrow{color:var(--loom-accent-light)}
+  .mission-inner h2{font-family:var(--font-heading);font-size:clamp(2.2rem,4.5vw,3.8rem);color:#fff;font-weight:700;line-height:1.15;margin-bottom:22px}
+  .mission-inner h2 em{color:var(--loom-accent-light);font-style:italic}
+  .mission-inner p{font-size:16px;color:rgba(255,255,255,.72);line-height:1.8;margin-bottom:48px}
+  .mission-pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+  .mission-pillar{
+    background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);
+    border-radius:16px;padding:32px 24px;text-align:center;transition:all .3s;
+  }
+  .mission-pillar:hover{background:rgba(255,255,255,.13);transform:translateY(-4px)}
+  .mp-icon{
+    width:60px;height:60px;border-radius:16px;
+    background:var(--loom-accent);display:flex;align-items:center;justify-content:center;
+    font-size:26px;color:#1A1A2E;margin:0 auto 18px;
+  }
+  .mp-title{font-family:var(--font-heading);font-size:1.35rem;color:#fff;margin-bottom:10px}
+  .mp-desc{font-size:13.5px;color:rgba(255,255,255,.65);line-height:1.7}
+
+  /* ─────────────────────────────────────────────────────────────────
+     5. VALUES GRID
+  ───────────────────────────────────────────────────────────────── */
+  .values-section{padding:96px 0;background:var(--loom-bg-warm)}
+  .values-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:56px}
+  .value-card{
+    background:#fff;border-radius:18px;padding:36px 30px;
+    box-shadow:var(--shadow-sm);transition:all .3s;
+    border-top:4px solid transparent;position:relative;overflow:hidden;
+  }
+  .value-card::before{
+    content:'';position:absolute;top:0;left:0;right:0;height:4px;
+    background:linear-gradient(90deg,var(--loom-accent),var(--loom-secondary));
+    opacity:0;transition:opacity .3s;
+  }
+  .value-card:hover{box-shadow:var(--shadow-lg);transform:translateY(-6px)}
+  .value-card:hover::before{opacity:1}
+  .value-icon{
+    width:58px;height:58px;border-radius:16px;
+    background:linear-gradient(135deg,rgba(61,43,107,.1),rgba(61,43,107,.06));
+    display:flex;align-items:center;justify-content:center;
+    font-size:26px;color:var(--loom-primary);margin-bottom:22px;
+    transition:all .3s;
+  }
+  .value-card:hover .value-icon{background:var(--loom-primary);color:#fff}
+  .value-card h4{font-family:var(--font-heading);font-size:1.3rem;color:var(--loom-text);margin-bottom:12px;font-weight:700}
+  .value-card p{font-size:14px;color:var(--loom-text-muted);line-height:1.75}
+
+  /* ─────────────────────────────────────────────────────────────────
+     6. ARTISANS
+  ───────────────────────────────────────────────────────────────── */
+  .artisans-section{padding:96px 0}
+  .artisan-intro{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center;margin-bottom:72px}
+  .artisan-intro-img{border-radius:20px;overflow:hidden;aspect-ratio:3/2;box-shadow:var(--shadow-lg)}
+  .artisan-intro-img img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+  .artisan-intro-img:hover img{transform:scale(1.04)}
+  .artisan-intro-text p{font-size:15.5px;color:var(--loom-text-muted);line-height:1.85;margin-bottom:20px}
+  .artisan-intro-text .highlight{
+    display:flex;align-items:flex-start;gap:14px;padding:18px 20px;
+    background:rgba(61,43,107,.06);border-radius:12px;margin-top:24px;
+  }
+  .highlight i{font-size:24px;color:var(--loom-accent);flex-shrink:0;margin-top:2px}
+  .highlight p{font-size:14px;color:var(--loom-text-muted);line-height:1.65;margin:0}
+  .artisan-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+  .artisan-card{border-radius:18px;overflow:hidden;background:#fff;box-shadow:var(--shadow-sm);transition:all .3s}
+  .artisan-card:hover{box-shadow:var(--shadow-lg);transform:translateY(-6px)}
+  .artisan-img{height:280px;overflow:hidden;position:relative}
+  .artisan-img img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+  .artisan-card:hover .artisan-img img{transform:scale(1.06)}
+  .artisan-region{
+    position:absolute;bottom:12px;left:12px;
+    background:rgba(0,0,0,.55);color:#fff;
+    font-size:10.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
+    padding:4px 12px;border-radius:20px;
+  }
+  .artisan-info{padding:22px 24px}
+  .artisan-craft{font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--loom-accent);margin-bottom:6px}
+  .artisan-info h5{font-family:var(--font-heading);font-size:1.3rem;color:var(--loom-text);margin-bottom:10px}
+  .artisan-info p{font-size:13.5px;color:var(--loom-text-muted);line-height:1.7}
+  .artisan-years{
+    display:inline-flex;align-items:center;gap:5px;margin-top:12px;
+    font-size:12px;font-weight:600;color:var(--loom-primary);
+  }
+
+  /* ─────────────────────────────────────────────────────────────────
+     7. TIMELINE
+  ───────────────────────────────────────────────────────────────── */
+  .timeline-section{padding:96px 0;background:var(--loom-bg-warm)}
+  .timeline{position:relative;max-width:860px;margin:64px auto 0;padding:0 40px}
+  /* Vertical line */
+  .timeline::before{
+    content:'';position:absolute;left:50%;top:0;bottom:0;
+    width:2px;background:linear-gradient(to bottom,var(--loom-accent),var(--loom-primary),var(--loom-accent));
+    transform:translateX(-50%);opacity:.3;
+  }
+  .tl-item{
+    display:grid;grid-template-columns:1fr 60px 1fr;gap:0;
+    align-items:center;margin-bottom:56px;position:relative;
+  }
+  .tl-item:last-child{margin-bottom:0}
+  /* Alternating: even items — content right, odd — content left */
+  .tl-item:nth-child(odd) .tl-content{order:1;text-align:right;padding-right:36px}
+  .tl-item:nth-child(odd) .tl-dot  {order:2}
+  .tl-item:nth-child(odd) .tl-empty{order:3}
+  .tl-item:nth-child(even) .tl-empty{order:1}
+  .tl-item:nth-child(even) .tl-dot  {order:2}
+  .tl-item:nth-child(even) .tl-content{order:3;text-align:left;padding-left:36px}
+  .tl-dot{
+    width:60px;height:60px;border-radius:50%;flex-shrink:0;
+    background:var(--loom-primary);color:#fff;
+    display:flex;align-items:center;justify-content:center;
+    font-family:var(--font-heading);font-size:1.4rem;font-weight:700;
+    border:4px solid var(--loom-bg-warm);
+    box-shadow:0 0 0 4px rgba(61,43,107,.2);z-index:1;
+    transition:all .3s;
+  }
+  .tl-item:hover .tl-dot{background:var(--loom-accent);color:#1A1A2E;transform:scale(1.12)}
+  .tl-year{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--loom-accent);margin-bottom:7px}
+  .tl-content h5{font-family:var(--font-heading);font-size:1.35rem;color:var(--loom-text);margin-bottom:9px;font-weight:700}
+  .tl-content p{font-size:13.5px;color:var(--loom-text-muted);line-height:1.7}
+  .tl-content{background:#fff;border-radius:14px;padding:22px 24px;box-shadow:var(--shadow-sm);transition:box-shadow .3s}
+  .tl-item:hover .tl-content{box-shadow:var(--shadow-md)}
+  .tl-empty{}
+
+  /* ─────────────────────────────────────────────────────────────────
+     8. IMPACT NUMBERS (dark band)
+  ───────────────────────────────────────────────────────────────── */
+  .impact-section{
+    background:var(--loom-primary-dark);padding:80px 0;
+    position:relative;overflow:hidden;
+  }
+  .impact-section::before{
+    content:'';position:absolute;inset:0;
+    background-image:url('https://images.unsplash.com/photo-1595515106969-1ce5df4b82e0?w=1400&q=30');
+    background-size:cover;background-position:center;opacity:.05;
+  }
+  .impact-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:0;position:relative;z-index:1}
+  .impact-item{text-align:center;padding:36px 24px;border-right:1px solid rgba(255,255,255,.08)}
+  .impact-item:last-child{border-right:none}
+  .impact-num{font-family:var(--font-heading);font-size:3.5rem;font-weight:700;color:var(--loom-accent-light);line-height:1;margin-bottom:10px}
+  .impact-label{font-size:13px;color:rgba(255,255,255,.65);font-weight:500;line-height:1.5}
+  .impact-icon{font-size:24px;color:rgba(212,160,23,.4);display:block;margin-bottom:10px}
+
+  /* ─────────────────────────────────────────────────────────────────
+     9. PROCESS (How we work)
+  ───────────────────────────────────────────────────────────────── */
+  .process-section{padding:96px 0}
+  .process-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:64px;position:relative}
+  .process-steps::before{
+    content:'';position:absolute;top:36px;left:calc(12.5%);right:calc(12.5%);
+    height:2px;background:linear-gradient(90deg,var(--loom-accent),var(--loom-primary),var(--loom-secondary),var(--loom-accent));
+    opacity:.25;z-index:0;
+  }
+  .process-step{text-align:center;padding:0 20px;position:relative;z-index:1}
+  .ps-num{
+    width:72px;height:72px;border-radius:50%;
+    background:linear-gradient(135deg,var(--loom-primary),var(--loom-primary-light));
+    color:#fff;font-family:var(--font-heading);font-size:1.8rem;font-weight:700;
+    display:flex;align-items:center;justify-content:center;
+    margin:0 auto 22px;border:4px solid var(--loom-bg);
+    box-shadow:0 6px 20px rgba(61,43,107,.25);transition:all .3s;
+  }
+  .process-step:hover .ps-num{background:var(--loom-accent);color:#1A1A2E;transform:scale(1.08)}
+  .ps-icon{font-size:22px;color:var(--loom-accent);display:block;margin-bottom:14px}
+  .process-step h5{font-family:var(--font-heading);font-size:1.2rem;font-weight:700;color:var(--loom-text);margin-bottom:10px}
+  .process-step p{font-size:13px;color:var(--loom-text-muted);line-height:1.7}
+
+  /* ─────────────────────────────────────────────────────────────────
+     10. TESTIMONIAL
+  ───────────────────────────────────────────────────────────────── */
+  .testimonial-section{background:var(--loom-bg-warm);padding:96px 0}
+  .testimonials-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:56px}
+  .testi-card{
+    background:#fff;border-radius:18px;padding:30px 28px;
+    box-shadow:var(--shadow-sm);transition:all .3s;
+    border-top:3px solid transparent;
+  }
+  .testi-card:hover{box-shadow:var(--shadow-md);border-top-color:var(--loom-accent);transform:translateY(-4px)}
+  .testi-stars{color:var(--loom-accent);font-size:13px;letter-spacing:2px;margin-bottom:14px}
+  .testi-quote-icon{font-size:44px;color:var(--loom-accent);line-height:1;font-family:Georgia,serif;margin-bottom:8px}
+  .testi-text{font-size:14.5px;color:var(--loom-text-muted);line-height:1.75;font-style:italic;margin-bottom:22px}
+  .testi-author{display:flex;align-items:center;gap:12px}
+  .testi-avatar{
+    width:44px;height:44px;border-radius:50%;overflow:hidden;flex-shrink:0;
+    background:var(--loom-primary);display:flex;align-items:center;justify-content:center;
+    color:#fff;font-family:var(--font-heading);font-size:18px;font-weight:700;
+  }
+  .testi-avatar img{width:100%;height:100%;object-fit:cover}
+  .testi-name{font-size:14px;font-weight:700;color:var(--loom-text)}
+  .testi-from{font-size:12px;color:var(--loom-text-muted)}
+
+  /* ─────────────────────────────────────────────────────────────────
+     11. FINAL CTA
+  ───────────────────────────────────────────────────────────────── */
+  .about-cta{
+    position:relative;padding:100px 0;overflow:hidden;
+    background:linear-gradient(135deg,var(--loom-primary-dark),var(--loom-primary) 50%,#4a3280);
+  }
+  .about-cta::before{
+    content:'';position:absolute;inset:0;
+    background-image:url('https://images.unsplash.com/photo-1610030469983-98e550d6193c?w=1200&q=40');
+    background-size:cover;background-position:center;opacity:.08;
+  }
+  .about-cta::after{
+    content:'';position:absolute;bottom:0;left:0;right:0;height:5px;
+    background:repeating-linear-gradient(90deg,var(--loom-accent) 0,var(--loom-accent) 30px,var(--loom-secondary) 30px,var(--loom-secondary) 60px,var(--loom-primary) 60px,var(--loom-primary) 90px,var(--loom-accent-light) 90px,var(--loom-accent-light) 120px);
+  }
+  .about-cta-inner{position:relative;z-index:1;text-align:center;max-width:700px;margin:0 auto}
+  .about-cta h2{font-family:var(--font-heading);font-size:clamp(2.2rem,5vw,4rem);color:#fff;font-weight:700;line-height:1.12;margin-bottom:20px}
+  .about-cta h2 em{color:var(--loom-accent-light);font-style:italic}
+  .about-cta p{font-size:16px;color:rgba(255,255,255,.72);line-height:1.75;margin-bottom:44px}
+  .cta-buttons{display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+  .cta-btn-primary{
+    display:inline-flex;align-items:center;gap:8px;
+    background:var(--loom-accent);color:#1A1A2E;
+    border:none;border-radius:10px;padding:15px 38px;
+    font-weight:700;font-size:15px;cursor:pointer;
+    font-family:var(--font-body);transition:all .25s;
+  }
+  .cta-btn-primary:hover{background:var(--loom-accent-light);transform:translateY(-2px);box-shadow:0 10px 28px rgba(212,160,23,.35)}
+  .cta-btn-ghost{
+    display:inline-flex;align-items:center;gap:8px;
+    background:rgba(255,255,255,.1);color:#fff;
+    border:1.5px solid rgba(255,255,255,.35);border-radius:10px;padding:15px 38px;
+    font-weight:500;font-size:15px;cursor:pointer;font-family:var(--font-body);transition:all .25s;
+  }
+  .cta-btn-ghost:hover{background:rgba(255,255,255,.18);border-color:rgba(255,255,255,.6);color:#fff}
+
+  /* ─────────────────────────────────────────────────────────────────
+     FOOTER
+  ───────────────────────────────────────────────────────────────── */
+  .li-footer{background:#140A28;color:rgba(255,255,255,.72)}
+  .li-footer-top{padding:56px 0 40px;display:grid;grid-template-columns:2fr 1fr 1fr 1fr 1.4fr;gap:32px}
+  .li-footer-logo{font-family:var(--font-heading);font-size:1.5rem;color:#fff;font-weight:700}
+  .li-footer-logo span{color:var(--loom-accent)}
+  .li-footer-brand p{font-size:13.5px;line-height:1.8;margin-top:14px;max-width:250px}
+  .li-footer-social{display:flex;gap:10px;margin-top:20px}
+  .li-social-btn{width:36px;height:36px;border-radius:8px;background:rgba(255,255,255,.07);display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.55);font-size:17px;transition:all .2s}
+  .li-social-btn:hover{background:var(--loom-accent);color:#1A1A2E}
+  .li-footer-col h5{font-size:11.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#fff;margin-bottom:18px}
+  .li-footer-col ul{list-style:none;padding:0}
+  .li-footer-col ul li{margin-bottom:10px}
+  .li-footer-col ul li a{font-size:13.5px;color:rgba(255,255,255,.58);transition:color .2s}
+  .li-footer-col ul li a:hover{color:var(--loom-accent-light)}
+  .li-footer-contact li{font-size:13.5px;display:flex;align-items:flex-start;gap:10px;margin-bottom:12px;list-style:none;color:rgba(255,255,255,.65)}
+  .li-footer-contact li i{color:var(--loom-accent);margin-top:2px;flex-shrink:0}
+  .li-footer-divider{border:none;border-top:1px solid rgba(255,255,255,.07)}
+  .li-footer-bottom{padding:18px 0;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;font-size:12.5px;color:rgba(255,255,255,.38)}
+  .li-footer-pay{display:flex;gap:8px}
+  .li-pay-badge{background:rgba(255,255,255,.07);border-radius:4px;padding:4px 10px;font-size:11px;font-weight:600;color:rgba(255,255,255,.55)}
+
+  /* MOBILE NAV */
+  .li-mobile-nav{display:none;position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--loom-border);z-index:800;padding:5px 0;padding-bottom:max(5px,env(safe-area-inset-bottom))}
+  .li-mobile-nav ul{display:flex;list-style:none;justify-content:space-around;margin:0;padding:0}
+  .li-mobile-nav ul li{flex:1}
+  .li-mobile-nav ul li a{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:10px;font-weight:600;color:var(--loom-text-muted);padding:5px 4px;text-decoration:none;min-height:56px;justify-content:center}
+  .li-mobile-nav ul li a i{font-size:21px}
+  .li-mobile-nav ul li a.active{color:var(--loom-primary)}
+
+  /* Toast */
+  #loom-toast-container{position:fixed;bottom:80px;right:16px;z-index:9000;display:flex;flex-direction:column;gap:8px}
+  .loom-toast{background:#1A1A2E;color:#fff;padding:12px 18px;border-radius:10px;font-size:13.5px;font-weight:500;box-shadow:var(--shadow-md);animation:toastIn .3s ease;max-width:300px;display:flex;align-items:center;gap:8px}
+  .loom-toast.success{background:#1e6641}
+  @keyframes toastIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+  /* ─────────────────────────────────────────────────────────────────
+     RESPONSIVE
+  ───────────────────────────────────────────────────────────────── */
+  @media(max-width:1100px){
+    .about-hero-inner{grid-template-columns:1fr;text-align:center}
+    .ah-img-stack{display:none}
+    .ah-desc{max-width:100%;margin-left:auto;margin-right:auto}
+    .ah-actions{justify-content:center}
+    .origin-grid{grid-template-columns:1fr}
+    .origin-img-quote{right:16px;bottom:-16px}
+    .values-grid{grid-template-columns:repeat(2,1fr)}
+    .artisan-intro{grid-template-columns:1fr}
+    .stats-inner{grid-template-columns:repeat(3,1fr)}
+    .impact-grid{grid-template-columns:repeat(2,1fr)}
+    .process-steps{grid-template-columns:repeat(2,1fr);gap:24px}
+    .process-steps::before{display:none}
+    .li-footer-top{grid-template-columns:1fr 1fr;gap:28px}
+  }
+  @media(max-width:900px){
+    .mission-pillars{grid-template-columns:1fr}
+    .artisan-grid{grid-template-columns:1fr 1fr}
+    .testimonials-grid{grid-template-columns:1fr 1fr}
+    .timeline::before{left:28px}
+    .tl-item{grid-template-columns:auto 1fr;gap:20px}
+    .tl-item:nth-child(odd) .tl-content{order:2;text-align:left;padding-right:0;padding-left:0}
+    .tl-item:nth-child(odd) .tl-dot{order:1}
+    .tl-item:nth-child(odd) .tl-empty{display:none}
+    .tl-item:nth-child(even) .tl-empty{display:none}
+    .tl-item:nth-child(even) .tl-dot{order:1}
+    .tl-item:nth-child(even) .tl-content{order:2;padding-left:0}
+    .timeline{padding:0 20px}
+  }
+  @media(max-width:768px){
+    .li-btn-menu{display:block}.li-search-wrap{display:none}.li-nav-bar{display:none}
+    .li-mobile-nav{display:block}.li-action-label{display:none}
+    body{padding-bottom:68px}
+    .values-grid{grid-template-columns:1fr}
+    .artisan-grid{grid-template-columns:1fr}
+    .testimonials-grid{grid-template-columns:1fr}
+    .stats-inner{grid-template-columns:repeat(2,1fr)}
+    .impact-grid{grid-template-columns:1fr 1fr}
+    .process-steps{grid-template-columns:1fr}
+    .li-footer-top{grid-template-columns:1fr}
+  }
+  @media(max-width:480px){
+    .stats-inner{grid-template-columns:1fr 1fr}
+    .impact-grid{grid-template-columns:1fr 1fr}
+    .container{padding:0 14px}
+  }
+  </style>
+</head>
+<body>
+
+<!-- PAGE LOADER -->
+<!-- <div class="page-loader" id="pageLoader">
+  <div>
+    <div class="li-loader-brand">Loom <span style="color:var(--loom-accent)">Indica</span></div>
+    <div class="li-loader-dots">
+      <span class="li-loader-dot"></span><span class="li-loader-dot"></span><span class="li-loader-dot"></span>
+    </div>
+  </div>
+</div> -->
+<div class="page-loader" id="pageLoader">
+  <div class="li-loader">
+    <div class="li-loader-brand"><span style="color:var(--loom-accent);font-size:35px">Loom </span>Indica</div>
+    <div class="li-loader-dots">
+      <span class="li-loader-dot"></span>
+      <span class="li-loader-dot"></span>
+      <span class="li-loader-dot"></span>
+    </div>
+  </div>
+</div>
+
+<!-- PROMO BAR -->
+<div class="promo-bar">
+  <div class="container">🎁 Free shipping on orders over ₹1500 &nbsp;·&nbsp; Use <a href="shop.html">LOOM5</a> for 5% off your first order</div>
+</div>
+
+<!-- MOBILE DRAWER -->
+<!-- <div class="li-drawer-overlay" id="drawerOverlay"></div>
+<aside class="li-mobile-drawer" id="mobileDrawer">
+  <div class="li-drawer-header"><div class="li-drawer-logo">Loom <span>Indica</span></div><button class="li-drawer-close" id="drawerClose"><i class="ri-close-line"></i></button></div>
+  <div class="li-drawer-body" id="drawer-cats">
+    <button class="li-drawer-link" onclick="location.href='index.html'"><span>Home</span><i class="ri-arrow-right-s-line"></i></button>
+    <button class="li-drawer-link" onclick="location.href='shop.html'"><span>Shop All</span><i class="ri-arrow-right-s-line"></i></button>
+    <button class="li-drawer-link" onclick="location.href='shop.html?category=saree'"><span>Sarees</span><i class="ri-arrow-right-s-line"></i></button>
+    <button class="li-drawer-link" onclick="location.href='shop.html?category=fabric'"><span>Fabrics</span><i class="ri-arrow-right-s-line"></i></button>
+    <button class="li-drawer-link" onclick="location.href='shop.html?sort=new'" style="color:var(--loom-accent);font-weight:700"><span>✨ New Arrivals</span><i class="ri-arrow-right-s-line"></i></button>
+    <button class="li-drawer-link" onclick="location.href='blog.html'"><span>Loom Journal</span><i class="ri-arrow-right-s-line"></i></button>
+    <button class="li-drawer-link" onclick="location.href='about-us.html'" style="color:var(--loom-primary);font-weight:700"><span>Our Journey</span><i class="ri-arrow-right-s-line"></i></button>
+    <button class="li-drawer-link" onclick="location.href='contact-us.html'"><span>Contact Us</span><i class="ri-arrow-right-s-line"></i></button>
+  </div>
+</aside> -->
+
+  <!-- ── MOBILE DRAWER OVERLAY ── -->
+  <div class="li-drawer-overlay" id="drawerOverlay"></div>
+
+  <!-- ── MOBILE DRAWER ── -->
+  <aside class="li-mobile-drawer" id="mobileDrawer">
+    <div class="li-drawer-header">
+      <div class="li-logo-text">Loom <span>Indica</span></div>
+      <button class="li-drawer-close" id="drawerClose"><i class="ri-close-line"></i></button>
+    </div>
+    <div class="li-drawer-body">
+      <!-- Dynamically injected by JS -->
+      <div id="drawer-cats-loading" style="padding:20px;color:var(--loom-text-muted);font-size:14px;text-align:center">
+        Loading categories…
+      </div>
+      <div id="drawer-cats"></div>
+      <div class="li-drawer-links">
+        <a href="shop.html?sort=new"><i class="ri-star-line"></i> New Arrivals</a>
+        <a href="shop.html?sort=sale" style="color:var(--loom-secondary)"><i class="ri-fire-line"></i> Sale</a>
+        <a href="about-us.html"><i class="ri-team-line"></i> Our Story</a>
+        <a href="blog.html"><i class="ri-book-open-line"></i> Loom Journal</a>
+      </div>
+    </div>
+  </aside>
+
+
+<!-- HEADER -->
+<header class="li-header">
+  <div class="container">
+    <div class="li-header-top">
+      <button class="li-btn-menu" id="liBtnMenu"><i class="ri-menu-line"></i></button>
+      <a href="index.html" class="li-logo">
+        <img src="../assets/images/logo/loom-logo.jpg" alt="Loom Indica"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+        <div class="li-logo-text" style="display:none">Loom <span>Indica</span></div>
+      </a>
+      <div class="li-search-wrap">
+        <select class="li-search-cat" id="searchCatFilter"><option value="">All</option></select>
+        <input class="li-search-input" id="header-search-inp" type="search" placeholder="Search sarees, fabrics…">
+        <button class="li-search-btn" onclick="doSearch()"><i class="ri-search-line"></i></button>
+      </div>
+      <div class="li-header-actions">
+        <a href="wishlist.html" class="li-action-btn"><i class="ri-heart-line"></i><span class="li-action-label">Wishlist</span><span class="li-badge loom-wishlist-count" style="display:none">0</span></a>
+        <a href="cart.html"     class="li-action-btn"><i class="ri-shopping-bag-line"></i><span class="li-action-label">Cart</span><span class="li-badge loom-cart-count" style="display:none">0</span></a>
+        <a href="user-dashboard.html" class="li-action-btn"><i class="ri-user-line"></i><span class="li-action-label">Account</span></a>
+      </div>
+    </div>
+  </div>
+  <nav class="li-nav-bar">
+    <div class="container">
+      <div class="li-nav-skeleton" id="navSkeleton">
+        <div class="li-nav-skel-item" style="width:60px"></div>
+        <div class="li-nav-skel-item" style="width:80px"></div>
+        <div class="li-nav-skel-item" style="width:100px"></div>
+        <div class="li-nav-skel-item" style="width:70px"></div>
+        <div class="li-nav-skel-item" style="width:90px"></div>
+      </div>
+      <ul class="li-nav-list" id="mainNavList" style="display:none"></ul>
+    </div>
+  </nav>
+</header>
+
+<!-- BREADCRUMB -->
+<div class="li-breadcrumb">
+  <div class="container">
+    <ol>
+      <li><a href="index.html">Home</a></li>
+      <li>Our Journey</li>
+    </ol>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════════════
+     1. HERO
+═══════════════════════════════════════════════════════════════════ -->
+<section class="about-hero">
+  <div class="about-hero-bg"></div>
+  <div class="about-hero-gradient"></div>
+  <div class="about-hero-decor"></div>
+  <div class="container">
+    <div class="about-hero-inner">
+      <div class="ah-text">
+        <div class="ah-badge"><i class="ri-map-pin-line"></i> Bhopal, Madhya Pradesh · Est. 2018</div>
+        <h1>Every Thread<br>Tells a <em>Story</em></h1>
+        <p class="ah-desc">We are Loom Indica — a bridge between India's most gifted weavers and the people who believe clothing can carry culture. From a small studio with a big dream, we have grown into a family of 500+ artisan households across 12 states.</p>
+        <div class="ah-actions">
+          <a href="shop.html" class="ah-btn-primary"><i class="ri-store-line"></i> Explore Our Collection</a>
+          <a href="#origin" class="ah-btn-ghost"><i class="ri-play-circle-line"></i> Read Our Story</a>
+        </div>
+      </div>
+      <div class="ah-img-stack">
+        <div class="ah-img-main">
+          <img src="https://images.unsplash.com/photo-1558769132-cb1aea458c5e?w=800&q=80" alt="Artisan weaving">
+        </div>
+        <div class="ah-img-float">
+          <img src="https://images.unsplash.com/photo-1583391733956-6c78276477e0?w=400&q=80" alt="Chanderi fabric">
+        </div>
+        <div class="ah-float-badge">
+          500+<small>Artisan Families</small>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="ah-scroll">
+    <div class="ah-scroll-line"></div>
+    <span>Scroll</span>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════════
+     2. STATS STRIP
+═══════════════════════════════════════════════════════════════════ -->
+<div class="stats-strip">
+  <div class="container">
+    <div class="stats-inner">
+      <div class="stat-item">
+        <span class="stat-icon"><i class="ri-team-line"></i></span>
+        <div class="stat-num">500+</div>
+        <div class="stat-label">Artisan Families<br>Supported</div>
+      </div>
+      <div class="stat-item">
+        <span class="stat-icon"><i class="ri-scissors-cut-line"></i></span>
+        <div class="stat-num">18</div>
+        <div class="stat-label">Distinct Craft<br>Traditions</div>
+      </div>
+      <div class="stat-item">
+        <span class="stat-icon"><i class="ri-map-2-line"></i></span>
+        <div class="stat-num">12</div>
+        <div class="stat-label">States Across<br>India</div>
+      </div>
+      <div class="stat-item">
+        <span class="stat-icon"><i class="ri-heart-line"></i></span>
+        <div class="stat-num">12K+</div>
+        <div class="stat-label">Happy Customers<br>Worldwide</div>
+      </div>
+      <div class="stat-item">
+        <span class="stat-icon"><i class="ri-award-line"></i></span>
+        <div class="stat-num">100%</div>
+        <div class="stat-label">Certified Authentic<br>Handwoven</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════════════
+     3. ORIGIN STORY
+═══════════════════════════════════════════════════════════════════ -->
+<section class="origin-section" id="origin">
+  <div class="container">
+    <div class="origin-grid">
+
+      <!-- Image -->
+      <div class="origin-img-wrap">
+        <div class="origin-img-main">
+          <img src="https://images.unsplash.com/photo-1524117074681-31bd4de22ad3?w=900&q=80" alt="Block printing artisan at work">
+        </div>
+        <div class="origin-img-frame"></div>
+        <div class="origin-img-quote">
+          "I want the weaver's hands to reach your hands — with every thread intact."
+          <cite>— Founder, Loom Indica</cite>
+        </div>
+      </div>
+
+      <!-- Text -->
+      <div class="origin-text">
+        <div class="section-eyebrow">Where It All Began</div>
+        <h2>The thread that <em>Binds</em> Us A Lifelong Fascination</h2>
+        <p class="origin-para">The story of Loom Indica didn’t actually begin in a boardroom or a design studio—it began years earlier, in a school classroom. Our founder was completely fascinated by handloom fabric from her school days. While others saw just clothing, she saw the rhythm of the loom, the stories in the weaves, and the incredible soul of Indian craftsmanship.</p>
+        <p class="origin-para">That childhood fascination eventually grew into a lifelong passion, and in 2017, Loom Indica was officially born out of a mission to bring that authentic heritage into the modern wardrobe.</p>
+        <blockquote class="origin-blockquote">
+          "We believe that what you wear should be an extension of who you are—grounded, conscious, and effortlessly elegant.."
+        </blockquote>
+        <p class="origin-para">Loom Indica is more than a brand—it is a movement to celebrate the slow, the authentic, and the beautiful. With every thread we weave, we invite you to embrace a lifestyle that honors craftsmanship and cherishes the planet.</p>
+
+        <div class="origin-founder">
+          <div class="origin-founder-img">
+            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=120&q=80" alt="Founder">
+          </div>
+          <div>
+            <div class="origin-founder-name">Loom Indica Studio</div>
+            <div class="origin-founder-role">Bhopal, Madhya Pradesh · Founded 2018</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════════
+     4. MISSION STRIP
+═══════════════════════════════════════════════════════════════════ -->
+<section class="mission-strip">
+  <div class="container">
+    <div class="mission-inner">
+      <div class="section-eyebrow" style="justify-content:center">Our Mission</div>
+      <h2>We exist to make<br><em>handwoven heritage</em> accessible</h2>
+      <p>India has over 4.5 million weavers — and most of them are invisible. We are changing that, one purchase at a time, by connecting artisan communities directly with people who care about where their clothes come from.</p>
+      <div class="mission-pillars">
+        <div class="mission-pillar">
+          <div class="mp-icon"><i class="ri-hand-heart-line"></i></div>
+          <div class="mp-title">Fair Wages, Always</div>
+          <div class="mp-desc">We pay artisans directly at fair market rates — no middlemen, no exploitation. Our average artisan earns 3× the local market rate.</div>
+        </div>
+        <div class="mission-pillar">
+          <div class="mp-icon"><i class="ri-leaf-line"></i></div>
+          <div class="mp-title">Sustainable by Nature</div>
+          <div class="mp-desc">Every handloom piece is low-energy, slow-fashion by definition. We partner only with artisans using natural dyes and traditional processes.</div>
+        </div>
+        <div class="mission-pillar">
+          <div class="mp-icon"><i class="ri-shield-check-line"></i></div>
+          <div class="mp-title">Radical Authenticity</div>
+          <div class="mp-desc">Every product carries the artisan's name, village, and craft tradition. We publish GI certification details and supply chain notes for full transparency.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════════
+     5. VALUES
+═══════════════════════════════════════════════════════════════════ -->
+<section class="values-section">
+  <div class="container">
+    <div class="text-center">
+      <div class="section-eyebrow" style="justify-content:center">What We Stand For</div>
+      <h2 class="section-title" style="text-align:center">Our Core Values</h2>
+      <p class="section-desc" style="margin:0 auto;text-align:center">Six principles that guide every decision we make — from the artisan's loom to your doorstep.</p>
+    </div>
+    <div class="values-grid">
+      <div class="value-card">
+        <div class="value-icon"><i class="ri-team-line"></i></div>
+        <h4>Artisan First</h4>
+        <p>Every decision is filtered through one question: does this help the artisan? Their livelihood, dignity, and creative freedom are non-negotiable.</p>
+      </div>
+      <div class="value-card">
+        <div class="value-icon"><i class="ri-seedling-line"></i></div>
+        <h4>Slow Fashion</h4>
+        <p>We reject fast fashion's disposability. Handloom is slow by nature — each piece takes days or weeks. We celebrate that slowness as the mark of true quality.</p>
+      </div>
+      <!-- <div class="value-card">
+        <div class="value-icon"><i class="ri-eye-line"></i></div>
+        <h4>Full Transparency</h4>
+        <p>You deserve to know who made your saree, where, and how. We share artisan stories, GI tags, and supply chain details for every product.</p>
+      </div> -->
+      <div class="value-card">
+        <div class="value-icon"><i class="ri-history-line"></i></div>
+        <h4>Living Heritage</h4>
+        <p>We work to keep centuries-old techniques alive — not as museum pieces, but as living, evolving crafts worn in everyday life. Tradition must breathe to survive.</p>
+      </div>
+      <!-- <div class="value-card">
+        <div class="value-icon"><i class="ri-community-line"></i></div>
+        <h4>Community Over Commerce</h4>
+        <p>We reinvest in artisan clusters — funding skill workshops, children's education, and healthcare for weaver families. Profit is a tool, not the goal.</p>
+      </div> -->
+      <div class="value-card">
+        <div class="value-icon"><i class="ri-heart-line"></i></div>
+        <h4>Joyful Commerce</h4>
+        <p>Shopping for handlooms should feel like a celebration — of craft, of culture, of the remarkable human hands that made something just for you.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════════
+     6. ARTISANS
+═══════════════════════════════════════════════════════════════════ -->
+<section class="artisans-section">
+  <div class="container">
+    <div class="artisan-intro">
+      <div class="artisan-intro-img">
+        <img src="https://images.unsplash.com/photo-1582719471384-894fbb16e074?w=900&q=80" alt="Weaver at work in Odisha">
+      </div>
+      <div class="artisan-intro-text">
+        <div class="section-eyebrow">The Makers</div>
+        <h2 class="section-title">The Hands <em>Behind</em> Every Thread</h2>
+        <p>We work with 500+ families spanning Odisha's Ikat clusters, Chanderi's silk weavers, Rajasthan's block printers, Kutch's Ajrakh masters, and Madhya Pradesh's Bagh printers — among many others.</p>
+        <p>These are not suppliers. They are creative partners, cultural custodians, and the reason Loom Indica exists. We visit each cluster at least twice a year. We know the weavers' children's names.</p>
+        <div class="highlight">
+          <i class="ri-hand-coin-line"></i>
+          <p>In 2025, Loom Indica paid over ₹2.8 crore directly to artisan families — 100% of which went to the makers, not to agents or middlemen.</p>
+        </div>
+      </div>
+    </div>
+
+    <div style="text-align:center;margin-bottom:48px">
+      <div class="section-eyebrow" style="justify-content:center">Featured Artisans</div>
+      <h2 class="section-title" style="text-align:center">Meet Three of Our Makers</h2>
+    </div>
+
+    <div class="artisan-grid">
+      <div class="artisan-card">
+        <div class="artisan-img">
+          <img src="https://images.unsplash.com/photo-1594938298603-c8148c4dae35?w=600&q=80" alt="Meera Devi">
+          <div class="artisan-region">Sambalpuri, Odisha</div>
+        </div>
+        <div class="artisan-info">
+          <div class="artisan-craft">Ikat / Bandha Weave</div>
+          <h5>Meera Devi</h5>
+          <p>Meera has been weaving Ikat sarees for over 30 years, a craft passed from her grandmother's grandmother. Her geometric patterns — tied thread by thread — tell stories of Odisha's folk memory.</p>
+          <div class="artisan-years"><i class="ri-time-line"></i>30+ years of weaving · 4th generation</div>
+        </div>
+      </div>
+      <div class="artisan-card">
+        <div class="artisan-img">
+          <img src="https://images.unsplash.com/photo-1610030469983-98e550d6193c?w=600&q=80" alt="Ramesh Kumar">
+          <div class="artisan-region">Chanderi, Madhya Pradesh</div>
+        </div>
+        <div class="artisan-info">
+          <div class="artisan-craft">Chanderi Silk-Cotton Weave</div>
+          <h5>Ramesh Kumar</h5>
+          <p>A third-generation Chanderi weaver, Ramesh specialises in gossamer-thin silk-cotton fabrics adorned with traditional coin and peacock motifs — each one woven on a handloom that is over 80 years old.</p>
+          <div class="artisan-years"><i class="ri-time-line"></i>22 years of weaving · 3rd generation</div>
+        </div>
+      </div>
+      <div class="artisan-card">
+        <div class="artisan-img">
+          <img src="https://images.unsplash.com/photo-1503342394128-c104d54dba01?w=600&q=80" alt="Ismail Khatri">
+          <div class="artisan-region">Kutch, Gujarat</div>
+        </div>
+        <div class="artisan-info">
+          <div class="artisan-craft">Ajrakh Block Printing</div>
+          <h5>Ismail Khatri</h5>
+          <p>From the village of Ajrakhpur, Ismail carries forward the 4,000-year Ajrakh tradition using only natural dyes — indigo, madder, and pomegranate rind. His work is collected by museums worldwide.</p>
+          <div class="artisan-years"><i class="ri-time-line"></i>35+ years of block printing · 6th generation</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════════
+     7. TIMELINE
+═══════════════════════════════════════════════════════════════════ -->
+<section class="timeline-section">
+  <div class="container">
+    <div class="text-center">
+      <div class="section-eyebrow" style="justify-content:center">Milestones</div>
+      <h2 class="section-title" style="text-align:center">Our Journey So Far</h2>
+      <p class="section-desc" style="margin:0 auto;text-align:center">From a small studio with a big dream to a thriving platform connecting hundreds of artisan families with thousands of customers.</p>
+    </div>
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-content">
+          <div class="tl-year">2018</div>
+          <h5>The First Loom</h5>
+          <p>Founded in Bhopal with ₹50,000, a laptop, and 12 artisan partners. The first collection: 24 Chanderi sarees. Sold out in 6 days via Instagram.</p>
+        </div>
+        <div class="tl-dot">1</div>
+        <div class="tl-empty"></div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-empty"></div>
+        <div class="tl-dot">2</div>
+        <div class="tl-content">
+          <div class="tl-year">2019</div>
+          <h5>First 100 Customers</h5>
+          <p>Reached 100 happy customers. Expanded to Varanasi Banarasi clusters and Rajasthan's Sanganer block printers. Launched the website's first full catalogue.</p>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-content">
+          <div class="tl-year">2020</div>
+          <h5>Artisan Support Fund</h5>
+          <p>During Covid, when supply chains collapsed, we created the Loom Indica Artisan Support Fund — delivering direct relief to 80 weaver families who had lost income.</p>
+        </div>
+        <div class="tl-dot">3</div>
+        <div class="tl-empty"></div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-empty"></div>
+        <div class="tl-dot">4</div>
+        <div class="tl-content">
+          <div class="tl-year">2021</div>
+          <h5>GI Certification Partner</h5>
+          <p>Became an official partner for GI-tagged handloom products. Every Chanderi, Bagh, Maheshwari, and Sambalpuri product now carries verified provenance documentation.</p>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-content">
+          <div class="tl-year">2023</div>
+          <h5>500+ Artisan Families</h5>
+          <p>Crossed the milestone of 500 artisan family partnerships spanning 18 distinct regional weaving and printing traditions across 12 Indian states.</p>
+        </div>
+        <div class="tl-dot">5</div>
+        <div class="tl-empty"></div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-empty"></div>
+        <div class="tl-dot">6</div>
+        <div class="tl-content">
+          <div class="tl-year">2024</div>
+          <h5>12,000+ Happy Customers</h5>
+          <p>Celebrating 12,000+ customers across India, USA, UK, Canada, Australia, and the Gulf. Our Net Promoter Score hit 78 — because happy artisans make happy customers.</p>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-content">
+          <div class="tl-year">2025 →</div>
+          <h5>The Next Chapter</h5>
+          <p>Launching the Loom Indica Artisan Skill Academy — a training programme to bring younger generations into the weaving craft. And expanding to 5 new craft clusters.</p>
+        </div>
+        <div class="tl-dot" style="background:var(--loom-accent);color:#1A1A2E">→</div>
+        <div class="tl-empty"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════════
+     8. IMPACT NUMBERS
+═══════════════════════════════════════════════════════════════════ -->
+<section class="impact-section">
+  <div class="container">
+    <div class="impact-grid">
+      <div class="impact-item">
+        <span class="impact-icon"><i class="ri-money-rupee-circle-line"></i></span>
+        <div class="impact-num">₹2.8Cr</div>
+        <div class="impact-label">Paid directly to artisans in 2025</div>
+      </div>
+      <div class="impact-item">
+        <span class="impact-icon"><i class="ri-women-line"></i></span>
+        <div class="impact-num">68%</div>
+        <div class="impact-label">Women artisans in our network</div>
+      </div>
+      <div class="impact-item">
+        <span class="impact-icon"><i class="ri-plant-line"></i></span>
+        <div class="impact-num">100%</div>
+        <div class="impact-label">Natural & low-impact dyeing<br>in our featured collections</div>
+      </div>
+      <div class="impact-item">
+        <span class="impact-icon"><i class="ri-star-line"></i></span>
+        <div class="impact-num">4.8★</div>
+        <div class="impact-label">Average customer rating<br>across 3,200+ reviews</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════════
+     9. HOW IT WORKS
+═══════════════════════════════════════════════════════════════════ -->
+<section class="process-section">
+  <div class="container">
+    <div class="text-center">
+      <div class="section-eyebrow" style="justify-content:center">From Loom to You</div>
+      <h2 class="section-title" style="text-align:center">How We Work</h2>
+      <p class="section-desc" style="margin:0 auto;text-align:center;margin-bottom:0">The shortest path from artisan hands to your hands — with full traceability at every step.</p>
+    </div>
+    <div class="process-steps">
+      <div class="process-step">
+        <div class="ps-num">1</div>
+        <span class="ps-icon"><i class="ri-map-pin-line"></i></span>
+        <h5>Source at Cluster</h5>
+        <p>We visit artisan clusters directly, build personal relationships, and co-create collections that honour traditional motifs while meeting modern tastes.</p>
+      </div>
+      <div class="process-step">
+        <div class="ps-num">2</div>
+        <span class="ps-icon"><i class="ri-shield-check-line"></i></span>
+        <h5>Certify & Photograph</h5>
+        <p>Each piece is quality-checked, GI-tagged where applicable, and photographed with the artisan's story before it enters our catalogue.</p>
+      </div>
+      <div class="process-step">
+        <div class="ps-num">3</div>
+        <span class="ps-icon"><i class="ri-shopping-bag-line"></i></span>
+        <h5>You Choose & Order</h5>
+        <p>You browse our curated catalogue, read the artisan's story, and make a purchase knowing exactly where your money goes — and who it supports.</p>
+      </div>
+      <div class="process-step">
+        <div class="ps-num">4</div>
+        <span class="ps-icon"><i class="ri-truck-line"></i></span>
+        <h5>Delivered with Care</h5>
+        <p>Your piece is hand-packed by the artisan's family, wrapped in organic cloth, and shipped directly to your door — with a handwritten note from the maker.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════════
+     10. TESTIMONIALS
+═══════════════════════════════════════════════════════════════════ -->
+<section class="testimonial-section">
+  <div class="container">
+    <div class="text-center">
+      <div class="section-eyebrow" style="justify-content:center">Customer Love</div>
+      <h2 class="section-title" style="text-align:center">What Our Wearers Say</h2>
+    </div>
+    <div class="testimonials-grid">
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <div class="testi-quote-icon">"</div>
+        <p class="testi-text">The Ajrakh saree I received is breathtaking. But what moved me more was the card with the artisan's photo and name. I wear it knowing whose hands made it.</p>
+        <div class="testi-author">
+          <div class="testi-avatar"><img src="https://i.pravatar.cc/88?img=5" alt="Priya"></div>
+          <div><div class="testi-name">Priya Sharma</div><div class="testi-from">Mumbai · Ordered an Ajrakh Saree</div></div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <div class="testi-quote-icon">"</div>
+        <p class="testi-text">I've bought handlooms from boutiques charging 5× the price. Loom Indica's quality is identical — but here I know my money is actually reaching the weaver.</p>
+        <div class="testi-author">
+          <div class="testi-avatar"><img src="https://i.pravatar.cc/88?img=9" alt="Nandini"></div>
+          <div><div class="testi-name">Nandini Rao</div><div class="testi-from">Bangalore · Ordered Chanderi Silk</div></div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <div class="testi-quote-icon">"</div>
+        <p class="testi-text">As an NRI, finding authentic Indian textiles without getting duped is near impossible. Loom Indica's transparency gave me full confidence. Worth every rupee.</p>
+        <div class="testi-author">
+          <div class="testi-avatar"><img src="https://i.pravatar.cc/88?img=47" alt="Kavita"></div>
+          <div><div class="testi-name">Kavita Mehta</div><div class="testi-from">London, UK · Ordered Maheshwari Saree</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════════
+     11. FINAL CTA
+═══════════════════════════════════════════════════════════════════ -->
+<section class="about-cta">
+  <div class="container">
+    <div class="about-cta-inner">
+      <div class="section-eyebrow" style="justify-content:center;color:var(--loom-accent-light)">
+        <span style="background:rgba(212,160,23,.15);border:1px solid rgba(212,160,23,.3);color:var(--loom-accent-light);padding:5px 16px;border-radius:50px;font-size:10.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase">Join the Movement</span>
+      </div>
+      <h2>Wear a Story.<br><em>Support a Family.</em></h2>
+      <p>Every purchase at Loom Indica is a direct vote of confidence in an artisan family. Browse our handpicked collection of authentic handwoven clothing — from Ajrakh sarees to Chanderi silk to Ikat cotton.</p>
+      <div class="cta-buttons">
+        <a href="shop.html" class="cta-btn-primary"><i class="ri-store-line"></i> Shop the Collection</a>
+        <a href="contact-us.html" class="cta-btn-ghost"><i class="ri-mail-line"></i> Get in Touch</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════════
+     FOOTER
+═══════════════════════════════════════════════════════════════════ -->
+  <div id="footer-container"></div>
+<!-- <footer class="li-footer">
+  <div class="container">
+    <div class="li-footer-top">
+      <div class="li-footer-brand">
+        <div class="li-footer-logo">Loom <span>Indica</span></div>
+        <p>Celebrating India's handwoven heritage — connecting master weavers with a world that values authentic craft.</p>
+        <div class="li-footer-social">
+          <a href="https://www.instagram.com/loomindica/" target="_blank" class="li-social-btn"><i class="ri-instagram-line"></i></a>
+          <a href="https://www.facebook.com/Loomindicacom-103826158414314/" target="_blank" class="li-social-btn"><i class="ri-facebook-line"></i></a>
+          <a href="https://in.pinterest.com/LoomIndica/" target="_blank" class="li-social-btn"><i class="ri-pinterest-line"></i></a>
+          <a href="https://www.youtube.com/channel/UCdUDmDih9f21SIwk2RV291Q" target="_blank" class="li-social-btn"><i class="ri-youtube-line"></i></a>
+        </div>
+      </div>
+      <div class="li-footer-col"><h5>Quick Links</h5><ul>
+        <li><a href="index.html">Home</a></li><li><a href="shop.html">All Products</a></li>
+        <li><a href="shop.html?sort=new">New Arrivals</a></li><li><a href="shop.html?is_sale=true">Sale</a></li>
+        <li><a href="about-us.html">Our Journey</a></li><li><a href="blog.html">Loom Journal</a></li>
+      </ul></div>
+      <div class="li-footer-col"><h5>Help</h5><ul>
+        <li><a href="faq.html">FAQs</a></li><li><a href="shipping.html">Shipping & Returns</a></li>
+        <li><a href="size-guide.html">Size Guide</a></li><li><a href="care-guide.html">Care Instructions</a></li>
+        <li><a href="contact-us.html">Contact Us</a></li>
+      </ul></div>
+      <div class="li-footer-col"><h5>Policies</h5><ul>
+        <li><a href="privacy.html">Privacy Policy</a></li><li><a href="terms.html">Terms of Service</a></li>
+        <li><a href="refund.html">Refund Policy</a></li><li><a href="artisans.html">Our Artisans</a></li>
+      </ul></div>
+      <div class="li-footer-col"><h5>Contact</h5><ul class="li-footer-contact">
+        <li><i class="ri-mail-line"></i><span>hello@loomindica.com</span></li>
+        <li><i class="ri-phone-line"></i><span>+91 98765 43210</span></li>
+        <li><i class="ri-map-pin-line"></i><span>Bhopal, Madhya Pradesh, India</span></li>
+        <li><i class="ri-time-line"></i><span>Mon–Sat, 10am – 7pm IST</span></li>
+      </ul></div>
+    </div>
+    <hr class="li-footer-divider">
+    <div class="li-footer-bottom">
+      <span>© 2026 Loom Indica. All rights reserved.</span>
+      <div class="li-footer-pay">
+        <span class="li-pay-badge">UPI</span><span class="li-pay-badge">Visa</span>
+        <span class="li-pay-badge">Mastercard</span><span class="li-pay-badge">Razorpay</span>
+        <span class="li-pay-badge">COD</span>
+      </div>
+    </div>
+  </div>
+</footer> -->
+
+<!-- MOBILE NAV -->
+<nav class="li-mobile-nav">
+    <ul>
+        <!-- <li><a href="index.html"><i class="ri-home-line"></i>Home</a></li> -->
+         <a href="index.html" class="li-action-btn">
+            <i class="ri-home-line"></i>
+            <span class="li-action-label">Home</span>
+          </a>
+        <!-- <li><a href="shop.html"><i class="ri-store-line"></i>Shop</a></li> -->
+         <a href="shop.html" class="li-action-btn">
+            <i class="ri-store-line"></i>
+            <span class="li-action-label">Account</span>
+          </a>
+        <!-- <li><a href="wishlist.html"><i class="ri-heart-line"></i>Wishlist</a></li> -->
+         <a href="wishlist.html" class="li-action-btn">
+            <i class="ri-heart-line"></i>
+            <span class="li-action-label">Wishlist</span>
+            <span class="li-badge loom-wishlist-count" style="display:none">0</span>
+          </a>
+        <!-- <li><a href="cart.html"><i class="ri-shopping-bag-line"></i>Cart</a></li> -->
+          <a href="cart.html" class="li-action-btn">
+            <i class="ri-shopping-bag-line"></i>
+            <span class="li-action-label">Cart</span>
+            <span class="li-badge loom-cart-count" style="display:none">0</span>
+          </a>
+        <!-- <li><a href="user-dashboard.html"><i class="ri-user-line"></i>Account</a></li> -->
+         <a href="user-dashboard.html" class="li-action-btn">
+            <i class="ri-user-line"></i>
+            <span class="li-action-label">Account</span>
+          </a>
+    </ul>
+    <!-- <div class="li-header-actions">
+          <a href="wishlist.html" class="li-action-btn">
+            <i class="ri-heart-line"></i>
+            <span class="li-action-label">Wishlist</span>
+            <span class="li-badge loom-wishlist-count" style="display:none">0</span>
+          </a>
+          <a href="cart.html" class="li-action-btn">
+            <i class="ri-shopping-bag-line"></i>
+            <span class="li-action-label">Cart</span>
+            <span class="li-badge loom-cart-count" style="display:none">0</span>
+          </a>
+          <a href="user-dashboard.html" class="li-action-btn">
+            <i class="ri-user-line"></i>
+            <span class="li-action-label">Account</span>
+          </a>
+        </div> -->
+</nav>
+
+<!-- TOAST -->
+<div id="loom-toast-container"></div>
+
+<!-- SCRIPTS -->
+<script src="../assets/js/vendors/bootstrap/bootstrap.bundle.js"></script>
+<script src="../assets/js/loom-cache.js"></script>
+<script src="../assets/js/loom-utils.js"></script>
+<script src="../assets/js/loom-api.js"></script>
+<script src="../assets/js/loom-store.js"></script>
+<script src="../assets/js/loom-auth.js"></script>
+<script src="../assets/js/loom-nav.js"></script>
+<script src="../assets/js/loom-nav-fix.js"></script>
+<script src="../assets/js/loom-cart.js"></script>
+<script src="../assets/js/loom-wishlist.js"></script>
+
+<script>
+/* ── Drawer ── */
+// const openDrawer  = () => { document.getElementById('mobileDrawer')?.classList.add('open');  document.getElementById('drawerOverlay')?.classList.add('open');  document.body.style.overflow='hidden'; };
+// const closeDrawer = () => { document.getElementById('mobileDrawer')?.classList.remove('open'); document.getElementById('drawerOverlay')?.classList.remove('open'); document.body.style.overflow=''; };
+  fetch('footer.html')
+  .then(res => res.text())
+  .then(data => {
+    document.getElementById('footer-container').innerHTML = data;
+  });
+document.getElementById('liBtnMenu')?.addEventListener('click', openDrawer);
+document.getElementById('drawerClose')?.addEventListener('click', closeDrawer);
+document.getElementById('drawerOverlay')?.addEventListener('click', closeDrawer);
+
+/* ── Header search ── */
+function doSearch() {
+  const q = document.getElementById('header-search-inp')?.value?.trim();
+  if (q) window.location.href = `shop.html?search=${encodeURIComponent(q)}`;
+}
+document.getElementById('header-search-inp')?.addEventListener('keydown', e => { if (e.key === 'Enter') doSearch(); });
+
+/* ── Counter animation ── */
+function animateCounters() {
+  document.querySelectorAll('.stat-num, .impact-num').forEach(el => {
+    const raw = el.textContent.replace(/[^0-9.]/g, '');
+    if (!raw || isNaN(raw)) return;
+    const target  = parseFloat(raw);
+    const prefix  = el.textContent.startsWith('₹') ? '₹' : '';
+    const suffix  = el.textContent.replace(/^₹?[\d.]+/, '');
+    const decimal = el.textContent.includes('.');
+    const duration = 1400;
+    const start = performance.now();
+    function step(now) {
+      const prog = Math.min((now - start) / duration, 1);
+      const ease = 1 - Math.pow(1 - prog, 3);
+      const cur  = target * ease;
+      el.textContent = prefix + (decimal ? cur.toFixed(1) : Math.floor(cur).toLocaleString('en-IN')) + suffix;
+      if (prog < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  });
+}
+
+/* ── Intersection Observer for counter animation ── */
+const statsEl = document.querySelector('.stats-strip');
+if (statsEl) {
+  const obs = new IntersectionObserver(entries => {
+    if (entries[0].isIntersecting) { animateCounters(); obs.disconnect(); }
+  }, { threshold: .5 });
+  obs.observe(statsEl);
+}
+
+/* ── Scroll reveal (simple CSS-based) ── */
+const style = document.createElement('style');
+style.textContent = `
+  .reveal{opacity:0;transform:translateY(32px);transition:opacity .65s ease,transform .65s ease}
+  .reveal.visible{opacity:1;transform:none}
+`;
+document.head.appendChild(style);
+document.querySelectorAll('.value-card,.artisan-card,.testi-card,.tl-item,.process-step,.impact-item,.mission-pillar').forEach(el => el.classList.add('reveal'));
+const revObs = new IntersectionObserver(entries => {
+  entries.forEach((e, i) => {
+    if (e.isIntersecting) {
+      setTimeout(() => e.target.classList.add('visible'), i * 60);
+      revObs.unobserve(e.target);
+    }
+  });
+}, { threshold: .12, rootMargin: '0px 0px -40px 0px' });
+document.querySelectorAll('.reveal').forEach(el => revObs.observe(el));
+
+/* ── Nav init ── */
+async function initPage() {
+  let categories = [];
+  try {
+    if (window.LoomAPI) {
+      const res  = await LoomAPI.Categories.all();
+      const data = res?.data || res;
+      categories = data?.results || (Array.isArray(data) ? data : []);
+    }
+  } catch {}
+  if (typeof buildNav    === 'function') await buildNav(categories);
+  if (typeof buildDrawer === 'function') buildDrawer(categories);
+}
+
+/* ── Page loader ── */
+window.addEventListener('load', () => {
+  setTimeout(() => document.getElementById('pageLoader')?.classList.add('hidden'), 500);
+});
+
+initPage().catch(console.error);
+</script>
+</body>
+</html>

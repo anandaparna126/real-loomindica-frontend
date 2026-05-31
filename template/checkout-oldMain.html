@@ -1,0 +1,1240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Checkout — Loom Indica. Secure payment with Razorpay.">
+  <meta name="theme-color" content="#3D2B6B">
+  <link rel="icon" href="../assets/images/favicon/favicon.ico">
+  <title>Checkout | Loom Indica</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/4.2.0/remixicon.min.css">
+
+  <link id="bootstrap-style" rel="stylesheet" href="../assets/css/vendors/bootstrap/bootstrap.css">
+  <link rel="stylesheet" href="../assets/css/fontawesome.css">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="../assets/css/loom-indica.css">
+  
+
+<style>
+:root {
+  --loom-primary:      #3D2B6B;
+  --loom-primary-light:#5A4090;
+  --loom-primary-dark: #291B4A;
+  --loom-accent:       #D4A017;
+  --loom-accent-pageLoader: #D4A017;
+  --loom-accent-light: #F0BF3A;
+  --loom-secondary:    #B85C38;
+  --loom-success:      #2a9b55;
+  --loom-error:        #e05252;
+  --loom-bg:           #FAF7F2;
+  --loom-bg-warm:      #F3EDE1;
+  --loom-text:         #1A1A2E;
+  --loom-text-muted:   #6C6C80;
+  --loom-border:       #E8E2D8;
+  --font-heading: 'Cormorant Garamond', serif;
+  --font-body:    'DM Sans', sans-serif;
+  --shadow-sm: 0 2px 8px rgba(61,43,107,.08);
+  --shadow-md: 0 4px 20px rgba(61,43,107,.12);
+  --shadow-lg: 0 8px 40px rgba(61,43,107,.18);
+  --tr: .28s cubic-bezier(.4,0,.2,1);
+  --r: 12px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--font-body);background:var(--loom-bg);color:var(--loom-text);-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{text-decoration:none;color:inherit}
+
+/* ── LOADER ── */
+.page-loader{position:fixed;inset:0;background:var(--loom-bg);display:flex;align-items:center;justify-content:center;z-index:9999;transition:opacity .5s,visibility .5s}
+.page-loader.hidden{opacity:0;visibility:hidden;pointer-events:none}
+.li-loader{display:flex;flex-direction:column;align-items:center;gap:16px}
+.li-loader-brand{font-family:var(--font-heading);font-size:1.8rem;color:var(--loom-primary);letter-spacing:.05em}
+.li-loader-dots{display:flex;gap:8px}
+.li-loader-dot{width:10px;height:10px;border-radius:50%;animation:dotB 1.2s infinite ease-in-out both}
+.li-loader-dot:nth-child(1){background:var(--loom-primary)}
+.li-loader-dot:nth-child(2){background:var(--loom-accent);animation-delay:.2s}
+.li-loader-dot:nth-child(3){background:var(--loom-secondary);animation-delay:.4s}
+@keyframes dotB{0%,80%,100%{transform:scale(0)}40%{transform:scale(1)}}
+
+/* ── MINIMAL HEADER ── */
+.co-header{background:#fff;border-bottom:1px solid var(--loom-border);padding:14px 0}
+.co-header-inner{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.co-logo img{height:44px;width:auto}
+.co-secure{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--loom-text-muted)}
+.co-secure i{font-size:20px;color:var(--loom-success)}
+
+/* ── CHECKOUT STEPS ── */
+.checkout-steps{padding:20px 0;background:#fff;border-bottom:1px solid var(--loom-border)}
+.steps-track{display:flex;align-items:center;justify-content:center;max-width:520px;margin:0 auto}
+.step{display:flex;flex-direction:column;align-items:center;gap:6px;flex:1}
+.step-circle{width:34px;height:34px;border-radius:50%;border:2px solid var(--loom-border);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:var(--loom-text-muted);background:#fff;z-index:1;transition:all .3s}
+.step.active .step-circle{border-color:var(--loom-primary);background:var(--loom-primary);color:#fff}
+.step.done .step-circle{border-color:var(--loom-success);background:var(--loom-success);color:#fff}
+.step-label{font-size:11px;font-weight:600;color:var(--loom-text-muted);white-space:nowrap}
+.step.active .step-label{color:var(--loom-primary)}
+.step.done .step-label{color:var(--loom-success)}
+.step-line{flex:1;height:2px;background:var(--loom-border);margin-bottom:18px;transition:background .3s}
+.step-line.done{background:var(--loom-success)}
+
+/* ── MAIN LAYOUT ── */
+.co-section{padding:36px 0 80px}
+.co-grid{display:grid;grid-template-columns:1fr 380px;gap:28px;align-items:start}
+
+/* ── CARD ── */
+.co-card{background:#fff;border-radius:var(--r);box-shadow:var(--shadow-sm);overflow:hidden;margin-bottom:22px}
+.co-card-header{padding:16px 24px;background:var(--loom-bg-warm);border-bottom:1px solid var(--loom-border);display:flex;align-items:center;justify-content:space-between}
+.co-card-header h2{font-family:var(--font-heading);font-size:1.2rem;font-weight:700;color:var(--loom-text);margin:0;display:flex;align-items:center;gap:10px}
+.co-card-header h2 span{width:28px;height:28px;border-radius:50%;background:var(--loom-primary);color:#fff;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;font-family:var(--font-body)}
+.co-card-body{padding:24px}
+
+/* ── ADDRESSES ── */
+.addr-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.addr-card{border:2px solid var(--loom-border);border-radius:10px;padding:16px;cursor:pointer;transition:all .2s;position:relative;background:#fff}
+.addr-card:hover{border-color:var(--loom-primary-light)}
+.addr-card.selected{border-color:var(--loom-primary);background:rgba(61,43,107,.03)}
+.addr-card-check{position:absolute;top:12px;right:12px;width:20px;height:20px;border-radius:50%;border:2px solid var(--loom-border);background:#fff;display:flex;align-items:center;justify-content:center;transition:all .2s}
+.addr-card.selected .addr-card-check{background:var(--loom-primary);border-color:var(--loom-primary);color:#fff}
+.addr-card-check i{font-size:11px;color:#fff;display:none}
+.addr-card.selected .addr-card-check i{display:block}
+.addr-name{font-size:14px;font-weight:700;color:var(--loom-text);margin-bottom:6px;display:flex;align-items:center;gap:8px;padding-right:28px}
+.addr-default-badge{font-size:9px;font-weight:700;letter-spacing:.08em;background:var(--loom-primary);color:#fff;padding:2px 8px;border-radius:10px;text-transform:uppercase}
+.addr-text{font-size:12.5px;color:var(--loom-text-muted);line-height:1.7}
+.btn-add-addr{display:flex;align-items:center;gap:8px;border:2px dashed var(--loom-border);border-radius:10px;padding:16px;cursor:pointer;transition:all .2s;color:var(--loom-text-muted);font-size:13.5px;font-weight:600;background:#fff;font-family:var(--font-body);width:100%;justify-content:center}
+.btn-add-addr:hover{border-color:var(--loom-primary);color:var(--loom-primary);background:rgba(61,43,107,.03)}
+.btn-add-addr i{font-size:20px}
+
+/* Address skeleton */
+.addr-sk{border:2px solid var(--loom-border);border-radius:10px;padding:16px;height:120px;background:linear-gradient(90deg,#ede8e0 25%,#f5f0e8 50%,#ede8e0 75%);background-size:200%;animation:shimmer 1.5s infinite}
+@keyframes shimmer{0%{background-position:200% 0}100%{background-position:-200% 0}}
+
+/* ── ADD ADDRESS FORM (inline, collapsible) ── */
+.addr-form-wrap{display:none;border-top:1px solid var(--loom-border);padding:22px 24px;background:var(--loom-bg)}
+.addr-form-wrap.open{display:block}
+.addr-form-title{font-size:13.5px;font-weight:700;color:var(--loom-text);margin-bottom:18px;display:flex;align-items:center;gap:8px}
+.addr-form-title i{color:var(--loom-primary);font-size:18px}
+.form-grid{display:grid;gap:14px}
+.form-grid-2{grid-template-columns:1fr 1fr}
+.form-grid-3{grid-template-columns:1fr 1fr 1fr}
+.form-group{display:flex;flex-direction:column;gap:5px}
+.form-label{font-size:10.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--loom-text-muted)}
+.form-input{border:1.5px solid var(--loom-border);border-radius:8px;padding:10px 14px;font-size:13.5px;font-family:var(--font-body);color:var(--loom-text);outline:none;transition:border-color .2s;background:#fff}
+.form-input:focus{border-color:var(--loom-primary)}
+.form-input::placeholder{color:var(--loom-text-light, #A0A0B0)}
+.form-check-wrap{display:flex;align-items:center;gap:8px;cursor:pointer}
+.form-check-wrap input[type="checkbox"]{accent-color:var(--loom-primary);width:16px;height:16px;cursor:pointer}
+.form-check-wrap label{font-size:13px;cursor:pointer;color:var(--loom-text-muted)}
+.btn-save-addr{background:var(--loom-primary);color:#fff;border:none;border-radius:8px;padding:11px 28px;font-weight:700;font-size:13.5px;cursor:pointer;transition:all .2s;font-family:var(--font-body);display:flex;align-items:center;gap:7px}
+.btn-save-addr:hover{background:var(--loom-primary-light)}
+.btn-cancel-addr{background:none;border:1.5px solid var(--loom-border);color:var(--loom-text-muted);border-radius:8px;padding:11px 22px;font-weight:600;font-size:13px;cursor:pointer;font-family:var(--font-body);transition:all .2s}
+.btn-cancel-addr:hover{border-color:var(--loom-text-muted);color:var(--loom-text)}
+
+/* ── PAYMENT OPTIONS ── */
+.pay-option{border:2px solid var(--loom-border);border-radius:10px;padding:0;margin-bottom:10px;cursor:pointer;transition:all .2s;overflow:hidden}
+.pay-option:hover{border-color:var(--loom-primary-light)}
+.pay-option.selected{border-color:var(--loom-primary);background:rgba(61,43,107,.025)}
+.pay-option-header{display:flex;align-items:center;gap:14px;padding:16px 18px}
+.pay-radio{width:18px;height:18px;accent-color:var(--loom-primary);flex-shrink:0;cursor:pointer}
+.pay-label{flex:1}
+.pay-label strong{font-size:14.5px;font-weight:700;color:var(--loom-text);display:block;margin-bottom:3px}
+.pay-label span{font-size:12px;color:var(--loom-text-muted)}
+.pay-icon{width:44px;height:32px;background:var(--loom-bg-warm);border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
+.pay-body{border-top:1px solid var(--loom-border);padding:14px 18px;background:var(--loom-bg);display:none;font-size:13px;color:var(--loom-text-muted)}
+.pay-option.selected .pay-body{display:block}
+.pay-cards-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.pay-card-chip{background:#fff;border:1px solid var(--loom-border);border-radius:6px;padding:4px 12px;font-size:11.5px;font-weight:600;color:var(--loom-text-muted)}
+
+/* ── ORDER SUMMARY (right col) ── */
+.summary-card{background:#fff;border-radius:var(--r);box-shadow:var(--shadow-sm);position:sticky;top:84px;overflow:hidden}
+.summary-header{padding:18px 22px;background:var(--loom-primary);border-bottom:1px solid rgba(255,255,255,.1)}
+.summary-header h3{font-family:var(--font-heading);font-size:1.3rem;color:#fff;margin:0}
+.summary-header p{font-size:12px;color:rgba(255,255,255,.65);margin-top:3px}
+
+/* Order items scroll */
+.co-items-list{max-height:300px;overflow-y:auto;padding:14px 22px;border-bottom:1px solid var(--loom-border);scrollbar-width:thin;scrollbar-color:var(--loom-border) transparent}
+.co-item{display:flex;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--loom-border)}
+.co-item:last-child{border-bottom:none;padding-bottom:0}
+.co-item-img{width:58px;height:70px;border-radius:8px;overflow:hidden;border:1px solid var(--loom-border);flex-shrink:0}
+.co-item-img img{width:100%;height:100%;object-fit:cover}
+.co-item-info{flex:1;min-width:0}
+.co-item-name{font-size:13px;font-weight:600;color:var(--loom-text);line-height:1.35;margin-bottom:4px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.co-item-meta{font-size:11.5px;color:var(--loom-text-muted)}
+.co-item-price{font-size:14px;font-weight:700;color:var(--loom-primary);white-space:nowrap;flex-shrink:0}
+
+/* Price breakdown */
+.co-summary-rows{padding:14px 22px;border-bottom:1px solid var(--loom-border)}
+.co-row{display:flex;justify-content:space-between;align-items:center;padding:8px 0;font-size:13.5px;border-bottom:1px solid var(--loom-border)}
+.co-row:last-child{border-bottom:none}
+.co-row .label{color:var(--loom-text-muted)}
+.co-row .value{font-weight:600;color:var(--loom-text)}
+.co-row.green .value{color:var(--loom-success)}
+.co-row.total-row{padding-top:12px}
+.co-row.total-row .label{font-weight:700;font-size:15px;color:var(--loom-text)}
+.co-row.total-row .value{font-family:var(--font-heading);font-size:1.5rem;color:var(--loom-primary);font-weight:700}
+
+/* Coupon in checkout */
+.co-coupon{padding:14px 22px;border-bottom:1px solid var(--loom-border)}
+.co-coupon-label{font-size:10.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--loom-text-muted);margin-bottom:10px;display:flex;align-items:center;gap:6px}
+.co-coupon-label i{color:var(--loom-accent);font-size:15px}
+.co-coupon-wrap{display:flex;border:1.5px solid var(--loom-border);border-radius:8px;overflow:hidden;transition:border-color .2s}
+.co-coupon-wrap:focus-within{border-color:var(--loom-primary)}
+.co-coupon-input{flex:1;border:none;padding:10px 14px;font-size:13.5px;font-family:var(--font-body);outline:none;text-transform:uppercase;letter-spacing:.05em;color:var(--loom-text);background:#fff}
+.co-coupon-input::placeholder{text-transform:none;letter-spacing:0}
+.co-coupon-btn{background:var(--loom-primary);color:#fff;border:none;padding:10px 18px;font-weight:700;font-size:13px;cursor:pointer;font-family:var(--font-body);white-space:nowrap;transition:background .2s}
+.co-coupon-btn:hover{background:var(--loom-primary-light)}
+.co-coupon-applied{display:flex;align-items:center;justify-content:space-between;background:rgba(42,155,85,.07);border:1px solid rgba(42,155,85,.2);border-radius:7px;padding:8px 13px;margin-top:9px;font-size:13px}
+.co-coupon-applied strong{color:var(--loom-success)}
+.co-coupon-remove{background:none;border:none;color:var(--loom-text-muted);cursor:pointer;font-size:16px;display:flex;align-items:center;transition:color .2s}
+.co-coupon-remove:hover{color:var(--loom-error)}
+.co-coupon-msg{font-size:12px;margin-top:8px;min-height:16px}
+.co-coupon-msg.error{color:var(--loom-error)}
+.co-coupon-msg.success{color:var(--loom-success)}
+
+/* Place order CTA */
+.co-cta{padding:16px 22px}
+.btn-place-order{width:100%;background:var(--loom-primary);color:#fff;border:none;border-radius:10px;padding:16px;font-weight:700;font-size:15.5px;cursor:pointer;transition:all .25s;display:flex;align-items:center;justify-content:center;gap:10px;font-family:var(--font-body);margin-bottom:8px}
+.btn-place-order:hover{background:var(--loom-primary-light);box-shadow:0 8px 28px rgba(61,43,107,.28);transform:translateY(-2px)}
+.btn-place-order:disabled{opacity:.6;cursor:not-allowed;transform:none}
+.co-secure-note{text-align:center;font-size:11.5px;color:var(--loom-text-muted);display:flex;align-items:center;justify-content:center;gap:5px}
+
+/* Skeleton */
+.sk-block{background:linear-gradient(90deg,#ede8e0 25%,#f5f0e8 50%,#ede8e0 75%);background-size:200%;animation:shimmer 1.5s infinite;border-radius:8px}
+.sk-line{height:12px;border-radius:4px;background:linear-gradient(90deg,#ede8e0 25%,#f5f0e8 50%,#ede8e0 75%);background-size:200%;animation:shimmer 1.5s infinite;margin-bottom:9px}
+
+/* Toast */
+.loom-toast-wrap{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);z-index:9998;display:flex;flex-direction:column;gap:8px;align-items:center;pointer-events:none}
+.loom-toast{background:#1A1A2E;color:#fff;padding:10px 20px;border-radius:8px;font-size:13.5px;font-weight:500;box-shadow:var(--shadow-lg);display:flex;align-items:center;gap:8px;animation:toastIn .3s ease;pointer-events:auto;max-width:380px;text-align:center}
+.loom-toast.success{background:#1b5e32}
+.loom-toast.error{background:#7f1d1d}
+.loom-toast.info{background:var(--loom-primary)}
+.loom-toast.warning{background:#7c4b00}
+@keyframes toastIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+
+/* Auth gate */
+.auth-gate{text-align:center;padding:80px 24px}
+.auth-gate i{font-size:52px;color:var(--loom-border);margin-bottom:18px;display:block}
+.auth-gate h2{font-family:var(--font-heading);font-size:2rem;color:var(--loom-text);margin-bottom:10px}
+.auth-gate p{color:var(--loom-text-muted);margin-bottom:24px}
+.auth-gate a{display:inline-flex;align-items:center;gap:8px;background:var(--loom-primary);color:#fff;border-radius:10px;padding:13px 32px;font-weight:700;font-size:14px;transition:background .2s}
+.auth-gate a:hover{background:var(--loom-primary-light)}
+
+/* ── FOOTER ── */
+.li-footer{background:#150e22;color:rgba(255,255,255,.72)}
+.li-footer-bottom-simple{border-top:1px solid rgba(255,255,255,.07);padding:20px 0;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;font-size:12px;color:rgba(255,255,255,.4)}
+.li-pay-badges{display:flex;gap:6px}
+.li-pay-badge{background:rgba(255,255,255,.07);border-radius:4px;padding:3px 10px;font-size:10.5px;font-weight:600;color:rgba(255,255,255,.5)}
+
+/* ── RESPONSIVE ── */
+@media(max-width:900px){.co-grid{grid-template-columns:1fr}.summary-card{position:relative;top:0}.addr-grid{grid-template-columns:1fr}}
+@media(max-width:600px){.form-grid-2,.form-grid-3{grid-template-columns:1fr}.co-card-body{padding:16px}.co-item-img{width:48px;height:58px}}
+
+/* ── SHIPPING STEP CARD ── */
+.co-ship-loading { display:flex;align-items:center;gap:8px;font-size:13px;color:var(--loom-text-muted);padding:4px 0 }
+@keyframes loom-spin{to{transform:rotate(360deg)}}
+.spin{display:inline-block;animation:loom-spin .7s linear infinite}
+.ship-sk{height:72px;border-radius:10px;background:linear-gradient(90deg,#ede8e0 25%,#f5f0e8 50%,#ede8e0 75%);background-size:200%;animation:shimmer 1.5s infinite;margin-bottom:10px}
+.ship-notice{display:flex;align-items:center;flex-wrap:wrap;gap:8px;font-size:12.5px;border-radius:9px;padding:11px 14px;line-height:1.45}
+.ship-notice i{font-size:16px;flex-shrink:0}
+.ship-notice--warn{background:#fffbeb;color:#92600a;border:1px solid #fde68a}
+.ship-notice--warn i{color:#d97706}
+.ship-notice--error{background:#fff1f2;color:#be123c;border:1px solid #fecdd3}
+.ship-notice--error i{color:#e11d48}
+.courier-list{display:flex;flex-direction:column;gap:8px}
+.courier-opt{display:flex;align-items:center;gap:10px;border:1.5px solid var(--loom-border);border-radius:11px;padding:12px 14px;cursor:pointer;transition:border-color .18s,background .18s,box-shadow .18s;background:#fff;user-select:none}
+.courier-opt:hover{border-color:var(--loom-primary-light);background:var(--loom-bg-warm)}
+.courier-opt.selected{border-color:var(--loom-primary);background:rgba(61,43,107,.04);box-shadow:0 0 0 3px rgba(61,43,107,.07)}
+.courier-opt input[type="radio"]{accent-color:var(--loom-primary);width:16px;height:16px;flex-shrink:0;cursor:pointer}
+.courier-opt-body{flex:1;min-width:0}
+.courier-name{font-size:13px;font-weight:600;color:var(--loom-text);display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.courier-eta{font-size:11.5px;color:var(--loom-text-muted);margin-top:3px;display:flex;align-items:center;gap:4px}
+.courier-eta i{font-size:12px}
+.courier-right{display:flex;flex-direction:column;align-items:flex-end;gap:4px;flex-shrink:0}
+.courier-rate{font-size:14.5px;font-weight:700;color:var(--loom-primary);white-space:nowrap}
+.courier-badge{display:inline-flex;align-items:center;font-size:9px;font-weight:700;letter-spacing:.05em;padding:2px 7px;border-radius:4px;white-space:nowrap}
+.courier-badge--cheapest{background:#ecfdf5;color:#065f46;border:1px solid #a7f3d0}
+.courier-badge--fastest{background:#eff6ff;color:#1e40af;border:1px solid #bfdbfe}
+.courier-badge--cod{background:#fff7ed;color:#9a3412;border:1px solid #fed7aa}
+.ship-result-bar{display:flex;align-items:center;gap:10px;background:rgba(42,155,85,.07);border:1px solid rgba(42,155,85,.2);border-radius:9px;padding:11px 14px;font-size:13px;color:var(--loom-text);margin-bottom:14px}
+.ship-result-bar i{font-size:17px;color:var(--loom-success);flex-shrink:0}
+.ship-result-bar strong{color:var(--loom-success)}
+.co-row.ship-row .value .ship-meta{display:block;font-size:11px;color:var(--loom-text-muted);font-weight:400;margin-top:2px}
+</style>
+</head>
+<body class="color-5">
+
+<!-- PAGE LOADER -->
+<!-- <div class="page-loader" id="pageLoader">
+  <div class="li-loader">
+    <div class="li-loader-brand"><span style="color:var(--loom-accent);font-size:35px">Loom </span>Indica</div>
+    <div class="li-loader-dots">
+      <span class="li-loader-dot"></span>
+      <span class="li-loader-dot"></span>
+      <span class="li-loader-dot"></span>
+    </div>
+  </div>
+</div> -->
+<div class="page-loader" id="pageLoader">
+  <div class="li-loader">
+    <div class="li-loader-brand"><span style="color:var(--loom-accent);font-size:35px">Loom </span>Indica</div>
+    <div class="li-loader-dots">
+      <span class="li-loader-dot"></span>
+      <span class="li-loader-dot"></span>
+      <span class="li-loader-dot"></span>
+    </div>
+  </div>
+</div>
+
+<!-- MINIMAL HEADER -->
+<header class="co-header">
+  <div class="container">
+    <div class="co-header-inner">
+      <a href="index.html" class="co-logo">
+        <img src="../assets/images/logo/loom-logo.jpg" alt="Loom Indica">
+      </a>
+      <nav style="display:flex;align-items:center;gap:24px;font-size:13px;color:var(--loom-text-muted)">
+        <a href="cart.html" style="display:flex;align-items:center;gap:5px;color:var(--loom-primary);font-weight:600">
+          <i class="ri-arrow-left-line"></i> Back to Cart
+        </a>
+        <div class="co-secure">
+          <i class="ri-shield-check-fill"></i>
+          Secure Checkout · SSL Encrypted
+        </div>
+      </nav>
+    </div>
+  </div>
+</header>
+
+<!-- CHECKOUT STEPS -->
+<div class="checkout-steps">
+  <div class="container">
+    <div class="steps-track">
+      <div class="step done">
+        <div class="step-circle"><i class="ri-check-line" style="font-size:15px"></i></div>
+        <div class="step-label">Cart</div>
+      </div>
+      <div class="step-line done"></div>
+      <div class="step active">
+        <div class="step-circle">2</div>
+        <div class="step-label">Address</div>
+      </div>
+      <div class="step-line"></div>
+      <div class="step">
+        <div class="step-circle">3</div>
+        <div class="step-label">Payment</div>
+      </div>
+      <div class="step-line"></div>
+      <div class="step">
+        <div class="step-circle"><i class="ri-check-line" style="font-size:15px"></i></div>
+        <div class="step-label">Done</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- AUTH GATE (hidden if logged in) -->
+<div id="co-auth-gate" style="display:none">
+  <div class="container">
+    <div class="auth-gate">
+      <i class="ri-lock-line"></i>
+      <h2>Sign in to Checkout</h2>
+      <p>Please sign in or create an account to complete your purchase.</p>
+      <a href="sign-in.html?redirect=checkout.html"><i class="ri-login-circle-line"></i> Sign In / Register</a>
+    </div>
+  </div>
+</div>
+
+<!-- CHECKOUT BODY -->
+<section class="co-section" id="co-body" style="display:none">
+  <div class="container">
+    <div class="co-grid">
+
+      <!-- ══ LEFT: Steps ══ -->
+      <div class="co-left">
+
+        <!-- ── STEP 1: Delivery Address ── -->
+        <div class="co-card" id="co-addr-card">
+          <div class="co-card-header">
+            <h2><span>1</span> Delivery Address</h2>
+            <button class="btn-add-addr" id="btn-show-add-form" style="width:auto;border:1.5px solid var(--loom-primary);color:var(--loom-primary);background:rgba(61,43,107,.04);border-radius:8px;padding:6px 16px;font-size:13px;gap:5px">
+              <i class="ri-add-line"></i> Add New Address
+            </button>
+          </div>
+
+          <!-- Address cards grid -->
+          <div class="co-card-body">
+            <div class="addr-grid" id="loom-address-list">
+              <!-- Skeletons -->
+              <div class="addr-sk"></div>
+              <div class="addr-sk"></div>
+            </div>
+
+            <!-- No addresses state -->
+            <div id="addr-empty" style="display:none;text-align:center;padding:24px 0;color:var(--loom-text-muted);font-size:14px">
+              <i class="ri-map-pin-line" style="font-size:36px;color:var(--loom-border);display:block;margin-bottom:10px"></i>
+              No saved addresses. Add one below.
+            </div>
+          </div>
+
+          <!-- Add Address Form (inline, collapsible) -->
+          <div class="addr-form-wrap" id="addr-form-wrap">
+            <div class="co-card-body" style="border-top:1px solid var(--loom-border)">
+              <div class="addr-form-title"><i class="ri-map-pin-add-line"></i> New Delivery Address</div>
+              <form id="loom-add-address-form">
+                <div class="form-grid form-grid-2" style="margin-bottom:14px">
+                  <div class="form-group">
+                    <label class="form-label">Full Name *</label>
+                    <input name="name" type="text" class="form-input" required placeholder="Your full name">
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label">Phone *</label>
+                    <input name="phone" type="tel" class="form-input" required placeholder="+91 XXXXX XXXXX">
+                  </div>
+                </div>
+                <div class="form-grid" style="margin-bottom:14px">
+                  <div class="form-group">
+                    <label class="form-label">Address Line 1 *</label>
+                    <input name="line1" type="text" class="form-input" required placeholder="House No., Building, Street">
+                  </div>
+                </div>
+                <div class="form-grid" style="margin-bottom:14px">
+                  <div class="form-group">
+                    <label class="form-label">Address Line 2 (Optional)</label>
+                    <input name="line2" type="text" class="form-input" placeholder="Area, Landmark, Colony">
+                  </div>
+                </div>
+                <div class="form-grid form-grid-3" style="margin-bottom:14px">
+                  <div class="form-group">
+                    <label class="form-label">City *</label>
+                    <input name="city" type="text" class="form-input" required placeholder="City">
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label">State *</label>
+                    <input name="state" type="text" class="form-input" required placeholder="State">
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label">Pincode *</label>
+                    <input name="pincode" type="text" class="form-input" required placeholder="400001" maxlength="6" pattern="[0-9]{6}">
+                  </div>
+                </div>
+                <div class="form-check-wrap" style="margin-bottom:18px">
+                  <input name="is_default" type="checkbox" id="addr-default" style="accent-color:var(--loom-primary)">
+                  <label for="addr-default">Set as default address</label>
+                </div>
+                <div style="display:flex;gap:10px;flex-wrap:wrap">
+                  <button type="submit" class="btn-save-addr">
+                    <i class="ri-save-line"></i> Save Address
+                  </button>
+                  <button type="button" class="btn-cancel-addr" id="btn-cancel-addr">Cancel</button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+
+        <!-- ── STEP 2: Shipping Method ── -->
+        <!-- <div class="co-card" id="co-ship-card">
+          <div class="co-card-header">
+            <h2><span>2</span> Shipping Method</h2>
+            <span id="co-ship-header-info" style="font-size:12px;color:var(--loom-text-muted)"></span>
+          </div>
+          <div class="co-card-body" id="co-ship-body"> -->
+            <!-- Populated by JS after address loads -->
+            <!-- <div id="co-ship-content">
+              <div class="ship-sk"></div>
+              <div class="ship-sk" style="height:50px;opacity:.6"></div>
+            </div>
+          </div>
+        </div> -->
+
+        <!-- ── STEP 3: Payment Method ── -->
+        <div class="co-card" id="co-pay-card">
+          <div class="co-card-header">
+            <h2><span>2</span> Payment Method</h2>
+          </div>
+          <div class="co-card-body">
+
+            <!-- Razorpay -->
+            <div class="pay-option selected" id="pay-razorpay-opt" onclick="selectPayMethod('razorpay', this)">
+              <div class="pay-option-header">
+                <input type="radio" class="pay-radio" name="payment" id="pay-razorpay" value="razorpay" checked>
+                <div class="pay-icon"><i class="ri-bank-card-line" style="color:var(--loom-primary)"></i></div>
+                <div class="pay-label">
+                  <strong>Pay Online (Razorpay)</strong>
+                  <span>UPI, Credit/Debit Cards, Net Banking, EMI &amp; Wallets — 100% Secure</span>
+                </div>
+              </div>
+              <div class="pay-body">
+                <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px">
+                  <i class="ri-shield-check-line" style="color:var(--loom-success);font-size:18px"></i>
+                  <span style="font-weight:600;font-size:13px;color:var(--loom-text)">Secured by Razorpay</span>
+                </div>
+                <div class="pay-cards-row">
+                  <span class="pay-card-chip">UPI</span>
+                  <span class="pay-card-chip">PhonePe</span>
+                  <span class="pay-card-chip">GPay</span>
+                  <span class="pay-card-chip">Paytm</span>
+                  <span class="pay-card-chip">Visa</span>
+                  <span class="pay-card-chip">Mastercard</span>
+                  <span class="pay-card-chip">Rupay</span>
+                  <span class="pay-card-chip">NetBanking</span>
+                  <span class="pay-card-chip">EMI</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Cash on Delivery -->
+            <div class="pay-option" id="pay-cod-opt" onclick="selectPayMethod('cod', this)">
+              <div class="pay-option-header">
+                <input type="radio" class="pay-radio" name="payment" id="pay-cod" value="cod">
+                <div class="pay-icon"><i class="ri-money-rupee-circle-line" style="color:var(--loom-accent)"></i></div>
+                <div class="pay-label">
+                  <strong>Cash on Delivery (COD)</strong>
+                  <span>Pay when your order arrives at your doorstep</span>
+                </div>
+              </div>
+              <div class="pay-body">
+                <div style="display:flex;align-items:center;gap:8px">
+                  <i class="ri-information-line" style="color:var(--loom-accent);font-size:17px"></i>
+                  <span style="font-size:13px;color:var(--loom-text-muted)">COD orders may take 1–2 extra days. A small handling fee of ₹49 may apply.</span>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- ── DELIVERY TIMELINE ── -->
+        <div class="co-card">
+          <div class="co-card-header">
+            <h2><span style="background:var(--loom-accent);color:#1A1A2E">3</span> Delivery Timeline</h2>
+          </div>
+          <div class="co-card-body">
+            <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:14px;text-align:center">
+              <div style="padding:16px;background:var(--loom-bg-warm);border-radius:10px;border:1px solid var(--loom-border)">
+                <i class="ri-store-line" style="font-size:24px;color:var(--loom-primary);margin-bottom:8px;display:block"></i>
+                <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--loom-accent);margin-bottom:4px">Step 1</div>
+                <div style="font-size:13px;font-weight:600;color:var(--loom-text)">Order Confirmed</div>
+                <div style="font-size:12px;color:var(--loom-text-muted);margin-top:3px">Within minutes</div>
+              </div>
+              <div style="padding:16px;background:var(--loom-bg-warm);border-radius:10px;border:1px solid var(--loom-border)">
+                <i class="ri-box-3-line" style="font-size:24px;color:var(--loom-primary);margin-bottom:8px;display:block"></i>
+                <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--loom-accent);margin-bottom:4px">Step 2</div>
+                <div style="font-size:13px;font-weight:600;color:var(--loom-text)">Packed &amp; Shipped</div>
+                <div style="font-size:12px;color:var(--loom-text-muted);margin-top:3px">1–2 business days</div>
+              </div>
+              <div style="padding:16px;background:var(--loom-bg-warm);border-radius:10px;border:1px solid var(--loom-border)">
+                <i class="ri-truck-line" style="font-size:24px;color:var(--loom-primary);margin-bottom:8px;display:block"></i>
+                <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--loom-accent);margin-bottom:4px">Step 3</div>
+                <div style="font-size:13px;font-weight:600;color:var(--loom-text)">Delivered</div>
+                <div style="font-size:12px;color:var(--loom-text-muted);margin-top:3px">3–7 business days</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- ══ RIGHT: Order Summary ══ -->
+      <div class="co-right">
+        <div class="summary-card">
+          <div class="summary-header">
+            <h3>Order Summary</h3>
+            <p id="co-item-count">Loading items…</p>
+          </div>
+
+          <!-- Items list -->
+          <div class="co-items-list" id="loom-checkout-items">
+            <div class="sk-block" style="height:72px;margin-bottom:9px"></div>
+            <div class="sk-block" style="height:72px;margin-bottom:9px"></div>
+          </div>
+
+          <!-- Price rows -->
+          <div class="co-summary-rows">
+            <div class="co-row"><span class="label">Subtotal</span><span class="value" id="co-subtotal">—</span></div>
+            <div class="co-row ship-row"><span class="label">Shipping</span><span class="value" id="co-shipping">—</span></div>
+            <div class="co-row green"><span class="label">You Save</span><span class="value" id="co-saving">—</span></div>
+            <div class="co-row green" id="co-coupon-row" style="display:none"><span class="label">Coupon (<span id="co-coup-code"></span>)</span><span class="value" id="co-coup-disc">—</span></div>
+            <div class="co-row total-row"><span class="label">Total</span><span class="value" id="co-total">—</span></div>
+          </div>
+
+          <!-- Coupon -->
+          <div class="co-coupon">
+            <div class="co-coupon-label"><i class="ri-coupon-line"></i> Have a Coupon?</div>
+            <div class="co-coupon-wrap">
+              <input type="text" class="co-coupon-input" id="co-coupon-input" placeholder="Enter code" maxlength="20">
+              <button class="co-coupon-btn" id="co-apply-coupon">Apply</button>
+            </div>
+            <div class="co-coupon-msg" id="co-coupon-msg"></div>
+            <div class="co-coupon-applied" id="co-coupon-applied" style="display:none">
+              <span>✅ <strong id="co-applied-code"></strong> — saved <strong id="co-applied-saving"></strong></span>
+              <button class="co-coupon-remove" id="co-remove-coupon"><i class="ri-close-line"></i></button>
+            </div>
+          </div>
+
+          <!-- Place order -->
+          <div class="co-cta">
+            <button class="btn-place-order" id="loom-place-order-btn">
+              <i class="ri-shield-check-line"></i> Place Order Securely
+            </button>
+            <p class="co-secure-note"><i class="ri-lock-2-line"></i> Your data is encrypted &amp; protected</p>
+          </div>
+
+          <!-- Trust -->
+          <div style="padding:14px 22px;border-top:1px solid var(--loom-border);display:flex;flex-direction:column;gap:9px">
+            <div style="display:flex;align-items:center;gap:10px;font-size:12.5px;color:var(--loom-text-muted)"><i class="ri-loop-left-line" style="color:var(--loom-primary);font-size:17px;flex-shrink:0"></i>Easy 15-day returns</div>
+            <div style="display:flex;align-items:center;gap:10px;font-size:12.5px;color:var(--loom-text-muted)"><i class="ri-award-line" style="color:var(--loom-primary);font-size:17px;flex-shrink:0"></i>100% authentic handwoven fabrics</div>
+            <div style="display:flex;align-items:center;gap:10px;font-size:12.5px;color:var(--loom-text-muted)"><i class="ri-customer-service-2-line" style="color:var(--loom-primary);font-size:17px;flex-shrink:0"></i>Support at Loomindicaa@gmail.com</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="li-footer" style="padding:36px 0 0">
+  <div class="container">
+    <div class="li-footer-bottom-simple">
+      <span>© 2026 Loom Indica. All Rights Reserved. Handwoven with love for Indian Heritage.</span>
+      <div class="li-pay-badges">
+        <span class="li-pay-badge">UPI</span>
+        <span class="li-pay-badge">Visa</span>
+        <span class="li-pay-badge">Mastercard</span>
+        <span class="li-pay-badge">Razorpay</span>
+        <span class="li-pay-badge">NetBanking</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- TOAST -->
+<div class="loom-toast-wrap" id="toastWrap"></div>
+
+<!-- RAZORPAY SDK -->
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+
+<!-- SCRIPTS -->
+<script src="../assets/js/vendors/bootstrap/bootstrap.bundle.js"></script>
+<script src="../assets/js/vendors/iconsax.js"></script>
+<script src="../assets/js/loom-cache.js"></script>
+<script src="../assets/js/loom-utils.js"></script>  
+<script src="../assets/js/loom-api.js"></script>
+<script src="../assets/js/loom-store.js"></script>
+<script src="../assets/js/loom-auth.js"></script>
+<script src="../assets/js/loom-cart.js"></script>
+<script src="../assets/js/loom-wishlist.js"></script>
+
+<script>
+/* ══════════════════════════════════════════════
+   LOOM CHECKOUT PAGE
+══════════════════════════════════════════════ */
+const $  = id => document.getElementById(id);
+const inr = n => '₹' + Number(n).toLocaleString('en-IN');
+const set = (id, v) => { const el = $(id); if (el) el.textContent = v; };
+
+let cart             = null;
+let addresses        = [];
+let selectedAddrId   = null;
+let couponDiscount   = 0;
+let couponCode       = '';
+let checkoutTotal    = 0;
+let shippingCharge   = 0;   // live from API
+let selectedCourier  = null; // { courier_name, rate, etd, days, cod }
+let shippingLoaded   = false;
+let chargeBeforeShipping = 0;
+
+/* ── Ensure LoomAPI.Shipping exists (shim if not defined in loom-api.js) ── */
+document.addEventListener('DOMContentLoaded', () => {
+  if (window.LoomAPI && !window.LoomAPI.Shipping) {
+    const BASE = (() => {
+      // Try to reuse the same base URL LoomAPI uses
+      const b = window.LoomAPI?.BASE || window.BASE || 'https://loomindica.com/api/v1';
+      return b.replace(/\/$/, '');
+    })();
+    console.log('LoomAPI.Shipping not found, using shim with base:', BASE);
+    window.LoomAPI.Shipping = {
+      getCharges: async (payload) => {
+        const token = localStorage.getItem('loom_auth_token') || sessionStorage.getItem('loom_auth_token') || '';
+        const resp  = await fetch(`${BASE}/cart/shipping-charges/`, {
+          method:  'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            ...(token ? { Authorization: `Bearer ${token}` } : {}),
+          },
+          body: JSON.stringify(payload),
+        });
+        console.log('Shipping API response', resp); 
+        if (!resp.ok) throw new Error(`Shipping API ${resp.status}`);
+        return resp.json();
+      },
+    };
+  }
+});
+
+/* ── Toast ── */
+function toast(msg, type = 'info', dur = 3500) {
+  const wrap = $('toastWrap');
+  const el   = document.createElement('div');
+  const icons = { success:'check-circle', error:'close-circle', info:'information', warning:'alert' };
+  el.className = `loom-toast ${type}`;
+  el.innerHTML = `<i class="ri-${icons[type]||'information'}-line"></i> ${msg}`;
+  wrap.appendChild(el);
+  setTimeout(() => el.remove(), dur);
+}
+
+/* ── Payment method toggle ── */
+window.selectPayMethod = function(method, el) {
+  document.querySelectorAll('.pay-option').forEach(o => o.classList.remove('selected'));
+  el.classList.add('selected');
+  $('pay-razorpay').checked = method === 'razorpay';
+  $('pay-cod').checked      = method === 'cod';
+};
+
+function isMeterItem(item) {
+  return (item.unit_type || 'piece').toLowerCase() === 'meter';
+}
+
+
+/* ══ LOAD CART ══ */
+async function loadCart() {
+  cart = await LoomCart.getCart().catch(() => ({ items: [] }));
+  const items = cart?.items || [];
+
+  if (!items.length) {
+    $('loom-checkout-items').innerHTML = `
+      <div style="text-align:center;padding:24px;color:var(--loom-text-muted)">
+        <i class="ri-shopping-cart-line" style="font-size:36px;color:var(--loom-border);display:block;margin-bottom:8px"></i>
+        Your cart is empty. <a href="shop.html" style="color:var(--loom-primary);font-weight:600">Go Shopping →</a>
+      </div>`;
+    return;
+  }
+
+  set('co-item-count', `${items.length} item${items.length>1?'s':''}`);
+
+  // Render items
+  $('loom-checkout-items').innerHTML = items.map(item => {
+    const price = parseFloat(item.sale_price || item.price || 0);
+    // const qty   = parseInt(item.quantity || 1);
+    const qty = isMeterItem(item) ? parseFloat(item.quantity || 1).toFixed(2) : parseInt(item.quantity || 1);
+    const img   = item.image || item.thumbnail || 'https://images.unsplash.com/photo-1610030469983-98e550d6193c?w=120&q=70';
+    return `
+    <div class="co-item">
+      <div class="co-item-img">
+        <img src="${img}" alt="${item.product_name||item.name}" loading="lazy">
+      </div>
+      <div class="co-item-info">
+        <div class="co-item-name">${item.product_name||item.name}</div>
+        <div class="co-item-meta">
+          ${[item.size&&`Size: ${item.size}`, item.color&&`Color: ${item.color}`, `Qty: ${qty}`].filter(Boolean).join(' · ')}
+        </div>
+      </div>
+      <div class="co-item-price">${inr(price * qty)}</div>
+    </div>`;
+  }).join('');
+
+  renderPriceSummary();
+}
+
+/* ── Render price summary ── */
+function renderPriceSummary() {
+  const items   = cart?.items || [];
+  console.log('Calculating price summary for items:', items);
+  const sub     = items.reduce((s,i) => s + (parseFloat(i.sale_price||i.price||0)*(i.quantity||1)), 0);
+  const mrpSub  = items.reduce((s,i) => s + (parseFloat(i.price||i.mrp||0)*(i.quantity||1)), 0);
+  const saving  = Math.max(0, mrpSub - sub);
+
+  // Use real shipping charge from API; fallback to "calculating" state
+  const shipFee = shippingLoaded
+    ? (sub >= 1500 ? 0 : shippingCharge)
+    : (sub >= 1500 ? 0 : 0);  // show 0 while loading, recalc when loaded
+
+  chargeBeforeShipping = sub;
+  const total   = sub + shipFee - couponDiscount;
+  checkoutTotal = total;
+
+  set('co-subtotal', inr(sub));
+
+  // Shipping display
+  const shipEl = $('co-shipping');
+  if (shipEl) {
+    if (sub >= 1500) {
+      shipEl.innerHTML = '<strong style="color:var(--loom-success)">FREE 🎉</strong>';
+    } else if (!shippingLoaded) {
+      shipEl.innerHTML = '<span style="font-size:12px;color:var(--loom-text-muted);font-style:italic">Calculating…</span>';
+    } else if (selectedCourier) {
+      shipEl.innerHTML = `${inr(shippingCharge)}<span class="ship-meta">${selectedCourier.courier_name} · ${selectedCourier.days} day${selectedCourier.days!=='1'?'s':''}</span> <span class="ship-meta">Delivering to ${selectedCourier.delivery_postcode}</span></span>`;
+    } else {
+      shipEl.textContent = inr(shipFee);
+    }
+  }
+
+  set('co-saving',   saving > 0 ? `-${inr(saving)}` : '—');
+  set('co-total',    shippingLoaded || sub >= 1500 ? inr(total) : '—');
+
+  const couponRow = $('co-coupon-row');
+  if (couponRow) couponRow.style.display = couponDiscount > 0 ? 'flex' : 'none';
+  if (couponDiscount > 0) {
+    set('co-coup-disc', `-${inr(couponDiscount)}`);
+    if ($('co-coup-code')) $('co-coup-code').textContent = couponCode;
+  }
+}
+
+/* ══ LOAD ADDRESSES ══ */
+async function loadAddresses() {
+  try {
+    const response = await LoomAPI.Checkout.getAddresses() || [];
+    console.log('Addresses API Response:',response);
+    addresses = response?.data || [];
+    // Extra safety
+    if (!Array.isArray(addresses)) {
+      addresses = [];
+    }
+
+    // if (Array.isArray(addresses?.results)) addresses = addresses.results;
+  } catch(e) {
+    console.error(
+      'Load addresses failed:',
+      e
+    );
+
+    addresses = [];
+   }
+  renderAddresses();
+}
+
+function renderAddresses() {
+  const list = $('loom-address-list');
+  const emptyEl = $('addr-empty');
+  if (!list) return;
+
+  if (!addresses.length) {
+    list.innerHTML = '';
+    if (emptyEl) emptyEl.style.display = 'block';
+    // Show form automatically
+    $('addr-form-wrap')?.classList.add('open');
+    return;
+  }
+  if (emptyEl) emptyEl.style.display = 'none';
+
+  // Auto-select default
+  const defaultAddr = addresses.find(a => a.is_default) || addresses[0];
+  selectedAddrId = defaultAddr?.id;
+
+  list.innerHTML = addresses.map(addr => `
+    <div class="addr-card ${addr.id === selectedAddrId ? 'selected' : ''}"
+         id="addr-${addr.id}"
+         onclick="selectAddress(${addr.id})">
+      <div class="addr-card-check"><i class="ri-check-line"></i></div>
+      <div class="addr-name">
+        ${addr.name}
+        ${addr.is_default ? '<span class="addr-default-badge">Default</span>' : ''}
+      </div>
+      <div class="addr-text">
+        ${addr.line1}${addr.line2 ? ', ' + addr.line2 : ''}<br>
+        ${addr.city}, ${addr.state} — ${addr.pincode}<br>
+        <i class="ri-phone-line"></i> ${addr.phone}
+      </div>
+    </div>`).join('');
+
+  // Auto-fetch shipping for default address
+  if (defaultAddr?.pincode) {
+    fetchShipping(defaultAddr.pincode);
+  } else {
+    // No pincode — show prompt in shipping card
+    const content = $('co-ship-content');
+    if (content) content.innerHTML = `
+      <div class="ship-notice ship-notice--warn">
+        <i class="ri-map-pin-2-line"></i>
+        <span>Your selected address has no pincode. Please update it or add a new address to see shipping options.</span>
+      </div>`;
+  }
+}
+
+/* ── Select address ── */
+window.selectAddress = function(id) {
+  selectedAddrId = id;
+  document.querySelectorAll('.addr-card').forEach(c => {
+    c.classList.toggle('selected', c.id === `addr-${id}`);
+  });
+  // Fetch shipping for the newly selected address
+  const addr = addresses.find(a => a.id === id);
+  if (addr?.pincode) {
+    fetchShipping(addr.pincode);
+  }
+};
+
+/* ══ SHIPPING ══════════════════════════════════════════════════════════
+   Called when:
+     1. addresses first load (auto-select default)
+     2. user clicks a different address card
+     3. user saves a new address
+═══════════════════════════════════════════════════════════════════════ */
+async function fetchShipping(pincode) {
+  shippingLoaded  = false;
+  // shippingCharge  = 0;
+  selectedCourier = null;
+  renderPriceSummary();
+
+  // Show skeleton in the shipping card
+  // const content = $('co-ship-content');4
+  const content = $('co-shipping');
+  if (content) content.innerHTML = `
+    <div class="co-ship-loading">
+      <i class="ri-loader-4-line spin" style="font-size:18px"></i>
+      Fetching delivery options for <strong>${pincode}</strong>…
+    </div>`;
+
+  try {
+    const res = await LoomAPI.Shipping.getCharges({ delivery_postcode: pincode });
+    const sd  = res?.data || res;
+
+    console.log('Shipping charges for', pincode, sd);
+
+    if (!sd || !sd.serviceable) {
+      renderShippingNotServiceable(content, pincode);
+      return;
+    }
+
+    // Store selected (default = cheapest from API)
+    selectedCourier =  {
+      courier_name: sd.courier_name,
+      rate: sd.shipping_charge,
+      etd: sd.estimated_delivery,
+      days: sd.estimated_days,
+      delivery_postcode:sd.delivery_postcode,
+    //   cod: true,
+    };
+    shippingCharge  = chargeBeforeShipping < 1500 ? parseFloat(selectedCourier?.rate || sd.shipping_charge || 0) : 0;
+    shippingLoaded  = true;
+
+    // renderShippingCard(content, sd);
+    window._checkoutShippingData = sd; // store for courier picker
+    renderPriceSummary();
+
+    // Update header info in shipping card
+    const hdr = $('co-ship-header-info');
+    if (hdr) hdr.textContent = `Delivering to ${pincode}`;
+
+  } catch (err) {
+    console.error('[Checkout] fetchShipping error', err);
+    if (content) content.innerHTML = `
+      <div class="ship-notice ship-notice--error">
+        <i class="ri-wifi-off-line"></i>
+        Could not fetch shipping rates. Please refresh the page.
+      </div>`;
+  }
+}
+
+function renderShippingNotServiceable(container, pincode) {
+  console.warn(`Pincode ${pincode} is not serviceable`);  
+  if (!container) return;
+  container.innerHTML = `
+    <div style="font-size:1px;color:var(--loom-text-muted);font-style:italic">
+      <i style="font-size:1px;color:var(--loom-text-muted);font-style:italic"></i> 
+      <span style="font-size:12px;color:var(--loom-text-muted);font-style:italic;padding:10px">Delivery is currently not available to <strong>${pincode}</strong>. Please use a different address or contact support.</span>
+    </div>`;
+}
+
+function renderShippingCard(container, sd) {
+  if (!container) return;
+  const couriers = sd.all_couriers || [];
+
+  const courierRows = couriers.map((c, i) => {
+    const isCheapest = i === 0;
+    const isFastest  = couriers.length > 1 && c.days === Math.min(...couriers.map(x => parseInt(x.days))).toString() && i !== 0;
+    const isSelected = i === 0; // default first
+
+    return `
+      <label class="courier-opt ${isSelected ? 'selected' : ''}" onclick="selectCourier(${i}, this)" style="cursor:pointer">
+        <input type="radio" name="co-courier" value="${i}" ${isSelected ? 'checked' : ''} style="accent-color:var(--loom-primary);width:16px;height:16px;flex-shrink:0">
+        <div class="courier-opt-body">
+          <div class="courier-name">
+            ${c.courier_name}
+            ${isCheapest ? '<span class="courier-badge courier-badge--cheapest">Best Value</span>' : ''}
+            ${isFastest ? '<span class="courier-badge courier-badge--fastest">Fastest</span>' : ''}
+          </div>
+          <div class="courier-eta">
+            <i class="ri-calendar-check-line"></i>
+            Delivery by ${c.etd} &nbsp;·&nbsp; ${c.days} day${c.days!=='1'?'s':''}
+          </div>
+        </div>
+        <div class="courier-right">
+          <div class="courier-rate">${parseFloat(c.rate) === 0 ? '<span style="color:var(--loom-success);font-weight:700">FREE</span>' : inr(c.rate)}</div>
+          ${c.cod ? '<span class="courier-badge courier-badge--cod">COD</span>' : ''}
+        </div>
+      </label>`;
+  }).join('');
+
+  container.innerHTML = `
+    <div style="font-size:10.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--loom-text-muted);margin-bottom:12px;display:flex;align-items:center;gap:6px">
+      <i class="ri-truck-line" style="font-size:14px;color:var(--loom-primary)"></i>
+      Choose your delivery option
+    </div>
+    <div class="courier-list" id="co-courier-list">
+      ${courierRows}
+    </div>`;
+}
+
+/* Called when user clicks a courier option */
+window.selectCourier = function(idx, labelEl) {
+  const couriers = (window._checkoutShippingData?.all_couriers) || [];
+  // re-fetch from last response stored on window
+  const items = cart?.items || [];
+  const sub   = items.reduce((s,i) => s + (parseFloat(i.sale_price||i.price||0)*(i.quantity||1)), 0);
+
+  document.querySelectorAll('.courier-opt').forEach(el => el.classList.remove('selected'));
+  if (labelEl) labelEl.classList.add('selected');
+
+  // Find matching courier from DOM
+  const radio = labelEl?.querySelector('input[type="radio"]');
+  if (radio) radio.checked = true;
+
+  // Update from stored data
+  if (window._checkoutShippingData?.all_couriers?.[idx]) {
+    selectedCourier = window._checkoutShippingData.all_couriers[idx];
+    shippingCharge  = parseFloat(selectedCourier.rate) || 0;
+    renderPriceSummary();
+  }
+};
+$('btn-show-add-form').addEventListener('click', () => {
+  const form = $('addr-form-wrap');
+  form?.classList.toggle('open');
+  if (form?.classList.contains('open')) {
+    form.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+});
+
+$('btn-cancel-addr')?.addEventListener('click', () => {
+  $('addr-form-wrap')?.classList.remove('open');
+  $('loom-add-address-form')?.reset();
+});
+
+$('loom-add-address-form')?.addEventListener('submit', async e => {
+  e.preventDefault();
+  const form  = e.target;
+  const btn   = form.querySelector('[type="submit"]');
+  const orig  = btn.innerHTML;
+  btn.disabled = true;
+  btn.innerHTML = '<i class="ri-loader-4-line"></i> Saving…';
+
+  const data = {
+    name:       form.querySelector('[name="name"]').value.trim(),
+    phone:      form.querySelector('[name="phone"]').value.trim(),
+    line1:      form.querySelector('[name="line1"]').value.trim(),
+    line2:      form.querySelector('[name="line2"]')?.value.trim() || '',
+    city:       form.querySelector('[name="city"]').value.trim(),
+    state:      form.querySelector('[name="state"]').value.trim(),
+    pincode:    form.querySelector('[name="pincode"]').value.trim(),
+    is_default: form.querySelector('[name="is_default"]')?.checked || false,
+  };
+
+  try {
+    const res = await LoomAPI.Checkout.addAddress(data);
+    const newAddr = res?.data || res;
+    if (newAddr?.id) {
+      addresses.push(newAddr);
+      selectedAddrId = newAddr.id;
+      renderAddresses();
+      // Re-select the new address and fetch shipping
+      selectedAddrId = newAddr.id;
+      document.querySelectorAll('.addr-card').forEach(c => {
+        c.classList.toggle('selected', c.id === `addr-${newAddr.id}`);
+      });
+      if (newAddr.pincode) fetchShipping(newAddr.pincode);
+      form.reset();
+      $('addr-form-wrap')?.classList.remove('open');
+      toast('Address saved successfully!', 'success');
+    }
+  } catch (err) {
+    toast('Failed to save address. Please try again.', 'error');
+    console.error('[Checkout] addAddress error', err);
+  } finally {
+    btn.disabled = false;
+    btn.innerHTML = orig;
+  }
+});
+
+/* ══ COUPON ══ */
+async function applyCoupon() {
+  const code  = $('co-coupon-input')?.value?.trim()?.toUpperCase();
+  const msgEl = $('co-coupon-msg');
+  const btn   = $('co-apply-coupon');
+  if (!code) { showCoMsg('Please enter a coupon code', 'error'); return; }
+  btn.textContent = '…'; btn.disabled = true;
+  try {
+    const res = await LoomAPI.Coupons.validate(code, checkoutTotal);
+    const couponRes = res?.data || res;
+    if (!couponRes?.valid) { showCoMsg(couponRes?.message || 'Invalid or expired coupon', 'error'); return; }
+    couponDiscount = couponRes.discount_type === 'percent'
+      ? (checkoutTotal * couponRes.discount_value / 100)
+      : couponRes.discount_value;
+    couponCode = code;
+    $('co-coupon-input').value = '';
+    $('co-applied-code').textContent = code;
+    $('co-applied-saving').textContent = inr(Math.round(couponDiscount));
+    $('co-coupon-applied').style.display = 'flex';
+    showCoMsg('', '');
+    toast(`Coupon ${code} applied! You save ${inr(Math.round(couponDiscount))}`, 'success');
+    renderPriceSummary();
+  } catch { showCoMsg('Failed to apply coupon. Try again.', 'error'); }
+  finally { btn.textContent = 'Apply'; btn.disabled = false; }
+}
+
+function showCoMsg(msg, type) {
+  const el = $('co-coupon-msg');
+  if (el) { el.textContent = msg; el.className = 'co-coupon-msg ' + (type||''); }
+}
+
+$('co-apply-coupon')?.addEventListener('click', applyCoupon);
+$('co-coupon-input')?.addEventListener('keydown', e => { if (e.key === 'Enter') applyCoupon(); });
+$('co-remove-coupon')?.addEventListener('click', () => {
+  couponDiscount = 0; couponCode = '';
+  $('co-coupon-applied').style.display = 'none';
+  showCoMsg('', '');
+  renderPriceSummary();
+  toast('Coupon removed');
+});
+
+/* ══ PLACE ORDER ══ */
+$('loom-place-order-btn')?.addEventListener('click', async () => {
+  if (!selectedAddrId) {
+    toast('Please select or add a delivery address', 'warning');
+    $('co-addr-card')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    return;
+  }
+  const method = document.querySelector('input[name="payment"]:checked')?.value || 'razorpay';
+  if (method === 'cod') { await placeOrderCOD(); return; }
+  await initRazorpay();
+});
+
+/* ── Razorpay ── */
+async function initRazorpay() {
+  const btn = $('loom-place-order-btn');
+
+  if (btn.dataset.loading === 'true') return;
+
+  btn.dataset.loading = 'true';
+ 
+  btn.disabled = true;
+  btn.innerHTML = '<i class="ri-loader-4-line"></i> Preparing secure payment…';
+  console.log('Initiating Razorpay with', { selectedAddrId, shippingCharge, couponCode });
+  try {
+    const rzData = await LoomAPI.Checkout.initRazorpay({
+      address_id:      selectedAddrId,
+      shipping_charge: shippingCharge,
+      coupon_code:     couponCode || undefined,
+    });
+    console.log('Razorpay init response:', rzData);
+    openRazorpay(rzData.data);
+  } catch (err) {
+    console.error('[Checkout] Razorpay init error', err);
+    toast('Failed to initiate payment. Please try again.', 'error');
+  } finally {
+    btn.dataset.loading = 'false';
+    btn.disabled = false;
+    btn.innerHTML = '<i class="ri-shield-check-line"></i> Place Order Securely';
+  }
+}
+
+function openRazorpay(rzData) {
+  console.log('Razorpay init data:', rzData);
+  if (!window.Razorpay) { toast('Razorpay not loaded. Check your connection.', 'error'); return; }
+  const user = window.LoomAuth?.getUser?.() || {};
+  const options = {
+    key:         rzData.key_id,
+    amount:      rzData.amount,
+    currency:    rzData.currency || 'INR',
+    name:        'Loom Indica',
+    description: 'Handwoven Indian Clothing',
+    order_id:    rzData.razorpay_order_id,
+    image:       '../assets/images/logo/loom-logo.jpg',
+    prefill:     { name: user.first_name || user.name || '', email: user.email || '', contact: user.phone || '' },
+    theme:       { color: '#3D2B6B' },
+    notes:       { address_id: selectedAddrId },
+    handler: async response => {
+      try {
+        console.log('Razorpay payment started  response:', response);
+        
+        const order = await LoomAPI.Checkout.verifyPayment({
+          razorpay_payment_id:  response.razorpay_payment_id,
+          razorpay_order_id:    response.razorpay_order_id,
+          razorpay_signature:   response.razorpay_signature,
+        });
+        console.log('Payment verification ended response:', order);
+        if (window.LoomCache) LoomCache.remove('cart');
+        
+        window.location.href = `order-success.html?order_id=${order.data.order_id || order.data.id}`;
+         
+      } catch {
+        toast('Payment verification failed. Please contact support.', 'error');
+      }
+    },
+    modal: { ondismiss: () => toast('Payment cancelled', 'info') },
+  };
+  const rzp = new Razorpay(options);
+
+  rzp.on('payment.failed', function (response) {
+    console.error('[Razorpay Failed]', response.error);
+
+    toast(
+      response.error.description || 'Payment failed',
+      'error'
+    );
+  });
+
+  rzp.open();
+}
+
+/* ── COD ── */
+async function placeOrderCOD() {
+  const btn = $('loom-place-order-btn');
+  btn.disabled = true;
+  btn.innerHTML = '<i class="ri-loader-4-line"></i> Placing your order…';
+  try {
+    const order = await LoomAPI.Orders.place({
+      address_id:      selectedAddrId,
+      payment_method:  'cod',
+      shipping_charge: shippingCharge,
+      coupon_code:     couponCode || undefined,
+    });
+    if (window.LoomCache) LoomCache.remove('cart');
+    console.log('COD order response:', order);
+    
+    window.location.href = `order-success.html?order_id=${order.data.order_id || order.data.id}`;
+  } catch (err) {
+    console.error('[Checkout] COD order error', err);
+    toast('Order failed. Please try again or contact support.', 'error');
+  } finally {
+    btn.disabled = false;
+    btn.innerHTML = '<i class="ri-shield-check-line"></i> Place Order Securely';
+  }
+}
+
+/* ══ BOOTSTRAP ══ */
+async function init() {
+  // Auth check
+  const isLoggedIn = window.LoomAuth?.isLoggedIn?.() ?? !!localStorage.getItem('loom_auth_token');
+
+  if (!isLoggedIn) {
+    $('co-auth-gate').style.display = 'block';
+    $('co-body').style.display      = 'none';
+    setTimeout(() => $('pageLoader')?.classList.add('hidden'), 500);
+    return;
+  }
+
+  $('co-body').style.display = 'block';
+
+  await Promise.allSettled([loadCart(), loadAddresses()]);
+  setTimeout(() => $('pageLoader')?.classList.add('hidden'), 500);
+}
+
+window.addEventListener('load', () => setTimeout(() => $('pageLoader')?.classList.add('hidden'), 800));
+init().catch(console.error);
+</script>
+</body>
+</html>

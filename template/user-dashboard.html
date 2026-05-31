@@ -1,0 +1,4379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="My Account — Loom Indica. Manage your orders, addresses, wishlist and profile.">
+  <meta name="theme-color" content="#3D2B6B">
+  <title>My Account | Loom Indica</title>
+  <link rel="icon" href="../assets/images/favicon/favicon.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com/">
+  <link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,600&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/4.2.0/remixicon.min.css">
+  <link id="bootstrap-style" rel="stylesheet" href="../assets/css/vendors/bootstrap/bootstrap.css">
+  <link rel="stylesheet" href="../assets/css/fontawesome.css">
+  <link rel="stylesheet" href="../assets/css/vendors/iconsax.css">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="../assets/css/loom-indica.css">
+    <link rel="stylesheet" href="../assets/css/loom-nav.css">
+  <link rel="stylesheet" href="../assets/css/loom-nav-fix.css">
+
+
+<style>
+/* ══════════════════════════════════════════════════════════
+   LOOM INDICA — USER DASHBOARD
+   Indigo #3D2B6B · Gold #D4A017 · Ivory #FAF7F2
+══════════════════════════════════════════════════════════ */
+:root {
+  --loom-primary:       #3D2B6B;
+  --loom-primary-light: #5A4090;
+  --loom-primary-dark:  #291B4A;
+  --loom-accent:        #D4A017;
+  --loom-accent-light:  #F0BF3A;
+  --loom-secondary:     #B85C38;
+  --loom-success:       #1e7e34;
+  --loom-error:         #DC2626;
+  --loom-bg:            #FAF7F2;
+  --loom-bg-warm:       #F3EDE1;
+  --loom-bg-card:       #FFFFFF;
+  --loom-text:          #1A1A2E;
+  --loom-text-muted:    #6C6C80;
+  --loom-border:        #E8E2D8;
+  --font-heading: 'Cormorant Garamond', serif;
+  --font-body: 'DM Sans', sans-serif;
+  --shadow-sm: 0 2px 8px rgba(61,43,107,0.08);
+  --shadow-md: 0 4px 20px rgba(61,43,107,0.12);
+  --shadow-lg: 0 8px 40px rgba(61,43,107,0.18);
+  --radius: 16px;
+  --transition: 0.25s cubic-bezier(.4,0,.2,1);
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--font-body);
+  background: var(--loom-bg);
+  color: var(--loom-text);
+  -webkit-font-smoothing: antialiased;
+}
+img { max-width: 100%; display: block; }
+a { text-decoration: none; color: inherit; }
+
+/* ── PAGE LOADER ── */
+.page-loader {
+  position: fixed; inset: 0; background: var(--loom-bg);
+  display: flex; align-items: center; justify-content: center;
+  z-index: 9999; transition: opacity 0.5s, visibility 0.5s;
+}
+.page-loader.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+.li-loader { display: flex; flex-direction: column; align-items: center; gap: 18px; }
+.li-loader-brand { font-family: var(--font-heading); font-size: 1.8rem; color: var(--loom-primary); }
+.li-loader-dots { display: flex; gap: 8px; }
+.li-loader-dot {
+  width: 10px; height: 10px; border-radius: 50%;
+  animation: dot-bounce 1.2s infinite ease-in-out both;
+}
+.li-loader-dot:nth-child(1) { background: var(--loom-primary); }
+.li-loader-dot:nth-child(2) { background: var(--loom-accent); animation-delay: .2s; }
+.li-loader-dot:nth-child(3) { background: var(--loom-secondary); animation-delay: .4s; }
+@keyframes dot-bounce { 0%,80%,100%{transform:scale(0)} 40%{transform:scale(1)} }
+
+/* ── PROMO BAR ── */
+.promo-bar {
+  background: var(--loom-primary); color: rgba(255,255,255,.88);
+  font-size: 12.5px; letter-spacing: .05em; padding: 9px 0; text-align: center;
+}
+.promo-items { display: flex; justify-content: center; gap: 36px; flex-wrap: wrap; align-items: center; }
+.promo-items a { color: var(--loom-accent-light); font-weight: 600; }
+.promo-sep { color: rgba(255,255,255,.25); font-size: 16px; }
+
+/* ── MOBILE DRAWER ───────────────────────────────── */
+    .li-mobile-drawer {
+      position: fixed;
+      top: 0;
+      left: -100%;
+      width: 320px;
+      height: 100vh;
+      background: #fff;
+      z-index: 10000;
+      overflow-y: auto;
+      transition: left 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+      box-shadow: 4px 0 32px rgba(0, 0, 0, 0.18);
+    }
+
+    .li-mobile-drawer.open {
+      left: 0;
+    }
+
+    .li-drawer-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.45);
+      z-index: 9999;
+    }
+
+    .li-drawer-overlay.open {
+      display: block;
+    }
+
+    .li-drawer-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--loom-border);
+      background: var(--loom-primary);
+    }
+
+    .li-drawer-header .li-logo-text {
+      color: #fff;
+    }
+
+    .li-drawer-header .li-logo-text span {
+      color: var(--loom-accent);
+    }
+
+    .li-drawer-close {
+      background: none;
+      border: none;
+      color: #fff;
+      font-size: 24px;
+      cursor: pointer;
+    }
+
+    .li-drawer-body {
+      padding: 16px 0;
+    }
+
+    .li-drawer-cat {
+      border-bottom: 1px solid var(--loom-border);
+    }
+
+    .li-drawer-cat-toggle {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 13px 20px;
+      font-size: 14.5px;
+      font-weight: 600;
+      color: var(--loom-text);
+      cursor: pointer;
+      background: none;
+      border: none;
+      width: 100%;
+      text-align: left;
+    }
+
+    .li-drawer-cat-toggle i {
+      font-size: 16px;
+      color: var(--loom-text-muted);
+      transition: transform 0.2s;
+    }
+
+    .li-drawer-cat-toggle.open i {
+      transform: rotate(180deg);
+      color: var(--loom-primary);
+    }
+
+    .li-drawer-sub {
+      display: none;
+      background: var(--loom-bg-warm);
+      padding: 8px 0;
+    }
+
+    .li-drawer-sub.open {
+      display: block;
+    }
+
+    .li-drawer-sub a {
+      display: block;
+      padding: 8px 32px;
+      font-size: 13.5px;
+      color: var(--loom-text-muted);
+      transition: color 0.15s;
+    }
+
+    .li-drawer-sub a:hover {
+      color: var(--loom-primary);
+    }
+
+    .li-drawer-sub .li-drawer-sub-title {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--loom-accent);
+      padding: 10px 20px 4px;
+      display: block;
+    }
+
+    .li-drawer-links {
+      padding: 12px 0;
+    }
+
+    .li-drawer-links a {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 20px;
+      font-size: 14px;
+      color: var(--loom-text);
+      transition: color 0.15s;
+    }
+
+    .li-drawer-links a:hover {
+      color: var(--loom-primary);
+    }
+
+    .li-drawer-links a i {
+      font-size: 18px;
+      color: var(--loom-text-muted);
+    }
+
+
+  /* Drawer */
+  .li-drawer-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:9999}
+  .li-drawer-overlay.open{display:block}
+  .li-mobile-drawer{position:fixed;top:0;left:-100%;width:320px;height:100vh;background:#fff;z-index:10000;overflow-y:auto;transition:left .35s cubic-bezier(.4,0,.2,1);box-shadow:4px 0 32px rgba(0,0,0,.18)}
+  .li-mobile-drawer.open{left:0}
+  .li-drawer-header{display:flex;align-items:center;justify-content:space-between;padding:16px 20px;background:var(--loom-primary)}
+  .li-drawer-logo{font-family:var(--font-heading);font-size:1.5rem;font-weight:700;color:#fff}
+  .li-drawer-logo span{color:var(--loom-accent)}
+  .li-drawer-close{background:none;border:none;color:#fff;font-size:24px;cursor:pointer}
+  .li-drawer-body{padding:8px 0}
+  .li-drawer-link{display:flex;align-items:center;justify-content:space-between;padding:14px 20px;font-size:14px;color:var(--loom-text);border-bottom:1px solid var(--loom-border);cursor:pointer;background:none;border-left:none;border-right:none;border-top:none;width:100%;font-family:var(--font-body);text-align:left;transition:color .2s,background .2s}
+  .li-drawer-link:hover{color:var(--loom-primary);background:var(--loom-bg-warm)}
+
+/* ── HEADER ── */
+  /* ── HEADER ── */
+.li-header {
+      background: #fff;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 2px 16px rgba(61, 43, 107, 0.09);
+    }
+
+    .li-header-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 0;
+      gap: 20px;
+    }
+
+    .li-logo {
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+    }
+
+    .li-logo img {
+      height: 48px;
+      width: auto;
+    }
+
+    .li-logo-text {
+      font-family: var(--font-heading);
+      font-size: 1.7rem;
+      font-weight: 700;
+      color: var(--loom-primary);
+      letter-spacing: 0.02em;
+      line-height: 1;
+    }
+
+    .li-logo-text span {
+      color: var(--loom-accent);
+    }
+
+    /* Search */
+    .li-search-wrap {
+      flex: 1;
+      max-width: 540px;
+      display: flex;
+      align-items: center;
+      border: 1.5px solid var(--loom-border);
+      border-radius: 8px;
+      overflow: hidden;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      background: #fff;
+    }
+
+    .li-search-wrap:focus-within {
+      border-color: var(--loom-primary);
+      box-shadow: 0 0 0 3px rgba(61, 43, 107, 0.08);
+    }
+
+
+    .li-search-cat {
+      border: none;
+      background: var(--loom-bg-warm);
+      padding: 10px 12px;
+      font-size: 13px;
+      font-family: var(--font-body);
+      color: var(--loom-text);
+      cursor: pointer;
+      outline: none;
+      border-right: 1.5px solid var(--loom-border);
+      min-width: 90px;
+      max-width: 130px;
+    }
+
+    .li-search-input {
+      flex: 1;
+      border: none;
+      padding: 10px 14px;
+      font-size: 14px;
+      font-family: var(--font-body);
+      background: #fff;
+      outline: none;
+      color: var(--loom-text);
+    }
+
+    .li-search-input::placeholder {
+      color: var(--loom-text-muted);
+    }
+
+    .li-search-btn {
+      background: var(--loom-primary);
+      border: none;
+      color: #fff;
+      padding: 10px 20px;
+      cursor: pointer;
+      font-size: 18px;
+      transition: background 0.2s;
+      display: flex;
+      align-items: center;
+    }
+
+    .li-search-btn:hover {
+      background: var(--loom-primary-light);
+    }
+
+    /* Header actions */
+    .li-header-actions {
+      display: flex;
+      align-items: center;
+      gap: 2px;
+      flex-shrink: 0;
+    }
+
+    .li-action-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      padding: 7px 12px;
+      color: var(--loom-text);
+      border-radius: 8px;
+      transition: background 0.2s, color 0.2s;
+      position: relative;
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+    }
+
+    .li-action-btn:hover {
+      background: var(--loom-bg-warm);
+      color: var(--loom-primary);
+    }
+
+    .li-action-btn i {
+      font-size: 22px;
+      line-height: 1;
+    }
+
+    .li-badge {
+      position: absolute;
+      top: 4px;
+      right: 8px;
+      background: var(--loom-secondary);
+      color: #fff;
+      font-size: 9px;
+      font-weight: 700;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid #fff;
+    }
+
+    .li-btn-menu {
+      display: none;
+      background: none;
+      border: none;
+      font-size: 26px;
+      color: var(--loom-text);
+      cursor: pointer;
+      padding: 4px;
+    }
+
+    /* ── MEGA NAV ────────────────────────────────────── */
+    .li-nav-bar {
+      background: var(--loom-primary);
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      overflow: visible !important;
+    }
+
+    .li-nav-bar .container {
+      position: relative;
+    }
+
+    .li-nav-list {
+      display: flex;
+      list-style: none;
+      gap: 0;
+      flex-wrap: wrap;
+      overflow: visible !important;
+      margin-bottom: 0;
+    }
+
+    .li-nav-item {
+      position: relative;
+    }
+
+    .li-nav-item.mega-parent {
+      position: static;
+    }
+
+    .li-nav-item>a {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      padding: 13px 16px;
+      color: rgba(255, 255, 255, 0.88);
+      font-size: 13.5px;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+      transition: background 0.2s, color 0.2s;
+      position: relative;
+    }
+
+    /* Bridge to prevent hover loss between nav item and dropdown */
+    .li-nav-item>a::after {
+      content: '';
+      position: absolute;
+      top: 100%;
+      left: 0;
+      width: 100%;
+      height: 40px;
+      background: transparent;
+      z-index: 10;
+    }
+
+    .li-nav-item>a i {
+      font-size: 13px;
+      opacity: 0.7;
+      transition: transform 0.2s;
+    }
+
+    .li-nav-item:hover>a {
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+    }
+
+    .li-nav-item:hover>a i {
+      transform: rotate(180deg);
+      opacity: 1;
+    }
+
+    .li-nav-item>a.nav-accent {
+      color: var(--loom-accent-light);
+      font-weight: 700;
+    }
+
+    .li-nav-item>a.nav-sale {
+      color: #ff9a6c;
+      font-weight: 700;
+    }
+
+    /* Mega Menu */
+    .li-mega-wrapper {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      width: 100%;
+      background: #fff;
+      border-top: 3px solid var(--loom-accent);
+      box-shadow: 0 16px 48px rgba(0, 0, 0, 0.14);
+      border-radius: 0 0 14px 14px;
+      padding: 0;
+      display: none;
+      z-index: 9999;
+      flex-direction: row;
+    }
+
+    .li-mega-wrapper::before {
+      content: '';
+      position: absolute;
+      top: -20px;
+      left: 0;
+      right: 0;
+      height: 20px;
+      background: transparent;
+    }
+
+    .li-nav-item:hover .li-mega-wrapper {
+      display: flex;
+    }
+
+    /* Mega left sidebar (sub-category groups) */
+    .li-mega-sidebar {
+      width: 200px;
+      flex-shrink: 0;
+      background: var(--loom-bg-warm);
+      border-radius: 0 0 0 14px;
+      padding: 12px 0;
+      border-right: 1px solid var(--loom-border);
+    }
+
+    .li-mega-sidebar ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .li-mega-side-item {
+      padding: 10px 18px;
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--loom-text);
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s;
+      border-left: 3px solid transparent;
+    }
+
+    .li-mega-side-toggle {
+      width: 100%;
+      text-align: left;
+      background: none;
+      border: none;
+      font: inherit;
+      color: inherit;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+      padding: 0;
+    }
+
+    .li-mega-side-item:hover,
+    .li-mega-side-item.active {
+      background: #fff;
+      color: var(--loom-primary);
+      border-left-color: var(--loom-accent);
+    }
+
+    .li-mega-side-item i {
+      font-size: 12px;
+      opacity: 0.5;
+    }
+
+    /* Mega right panel */
+    .li-mega-panel {
+      flex: 1;
+      display: none;
+      padding: 24px 28px;
+      gap: 0;
+      animation: fadeInPanel 0.15s ease;
+    }
+
+    .li-mega-panel.active {
+      display: flex;
+      gap: 20px;
+    }
+
+    @keyframes fadeInPanel {
+      from {
+        opacity: 0;
+        transform: translateX(6px)
+      }
+
+      to {
+        opacity: 1;
+        transform: none
+      }
+    }
+
+    .li-mega-col {
+      flex: 1;
+      min-width: 140px;
+    }
+
+    .li-mega-col+.li-mega-col {
+      padding-left: 20px;
+      border-left: 1px solid var(--loom-border);
+    }
+
+    .li-mega-col-title {
+      font-family: var(--font-body);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--loom-accent);
+      margin-bottom: 14px;
+      padding-bottom: 8px;
+      border-bottom: 1.5px solid var(--loom-border);
+    }
+
+    .li-mega-col ul {
+      list-style: none;
+    }
+
+    .li-mega-col ul li a {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 0;
+      font-size: 13.5px;
+      color: var(--loom-text);
+      transition: color 0.2s, padding-left 0.2s;
+    }
+
+    .li-mega-col ul li a::before {
+      content: '';
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: var(--loom-border);
+      flex-shrink: 0;
+      transition: background 0.2s;
+    }
+
+    .li-mega-col ul li a:hover {
+      color: var(--loom-primary);
+      padding-left: 4px;
+    }
+
+    .li-mega-col ul li a:hover::before {
+      background: var(--loom-accent);
+    }
+
+    .li-mega-banner {
+      width: 160px;
+      flex-shrink: 0;
+      padding-left: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .li-mega-banner-img {
+      width: 100%;
+      aspect-ratio: 2/3;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .li-mega-banner-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .li-mega-banner p {
+      font-size: 12px;
+      color: var(--loom-text-muted);
+      line-height: 1.5;
+    }
+
+    .li-mega-banner a {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--loom-primary);
+      letter-spacing: 0.04em;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .li-mega-banner a:hover {
+      color: var(--loom-accent);
+    }
+
+    /* Simple dropdown */
+    .li-dropdown {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      min-width: 210px;
+      background: #fff;
+      border-top: 3px solid var(--loom-accent);
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.12);
+      border-radius: 0 0 12px 12px;
+      padding: 10px 0;
+      display: none;
+      z-index: 999;
+    }
+
+    .li-dropdown::before {
+      content: '';
+      position: absolute;
+      top: -20px;
+      left: 0;
+      right: 0;
+      height: 20px;
+      background: transparent;
+    }
+
+    .li-nav-item:hover .li-dropdown {
+      display: block;
+    }
+
+    .li-dropdown a {
+      display: block;
+      padding: 9px 20px;
+      font-size: 13.5px;
+      color: var(--loom-text);
+      transition: background 0.15s, color 0.15s, padding 0.15s;
+    }
+
+    .li-dropdown a:hover {
+      background: var(--loom-bg-warm);
+      color: var(--loom-primary);
+      padding-left: 26px;
+    }
+
+    /* Nav skeleton for loading state */
+    .li-nav-skeleton {
+      display: flex;
+      gap: 2px;
+      padding: 6px 0;
+    }
+
+    .li-nav-skel-item {
+      height: 30px;
+      border-radius: 4px;
+      background: rgba(255, 255, 255, 0.15);
+      animation: navShimmer 1.4s infinite;
+    }
+
+    @keyframes navShimmer {
+
+      0%,
+      100% {
+        opacity: 0.4
+      }
+
+      50% {
+        opacity: 0.9
+      }
+    }
+
+/* ── MOBILE DRAWER ── */
+.li-mobile-drawer {
+  position: fixed; top: 0; left: -100%; width: 320px; height: 100vh;
+  background: #fff; z-index: 10000; overflow-y: auto;
+  transition: left .35s cubic-bezier(.4,0,.2,1); box-shadow: 4px 0 32px rgba(0,0,0,.18);
+}
+.li-mobile-drawer.open { left: 0; }
+.li-drawer-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,.45); z-index: 9999; }
+.li-drawer-overlay.open { display: block; }
+.li-drawer-header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 16px 20px; border-bottom: 1px solid var(--loom-border); background: var(--loom-primary);
+}
+.li-drawer-header .li-logo-text { color: #fff; }
+.li-drawer-header .li-logo-text span { color: var(--loom-accent); }
+.li-drawer-close { background: none; border: none; color: #fff; font-size: 24px; cursor: pointer; }
+.li-drawer-body { padding: 16px 0; }
+.li-drawer-cat { border-bottom: 1px solid var(--loom-border); }
+.li-drawer-cat-toggle {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 13px 20px; font-size: 14.5px; font-weight: 600; color: var(--loom-text);
+  cursor: pointer; background: none; border: none; width: 100%; text-align: left;
+}
+.li-drawer-cat-toggle i { font-size: 16px; color: var(--loom-text-muted); transition: transform .2s; }
+.li-drawer-cat-toggle.open i { transform: rotate(180deg); color: var(--loom-primary); }
+.li-drawer-sub { display: none; background: var(--loom-bg-warm); padding: 8px 0; }
+.li-drawer-sub.open { display: block; }
+.li-drawer-sub a { display: block; padding: 8px 32px; font-size: 13.5px; color: var(--loom-text-muted); transition: color .15s; }
+.li-drawer-sub a:hover { color: var(--loom-primary); }
+.li-drawer-links { padding: 12px 0; }
+.li-drawer-links a { display: flex; align-items: center; gap: 10px; padding: 12px 20px; font-size: 14px; color: var(--loom-text); transition: color .15s; }
+.li-drawer-links a:hover { color: var(--loom-primary); }
+.li-drawer-links a i { font-size: 18px; color: var(--loom-text-muted); }
+
+/* ══════════════════════════════════════════
+   BREADCRUMB
+══════════════════════════════════════════ */
+.li-breadcrumb { border-bottom: 1px solid var(--loom-border); padding: 10px 0; background: #fff; }
+.li-breadcrumb ol { display: flex; align-items: center; gap: 6px; list-style: none; font-size: 12.5px; color: var(--loom-text-muted); }
+.li-breadcrumb a { color: var(--loom-primary); }
+.li-breadcrumb .sep::before { content: '/'; color: var(--loom-border); }
+
+/* ══════════════════════════════════════════
+   DASHBOARD LAYOUT
+══════════════════════════════════════════ */
+.dash-layout { padding: 36px 0 60px; }
+
+/* ── SIDEBAR ── */
+.dash-sidebar {
+  background: var(--loom-bg-card); border-radius: var(--radius);
+  box-shadow: var(--shadow-sm); overflow: hidden; position: sticky; top: 90px;
+}
+
+/* Avatar / user card at top */
+.dash-user-card {
+  background: linear-gradient(135deg, var(--loom-primary) 0%, var(--loom-primary-dark) 100%);
+  padding: 28px 20px 24px; text-align: center; position: relative; overflow: hidden;
+}
+.dash-user-card::before {
+  content: ''; position: absolute; top: -30px; right: -30px;
+  width: 120px; height: 120px; border-radius: 50%;
+  background: rgba(212,160,23,.1);
+}
+.dash-avatar-wrap { position: relative; display: inline-block; margin-bottom: 14px; }
+.dash-avatar {
+  width: 80px; height: 80px; border-radius: 50%; object-fit: cover;
+  border: 3px solid rgba(255,255,255,.4);
+}
+.dash-avatar-initial {
+  width: 80px; height: 80px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--loom-accent) 0%, var(--loom-secondary) 100%);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 32px; font-weight: 700; color: #fff;
+  border: 3px solid rgba(255,255,255,.3); font-family: var(--font-heading);
+}
+.dash-avatar-edit {
+  position: absolute; bottom: 0; right: 0;
+  width: 26px; height: 26px; border-radius: 50%;
+  background: var(--loom-accent); color: var(--loom-primary-dark);
+  border: 2px solid #fff; display: flex; align-items: center; justify-content: center;
+  font-size: 11px; cursor: pointer; transition: transform .2s;
+}
+.dash-avatar-edit:hover { transform: scale(1.15); }
+.dash-user-name { font-family: var(--font-heading); font-size: 1.3rem; font-weight: 700; color: #fff; margin-bottom: 3px; }
+.dash-user-email { font-size: 11.5px; color: rgba(255,255,255,.6); margin-bottom: 12px; }
+.dash-member-badge {
+  display: inline-flex; align-items: center; gap: 5px;
+  background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.2);
+  color: rgba(255,255,255,.85); font-size: 10.5px; font-weight: 600;
+  padding: 4px 12px; border-radius: 20px; letter-spacing: .04em;
+}
+.dash-member-badge i { color: var(--loom-accent-light); }
+
+/* Sidebar nav */
+.dash-nav { padding: 12px 0; }
+.dash-nav-link {
+  display: flex; align-items: center; gap: 12px;
+  padding: 11px 20px; font-size: 13.5px; font-weight: 500;
+  color: var(--loom-text-muted); cursor: pointer;
+  transition: background .2s, color .2s;
+  border: none; background: none; width: 100%; text-align: left;
+  border-left: 3px solid transparent; position: relative;
+}
+.dash-nav-link i { font-size: 18px; flex-shrink: 0; }
+.dash-nav-link .nav-count {
+  margin-left: auto; background: var(--loom-bg-warm);
+  color: var(--loom-text-muted); font-size: 10px; font-weight: 700;
+  padding: 2px 7px; border-radius: 20px; min-width: 22px; text-align: center;
+}
+.dash-nav-link:hover { background: var(--loom-bg-warm); color: var(--loom-primary); }
+.dash-nav-link.active {
+  background: rgba(61,43,107,.07); color: var(--loom-primary);
+  font-weight: 600; border-left-color: var(--loom-accent);
+}
+.dash-nav-link.active i { color: var(--loom-primary); }
+.dash-nav-link.danger { color: var(--loom-error); }
+.dash-nav-link.danger:hover { background: rgba(220,38,38,.06); }
+.dash-nav-divider { height: 1px; background: var(--loom-border); margin: 8px 20px; }
+
+/* ── MAIN CONTENT AREA ── */
+.dash-main {}
+.dash-tab { display: none; }
+.dash-tab.active { display: block; animation: tabFade .3s ease; }
+@keyframes tabFade { from{opacity:0;transform:translateY(8px)} to{opacity:1;transform:none} }
+
+/* ── GENERIC CARD ── */
+.dash-card {
+  background: var(--loom-bg-card); border-radius: var(--radius);
+  box-shadow: var(--shadow-sm); margin-bottom: 20px;
+  overflow: hidden;
+}
+.dash-card-header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 22px 28px 18px;
+  border-bottom: 1.5px solid var(--loom-border);
+  flex-wrap: wrap; gap: 12px;
+}
+.dash-card-title {
+  font-family: var(--font-heading); font-size: 1.4rem; font-weight: 700;
+  color: var(--loom-text); margin: 0;
+}
+.dash-card-body { padding: 24px 28px; }
+
+
+
+ .btn-outline:hover { background: var(--loom-bg-warm); }
+    .btn-danger-outline {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 8px 26px; border-radius: 9px; font-size: 12px; font-weight: 700;
+      background: transparent; color: var(--loom-error);
+      border: 2px solid var(--loom-error);
+      cursor: pointer; transition: var(--transition);
+    }
+    .btn-danger-outline:hover { background: var(--loom-error-bg); }
+
+/* ══════════════════════════════════════════
+   OVERVIEW TAB
+══════════════════════════════════════════ */
+
+/* Welcome hero */
+.dash-welcome {
+  background: linear-gradient(135deg, var(--loom-primary) 0%, var(--loom-primary-dark) 100%);
+  border-radius: var(--radius); padding: 28px 32px; margin-bottom: 20px;
+  position: relative; overflow: hidden;
+}
+.dash-welcome::after {
+  content: '✦';
+  position: absolute; right: 32px; top: 50%; transform: translateY(-50%);
+  font-family: var(--font-heading); font-size: 80px; color: rgba(255,255,255,.05);
+  line-height: 1; pointer-events: none;
+}
+.dash-welcome-eyebrow {
+  font-size: 10.5px; font-weight: 700; letter-spacing: .16em;
+  text-transform: uppercase; color: var(--loom-accent-light); margin-bottom: 6px;
+}
+.dash-welcome h2 {
+  font-family: var(--font-heading); font-size: 1.9rem; font-weight: 600;
+  color: #fff; margin-bottom: 6px; line-height: 1.2;
+}
+.dash-welcome p { font-size: 13.5px; color: rgba(255,255,255,.62); }
+
+/* Stat cards */
+.dash-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 20px; }
+.dash-stat {
+  background: var(--loom-bg-card); border-radius: 14px;
+  padding: 22px 20px; box-shadow: var(--shadow-sm);
+  border-top: 3px solid transparent; cursor: pointer;
+  transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+  position: relative; overflow: hidden;
+}
+.dash-stat:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); }
+.dash-stat[data-tab="orders"]    { border-color: var(--loom-primary); }
+.dash-stat[data-tab="wishlist"]  { border-color: var(--loom-secondary); }
+.dash-stat[data-tab="addresses"] { border-color: var(--loom-accent); }
+.dash-stat-icon {
+  width: 44px; height: 44px; border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 20px; margin-bottom: 14px;
+}
+.dash-stat[data-tab="orders"]    .dash-stat-icon { background: rgba(61,43,107,.1); color: var(--loom-primary); }
+.dash-stat[data-tab="wishlist"]  .dash-stat-icon { background: rgba(184,92,56,.1); color: var(--loom-secondary); }
+.dash-stat[data-tab="addresses"] .dash-stat-icon { background: rgba(212,160,23,.1); color: var(--loom-accent); }
+.dash-stat-value {
+  font-family: var(--font-heading); font-size: 2.2rem; font-weight: 700;
+  color: var(--loom-text); line-height: 1; margin-bottom: 4px;
+}
+.dash-stat-label { font-size: 11.5px; font-weight: 600; color: var(--loom-text-muted); text-transform: uppercase; letter-spacing: .08em; }
+.dash-stat-arrow {
+  position: absolute; bottom: 16px; right: 16px;
+  font-size: 18px; color: var(--loom-border); transition: color .2s, transform .2s;
+}
+.dash-stat:hover .dash-stat-arrow { color: var(--loom-primary); transform: translateX(3px); }
+
+/* Quick actions */
+.dash-quick-actions {
+  display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-bottom: 20px;
+}
+.dash-quick-btn {
+  display: flex; align-items: center; gap: 12px;
+  background: var(--loom-bg-card); border-radius: 12px;
+  padding: 16px 18px; box-shadow: var(--shadow-sm);
+  cursor: pointer; transition: all .2s; border: 1.5px solid transparent;
+  text-decoration: none; color: var(--loom-text);
+}
+.dash-quick-btn:hover { border-color: var(--loom-primary); background: rgba(61,43,107,.03); color: var(--loom-primary); transform: translateY(-2px); }
+.dash-quick-icon {
+  width: 38px; height: 38px; border-radius: 10px;
+  background: var(--loom-bg-warm); display: flex; align-items: center;
+  justify-content: center; font-size: 18px; color: var(--loom-primary); flex-shrink: 0;
+}
+.dash-quick-text strong { font-size: 13.5px; font-weight: 600; display: block; margin-bottom: 1px; }
+.dash-quick-text span { font-size: 11.5px; color: var(--loom-text-muted); }
+
+/* ══════════════════════════════════════════
+   ORDER CARDS — RICH UPGRADE
+══════════════════════════════════════════ */
+.order-card {
+  border: 1.5px solid var(--loom-border); border-radius: 16px;
+  margin-bottom: 16px; background: #fff;
+  transition: box-shadow var(--transition), border-color var(--transition);
+  position: relative; overflow: hidden;
+}
+.order-card:hover { box-shadow: var(--shadow-md); border-color: rgba(61,43,107,.22); }
+
+/* Top strip with status color accent */
+.order-card-header {
+  display: flex; justify-content: space-between; align-items: flex-start;
+  padding: 18px 20px 14px; flex-wrap: wrap; gap: 12px;
+  border-bottom: 1.5px solid var(--loom-border);
+}
+.order-card-header-left { display: flex; flex-direction: column; gap: 4px; }
+.order-number-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.order-id { font-size: 13px; font-weight: 700; color: var(--loom-primary); letter-spacing: .02em; }
+.order-id-copy {
+  background: none; border: none; color: var(--loom-text-muted); cursor: pointer;
+  font-size: 13px; padding: 0; transition: color .2s; line-height: 1;
+}
+.order-id-copy:hover { color: var(--loom-primary); }
+.order-meta-row { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+.order-meta-chip {
+  display: inline-flex; align-items: center; gap: 4px;
+  font-size: 11.5px; color: var(--loom-text-muted);
+}
+.order-meta-chip i { font-size: 13px; }
+.order-card-header-right { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; }
+.order-total-amount {
+  font-family: var(--font-heading); font-size: 1.45rem; font-weight: 700;
+  color: var(--loom-primary); line-height: 1;
+}
+.order-payment-badge {
+  display: inline-flex; align-items: center; gap: 4px;
+  background: var(--loom-bg-warm); border: 1px solid var(--loom-border);
+  border-radius: 6px; padding: 3px 9px; font-size: 10.5px;
+  font-weight: 600; color: var(--loom-text-muted); letter-spacing: .04em;
+}
+
+/* Product items strip */
+.order-items-strip {
+  padding: 14px 20px; display: flex; gap: 12px; align-items: center; flex-wrap: wrap;
+  border-bottom: 1.5px solid var(--loom-border);
+}
+.order-item-card {
+  display: flex; align-items: center; gap: 10px;
+  background: var(--loom-bg); border-radius: 10px;
+  border: 1px solid var(--loom-border); padding: 8px 10px;
+  flex: 0 1 auto; min-width: 0;
+}
+.order-item-img-wrap {
+  position: relative; flex-shrink: 0;
+}
+.order-item-img {
+  width: 52px; height: 52px; border-radius: 8px; object-fit: cover;
+  border: 1px solid var(--loom-border); display: block;
+}
+.order-item-img-placeholder {
+  width: 52px; height: 52px; border-radius: 8px;
+  background: var(--loom-bg-warm); display: flex; align-items: center;
+  justify-content: center; font-size: 20px; color: var(--loom-border);
+  border: 1px solid var(--loom-border); flex-shrink: 0;
+}
+.order-item-details { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+.order-item-name {
+  font-size: 12px; font-weight: 600; color: var(--loom-text);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  max-width: 160px;
+}
+a.order-item-name {
+  text-decoration: none; transition: color .18s;
+}
+a.order-item-name:hover { color: var(--loom-primary); text-decoration: underline; text-underline-offset: 2px; }
+.order-item-img-wrap[href] { cursor: pointer; }
+a.order-item-img-wrap { display: block; }
+a.order-item-img-wrap img { transition: opacity .18s; }
+a.order-item-img-wrap:hover img { opacity: .82; }
+.order-item-variant {
+  font-size: 10.5px; color: var(--loom-text-muted);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 160px;
+}
+.order-item-price-qty {
+  display: flex; align-items: center; gap: 6px; font-size: 11px;
+}
+.order-item-price { font-weight: 700; color: var(--loom-primary); font-size: 12px; }
+.order-item-qty {
+  background: var(--loom-bg-warm); border-radius: 4px;
+  padding: 1px 6px; font-size: 10px; font-weight: 700; color: var(--loom-text-muted);
+}
+
+/* Price breakdown row */
+.order-price-row {
+  display: flex; gap: 0; border-bottom: 1.5px solid var(--loom-border);
+  overflow: hidden;
+}
+.order-price-cell {
+  flex: 1; padding: 10px 16px; text-align: center; position: relative;
+}
+.order-price-cell + .order-price-cell::before {
+  content: ''; position: absolute; left: 0; top: 18%; bottom: 18%;
+  width: 1px; background: var(--loom-border);
+}
+.order-price-cell-label { font-size: 10px; font-weight: 600; color: var(--loom-text-muted); text-transform: uppercase; letter-spacing: .08em; margin-bottom: 3px; }
+.order-price-cell-value { font-size: 13px; font-weight: 700; color: var(--loom-text); }
+.order-price-cell-value.highlight { color: var(--loom-primary); }
+.order-price-cell-value.discount { color: var(--loom-success); }
+
+/* Address row */
+.order-address-row {
+  padding: 12px 20px; border-bottom: 1.5px solid var(--loom-border);
+  display: flex; gap: 18px; flex-wrap: wrap;
+}
+.order-address-block { display: flex; gap: 8px; align-items: flex-start; flex: 1; min-width: 200px; }
+.order-address-icon {
+  width: 30px; height: 30px; border-radius: 8px; flex-shrink: 0;
+  background: var(--loom-bg-warm); display: flex; align-items: center;
+  justify-content: center; font-size: 14px; color: var(--loom-primary); margin-top: 1px;
+}
+.order-address-content { min-width: 0; }
+.order-address-label { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .1em; color: var(--loom-accent); margin-bottom: 3px; }
+.order-address-name { font-size: 12.5px; font-weight: 600; color: var(--loom-text); }
+.order-address-line { font-size: 11.5px; color: var(--loom-text-muted); line-height: 1.5; }
+
+/* Expand toggle */
+.order-expand-btn {
+  width: 100%; border: none; background: none; cursor: pointer;
+  padding: 9px 20px; font-size: 12px; font-weight: 600;
+  color: var(--loom-text-muted); display: flex; align-items: center;
+  justify-content: center; gap: 6px; transition: color .2s, background .2s;
+  border-bottom: 1.5px solid var(--loom-border);
+}
+.order-expand-btn:hover { color: var(--loom-primary); background: rgba(61,43,107,.03); }
+.order-expand-btn i { transition: transform .25s; }
+.order-expand-btn.open i { transform: rotate(180deg); }
+.order-expanded-details { display: none; }
+.order-expanded-details.open { display: block; }
+
+/* Notes row */
+.order-notes-row {
+  padding: 10px 20px; border-bottom: 1.5px solid var(--loom-border);
+  display: flex; gap: 8px; align-items: flex-start;
+}
+.order-notes-row i { font-size: 14px; color: var(--loom-accent); margin-top: 1px; flex-shrink: 0; }
+.order-notes-text { font-size: 12px; color: var(--loom-text-muted); line-height: 1.5; font-style: italic; }
+
+/* Actions footer */
+.order-card-footer {
+  padding: 14px 20px; display: flex; gap: 8px; align-items: center; flex-wrap: wrap;
+}
+.btn-track {
+  display: inline-flex; align-items: center; gap: 5px;
+  background: var(--loom-primary); color: #fff; border: none;
+  border-radius: 8px; padding: 8px 16px; font-size: 12.5px; font-weight: 600;
+  cursor: pointer; transition: background .2s; font-family: var(--font-body);
+  text-decoration: none;
+}
+.btn-track:hover { background: var(--loom-primary-light); color: #fff; }
+.btn-reorder {
+  display: inline-flex; align-items: center; gap: 5px;
+  background: transparent; color: var(--loom-primary);
+  border: 1.5px solid var(--loom-primary); border-radius: 8px;
+  padding: 7px 16px; font-size: 12.5px; font-weight: 600;
+  cursor: pointer; transition: all .2s; font-family: var(--font-body);
+}
+.btn-reorder:hover { background: var(--loom-primary); color: #fff; }
+.btn-invoice {
+  display: inline-flex; align-items: center; gap: 5px;
+  background: transparent; color: var(--loom-text-muted);
+  border: 1.5px solid var(--loom-border); border-radius: 8px;
+  padding: 7px 14px; font-size: 12.5px; font-weight: 500;
+  cursor: pointer; transition: all .2s; font-family: var(--font-body);
+}
+.btn-invoice:hover { border-color: var(--loom-text-muted); color: var(--loom-text); }
+
+/* Legacy compat */
+.order-card-top { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 12px; }
+.order-card-actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+
+/* Status badges */
+.order-status {
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 4px 12px; border-radius: 20px; font-size: 11px;
+  font-weight: 700; text-transform: uppercase; letter-spacing: .06em;
+}
+.order-status::before { content: ''; width: 6px; height: 6px; border-radius: 50%; }
+.status-delivered  { background: #DCFCE7; color: #15803D; }
+.status-delivered::before  { background: #15803D; }
+.status-processing { background: #FEF9C3; color: #A16207; }
+.status-processing::before { background: #A16207; }
+.status-shipped    { background: #DBEAFE; color: #1D4ED8; }
+.status-shipped::before    { background: #1D4ED8; }
+.status-cancelled  { background: #FEE2E2; color: #DC2626; }
+.status-cancelled::before  { background: #DC2626; }
+.status-pending    { background: #F3E8FF; color: #7C3AED; }
+.status-pending::before    { background: #7C3AED; }
+
+/* Order filter bar */
+.order-filter-bar {
+  display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 20px;
+}
+.order-filter-btn {
+  padding: 6px 16px; border-radius: 20px; font-size: 12.5px; font-weight: 600;
+  cursor: pointer; transition: all .2s; border: 1.5px solid var(--loom-border);
+  background: #fff; color: var(--loom-text-muted); font-family: var(--font-body);
+}
+.order-filter-btn.active, .order-filter-btn:hover { border-color: var(--loom-primary); background: var(--loom-primary); color: #fff; }
+
+/* ══════════════════════════════════════════
+   WISHLIST GRID IN DASHBOARD
+══════════════════════════════════════════ */
+.dash-wl-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 16px; }
+.dash-wl-card {
+  background: #fff; border-radius: 12px; overflow: hidden;
+  box-shadow: var(--shadow-sm); transition: transform .2s, box-shadow .2s;
+  position: relative;
+}
+.dash-wl-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); }
+.dash-wl-img { width: 100%; aspect-ratio: 3/4; object-fit: cover; display: block; }
+.dash-wl-img-placeholder {
+  aspect-ratio: 3/4; background: var(--loom-bg-warm);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 32px; color: var(--loom-border);
+}
+.dash-wl-body { padding: 10px 12px 12px; }
+.dash-wl-name {
+  font-size: 13px; font-weight: 600; color: var(--loom-text);
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
+  overflow: hidden; margin-bottom: 6px; line-height: 1.35;
+}
+.dash-wl-price { font-size: 13.5px; font-weight: 700; color: var(--loom-primary); margin-bottom: 8px; }
+.dash-wl-atc {
+  width: 100%; background: var(--loom-primary); color: #fff; border: none;
+  border-radius: 7px; padding: 8px; font-size: 12px; font-weight: 600;
+  cursor: pointer; transition: background .2s; font-family: var(--font-body);
+}
+.dash-wl-atc:hover { background: var(--loom-primary-light); }
+.dash-wl-remove {
+  position: absolute; top: 8px; right: 8px;
+  width: 26px; height: 26px; border-radius: 50%;
+  background: rgba(255,255,255,.9); border: none; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 13px; color: var(--loom-secondary);
+  box-shadow: 0 1px 4px rgba(0,0,0,.1); transition: transform .15s;
+}
+.dash-wl-remove:hover { transform: scale(1.12); }
+.dash-wl-goto {
+  display: inline-flex; align-items: center; gap: 6px;
+  color: var(--loom-primary); font-size: 13px; font-weight: 600;
+  margin-top: 16px; transition: gap .15s;
+}
+.dash-wl-goto:hover { gap: 10px; }
+
+/* ══════════════════════════════════════════
+   ADDRESS CARDS
+══════════════════════════════════════════ */
+.addr-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
+.addr-card {
+  border: 1.5px solid var(--loom-border); border-radius: 14px;
+  padding: 20px; position: relative; transition: border-color .2s, box-shadow .2s;
+  background: #fff;
+}
+.addr-card:hover { box-shadow: var(--shadow-sm); }
+.addr-card.default { border-color: var(--loom-primary); background: rgba(61,43,107,.02); }
+.addr-default-badge {
+  position: absolute; top: 12px; right: 12px;
+  background: var(--loom-primary); color: #fff;
+  font-size: 9.5px; font-weight: 700; padding: 3px 9px; border-radius: 20px;
+  letter-spacing: .05em;
+}
+.addr-type-icon {
+  width: 38px; height: 38px; border-radius: 10px;
+  background: var(--loom-bg-warm); display: flex; align-items: center;
+  justify-content: center; font-size: 18px; color: var(--loom-primary);
+  margin-bottom: 12px;
+}
+.addr-name { font-size: 14.5px; font-weight: 700; color: var(--loom-text); margin-bottom: 6px; }
+.addr-line { font-size: 13px; color: var(--loom-text-muted); line-height: 1.7; margin-bottom: 10px; }
+.addr-phone { font-size: 12.5px; color: var(--loom-text-muted); margin-bottom: 14px; }
+.addr-phone i { color: var(--loom-accent); margin-right: 4px; }
+.addr-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.btn-addr-action {
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 5px 12px; border-radius: 7px; font-size: 12px; font-weight: 600;
+  cursor: pointer; transition: all .15s; font-family: var(--font-body); border: none;
+}
+.btn-addr-edit { background: var(--loom-bg-warm); color: var(--loom-primary); }
+.btn-addr-edit:hover { background: rgba(61,43,107,.12); }
+.btn-addr-delete { background: rgba(220,38,38,.08); color: var(--loom-error); }
+.btn-addr-delete:hover { background: rgba(220,38,38,.15); }
+.btn-addr-default { background: rgba(212,160,23,.1); color: var(--loom-accent); }
+.btn-addr-default:hover { background: rgba(212,160,23,.2); }
+
+/* Add address card */
+.addr-add-card {
+  border: 2px dashed var(--loom-border); border-radius: 14px;
+  padding: 20px; display: flex; flex-direction: column;
+  align-items: center; justify-content: center; gap: 10px;
+  cursor: pointer; transition: border-color .2s, background .2s;
+  min-height: 180px; background: transparent; color: var(--loom-text-muted);
+  font-size: 13.5px; font-weight: 600; text-align: center;
+}
+.addr-add-card:hover { border-color: var(--loom-primary); background: rgba(61,43,107,.03); color: var(--loom-primary); }
+.addr-add-icon {
+  width: 44px; height: 44px; border-radius: 50%;
+  background: var(--loom-bg-warm); display: flex; align-items: center;
+  justify-content: center; font-size: 22px; color: var(--loom-primary);
+}
+
+/* ══════════════════════════════════════════
+   FORMS (Profile / Password)
+══════════════════════════════════════════ */
+.form-label-ui {
+  display: block; font-size: 11px; font-weight: 700;
+  letter-spacing: .1em; text-transform: uppercase;
+  color: var(--loom-text-muted); margin-bottom: 6px;
+}
+.form-input-ui {
+  width: 100%; border: 1.5px solid var(--loom-border);
+  border-radius: 10px; padding: 12px 16px; font-size: 14px;
+  font-family: var(--font-body); color: var(--loom-text);
+  background: #fff; outline: none; transition: border-color .2s, box-shadow .2s;
+}
+.form-input-ui:focus { border-color: var(--loom-primary); box-shadow: 0 0 0 3px rgba(61,43,107,.08); }
+.form-input-ui[readonly] { background: var(--loom-bg-warm); cursor: not-allowed; color: var(--loom-text-muted); }
+.form-input-ui.error { border-color: var(--loom-error); }
+.password-wrap { position: relative; }
+.password-wrap .form-input-ui { padding-right: 44px; }
+.password-toggle {
+  position: absolute; right: 14px; top: 50%; transform: translateY(-50%);
+  background: none; border: none; cursor: pointer;
+  color: var(--loom-text-muted); font-size: 18px; padding: 0;
+}
+.btn-save-ui {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: var(--loom-primary); color: #fff; border: none;
+  border-radius: 10px; padding: 12px 28px; font-size: 14px; font-weight: 700;
+  cursor: pointer; transition: background .2s, transform .15s;
+  font-family: var(--font-body);
+}
+.btn-save-ui:hover { background: var(--loom-primary-light); transform: translateY(-1px); }
+.btn-save-ui:disabled { opacity: .65; pointer-events: none; }
+
+/* Profile avatar upload */
+.profile-avatar-section {
+  display: flex; align-items: center; gap: 20px;
+  padding: 20px; background: var(--loom-bg-warm);
+  border-radius: 12px; margin-bottom: 24px;
+}
+.profile-avatar-upload { cursor: pointer; }
+.profile-avatar-upload img,
+.profile-avatar-upload .dash-avatar-initial {
+  width: 72px; height: 72px; border-radius: 50%;
+  transition: opacity .2s;
+}
+.profile-avatar-upload:hover img,
+.profile-avatar-upload:hover .dash-avatar-initial { opacity: .8; }
+.profile-avatar-info strong { font-size: 14px; display: block; margin-bottom: 3px; }
+.profile-avatar-info span { font-size: 12.5px; color: var(--loom-text-muted); }
+
+/* Danger zone */
+.danger-zone {
+  border: 1.5px solid rgba(220,38,38,.25); border-radius: 12px;
+  padding: 20px; margin-top: 32px;
+  background: rgba(220,38,38,.02);
+}
+.danger-zone-title {
+  font-size: 13px; font-weight: 700; color: var(--loom-error);
+  text-transform: uppercase; letter-spacing: .08em; margin-bottom: 10px;
+}
+.danger-zone p { font-size: 13px; color: var(--loom-text-muted); margin-bottom: 14px; }
+.btn-danger {
+  display: inline-flex; align-items: center; gap: 7px;
+  background: transparent; color: var(--loom-error);
+  border: 1.5px solid var(--loom-error); border-radius: 8px;
+  padding: 9px 18px; font-size: 13px; font-weight: 600;
+  cursor: pointer; transition: all .2s; font-family: var(--font-body);
+}
+.btn-danger:hover { background: var(--loom-error); color: #fff; }
+
+/* ══════════════════════════════════════════
+   EMPTY STATES
+══════════════════════════════════════════ */
+.dash-empty {
+  text-align: center; padding: 48px 24px;
+  color: var(--loom-text-muted);
+}
+.dash-empty-icon {
+  width: 80px; height: 80px; border-radius: 50%;
+  background: var(--loom-bg-warm); margin: 0 auto 18px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 34px; color: var(--loom-primary-light);
+}
+.dash-empty h4 { font-family: var(--font-heading); font-size: 1.3rem; color: var(--loom-text); margin-bottom: 8px; }
+.dash-empty p { font-size: 13.5px; max-width: 280px; margin: 0 auto 18px; }
+.btn-empty-action {
+  display: inline-flex; align-items: center; gap: 7px;
+  background: var(--loom-primary); color: #fff; border: none;
+  border-radius: 8px; padding: 10px 24px; font-size: 13.5px; font-weight: 600;
+  cursor: pointer; transition: background .2s; font-family: var(--font-body);
+  text-decoration: none;
+}
+.btn-empty-action:hover { background: var(--loom-primary-light); color: #fff; }
+
+/* ══════════════════════════════════════════
+   SKELETON
+══════════════════════════════════════════ */
+.skel {
+  background: linear-gradient(90deg, #f0e8d8 0%, #f8f2e8 50%, #f0e8d8 100%);
+  background-size: 200% 100%; animation: shimmer 1.5s infinite; border-radius: 6px;
+}
+@keyframes shimmer { 0%{background-position:200% 0} 100%{background-position:-200% 0} }
+
+/* ══════════════════════════════════════════
+   MODAL OVERRIDES
+══════════════════════════════════════════ */
+.modal-content { border-radius: var(--radius); border: none; box-shadow: var(--shadow-lg); }
+.modal-header { border-bottom: 1px solid var(--loom-border); padding: 20px 24px; }
+.modal-title { font-family: var(--font-heading); font-size: 1.3rem; font-weight: 700; color: var(--loom-text); }
+.modal-body { padding: 24px; }
+.modal-footer { border-top: 1px solid var(--loom-border); padding: 16px 24px; }
+
+/* ══════════════════════════════════════════
+   TOAST
+══════════════════════════════════════════ */
+#dash-toast-container {
+  position: fixed; bottom: 24px; right: 24px;
+  display: flex; flex-direction: column; gap: 10px;
+  z-index: 9999; pointer-events: none;
+}
+.dash-toast {
+  display: flex; align-items: center; gap: 10px;
+  background: var(--loom-primary-dark); color: #fff;
+  padding: 12px 18px; border-radius: 10px; font-size: 13.5px;
+  min-width: 240px; max-width: 340px; box-shadow: var(--shadow-lg);
+  pointer-events: auto; animation: toastIn .3s ease;
+}
+@keyframes toastIn { from{opacity:0;transform:translateY(20px)} to{opacity:1;transform:none} }
+.dash-toast.success { border-left: 3px solid #34c771; }
+.dash-toast.info    { border-left: 3px solid var(--loom-accent); }
+.dash-toast.error   { border-left: 3px solid var(--loom-secondary); }
+.dash-toast i { font-size: 17px; flex-shrink: 0; }
+.dash-toast.success i { color: #34c771; }
+.dash-toast.info    i { color: var(--loom-accent); }
+.dash-toast.error   i { color: var(--loom-secondary); }
+
+/* ── FOOTER ── */
+.li-footer { background: #140A28; color: rgba(255,255,255,.72); }
+.li-footer-top { padding: 60px 0 44px; display: grid; grid-template-columns: 2fr 1fr 1fr 1fr 1.4fr; gap: 32px; }
+.li-footer-brand p { font-size: 13.5px; line-height: 1.8; margin-top: 14px; max-width: 250px; }
+.li-footer-logo { font-family: var(--font-heading); font-size: 1.5rem; color: #fff; font-weight: 700; }
+.li-footer-logo span { color: var(--loom-accent); }
+.li-footer-social { display: flex; gap: 10px; margin-top: 20px; }
+.li-social-btn { width: 36px; height: 36px; border-radius: 8px; background: rgba(255,255,255,.07); display: flex; align-items: center; justify-content: center; color: rgba(255,255,255,.55); font-size: 17px; transition: all .2s; }
+.li-social-btn:hover { background: var(--loom-accent); color: #1A1A2E; }
+.li-footer-col h5 { font-size: 12.5px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: #fff; margin-bottom: 20px; }
+.li-footer-col ul { list-style: none; }
+.li-footer-col ul li { margin-bottom: 10px; }
+.li-footer-col ul li a { font-size: 13.5px; color: rgba(255,255,255,.58); transition: color .2s; }
+.li-footer-col ul li a:hover { color: var(--loom-accent-light); }
+.li-footer-contact li { font-size: 13.5px; display: flex; align-items: flex-start; gap: 10px; margin-bottom: 12px; }
+.li-footer-contact li i { color: var(--loom-accent); margin-top: 2px; flex-shrink: 0; }
+.li-footer-divider { border: none; border-top: 1px solid rgba(255,255,255,.07); }
+.li-footer-bottom { padding: 20px 0; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; font-size: 12.5px; color: rgba(255,255,255,.38); }
+.li-footer-pay { display: flex; gap: 8px; align-items: center; }
+.li-pay-badge { background: rgba(255,255,255,.07); border-radius: 4px; padding: 4px 10px; font-size: 11px; font-weight: 600; color: rgba(255,255,255,.55); }
+
+/* ── MOBILE NAV ── */
+.li-mobile-nav { display: none; position: fixed; bottom: 0; left: 0; right: 0; background: #fff; border-top: 1px solid var(--loom-border); z-index: 1000; padding: 6px 0; }
+.li-mobile-nav ul { display: flex; list-style: none; justify-content: space-around; }
+.li-mobile-nav ul li a { display: flex; flex-direction: column; align-items: center; gap: 3px; font-size: 10px; font-weight: 600; color: var(--loom-text-muted); padding: 4px 8px; }
+.li-mobile-nav ul li a.active { color: var(--loom-primary); }
+.li-mobile-nav ul li a i { font-size: 20px; }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 991px) {
+  .dash-sidebar { position: static; }
+  .li-footer-top { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 768px) {
+  .li-btn-menu { display: block; }
+  .li-search-wrap { display: none; }
+  .li-nav-bar { display: none; }
+  .li-mobile-nav { display: block; }
+  body { padding-bottom: 70px; }
+  .dash-stats { grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .dash-stat-value { font-size: 1.6rem; }
+  .dash-quick-actions { grid-template-columns: 1fr; }
+  .li-footer-top { grid-template-columns: 1fr 1fr; }
+  .li-action-label { display: none; }
+  .dash-card-body { padding: 16px 18px; }
+  .dash-card-header { padding: 16px 18px 14px; }
+}
+  @media (max-width: 540px) {
+      .track-wrap { padding: 24px 16px 48px; }
+      .track-header-inner { padding: 0 16px; }
+      .track-hlink.hide-sm { display: none; }
+      .lcard-body { padding: 16px; }
+      .lcard-header { padding: 14px 16px 12px; }
+      .order-chip-value { font-size: 13.5px; }
+      .track-hero { padding: 28px 16px 24px; }
+      .btn-primary, .btn-outline, .btn-danger-outline { padding: 11px 18px; font-size: 13px; }
+    }
+@media (max-width: 480px) {
+  .dash-stats { grid-template-columns: repeat(3, 1fr); }
+  .li-footer-top { grid-template-columns: 1fr; }
+  .dash-wl-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+
+/* ─────────────────────────────────────────
+   CANCEL ORDER MODAL
+───────────────────────────────────────── */
+
+.li-cancel-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+
+  background: rgba(15, 15, 25, 0.55);
+  backdrop-filter: blur(4px);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 20px;
+
+  opacity: 0;
+  visibility: hidden;
+  transition: all .25s ease;
+}
+
+.li-cancel-modal.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+.li-cancel-box {
+  position: relative;
+
+  width: 100%;
+  max-width: 460px;
+
+  background: #fff;
+  border-radius: 24px;
+
+  padding: 28px;
+
+  box-shadow:
+    0 10px 30px rgba(0,0,0,.12),
+    0 2px 8px rgba(0,0,0,.08);
+
+  animation: liModalUp .25s ease;
+
+  max-height: 90vh;
+  overflow-y: auto;
+
+  scrollbar-width: thin;
+}
+
+/* Smooth scroll */
+.li-cancel-box::-webkit-scrollbar {
+  width: 6px;
+}
+
+.li-cancel-box::-webkit-scrollbar-thumb {
+  background: rgba(0,0,0,.15);
+  border-radius: 20px;
+}
+
+@keyframes liModalUp {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(.98);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.li-cancel-close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+
+  width: 36px;
+  height: 36px;
+
+  border: none;
+  border-radius: 10px;
+
+  background: #f5f5f5;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  cursor: pointer;
+
+  transition: all .2s ease;
+}
+
+.li-cancel-close:hover {
+  background: #ececec;
+}
+
+.li-cancel-close i {
+  font-size: 18px;
+}
+
+.li-cancel-icon {
+  width: 64px;
+  height: 64px;
+
+  border-radius: 18px;
+
+  background: #fff2f2;
+  color: #dc2626;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  font-size: 30px;
+
+  margin-bottom: 18px;
+}
+
+.li-cancel-box h3 {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: #111;
+
+  margin-bottom: 8px;
+}
+
+.li-cancel-sub {
+  font-size: 14px;
+  line-height: 1.7;
+  color: #666;
+
+  margin-bottom: 22px;
+}
+
+.li-cancel-reasons {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.li-cancel-option {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  border: 1px solid #ececec;
+  border-radius: 14px;
+
+  padding: 14px;
+
+  cursor: pointer;
+
+  transition: all .2s ease;
+}
+
+.li-cancel-option:hover {
+  border-color: var(--loom-accent);
+  background: rgba(255, 153, 0, 0.04);
+}
+
+.li-cancel-option input {
+  accent-color: var(--loom-accent);
+  flex-shrink: 0;
+}
+
+.li-cancel-option span {
+  font-size: 14px;
+  color: #222;
+}
+
+.li-cancel-note {
+  width: 100%;
+
+  margin-top: 16px;
+
+  border: 1px solid #ececec;
+  border-radius: 14px;
+
+  padding: 14px;
+
+  min-height: 90px;
+
+  resize: vertical;
+
+  font-family: inherit;
+  font-size: 14px;
+
+  outline: none;
+
+  transition: border-color .2s ease;
+}
+
+.li-cancel-note:focus {
+  border-color: var(--loom-accent);
+}
+
+.li-cancel-refund {
+  margin-top: 18px;
+
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+
+  background: #faf7ef;
+
+  border-radius: 14px;
+
+  padding: 14px;
+
+  font-size: 13px;
+  line-height: 1.6;
+
+  color: #7c5f00;
+}
+
+.li-cancel-refund i {
+  margin-top: 2px;
+  flex-shrink: 0;
+}
+
+.li-cancel-actions {
+  display: flex;
+  gap: 12px;
+
+  margin-top: 24px;
+}
+
+.li-btn-secondary,
+.li-btn-danger {
+  flex: 1;
+
+  border: none;
+  border-radius: 14px;
+
+  padding: 14px 18px;
+
+  font-size: 14px;
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition: all .2s ease;
+}
+
+.li-btn-secondary {
+  background: #f3f3f3;
+  color: #222;
+}
+
+.li-btn-secondary:hover {
+  background: #e8e8e8;
+}
+
+.li-btn-danger {
+  background: #dc2626;
+  color: #fff;
+}
+
+.li-btn-danger:hover {
+  background: #b91c1c;
+}
+
+.li-btn-danger:disabled {
+  opacity: .7;
+  cursor: not-allowed;
+}
+
+.li-spin {
+  animation: liSpin .8s linear infinite;
+}
+
+@keyframes liSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ─────────────────────────────────────────
+   MOBILE
+───────────────────────────────────────── */
+
+@media (max-width: 640px) {
+
+  .li-cancel-modal {
+    padding: 14px;
+    align-items: flex-end;
+  }
+
+  .li-cancel-box {
+    max-width: 100%;
+    width: 100%;
+
+    border-radius: 24px 24px 0 0;
+
+    max-height: 92vh;
+
+    padding: 22px;
+  }
+
+  .li-cancel-actions {
+    flex-direction: column;
+  }
+
+  .li-btn-secondary,
+  .li-btn-danger {
+    width: 100%;
+  }
+
+  .li-cancel-box h3 {
+    font-size: 1.25rem;
+  }
+}
+
+
+/* return modal */
+.li-return-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+
+  background: rgba(0,0,0,.55);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 20px;
+
+  opacity: 0;
+  visibility: hidden;
+
+  transition: all .25s ease;
+}
+
+.li-return-modal.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+.li-return-box {
+  width: 100%;
+  max-width: 520px;
+
+  background: #fff;
+
+  border-radius: 24px;
+
+  padding: 28px;
+
+  position: relative;
+
+  max-height: 92vh;
+  overflow-y: auto;
+}
+
+.li-return-close {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+
+  border: none;
+  background: #f5f5f5;
+
+  width: 36px;
+  height: 36px;
+
+  border-radius: 10px;
+
+  cursor: pointer;
+}
+
+.li-return-icon {
+  width: 68px;
+  height: 68px;
+
+  border-radius: 18px;
+
+  background: #f5f7ff;
+  color: var(--loom-primary);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  font-size: 30px;
+
+  margin-bottom: 18px;
+}
+
+.li-return-sub {
+  color: #666;
+  font-size: 14px;
+  line-height: 1.7;
+
+  margin: 10px 0 22px;
+}
+
+.li-return-types,
+.li-return-reasons {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+
+  margin-bottom: 18px;
+}
+
+.li-return-option {
+  display: flex;
+  gap: 12px;
+
+  border: 1px solid #ececec;
+  border-radius: 14px;
+
+  padding: 14px;
+
+  cursor: pointer;
+}
+
+.li-return-note {
+  width: 100%;
+  min-height: 100px;
+
+  border: 1px solid #ececec;
+  border-radius: 14px;
+
+  padding: 14px;
+
+  resize: vertical;
+}
+
+.li-return-upload {
+  margin-top: 18px;
+}
+
+.li-return-upload input {
+  width: 100%;
+  margin-top: 8px;
+}
+
+.li-return-upload small {
+  display: block;
+  margin-top: 8px;
+  color: #666;
+  line-height: 1.5;
+}
+
+.li-return-policy {
+  margin-top: 18px;
+
+  display: flex;
+  gap: 12px;
+
+  background: #faf7ef;
+
+  border-radius: 14px;
+
+  padding: 14px;
+
+  font-size: 13px;
+  line-height: 1.6;
+
+  color: #7c5f00;
+}
+
+.li-return-actions {
+  display: flex;
+  gap: 12px;
+
+  margin-top: 24px;
+}
+
+.li-btn-primary,
+.li-btn-secondary {
+  flex: 1;
+
+  border: none;
+  border-radius: 14px;
+
+  padding: 14px;
+
+  font-weight: 600;
+
+  cursor: pointer;
+}
+
+.li-btn-primary {
+  background: var(--loom-primary);
+  color: #fff;
+}
+
+.li-btn-secondary {
+  background: #f3f3f3;
+}
+
+.btn-return {
+  border: none;
+
+  background: #f5f7ff;
+  color: var(--loom-primary);
+
+  padding: 12px 16px;
+
+  border-radius: 12px;
+
+  font-weight: 600;
+
+  cursor: pointer;
+}
+
+.btn-return-disabled {
+  border: none;
+
+  background: #f3f3f3;
+  color: #999;
+
+  padding: 12px 16px;
+
+  border-radius: 12px;
+}
+
+@media (max-width: 640px) {
+
+  .li-return-box {
+    padding: 22px;
+    border-radius: 24px 24px 0 0;
+  }
+
+  .li-return-actions {
+    flex-direction: column;
+  }
+}
+
+
+/* POPOVER STYLE */
+.return-window-wrapper {
+  position: relative;
+}
+
+.return-window-popover {
+  position: absolute;
+  bottom: calc(100% + 12px);
+  right: 0;
+
+  width: 280px;
+
+  background: #fff;
+
+  border-radius: 18px;
+
+  padding: 18px;
+
+  box-shadow:
+    0 10px 30px rgba(0,0,0,.12);
+
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(8px);
+
+  transition: all .22s ease;
+
+  z-index: 50;
+}
+
+.return-window-wrapper.active .return-window-popover {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.return-popover-icon {
+  width: 52px;
+  height: 52px;
+
+  border-radius: 14px;
+
+  background: #faf7ef;
+  color: #b7791f;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  font-size: 24px;
+
+  margin-bottom: 14px;
+}
+
+.return-window-popover h4 {
+  font-size: 15px;
+  margin-bottom: 8px;
+}
+
+.return-window-popover p {
+  font-size: 13px;
+  line-height: 1.7;
+  color: #666;
+
+  margin-bottom: 10px;
+}
+
+/*  more style for return items  */
+.li-return-items {
+  margin-bottom: 22px;
+}
+
+.li-return-items h4 {
+  margin-bottom: 14px;
+  font-size: 15px;
+}
+
+.return-item-card {
+  border: 1px solid #ececec;
+  border-radius: 16px;
+
+  padding: 16px;
+
+  display: block;
+
+  margin-bottom: 12px;
+}
+
+.return-item-top {
+  display: flex;
+  gap: 12px;
+}
+
+.return-item-check {
+  margin-top: 4px;
+}
+
+.return-item-info strong {
+  display: block;
+  font-size: 14px;
+}
+
+.return-item-info small {
+  color: #777;
+  font-size: 12px;
+}
+
+.return-item-qty {
+  margin-top: 14px;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.return-item-quantity {
+  border: 1px solid #ddd;
+  border-radius: 10px;
+
+  padding: 8px 12px;
+}
+
+/*Multiple image upload */
+
+.li-upload-label {
+  border: 2px dashed #ddd;
+  border-radius: 18px;
+
+  padding: 18px;
+
+  display: flex;
+  gap: 16px;
+
+  cursor: pointer;
+
+  transition: all .2s ease;
+
+  margin-top: 10px;
+}
+
+.li-upload-label:hover {
+  border-color: var(--loom-primary);
+  background: rgba(0,0,0,.015);
+}
+
+.li-upload-icon {
+  width: 52px;
+  height: 52px;
+
+  border-radius: 14px;
+
+  background: #f5f7ff;
+  color: var(--loom-primary);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  font-size: 24px;
+
+  flex-shrink: 0;
+}
+
+.li-upload-label strong {
+  display: block;
+  margin-bottom: 6px;
+}
+
+.li-upload-label p {
+  font-size: 13px;
+  color: #666;
+  line-height: 1.6;
+}
+
+.li-upload-preview {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+
+  margin-top: 16px;
+}
+
+.li-upload-thumb {
+  width: 84px;
+  height: 84px;
+
+  border-radius: 14px;
+
+  overflow: hidden;
+
+  border: 1px solid #ececec;
+}
+
+.li-upload-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/*Damaged product video upload */
+.li-return-video-section {
+  margin-top: 24px;
+}
+
+.li-video-required {
+  display: flex;
+  gap: 16px;
+
+  background: #fff5f5;
+
+  border: 1px solid #ffd9d9;
+
+  border-radius: 18px;
+
+  padding: 18px;
+
+  margin-bottom: 16px;
+}
+
+.li-video-required-icon {
+  width: 54px;
+  height: 54px;
+
+  border-radius: 14px;
+
+  background: #ffe7e7;
+  color: #dc2626;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  font-size: 24px;
+
+  flex-shrink: 0;
+}
+
+.li-video-required h4 {
+  font-size: 15px;
+  margin-bottom: 8px;
+}
+
+.li-video-required p,
+.li-video-required li {
+  font-size: 13px;
+  line-height: 1.7;
+  color: #666;
+}
+
+.li-video-required ul {
+  margin-top: 10px;
+  padding-left: 18px;
+}
+
+.li-video-upload-box {
+  border: 2px dashed #ffcccc;
+
+  border-radius: 18px;
+
+  padding: 24px;
+
+  text-align: center;
+
+  cursor: pointer;
+
+  transition: all .2s ease;
+}
+
+.li-video-upload-box:hover {
+  background: #fff8f8;
+}
+
+.li-video-upload-box i {
+  font-size: 34px;
+  color: #dc2626;
+
+  display: block;
+
+  margin-bottom: 10px;
+}
+
+.li-video-upload-box strong {
+  display: block;
+  margin-bottom: 6px;
+}
+
+.li-video-upload-box span {
+  font-size: 12px;
+  color: #777;
+}
+
+.li-video-preview {
+  margin-top: 16px;
+}
+
+.li-video-preview video {
+  width: 100%;
+  border-radius: 18px;
+  max-height: 260px;
+  background: #000;
+}
+</style>
+</head>
+<body>
+
+<!-- ── PAGE LOADER ── -->
+<!-- <div class="page-loader" id="pageLoader">
+  <div class="li-loader">
+    <div class="li-loader-brand">Loom <span style="color:var(--loom-accent)">Indica</span></div>
+    <div class="li-loader-dots">
+      <span class="li-loader-dot"></span><span class="li-loader-dot"></span><span class="li-loader-dot"></span>
+    </div>
+  </div>
+</div> -->
+<div class="page-loader" id="pageLoader">
+  <div class="li-loader">
+    <div class="li-loader-brand"><span style="color:var(--loom-accent);font-size:35px">Loom </span>Indica</div>
+    <div class="li-loader-dots">
+      <span class="li-loader-dot"></span>
+      <span class="li-loader-dot"></span>
+      <span class="li-loader-dot"></span>
+    </div>
+  </div>
+</div>
+
+<!-- ── MOBILE DRAWER OVERLAY ── -->
+<div class="li-drawer-overlay" id="drawerOverlay"></div>
+<aside class="li-mobile-drawer" id="mobileDrawer">
+  <div class="li-drawer-header">
+    <div class="li-logo-text">Loom <span>Indica</span></div>
+    <button class="li-drawer-close" id="drawerClose"><i class="ri-close-line"></i></button>
+  </div>
+  <div class="li-drawer-body">
+    <div id="drawer-cats-loading" style="padding:20px;color:var(--loom-text-muted);font-size:14px;text-align:center">Loading categories…</div>
+    <div id="drawer-cats"></div>
+    <div class="li-drawer-links">
+      <a href="shop.html?sort=new"><i class="ri-star-line"></i> New Arrivals</a>
+      <a href="shop.html?sort=sale" style="color:var(--loom-secondary)"><i class="ri-fire-line"></i> Sale</a>
+      <a href="wishlist.html"><i class="ri-heart-line"></i> Wishlist</a>
+      <a href="about-us.html"><i class="ri-team-line"></i> Our Story</a>
+    </div>
+  </div>
+</aside>
+
+<!-- ── PROMO BAR ── -->
+<div class="promo-bar">
+  <div class="container">
+    <div class="promo-items">
+      <span>🎁 Free shipping on orders over ₹1500</span>
+      <span class="promo-sep">|</span>
+      <span>✨ New: Maheshwari Silk Collection</span>
+      <span class="promo-sep">|</span>
+      <span>Use <a href="shop.html">LOOM5</a> for 5% off your first order</span>
+    </div>
+  </div>
+</div>
+
+<!-- ── MOBILE DRAWER OVERLAY ── -->
+  <div class="li-drawer-overlay" id="drawerOverlay"></div>
+
+  <!-- ── MOBILE DRAWER ── -->
+  <aside class="li-mobile-drawer" id="mobileDrawer">
+    <div class="li-drawer-header">
+      <div class="li-logo-text">Loom <span>Indica</span></div>
+      <button class="li-drawer-close" id="drawerClose"><i class="ri-close-line"></i></button>
+    </div>
+    <div class="li-drawer-body">
+      <!-- Dynamically injected by JS -->
+      <div id="drawer-cats-loading" style="padding:20px;color:var(--loom-text-muted);font-size:14px;text-align:center">
+        Loading categories…
+      </div>
+      <div id="drawer-cats"></div>
+      <div class="li-drawer-links">
+        <a href="shop.html?sort=new"><i class="ri-star-line"></i> New Arrivals</a>
+        <a href="shop.html?sort=sale" style="color:var(--loom-secondary)"><i class="ri-fire-line"></i> Sale</a>
+        <a href="about-us.html"><i class="ri-team-line"></i> Our Story</a>
+        <a href="blog.html"><i class="ri-book-open-line"></i> Loom Journal</a>
+      </div>
+    </div>
+  </aside>
+
+<!-- ── HEADER ── -->
+<header class="li-header">
+  <div class="container">
+    <div class="li-header-top">
+      <button class="li-btn-menu" id="liBtnMenu"><i class="ri-menu-line"></i></button>
+      <a href="index.html" class="li-logo">
+        <img src="../assets/images/logo/loom-logo.jpg" alt="Loom Indica"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+        <div class="li-logo-text" style="display:none">Loom <span>Indica</span></div>
+      </a>
+      <div class="li-search-wrap">
+        <select class="li-search-cat" id="searchCatFilter" aria-label="Category filter">
+          <option value="">All</option>
+        </select>
+        <input class="li-search-input" type="search" id="header-search" placeholder="Search sarees, fabrics, kurtis…">
+        <button class="li-search-btn" onclick="doSearch()"><i class="ri-search-line"></i></button>
+      </div>
+      <div class="li-header-actions">
+        <a href="wishlist.html" class="li-action-btn">
+          <i class="ri-heart-line"></i><span class="li-action-label">Wishlist</span>
+          <span class="li-badge loom-wishlist-count" style="display:none">0</span>
+        </a>
+        <a href="cart.html" class="li-action-btn">
+          <i class="ri-shopping-bag-line"></i><span class="li-action-label">Cart</span>
+          <span class="li-badge loom-cart-count" style="display:none">0</span>
+        </a>
+        <a href="user-dashboard.html" class="li-action-btn" style="color:var(--loom-primary)">
+          <i class="ri-user-fill"></i><span class="li-action-label">Account</span>
+        </a>
+      </div>
+    </div>
+  </div>
+  <nav class="li-nav-bar" aria-label="Main navigation">
+    <div class="container">
+      <div class="li-nav-skeleton" id="navSkeleton">
+        <div class="li-nav-skel-item" style="width:60px"></div>
+        <div class="li-nav-skel-item" style="width:80px"></div>
+        <div class="li-nav-skel-item" style="width:100px"></div>
+        <div class="li-nav-skel-item" style="width:70px"></div>
+        <div class="li-nav-skel-item" style="width:90px"></div>
+        <div class="li-nav-skel-item" style="width:110px"></div>
+        <div class="li-nav-skel-item" style="width:80px"></div>
+      </div>
+      <ul class="li-nav-list" id="mainNavList" style="display:none"></ul>
+    </div>
+  </nav>
+</header>
+
+<!-- ── BREADCRUMB ── -->
+<div class="li-breadcrumb">
+  <div class="container">
+    <ol>
+      <li><a href="index.html">Home</a></li>
+      <li class="sep">My Account</li>
+    </ol>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     DASHBOARD LAYOUT
+══════════════════════════════════════════ -->
+<div class="dash-layout">
+  <div class="container">
+    <div class="row g-4">
+
+      <!-- ── SIDEBAR ── -->
+      <div class="col-lg-3">
+        <div class="dash-sidebar">
+
+          <!-- User card -->
+          <div class="dash-user-card">
+            <div class="dash-avatar-wrap">
+              <div class="dash-avatar-initial" id="dash-avatar-initial">U</div>
+              <div class="dash-avatar-edit" onclick="document.getElementById('tab-profile') && switchTab('profile')" title="Edit profile">
+                <i class="ri-pencil-line"></i>
+              </div>
+            </div>
+            <div class="dash-user-name" id="dash-user-name">Loading…</div>
+            <div class="dash-user-email" id="dash-user-email">—</div>
+            <div class="dash-member-badge"><i class="ri-vip-crown-line"></i> Loom Member</div>
+          </div>
+
+          <!-- Nav links -->
+          <nav class="dash-nav" id="dash-nav">
+            <button class="dash-nav-link active" data-tab="overview">
+              <i class="ri-dashboard-line"></i> Overview
+            </button>
+            <button class="dash-nav-link" data-tab="orders">
+              <i class="ri-shopping-bag-line"></i> My Orders
+              <span class="nav-count" id="nav-orders-count">—</span>
+            </button>
+            <button class="dash-nav-link" data-tab="wishlist">
+              <i class="ri-heart-line"></i> Wishlist
+              <span class="nav-count" id="nav-wl-count">—</span>
+            </button>
+            <button class="dash-nav-link" data-tab="addresses">
+              <i class="ri-map-pin-line"></i> Addresses
+              <span class="nav-count" id="nav-addr-count">—</span>
+            </button>
+            <div class="dash-nav-divider"></div>
+            <button class="dash-nav-link" data-tab="profile">
+              <i class="ri-user-settings-line"></i> Edit Profile
+            </button>
+            <button class="dash-nav-link" data-tab="password">
+              <i class="ri-lock-password-line"></i> Security
+            </button>
+            <div class="dash-nav-divider"></div>
+            <button class="dash-nav-link danger" id="logout-btn">
+              <i class="ri-logout-box-r-line"></i> Sign Out
+            </button>
+          </nav>
+
+        </div>
+      </div>
+
+      <!-- ── MAIN CONTENT ── -->
+      <div class="col-lg-9 dash-main">
+
+        <!-- ═══ OVERVIEW TAB ═══ -->
+        <div class="dash-tab active" id="tab-overview">
+
+          <!-- Welcome hero -->
+          <div class="dash-welcome">
+            <div class="dash-welcome-eyebrow">✦ Welcome back</div>
+            <h2>Hello, <span id="dash-welcome-name">there</span>! 👋</h2>
+            <p>Here's a summary of your activity at Loom Indica.</p>
+          </div>
+
+          <!-- Stats -->
+          <div class="dash-stats">
+            <div class="dash-stat" data-tab="orders">
+              <div class="dash-stat-icon"><i class="ri-shopping-bag-line"></i></div>
+              <div class="dash-stat-value" id="dash-total-orders"><span class="skel" style="width:40px;height:32px;display:inline-block;border-radius:6px"></span></div>
+              <div class="dash-stat-label">Orders</div>
+              <i class="ri-arrow-right-line dash-stat-arrow"></i>
+            </div>
+            <div class="dash-stat" data-tab="wishlist">
+              <div class="dash-stat-icon"><i class="ri-heart-line"></i></div>
+              <div class="dash-stat-value" id="dash-wishlist-count"><span class="skel" style="width:40px;height:32px;display:inline-block;border-radius:6px"></span></div>
+              <div class="dash-stat-label">Wishlist</div>
+              <i class="ri-arrow-right-line dash-stat-arrow"></i>
+            </div>
+            <div class="dash-stat" data-tab="addresses">
+              <div class="dash-stat-icon"><i class="ri-map-pin-line"></i></div>
+              <div class="dash-stat-value" id="dash-addresses-count"><span class="skel" style="width:40px;height:32px;display:inline-block;border-radius:6px"></span></div>
+              <div class="dash-stat-label">Addresses</div>
+              <i class="ri-arrow-right-line dash-stat-arrow"></i>
+            </div>
+          </div>
+
+          <!-- Quick actions -->
+          <div class="dash-quick-actions">
+            <a href="shop.html" class="dash-quick-btn">
+              <div class="dash-quick-icon"><i class="ri-store-line"></i></div>
+              <div class="dash-quick-text">
+                <strong>Browse Collection</strong>
+                <span>Explore new arrivals</span>
+              </div>
+            </a>
+            <a href="wishlist.html" class="dash-quick-btn">
+              <div class="dash-quick-icon"><i class="ri-heart-line"></i></div>
+              <div class="dash-quick-text">
+                <strong>Full Wishlist</strong>
+                <span>View all saved items</span>
+              </div>
+            </a>
+          </div>
+
+          <!-- Recent orders -->
+          <div class="dash-card">
+            <div class="dash-card-header">
+              <h3 class="dash-card-title">Recent Orders</h3>
+              <button class="btn-track" onclick="switchTab('orders')" style="background:transparent;color:var(--loom-primary);border:1.5px solid var(--loom-primary)">
+                View All <i class="ri-arrow-right-line"></i>
+              </button>
+            </div>
+            <div class="dash-card-body">
+              <div id="dash-recent-orders">
+                <div class="skel" style="height:90px;border-radius:12px;margin-bottom:12px"></div>
+                <div class="skel" style="height:90px;border-radius:12px"></div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- ═══ ORDERS TAB ═══ -->
+        <div class="dash-tab" id="tab-orders">
+          <div class="dash-card">
+            <div class="dash-card-header">
+              <h3 class="dash-card-title">My Orders</h3>
+              <span id="orders-tab-count" style="font-size:13px;color:var(--loom-text-muted)"></span>
+            </div>
+            <div class="dash-card-body">
+              <div class="order-filter-bar" id="order-filter-bar">
+                <button class="order-filter-btn active" data-filter="all">All</button>
+                <button class="order-filter-btn" data-filter="processing">Processing</button>
+                <button class="order-filter-btn" data-filter="shipped">Shipped</button>
+                <button class="order-filter-btn" data-filter="delivered">Delivered</button>
+                <button class="order-filter-btn" data-filter="cancelled">Cancelled</button>
+              </div>
+              <div id="dash-orders-list">
+                <div class="skel" style="height:120px;border-radius:12px;margin-bottom:12px"></div>
+                <div class="skel" style="height:120px;border-radius:12px;margin-bottom:12px"></div>
+                <div class="skel" style="height:120px;border-radius:12px"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ═══ WISHLIST TAB ═══ -->
+        <div class="dash-tab" id="tab-wishlist">
+          <div class="dash-card">
+            <div class="dash-card-header">
+              <h3 class="dash-card-title">My Wishlist</h3>
+              <a href="wishlist.html" class="dash-wl-goto">
+                Full Wishlist <i class="ri-arrow-right-line"></i>
+              </a>
+            </div>
+            <div class="dash-card-body">
+              <div class="dash-wl-grid" id="dash-wl-grid">
+                <div class="skel" style="height:280px;border-radius:12px"></div>
+                <div class="skel" style="height:280px;border-radius:12px"></div>
+                <div class="skel" style="height:280px;border-radius:12px"></div>
+                <div class="skel" style="height:280px;border-radius:12px"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ═══ ADDRESSES TAB ═══ -->
+        <div class="dash-tab" id="tab-addresses">
+          <div class="dash-card">
+            <div class="dash-card-header">
+              <h3 class="dash-card-title">Saved Addresses</h3>
+              <button class="btn-track" data-bs-toggle="modal" data-bs-target="#addAddrModal">
+                <i class="ri-add-line"></i> Add New
+              </button>
+            </div>
+            <div class="dash-card-body">
+              <div class="addr-grid" id="dash-addr-list">
+                <div class="skel" style="height:180px;border-radius:12px"></div>
+                <div class="skel" style="height:180px;border-radius:12px"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ═══ PROFILE TAB ═══ -->
+        <div class="dash-tab" id="tab-profile">
+          <div class="dash-card">
+            <div class="dash-card-header">
+              <h3 class="dash-card-title">Edit Profile</h3>
+            </div>
+            <div class="dash-card-body">
+
+              <!-- Avatar -->
+              <div class="profile-avatar-section">
+                <div class="profile-avatar-upload" onclick="document.getElementById('avatar-file-input').click()" title="Change photo">
+                  <div class="dash-avatar-initial" id="profile-avatar-initial" style="width:72px;height:72px;font-size:28px">U</div>
+                </div>
+                <input type="file" id="avatar-file-input" accept="image/*" style="display:none">
+                <div class="profile-avatar-info">
+                  <strong>Profile Photo</strong>
+                  <span>Click the avatar to upload a new photo.<br>JPG, PNG or GIF · Max 2 MB</span>
+                </div>
+              </div>
+
+              <form id="dash-profile-form">
+                <div class="row g-3">
+                  <div class="col-sm-6">
+                    <label class="form-label-ui">First Name</label>
+                    <input name="first_name" type="text" class="form-input-ui" id="pf-fname" placeholder="Your first name">
+                  </div>
+                  <div class="col-sm-6">
+                    <label class="form-label-ui">Last Name</label>
+                    <input name="last_name" type="text" class="form-input-ui" id="pf-lname" placeholder="Your last name">
+                  </div>
+                  <div class="col-sm-6">
+                    <label class="form-label-ui">Email Address</label>
+                    <input type="email" class="form-input-ui" id="pf-email" readonly placeholder="email@example.com">
+                    <span style="font-size:11px;color:var(--loom-text-muted);margin-top:4px;display:block"><i class="ri-lock-line"></i> Email cannot be changed</span>
+                  </div>
+                  <div class="col-sm-6">
+                    <label class="form-label-ui">Phone Number</label>
+                    <input name="phone" type="tel" class="form-input-ui" id="pf-phone" placeholder="+91 00000 00000">
+                  </div>
+                  <div class="col-12">
+                    <label class="form-label-ui">Gender</label>
+                    <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:4px">
+                      <label style="display:flex;align-items:center;gap:7px;cursor:pointer;font-size:13.5px">
+                        <input type="radio" name="gender" value="male" style="accent-color:var(--loom-primary)"> Male
+                      </label>
+                      <label style="display:flex;align-items:center;gap:7px;cursor:pointer;font-size:13.5px">
+                        <input type="radio" name="gender" value="female" style="accent-color:var(--loom-primary)"> Female
+                      </label>
+                      <label style="display:flex;align-items:center;gap:7px;cursor:pointer;font-size:13.5px">
+                        <input type="radio" name="gender" value="other" style="accent-color:var(--loom-primary)"> Other
+                      </label>
+                    </div>
+                  </div>
+                  <div class="col-12" style="margin-top:8px">
+                    <button type="submit" class="btn-save-ui" id="profile-save-btn">
+                      <i class="ri-save-line"></i> Save Changes
+                    </button>
+                  </div>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+
+        <!-- ═══ SECURITY (PASSWORD) TAB ═══ -->
+        <div class="dash-tab" id="tab-password">
+          <div class="dash-card">
+            <div class="dash-card-header">
+              <h3 class="dash-card-title">Security</h3>
+            </div>
+            <div class="dash-card-body">
+              <p style="font-size:13.5px;color:var(--loom-text-muted);margin-bottom:24px">
+                Keep your account safe by using a strong, unique password.
+              </p>
+              <form id="dash-pwd-form" style="max-width:460px">
+                <div style="margin-bottom:20px">
+                  <label class="form-label-ui">Current Password</label>
+                  <div class="password-wrap">
+                    <input name="old_password" type="password" class="form-input-ui" placeholder="Enter current password" id="pwd-old">
+                    <button type="button" class="password-toggle" onclick="togglePwd('pwd-old',this)"><i class="ri-eye-off-line"></i></button>
+                  </div>
+                </div>
+                <div style="margin-bottom:20px">
+                  <label class="form-label-ui">New Password</label>
+                  <div class="password-wrap">
+                    <input name="new_password" type="password" class="form-input-ui" placeholder="At least 8 characters" id="pwd-new">
+                    <button type="button" class="password-toggle" onclick="togglePwd('pwd-new',this)"><i class="ri-eye-off-line"></i></button>
+                  </div>
+                  <div id="pwd-strength-bar" style="margin-top:8px;height:4px;border-radius:4px;background:var(--loom-border);overflow:hidden">
+                    <div id="pwd-strength-fill" style="height:100%;width:0;transition:width .3s,background .3s;border-radius:4px"></div>
+                  </div>
+                  <span id="pwd-strength-label" style="font-size:11px;color:var(--loom-text-muted);margin-top:4px;display:block"></span>
+                </div>
+                <div style="margin-bottom:28px">
+                  <label class="form-label-ui">Confirm New Password</label>
+                  <div class="password-wrap">
+                    <input name="confirm_password" type="password" class="form-input-ui" placeholder="Repeat new password" id="pwd-confirm">
+                    <button type="button" class="password-toggle" onclick="togglePwd('pwd-confirm',this)"><i class="ri-eye-off-line"></i></button>
+                  </div>
+                </div>
+                <button type="submit" class="btn-save-ui" id="pwd-save-btn">
+                  <i class="ri-shield-check-line"></i> Update Password
+                </button>
+              </form>
+
+              <!-- Danger zone -->
+              <div class="danger-zone">
+                <div class="danger-zone-title"><i class="ri-error-warning-line"></i> Danger Zone</div>
+                <p>Permanently delete your account and all associated data. This action cannot be undone.</p>
+                <button class="btn-danger" onclick="confirmDeleteAccount()">
+                  <i class="ri-delete-bin-line"></i> Delete Account
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div><!-- /dash-main -->
+    </div><!-- /row -->
+  </div><!-- /container -->
+</div>
+
+<!-- ══════════════════════════════════════
+     ADD ADDRESS MODAL
+══════════════════════════════════════ -->
+<div class="modal fade" id="addAddrModal" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered modal-lg">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title"><i class="ri-map-pin-add-line me-2" style="color:var(--loom-accent)"></i>Add New Address</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <form id="dash-add-addr-form">
+          <div class="row g-3">
+            <div class="col-sm-6">
+              <label class="form-label-ui">Full Name</label>
+              <input name="name" type="text" class="form-input-ui" required placeholder="Recipient's name">
+            </div>
+            <div class="col-sm-6">
+              <label class="form-label-ui">Phone Number</label>
+              <input name="phone" type="tel" class="form-input-ui" required placeholder="+91 00000 00000">
+            </div>
+            <div class="col-12">
+              <label class="form-label-ui">Address Line 1</label>
+              <input name="line1" type="text" class="form-input-ui" required placeholder="House No., Street, Block">
+            </div>
+            <div class="col-12">
+              <label class="form-label-ui">Address Line 2 <span style="font-weight:400;text-transform:none;letter-spacing:0">(optional)</span></label>
+              <input name="line2" type="text" class="form-input-ui" placeholder="Area, Landmark">
+            </div>
+            <div class="col-sm-4">
+              <label class="form-label-ui">City</label>
+              <input name="city" type="text" class="form-input-ui" required placeholder="City">
+            </div>
+            <div class="col-sm-4">
+              <label class="form-label-ui">State</label>
+              <input name="state" type="text" class="form-input-ui" required placeholder="State">
+            </div>
+            <div class="col-sm-4">
+              <label class="form-label-ui">Pincode</label>
+              <input name="pincode" type="text" class="form-input-ui" required placeholder="000000" maxlength="6">
+            </div>
+            <div class="col-12">
+              <label style="display:flex;align-items:center;gap:10px;cursor:pointer;font-size:13.5px;padding:12px 16px;background:var(--loom-bg-warm);border-radius:10px;border:1.5px solid var(--loom-border)">
+                <input name="is_default" type="checkbox" id="da-default" style="accent-color:var(--loom-primary);width:16px;height:16px">
+                <span><strong>Set as default address</strong><br><span style="font-size:12px;color:var(--loom-text-muted)">This address will be pre-selected at checkout</span></span>
+              </label>
+            </div>
+          </div>
+          <div style="margin-top:20px;display:flex;gap:12px;flex-wrap:wrap">
+            <button type="submit" class="btn-save-ui" id="addr-save-btn">
+              <i class="ri-save-line"></i> Save Address
+            </button>
+            <button type="button" class="btn-invoice" data-bs-dismiss="modal">Cancel</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── FOOTER ── -->
+<div id="footer-container"></div>
+
+<!-- ── MOBILE NAV ── -->
+<nav class="li-mobile-nav" aria-label="Mobile navigation">
+  <ul>
+    <li><a href="index.html"><i class="ri-home-line"></i>Home</a></li>
+    <li><a href="shop.html"><i class="ri-store-line"></i>Shop</a></li>
+    <li><a href="wishlist.html"><i class="ri-heart-line"></i>Wishlist</a></li>
+    <li><a href="cart.html"><i class="ri-shopping-bag-line"></i>Cart</a></li>
+    <li><a href="user-dashboard.html" class="active"><i class="ri-user-fill"></i>Account</a></li>
+  </ul>
+</nav>
+
+<!-- Cancel Order Modal -->
+<div class="li-cancel-modal" id="cancelOrderModal">
+  <div class="li-cancel-box">
+
+    <button class="li-cancel-close" onclick="closeCancelModal()">
+      <i class="ri-close-line"></i>
+    </button>
+
+    <div class="li-cancel-icon">
+      <i class="ri-close-circle-line"></i>
+    </div>
+
+    <h3>Cancel Order</h3>
+
+    <p class="li-cancel-sub">
+      Are you sure you want to cancel this order?
+    </p>
+
+    <div class="li-cancel-reasons">
+
+      <label class="li-cancel-option">
+        <input type="radio" name="cancelReason" value="Ordered by mistake">
+        <span>Ordered by mistake</span>
+      </label>
+
+      <label class="li-cancel-option">
+        <input type="radio" name="cancelReason" value="Found better price elsewhere">
+        <span>Found better price elsewhere</span>
+      </label>
+
+      <label class="li-cancel-option">
+        <input type="radio" name="cancelReason" value="Delivery taking too long">
+        <span>Delivery taking too long</span>
+      </label>
+
+      <label class="li-cancel-option">
+        <input type="radio" name="cancelReason" value="Need to change address">
+        <span>Need to change address</span>
+      </label>
+
+      <label class="li-cancel-option">
+        <input type="radio" name="cancelReason" value="Other">
+        <span>Other</span>
+      </label>
+
+    </div>
+
+    <textarea
+      id="cancelNote"
+      class="li-cancel-note"
+      placeholder="Tell us more (optional)"
+    ></textarea>
+
+    <div class="li-cancel-refund">
+      <i class="ri-information-line"></i>
+      Refunds for prepaid orders are processed within 5–7 business days.
+    </div>
+
+    <div class="li-cancel-actions">
+      <button class="li-btn-secondary" onclick="closeCancelModal()">
+        Keep Order
+      </button>
+
+      <button class="li-btn-danger" id="confirmCancelBtn">
+        <i class="ri-close-circle-line"></i>
+        Cancel Order
+      </button>
+    </div>
+
+  </div>
+</div>
+
+
+  <!-- RETURN / EXCHANGE MODAL -->
+
+  <div class="li-return-modal" id="returnModal">
+    <div class="li-return-box">
+      <button class="li-return-close" onclick="closeReturnModal()"><i class="ri-close-line"></i></button>
+      <div class="li-return-icon"><i class="ri-arrow-go-back-line"></i></div>
+        <h3>Return or Exchange</h3>
+      <p class="li-return-sub">Please tell us what issue you faced with your order.</p>
+
+      <div class="li-return-types">
+        <label class="li-return-option">
+          <input
+            type="radio"
+            name="returnType"
+            value="refund"
+            checked
+          >
+          <span>Return for Refund</span>
+        </label>
+
+        <label class="li-return-option">
+          <input
+            type="radio"
+            name="returnType"
+            value="exchange"
+          >
+          <span>Exchange Product</span>
+        </label>
+
+      </div>
+
+      <div class="li-return-items">
+        <h4>Select Products</h4>
+        <div id="returnItemsContainer"></div>
+      </div>
+    
+      <div class="li-return-reasons">
+        <label class="li-return-option">
+          <input type="checkbox" name="returnReason" value="Damaged item received">
+          <span>Damaged item received</span>
+        </label>
+
+        <label class="li-return-option">
+          <input type="checkbox" name="returnReason" value="Wrong item received">
+          <span>Wrong item received</span>
+        </label>
+
+        <label class="li-return-option">
+          <input type="checkbox" name="returnReason" value="Size issue">
+          <span>Size issue</span>
+        </label>
+
+        <label class="li-return-option">
+          <input type="checkbox" name="returnReason" value="Fabric issue">
+          <span>Fabric issue</span>
+        </label>
+
+        <label class="li-return-option">
+          <input type="checkbox" name="returnReason" value="Other">
+          <span>Other</span>
+        </label>
+
+      </div>
+
+      <textarea
+          id="returnNote"
+          class="li-return-note"
+          placeholder="Tell us more about the issue...">
+      </textarea>
+
+
+      <div class="li-return-upload">
+        <label class="li-upload-label">
+
+          <div class="li-upload-icon">
+            <i class="ri-image-add-line"></i>
+          </div>
+
+          <div>
+            <strong>Upload Product Images</strong>
+
+            <p>
+              Upload clear photos of the product,
+              packaging and tags.
+            </p>
+          </div>
+
+          <input
+            type="file"
+            id="returnImages"
+            multiple
+            accept="image/*"
+            hidden
+          >
+
+        </label>
+
+        <div
+          class="li-upload-preview"
+          id="returnPreviewContainer"
+        ></div>
+
+      </div>
+
+      <div
+        class="li-return-video-section"
+        id="damageVideoSection"
+        style="display:none;"
+      >
+
+        <div class="li-video-required">
+
+          <div class="li-video-required-icon">
+            <i class="ri-video-line"></i>
+          </div>
+
+          <div>
+
+            <h4>Unboxing Video Required</h4>
+
+            <p>
+              Since you selected
+              <strong>"Damaged item received"</strong>,
+              please upload a clear unboxing video showing:
+            </p>
+
+            <ul>
+              <li>Package condition</li>
+              <li>Opening process</li>
+              <li>Visible product damage</li>
+            </ul>
+
+          </div>
+
+        </div>
+
+        <label class="li-video-upload">
+
+          <input
+            type="file"
+            id="damageVideoInput"
+            accept="video/*"
+            hidden
+          >
+
+          <div class="li-video-upload-box">
+
+            <i class="ri-upload-cloud-2-line"></i>
+
+            <strong>Upload Unboxing Video</strong>
+
+            <span>
+              MP4, MOV or WebM • Max 100MB
+            </span>
+
+          </div>
+
+        </label>
+
+        <div
+          class="li-video-preview"
+          id="damageVideoPreview"
+        ></div>
+
+      </div>
+
+   
+
+      <div class="li-return-policy">
+
+        <i class="ri-information-line"></i>
+
+        <div>
+          Returns are accepted only within 24 hours of delivery.
+          Products must be unused with original packaging and tags intact.
+        </div>
+
+      </div>
+
+      
+
+      <div class="li-return-actions">
+
+        <button
+          class="li-btn-secondary"
+          onclick="closeReturnModal()"
+        >
+          Cancel
+        </button>
+
+        <button
+          class="li-btn-primary"
+          id="submitReturnBtn"
+        >
+          Submit Request
+        </button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+<!-- ── TOAST ── -->
+<div id="dash-toast-container"></div>
+<div id="loom-toast-container" aria-live="polite"></div>
+
+<!-- ── SCRIPTS ── -->
+<script src="../assets/js/vendors/bootstrap/bootstrap.bundle.js"></script>
+<script src="../assets/js/loom-cache.js"></script>
+<script src="../assets/js/loom-utils.js"></script>
+<script src="../assets/js/loom-api.js"></script>
+ <script src="../assets/js/loom-store.js"></script>  
+<script src="../assets/js/loom-auth.js"></script>
+<script src="../assets/js/loom-nav.js"></script>
+<script src="../assets/js/loom-cart.js"></script>
+<script src="../assets/js/loom-wishlist.js"></script>
+
+<script>
+fetch('footer.html')
+  .then(res => res.text())
+  .then(data => {
+    document.getElementById('footer-container').innerHTML = data;
+  });
+
+// ── State ──────────────────────────────────────────────────────────
+let _orders   = [];
+let _wlItems  = [];
+let _addrList = [];
+let _activeFilter = 'all';
+
+// ── Helpers ────────────────────────────────────────────────────────
+function setEl(id, val) {
+  const el = document.getElementById(id);
+  if (el) el.textContent = val;
+}
+function formatPrice(v) { return '₹' + Number(v || 0).toLocaleString('en-IN'); }
+function formatDate(d) {
+  if (!d) return '—';
+  return new Date(d).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
+}
+function showToast(msg, type = 'info') {
+  if (window.LoomUtils?.showToast) { LoomUtils.showToast(msg, type); return; }
+  const c = document.getElementById('dash-toast-container');
+  if (!c) return;
+  const icons = { success: 'ri-check-circle-line', info: 'ri-information-line', error: 'ri-error-warning-line' };
+  const t = document.createElement('div');
+  t.className = `dash-toast ${type}`;
+  t.innerHTML = `<i class="${icons[type] || icons.info}"></i><span>${msg}</span>`;
+  c.appendChild(t);
+  setTimeout(() => { t.style.opacity = '0'; t.style.transform = 'translateY(20px)'; t.style.transition = 'all .3s'; setTimeout(() => t.remove(), 320); }, 3500);
+}
+function setBtnLoading(btn, loading, label = 'Save Changes') {
+  if (!btn) return;
+  btn.disabled = loading;
+  btn.innerHTML = loading
+    ? `<svg style="animation:spin .8s linear infinite;width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" stroke-opacity=".25"/><path d="M12 2a10 10 0 0 1 10 10"/></svg> Saving…`
+    : label;
+}
+
+// ── Tab switching ──────────────────────────────────────────────────
+function switchTab(tabName) {
+  document.querySelectorAll('.dash-tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.dash-nav-link').forEach(l => l.classList.remove('active'));
+  const target = document.getElementById('tab-' + tabName);
+  if (target) target.classList.add('active');
+  document.querySelector(`.dash-nav-link[data-tab="${tabName}"]`)?.classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// ── Status helpers ─────────────────────────────────────────────────
+const STATUS_CLASS = {
+  delivered: 'status-delivered', processing: 'status-processing',
+  shipped: 'status-shipped', cancelled: 'status-cancelled', pending: 'status-pending'
+};
+function statusClass(s) { return STATUS_CLASS[(s || '').toLowerCase()] || 'status-pending'; }
+
+  // ── Render order card (rich) ───────────────────────────────────────
+  function buildOrderCard(o) {
+    const cardId = `order-card-${o.id}`;
+
+    // ── Product items strip ──
+    const items = o.order_items || [];
+    const itemsHtml = items.map(item => {
+      const imgs = item.product_images || [];
+      const primaryImg = imgs.find(i => i.is_primary) || imgs[0];
+      const imgUrl = primaryImg?.image_url || '';
+      const qty = parseFloat(item.quantity || 1);
+      const price = parseFloat(item.total || item.price || 0);
+      const variantLabel = item.variant_name ? `<span class="order-item-variant">${item.variant_name}</span>` : '';
+      const skuLabel = item.sku ? `<span class="order-item-variant">SKU: ${item.sku}</span>` : '';
+      const unitLabel = item.unit_type ? ` / ${item.unit_type}` : '';
+      const productUrl = item.slug ? `product.html?slug=${item.slug}` : null;
+      return `
+        <div class="order-item-card">
+          ${productUrl ? `<a href="${productUrl}" class="order-item-img-wrap" title="View product">` : `<div class="order-item-img-wrap">`}
+            ${imgUrl
+              ? `<img class="order-item-img" src="${imgUrl}" alt="${item.product_name || ''}" onerror="this.style.display='none'">`
+              : `<div class="order-item-img-placeholder"><i class="ri-scissors-line"></i></div>`}
+          ${productUrl ? `</a>` : `</div>`}
+          <div class="order-item-details">
+            ${productUrl
+              ? `<a href="${productUrl}" class="order-item-name order-item-name-link" title="${item.product_name || ''}">${item.product_name || 'Product'}</a>`
+              : `<span class="order-item-name" title="${item.product_name || ''}">${item.product_name || 'Product'}</span>`}
+            ${variantLabel}
+            ${skuLabel}
+            <div class="order-item-price-qty">
+              <span class="order-item-price">${formatPrice(price)}</span>
+              <span class="order-item-qty">×${qty}${unitLabel}</span>
+            </div>
+          </div>
+        </div>`;
+    }).join('');
+
+    // ── Price breakdown ──
+    const subtotal       = parseFloat(o.subtotal_float   || o.subtotal        || 0);
+    const shipping       = parseFloat(o.shipping_charge_float || o.shipping_charge || 0);
+    const discount       = parseFloat(o.discount_amount_float || o.discount_amount || 0);
+    const tax            = parseFloat(o.tax_amount_float  || o.tax_amount      || 0);
+    const total          = parseFloat(o.total_amount_float|| o.total_amount    || 0);
+
+    const discountCell = discount > 0
+      ? `<div class="order-price-cell">
+           <div class="order-price-cell-label">Discount</div>
+           <div class="order-price-cell-value discount">−${formatPrice(discount)}</div>
+         </div>` : '';
+    const taxCell = tax > 0
+      ? `<div class="order-price-cell">
+           <div class="order-price-cell-label">Tax</div>
+           <div class="order-price-cell-value">${formatPrice(tax)}</div>
+         </div>` : '';
+
+    // ── Addresses ──
+    function fmtAddr(addr) {
+      if (!addr) return '';
+      const parts = [addr.line1, addr.line2, addr.city, addr.state, addr.pincode, addr.country].filter(Boolean);
+      return `<div class="order-address-name">${addr.name || ''}</div>
+              <div class="order-address-line">${parts.join(', ')}</div>
+              ${addr.phone ? `<div class="order-address-line"><i class="ri-phone-line" style="margin-right:3px"></i>${addr.phone}</div>` : ''}`;
+    }
+    const shippAddr = o.shipping_address;
+    const billAddr  = o.billing_address;
+    const addrBlock = (shippAddr || billAddr) ? `
+      <div class="order-address-row">
+        ${shippAddr ? `<div class="order-address-block">
+          <div class="order-address-icon"><i class="ri-truck-line"></i></div>
+          <div class="order-address-content">
+            <div class="order-address-label">Ship To</div>
+            ${fmtAddr(shippAddr)}
+          </div>
+        </div>` : ''}
+        ${billAddr ? `<div class="order-address-block">
+          <div class="order-address-icon"><i class="ri-bill-line"></i></div>
+          <div class="order-address-content">
+            <div class="order-address-label">Bill To</div>
+            ${fmtAddr(billAddr)}
+          </div>
+        </div>` : ''}
+      </div>` : '';
+
+    // ── Notes ──
+    const notesBlock = o.notes ? `
+      <div class="order-notes-row">
+        <i class="ri-chat-1-line"></i>
+        <span class="order-notes-text">"${o.notes}"</span>
+      </div>` : '';
+
+    // ── Payment detail ──
+    const payGateway = (o.payment_detail?.gateway || o.payment || '').toUpperCase();
+    const payStatus  = o.payment_detail?.status || '';
+
+    // ── Status dot color ──
+    const statusDotColor = {
+      delivered:  '#1e7e34', processing: '#D4A017',
+      shipped:    '#2563eb', cancelled:  '#DC2626', pending: '#B85C38'
+    }[(o.status||'').toLowerCase()] || '#B85C38';
+
+    return `
+      <div class="order-card" id="${cardId}">
+
+        <!-- ── HEADER ── -->
+        <div class="order-card-header">
+          <div class="order-card-header-left">
+            <div class="order-number-row">
+              <span class="order-id">${o.order_number || `#${o.id}`}</span>
+              <button class="order-id-copy" title="Copy order number" onclick="(function(btn){navigator.clipboard.writeText('${o.order_number || o.id}').then(()=>{btn.innerHTML='<i class=\\'ri-check-line\\'></i>';setTimeout(()=>btn.innerHTML='<i class=\\'ri-file-copy-line\\'></i>',1400)});})(this)">
+                <i class="ri-file-copy-line"></i>
+              </button>
+            </div>
+            <div class="order-meta-row">
+              <span class="order-meta-chip"><i class="ri-calendar-event-line"></i> ${o.date || formatDate(o.created_at)}</span>
+              <span class="order-meta-chip"><i class="ri-box-3-line"></i> ${items.length} item${items.length !== 1 ? 's' : ''}</span>
+              ${payGateway ? `<span class="order-payment-badge"><i class="ri-secure-payment-line"></i> ${payGateway}</span>` : ''}
+              ${payStatus ? `<span class="order-meta-chip" style="color:${payStatus==='paid'?'var(--loom-success)':payStatus==='pending'?'var(--loom-secondary)':'var(--loom-text-muted)'}"><i class="ri-wallet-3-line"></i> ${payStatus.charAt(0).toUpperCase()+payStatus.slice(1)}</span>` : ''}
+            </div>
+          </div>
+          <div class="order-card-header-right">
+            <span class="order-status ${statusClass(o.status)}" style="border-left:3px solid ${statusDotColor}">
+              ${o.status || 'Pending'}
+            </span>
+            <span class="order-total-amount">${formatPrice(total || o.total)}</span>
+          </div>
+        </div>
+
+        <!-- ── PRODUCT ITEMS STRIP ── -->
+        ${items.length ? `<div class="order-items-strip">${itemsHtml}</div>` : ''}
+
+        <!-- ── PRICE BREAKDOWN ── -->
+        <div class="order-price-row">
+          <div class="order-price-cell">
+            <div class="order-price-cell-label">Subtotal</div>
+            <div class="order-price-cell-value">${formatPrice(subtotal)}</div>
+          </div>
+          <div class="order-price-cell">
+            <div class="order-price-cell-label">Shipping</div>
+            <div class="order-price-cell-value">${shipping > 0 ? formatPrice(shipping) : '<span style="color:var(--loom-success);font-size:11px;font-weight:700">FREE</span>'}</div>
+          </div>
+          ${discountCell}
+          ${taxCell}
+          <div class="order-price-cell">
+            <div class="order-price-cell-label">Total Paid</div>
+            <div class="order-price-cell-value highlight">${formatPrice(total || o.total)}</div>
+          </div>
+        </div>
+
+        <!-- ── EXPAND TOGGLE ── -->
+        <button class="order-expand-btn" id="expand-btn-${o.id}" onclick="toggleOrderDetails(${o.id})">
+          <i class="ri-chevron-down-line"></i> View Addresses & Details
+        </button>
+
+        <!-- ── EXPANDED DETAILS ── -->
+        <div class="order-expanded-details" id="expand-${o.id}">
+          ${addrBlock}
+          ${notesBlock}
+        </div>
+
+        <!-- ── ACTIONS FOOTER ── -->
+        <div class="order-card-footer">
+          ${buildOrderActionButtons(o)}
+        </div>
+
+      </div>`;
+  }
+
+  function toggleOrderDetails(orderId) {
+    const panel = document.getElementById(`expand-${orderId}`);
+    const btn   = document.getElementById(`expand-btn-${orderId}`);
+    if (!panel) return;
+    const isOpen = panel.classList.toggle('open');
+    btn?.classList.toggle('open', isOpen);
+    btn.innerHTML = isOpen
+      ? `<i class="ri-chevron-up-line"></i> Hide Details`
+      : `<i class="ri-chevron-down-line"></i> View Addresses & Details`;
+  }
+// <button class="btn-reorder" onclick="reorder(${o.id})">
+//           <i class="ri-refresh-line"></i> Reorder
+//         </button>
+//         <button class="btn-invoice" onclick="downloadInvoice(${o.id})">
+//           <i class="ri-file-text-line"></i> Invoice
+//         </button>
+/* ── Cancel Order ────────────────────────────────────────────── */
+
+// async function handleCancelOrder(orderId) {
+//   if (!orderId) return;
+//   if (!confirm('Are you sure you want to cancel this order?\nThis action cannot be undone.')) return;
+//   const btn = document.getElementById('cancelOrderBtn');
+//   btn.disabled = true;
+//   btn.innerHTML = '<i class="ri-loader-4-line"></i> Cancelling…';
+//   try {
+//     await LoomAPI.Orders.cancel(orderId);
+//     window.location.reload();
+//   } catch(e) {
+//     alert('Could not cancel order. Please contact support.');
+//     btn.disabled = false;
+//     btn.innerHTML = '<i class="ri-close-circle-line"></i> Cancel Order';
+//   }
+// }
+
+
+// Build action buttons based on order status and return eligibility 
+function buildOrderActionButtons(order) {
+
+    const status = (order.status || '').toLowerCase();
+
+    let html = `
+      <a href="order-tracking.html?order_id=${order.id}" class="btn-track">
+        <i class="ri-map-pin-line"></i>
+        Track Order
+      </a>
+    `;
+
+    /* ── CANCEL ORDER ───────────────────── */
+
+    if (
+      status !== 'cancelled' &&
+      status !== 'delivered' &&
+      status !== 'shipped'
+    ) {
+
+      html += `
+        <button
+          class="btn-danger-outline"
+          onclick="openCancelModal(${order.id})"
+        >
+          <i class="ri-close-circle-line"></i>
+          Cancel Order
+        </button>
+      `;
+    }
+
+    /* ── RETURN / EXCHANGE ───────────────── */
+
+    // if (status === 'delivered') {
+    if(status){
+
+      // const eligible = isReturnEligible(order.delivered_at);
+      // console.log('Return eligibility for order', order.id, 'delivered at', order.delivered_at, 'is', eligible);
+      // const eligible = isReturnEligible(order.date);
+      const eligible = true;
+
+      if (eligible) {
+
+        if (order.return_status && order.return_status !== 'none') {
+
+          html += `
+            <button class="btn-return-disabled" disabled>
+              <i class="ri-arrow-go-back-line"></i>
+              Return ${formatReturnStatus(order.return_status)}
+            </button>
+          `;
+
+        } else {
+
+          html += `
+            <button
+              class="btn-return"
+              onclick="openReturnModal(${order.id})"
+            >
+              <i class="ri-arrow-go-back-line"></i>
+              Return / Exchange
+            </button>
+          `;
+        }
+
+      } else {
+
+        html += `
+          <div class="return-window-wrapper">
+
+          <button
+            class="btn-return-disabled return-info-trigger"
+            onclick="toggleReturnInfo(this)"
+          >
+            Return Window Closed
+            <i class="ri-information-line"></i>
+          </button>
+
+          <div class="return-window-popover">
+
+            <div class="return-popover-icon">
+              <i class="ri-time-line"></i>
+            </div>
+
+            <h4>Return Window Expired</h4>
+
+            <p>
+              Returns and exchanges are accepted only within
+              24 hours of delivery as per our handcrafted textile policy.
+            </p>
+
+            <p>
+              This helps us ensure product authenticity,
+              unused condition verification, and artisan quality standards.
+            </p>
+
+          </div>
+
+        </div>
+      `;
+      }
+    }
+
+    return html;
+  }
+
+  function toggleReturnInfo(el) {
+
+    const wrapper = el.closest('.return-window-wrapper');
+
+    document
+      .querySelectorAll('.return-window-wrapper')
+      .forEach(w => {
+        if (w !== wrapper) {
+          w.classList.remove('active');
+        }
+      });
+
+    wrapper.classList.toggle('active');
+  }
+
+  document.addEventListener('click', function(e) {
+
+    if (!e.target.closest('.return-window-wrapper')) {
+
+      document
+        .querySelectorAll('.return-window-wrapper')
+        .forEach(w => {
+          w.classList.remove('active');
+        });
+    }
+  });
+
+  function renderReturnItems(order) {
+
+    const container = document.getElementById(
+      'returnItemsContainer'
+    );
+
+    if (!container) return;
+
+    container.innerHTML = '';
+
+    (order.order_items || []).forEach(item => {
+
+      const qty = parseInt(item.quantity || 1);
+
+      container.innerHTML += `
+
+        <label class="return-item-card">
+
+          <div class="return-item-top">
+
+            <input
+              type="checkbox"
+              class="return-item-check"
+              value="${item.id}"
+            >
+
+            <div class="return-item-info">
+
+              <strong>${item.product_name}</strong>
+
+              <small>
+                SKU: ${item.sku || '—'}
+              </small>
+
+            </div>
+
+          </div>
+
+          <div class="return-item-qty">
+
+            <span>Quantity</span>
+
+            <select
+              class="return-item-quantity"
+              data-item="${item.id}"
+            >
+
+              ${Array.from(
+                { length: qty },
+                (_, i) => `
+                  <option value="${i + 1}">
+                    ${i + 1}
+                  </option>
+                `
+              ).join('')}
+
+            </select>
+
+          </div>
+
+        </label>
+      `;
+    });
+  }
+
+// Damaged product video section 
+
+document
+  .querySelectorAll('input[name="returnReason"]')
+  .forEach(el => {
+
+    el.addEventListener('change', toggleDamageVideoSection);
+
+});
+
+function toggleDamageVideoSection() {
+
+  const selectedReasons = [
+    ...document.querySelectorAll(
+      'input[name="returnReason"]:checked'
+    )
+  ].map(el => el.value);
+
+  const hasDamageReason =
+    selectedReasons.includes(
+      'Damaged item received'
+    );
+
+  const section = document.getElementById(
+    'damageVideoSection'
+  );
+
+  section.style.display =
+    hasDamageReason ? 'block' : 'none';
+}
+
+document
+  .getElementById('damageVideoInput')
+  .addEventListener('change', function(e) {
+
+    const file = e.target.files[0];
+
+    const preview = document.getElementById(
+      'damageVideoPreview'
+    );
+
+    preview.innerHTML = '';
+
+    if (!file) return;
+
+    const url = URL.createObjectURL(file);
+
+    preview.innerHTML = `
+      <video
+        controls
+        playsinline
+      >
+        <source src="${url}">
+      </video>
+    `;
+});
+
+
+// ends--
+
+
+
+
+// ------------------------------------- RETURN LOGIC  -------------------------------------
+function isReturnEligible(deliveredAt) {
+
+  if (!deliveredAt) return false;
+
+  const deliveredDate = new Date(deliveredAt);
+  const now = new Date();
+
+  const diffHours =
+    (now - deliveredDate) / (1000 * 60 * 60);
+
+  return diffHours <= 24;
+}
+
+
+function formatReturnStatus(status) {
+
+  const map = {
+    return_requested: 'Requested',
+    return_under_review: 'Under Review',
+    return_approved: 'Approved',
+    pickup_scheduled: 'Pickup Scheduled',
+    refund_initiated: 'Refund Initiated',
+    refund_completed: 'Refund Completed',
+    return_rejected: 'Rejected',
+    exchange_processing: 'Exchange Processing'
+  };
+
+  return map[status] || 'Requested';
+}
+
+let activeReturnOrderId = null;
+
+function openReturnModal(orderId) {
+
+  activeReturnOrderId = orderId;
+
+  const order = _orders.find(
+    o => o.id === orderId
+  );
+
+  if (!order) {
+    alert('Order not found');
+    return;
+  }
+
+
+  renderReturnItems(order);
+
+  document.getElementById('returnModal').classList.add('active');
+}
+
+function closeReturnModal() {
+ document.getElementById('returnModal').classList.remove('active');
+}
+
+document.getElementById('returnImages').addEventListener('change', function(e) {
+
+    const container = document.getElementById(
+      'returnPreviewContainer'
+    );
+
+    container.innerHTML = '';
+
+    [...e.target.files].forEach(file => {
+
+      const reader = new FileReader();
+
+      reader.onload = function(ev) {
+
+        container.innerHTML += `
+          <div class="li-upload-thumb">
+            <img src="${ev.target.result}">
+          </div>
+        `;
+      };
+
+      reader.readAsDataURL(file);
+    });
+});
+
+const selectedItems = [];
+ document.getElementById('submitReturnBtn').addEventListener('click', async function () {
+
+    if (!activeReturnOrderId) return;
+
+      document.querySelectorAll('.return-item-check:checked').forEach(check => {
+        const itemId = check.value;
+        const qty = document.querySelector(`.return-item-quantity[data-item="${itemId}"]`)?.value || 1;
+
+        selectedItems.push({
+          order_item_id: itemId,
+          quantity: qty
+        });
+      }
+    );
+
+    if (!selectedItems.length) {
+      alert('Please select at least one product.');
+      return;
+    }
+
+
+
+    const type = document.querySelector('input[name="returnType"]:checked')?.value;
+
+    // const reason = document.querySelector('input[name="returnReason"]:checked')?.value;
+    const selectedReasons = [];
+    document.querySelectorAll('input[name="returnReason"]:checked').forEach(el => {
+          selectedReasons.push(el.value);
+        });
+
+    if (!selectedReasons.length) {
+      alert('Please select at least one reason.');
+      return;
+    }
+
+    const damageSelected =selectedReasons.includes('Damaged item received');
+
+    const damageVideo =document.getElementById('damageVideoInput').files[0];
+
+    if (damageSelected && !damageVideo) {
+        alert('Please upload the unboxing video for damaged product claims.');
+      return;
+    }
+    if (damageVideo) {
+
+    const maxVideoSize = 100 * 1024 * 1024;
+
+    if (damageVideo.size > maxVideoSize) {
+        alert( 'Video size must be under 100MB.');
+
+        return;
+    }
+  }
+
+    const note = document.getElementById('returnNote').value.trim();
+
+    const files = document.getElementById('returnImages').files;
+
+    if (files.length > 6) {
+      alert('Maximum 6 images allowed.');
+      return;
+   }
+
+   for (let file of files) {
+
+      if (file.size > 5 * 1024 * 1024) {
+
+        alert('Each image must be under 5MB.');
+
+        return;
+      }
+    }
+
+    // if (!reason) {
+    //   alert('Please select a reason.');
+    //   return;
+    // }
+
+    const btn = this;
+
+    btn.disabled = true;
+
+    btn.innerHTML = `
+      <i class="ri-loader-4-line li-spin"></i>
+      Submitting...
+    `;
+
+    try {
+
+      const formData = new FormData();
+
+      formData.append('items', JSON.stringify(selectedItems));
+      formData.append('type', type);
+      formData.append('reason', JSON.stringify(selectedReasons));
+      formData.append('note', note);
+      if (damageVideo) {
+          formData.append('damage_video',damageVideo);
+        }
+
+      for (let file of files) {
+        formData.append('images', file);
+      }
+
+      await LoomAPI.Orders.requestReturn(
+        activeReturnOrderId,
+        formData
+      );
+
+      btn.innerHTML = `<i class="ri-check-line"></i>Request Submitted`;
+
+      setTimeout(() => {
+        window.location.reload();
+      }, 1200);
+
+    } catch (e) {
+      console.log("not able to process loomapi Orders due to reason," ,e);
+      alert('Could not submit request.');
+
+      btn.disabled = false;
+
+      btn.innerHTML = 'Submit Request';
+    }
+  });
+
+
+
+
+
+// CANCEL ORDER MODAL LOGIC
+let activeCancelOrderId = null;
+
+  function openCancelModal(orderId) {
+    activeCancelOrderId = orderId;
+
+    document.getElementById('cancelOrderModal').classList.add('active');
+  }
+
+  function closeCancelModal() {
+    document.getElementById('cancelOrderModal').classList.remove('active');
+  }
+
+  document.getElementById('confirmCancelBtn').addEventListener('click', async function () {
+    if (!activeCancelOrderId) return;
+
+    const selectedReason = document.querySelector(
+      'input[name="cancelReason"]:checked'
+    );
+
+    const note = document.getElementById('cancelNote').value.trim();
+
+    const reason = selectedReason?selectedReason.value: 'No reason provided';
+
+    const btn = document.getElementById('confirmCancelBtn');
+
+    btn.disabled = true;
+
+    btn.innerHTML = `
+      <i class="ri-loader-4-line li-spin"></i>
+      Cancelling...
+    `;
+    const payload = {
+      "reason":reason,
+      "note":note
+    };
+
+    try {
+
+      await LoomAPI.Orders.cancel(activeCancelOrderId, payload);
+
+      btn.innerHTML = `
+        <i class="ri-check-line"></i>
+        Cancelled
+      `;
+
+      setTimeout(() => {
+        window.location.reload();
+      }, 1200);
+
+    } catch (e) {
+
+      alert('Could not cancel order.');
+
+      btn.disabled = false;
+
+      btn.innerHTML = `
+        <i class="ri-close-circle-line"></i>
+        Cancel Order
+      `;
+    }
+});
+
+// ── Render orders list ─────────────────────────────────────────────
+function renderOrders(list, containerId) {
+  const el = document.getElementById(containerId);
+  if (!el) return;
+  if (!list.length) {
+    el.innerHTML = `
+      <div class="dash-empty">
+        <div class="dash-empty-icon"><i class="ri-shopping-bag-line"></i></div>
+        <h4>No orders yet</h4>
+        <p>Your order history will appear here once you make your first purchase.</p>
+        <a href="shop.html" class="btn-empty-action"><i class="ri-store-line"></i> Start Shopping</a>
+      </div>`;
+    return;
+  }
+  el.innerHTML = list.map(o => buildOrderCard(o)).join('');
+}
+
+// ── Order filter ───────────────────────────────────────────────────
+function applyOrderFilter(filter) {
+  _activeFilter = filter;
+  document.querySelectorAll('.order-filter-btn').forEach(b => b.classList.toggle('active', b.dataset.filter === filter));
+  const filtered = filter === 'all' ? _orders : _orders.filter(o => (o.status || '').toLowerCase() === filter);
+  renderOrders(filtered, 'dash-orders-list');
+  setEl('orders-tab-count', `${filtered.length} order${filtered.length !== 1 ? 's' : ''}`);
+}
+
+// ── Render wishlist grid ───────────────────────────────────────────
+function renderWishlist(items) {
+  const el = document.getElementById('dash-wl-grid');
+  if (!el) return;
+  if (!items.length) {
+    el.innerHTML = `
+      <div class="dash-empty" style="grid-column:1/-1">
+        <div class="dash-empty-icon"><i class="ri-heart-line"></i></div>
+        <h4>Wishlist is empty</h4>
+        <p>Browse the collection and save pieces you love.</p>
+        <a href="shop.html" class="btn-empty-action"><i class="ri-store-line"></i> Browse Collection</a>
+      </div>`;
+    return;
+  }
+  el.innerHTML = items.slice(0, 8).map((item, i) => {
+    const p = item.product || item;
+    const img = p.thumbnail || p.image || '';
+    const price = parseFloat(p.price || p.sale_price || 0);
+    return `
+      <div class="dash-wl-card">
+        <button class="dash-wl-remove" onclick="removeFromWishlist(${p.id}, this)" title="Remove">
+          <i class="ri-close-line"></i>
+        </button>
+        <a href="product.html?slug=${p.slug || ''}">
+          ${img
+            ? `<img class="dash-wl-img" src="${img}" alt="${p.name}" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">`
+            : ''}
+          <div class="dash-wl-img-placeholder" ${img ? 'style="display:none"' : ''}><i class="ri-image-line"></i></div>
+        </a>
+        <div class="dash-wl-body">
+          <div class="dash-wl-name">${p.name || 'Handwoven Piece'}</div>
+          <div class="dash-wl-price">${formatPrice(price)}</div>
+          <button class="dash-wl-atc" onclick="addToCart(${p.id},'${p.name}','${p.slug || ''}',${price},'${img}',this)">
+            Add to Cart
+          </button>
+        </div>
+      </div>`;
+  }).join('');
+}
+
+// ── Render addresses ───────────────────────────────────────────────
+function renderAddresses(list) {
+  const el = document.getElementById('dash-addr-list');
+  if (!el) return;
+
+  let html = list.map(a => `
+    <div class="addr-card ${a.is_default ? 'default' : ''}">
+      ${a.is_default ? '<span class="addr-default-badge">Default</span>' : ''}
+      <div class="addr-type-icon"><i class="ri-home-4-line"></i></div>
+      <div class="addr-name">${a.name}</div>
+      <div class="addr-line">${a.line1}${a.line2 ? ', ' + a.line2 : ''}<br>${a.city}, ${a.state} — ${a.pincode}</div>
+      <div class="addr-phone"><i class="ri-phone-line"></i>${a.phone}</div>
+      <div class="addr-actions">
+        ${!a.is_default ? `<button class="btn-addr-action btn-addr-default" onclick="setDefaultAddress(${a.id})"><i class="ri-check-line"></i> Set Default</button>` : ''}
+        <button class="btn-addr-action btn-addr-delete" onclick="deleteAddress(${a.id})"><i class="ri-delete-bin-line"></i> Delete</button>
+      </div>
+    </div>`).join('');
+
+  // Add new card button
+  html += `
+    <div class="addr-add-card" data-bs-toggle="modal" data-bs-target="#addAddrModal">
+      <div class="addr-add-icon"><i class="ri-add-line"></i></div>
+      Add New Address
+    </div>`;
+
+  el.innerHTML = html;
+}
+
+// ── Cart / wishlist actions ────────────────────────────────────────
+async function addToCart(id, name, slug, price, image, btn) {
+  btn.disabled = true; btn.textContent = 'Adding…';
+  try {
+    if (window.LoomCart) await LoomCart.add({ product_id: id, name, slug, price, image, quantity: 1 });
+    btn.textContent = 'Added!'; btn.style.background = '#1e7e34';
+    showToast(`${name} added to cart!`, 'success');
+    setTimeout(() => { btn.textContent = 'Add to Cart'; btn.style.background = ''; btn.disabled = false; }, 2000);
+  } catch(e) { btn.textContent = 'Add to Cart'; btn.disabled = false; showToast('Could not add to cart', 'error'); }
+}
+
+async function removeFromWishlist(productId, btn) {
+  btn.disabled = true;
+  try {
+    if (window.LoomAuth?.isLoggedIn()) {
+      await LoomAPI.Wishlist.remove(productId);
+      LoomCache.remove('wishlist');
+    }
+    _wlItems = _wlItems.filter(i => String((i.product || i).id) !== String(productId));
+    renderWishlist(_wlItems);
+    setEl('dash-wishlist-count', _wlItems.length);
+    setEl('nav-wl-count', _wlItems.length);
+    window.LoomWishlist?.updateWishlistBadge?.();
+    showToast('Removed from wishlist', 'info');
+  } catch(e) { btn.disabled = false; showToast('Could not remove item', 'error'); }
+}
+
+async function reorder(orderId) {
+  const order = _orders.find(o => o.id === orderId);
+  if (!order || !order.items?.length) { showToast('Could not reorder', 'error'); return; }
+  let added = 0;
+  for (const item of order.items) {
+    const p = item.product || item;
+    try {
+      if (window.LoomCart) { await LoomCart.add({ product_id: p.id, name: p.name, slug: p.slug, price: p.price, image: p.thumbnail, quantity: item.quantity || 1 }); added++; }
+    } catch(e) {}
+  }
+  showToast(`${added} item${added !== 1 ? 's' : ''} added to cart!`, 'success');
+}
+
+function downloadInvoice(orderId) {
+  showToast('Generating invoice…', 'info');
+  window.open(`order-invoice.html?order_id=${orderId}`, '_blank');
+}
+
+async function setDefaultAddress(id) {
+  try {
+    await LoomAPI.Checkout.setDefaultAddress?.(id);
+    _addrList = _addrList.map(a => ({ ...a, is_default: a.id === id }));
+    renderAddresses(_addrList);
+    showToast('Default address updated!', 'success');
+  } catch(e) { showToast('Could not update default', 'error'); }
+}
+
+async function deleteAddress(id) {
+  if (!confirm('Delete this address?')) return;
+  try {
+    await LoomAPI.Checkout.deleteAddress(id);
+    _addrList = _addrList.filter(a => a.id !== id);
+    renderAddresses(_addrList);
+    setEl('dash-addresses-count', _addrList.length);
+    setEl('nav-addr-count', _addrList.length);
+    showToast('Address deleted', 'info');
+  } catch(e) { showToast('Could not delete address', 'error'); }
+}
+
+// ── Password strength ──────────────────────────────────────────────
+function checkPwdStrength(val) {
+  const fill = document.getElementById('pwd-strength-fill');
+  const label = document.getElementById('pwd-strength-label');
+  if (!fill || !label) return;
+  let score = 0;
+  if (val.length >= 8) score++;
+  if (/[A-Z]/.test(val)) score++;
+  if (/[0-9]/.test(val)) score++;
+  if (/[^A-Za-z0-9]/.test(val)) score++;
+  const levels = [
+    { w: '25%', c: '#e53e3e', l: 'Too weak' },
+    { w: '50%', c: '#f6821f', l: 'Weak' },
+    { w: '75%', c: '#d4a017', l: 'Fair' },
+    { w: '100%', c: '#1e7e34', l: 'Strong' },
+  ];
+  const lvl = levels[score - 1] || { w: '0%', c: 'transparent', l: '' };
+  fill.style.width = val ? lvl.w : '0%';
+  fill.style.background = lvl.c;
+  label.textContent = val ? lvl.l : '';
+  label.style.color = lvl.c;
+}
+
+// ── Toggle password visibility ─────────────────────────────────────
+function togglePwd(inputId, btn) {
+  const input = document.getElementById(inputId);
+  if (!input) return;
+  const showing = input.type === 'text';
+  input.type = showing ? 'password' : 'text';
+  btn.querySelector('i').className = showing ? 'ri-eye-off-line' : 'ri-eye-line';
+}
+
+// ── Search ─────────────────────────────────────────────────────────
+function doSearch() {
+  const q = document.getElementById('header-search')?.value?.trim();
+  if (q) window.location.href = `search.html?q=${encodeURIComponent(q)}`;
+}
+document.getElementById('header-search')?.addEventListener('keydown', e => { if (e.key === 'Enter') doSearch(); });
+
+// ── Confirm delete account ─────────────────────────────────────────
+function confirmDeleteAccount() {
+  if (!confirm('Are you SURE you want to permanently delete your account? This cannot be undone.')) return;
+  showToast('Account deletion requested. Our team will contact you.', 'info');
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   MAIN INIT
+═══════════════════════════════════════════════════════════════ */
+document.addEventListener('DOMContentLoaded', async () => {
+
+  // ── Auth guard ───────────────────────────────────────────────────
+  if (window.LoomAuth && !LoomAuth.isLoggedIn()) {
+    window.location.href = 'sign-in.html?redirect=user-dashboard.html';
+    return;
+  }
+
+  // ── Mobile drawer ────────────────────────────────────────────────
+  const menuBtn  = document.getElementById('liBtnMenu');
+  const closeBtn = document.getElementById('drawerClose');
+  const overlay  = document.getElementById('drawerOverlay');
+  const drawer   = document.getElementById('mobileDrawer');
+  const openDrawer  = () => { drawer?.classList.add('open'); overlay?.classList.add('open'); document.body.style.overflow = 'hidden'; };
+  const closeDrawer = () => { drawer?.classList.remove('open'); overlay?.classList.remove('open'); document.body.style.overflow = ''; };
+  menuBtn?.addEventListener('click', openDrawer);
+  closeBtn?.addEventListener('click', closeDrawer);
+  overlay?.addEventListener('click', closeDrawer);
+
+  // ── Mega nav ─────────────────────────────────────────────────────
+  try {
+    if (window.LoomAPI) {
+      const data = await LoomAPI.Categories.all();
+      const cats = data?.results || data?.data || data || [];
+      if (cats.length) {
+        if (typeof buildNav    === 'function') await buildNav(cats);
+        if (typeof buildDrawer === 'function') buildDrawer(cats);
+        const catSel = document.getElementById('searchCatFilter');
+        if (catSel) cats.forEach(c => { const o = document.createElement('option'); o.value = c.slug || c.id; o.textContent = c.name; catSel.appendChild(o); });
+      }
+    }
+  } catch(e) { console.warn('[Dashboard] Nav categories failed:', e.message); }
+
+  // ── Populate user info ────────────────────────────────────────────
+  const user = window.LoomAuth?.getUser?.() || {};
+  const fullName = `${user.first_name || ''} ${user.last_name || ''}`.trim() || user.name || 'Member';
+  const initial = (user.first_name || user.name || 'L')[0].toUpperCase();
+
+  setEl('dash-user-name', fullName);
+  setEl('dash-user-email', user.email || '');
+  setEl('dash-welcome-name', user.first_name || 'there');
+  ['dash-avatar-initial', 'profile-avatar-initial'].forEach(id => setEl(id, initial));
+
+  // Pre-fill profile form
+  const pfFname = document.getElementById('pf-fname');
+  const pfLname = document.getElementById('pf-lname');
+  const pfEmail = document.getElementById('pf-email');
+  const pfPhone = document.getElementById('pf-phone');
+  if (pfFname) pfFname.value = user.first_name || '';
+  if (pfLname) pfLname.value = user.last_name  || '';
+  if (pfEmail) pfEmail.value = user.email       || '';
+  if (pfPhone) pfPhone.value = user.phone       || '';
+  if (user.gender) {
+    const genderRadio = document.querySelector(`[name="gender"][value="${user.gender}"]`);
+    if (genderRadio) genderRadio.checked = true;
+  }
+
+  // ── Tab navigation ────────────────────────────────────────────────
+  document.querySelectorAll('.dash-nav-link[data-tab]').forEach(link => {
+    link.addEventListener('click', () => switchTab(link.dataset.tab));
+  });
+  // Stat card clicks
+  document.querySelectorAll('.dash-stat[data-tab]').forEach(card => {
+    card.addEventListener('click', () => switchTab(card.dataset.tab));
+  });
+
+  // ── Load data ────────────────────────────────────────────────────
+  const [ordersResult, wishlistResult, addressesResult] = await Promise.allSettled([
+    window.LoomAPI ? LoomAPI.Orders.list() : Promise.reject(),
+    window.LoomAPI ? LoomAPI.Wishlist.get() : Promise.reject(),
+    window.LoomAPI ? LoomAPI.Checkout.getAddresses() : Promise.reject(),
+  ]);
+
+_orders = ordersResult.value?.data || [];
+
+_wlItems = wishlistResult.value?.data.items || [];
+
+_addrList = addressesResult.value?.data || [];
+
+console.log("the _orders is ..... ***** ",_orders);
+console.log("the _wlItems is ..... ***** ",_wlItems);
+console.log("the _addrList is ..... ***** ",_addrList);
+
+
+  // ── Update stat counts ────────────────────────────────────────────
+  setEl('dash-total-orders',     _orders.length);
+  setEl('dash-wishlist-count',   _wlItems.length);
+  setEl('dash-addresses-count',  _addrList.length);
+  setEl('nav-orders-count',      _orders.length);
+  setEl('nav-wl-count',          _wlItems.length);
+  setEl('nav-addr-count',        _addrList.length);
+
+  // ── Render overview recent orders ────────────────────────────────
+  renderOrders(_orders.slice(0, 3), 'dash-recent-orders');
+
+  // ── Render full orders list ──────────────────────────────────────
+  applyOrderFilter('all');
+
+  // ── Order filter buttons ─────────────────────────────────────────
+  document.querySelectorAll('.order-filter-btn').forEach(btn => {
+    btn.addEventListener('click', () => applyOrderFilter(btn.dataset.filter));
+  });
+
+  // ── Render wishlist ──────────────────────────────────────────────
+  renderWishlist(_wlItems);
+
+  // ── Render addresses ─────────────────────────────────────────────
+  renderAddresses(_addrList);
+
+  // ── Profile form ─────────────────────────────────────────────────
+  document.getElementById('dash-profile-form')?.addEventListener('submit', async e => {
+    e.preventDefault();
+    const btn = document.getElementById('profile-save-btn');
+    setBtnLoading(btn, true);
+    const fd = new FormData(e.target);
+    const data = Object.fromEntries(fd);
+    try {
+      const updated = await LoomAPI.Auth.updateProfile(data);
+      LoomAuth.saveSession(LoomAuth.getToken(), { ...user, ...updated });
+      setEl('dash-user-name', `${updated.first_name || ''} ${updated.last_name || ''}`.trim() || updated.name);
+      setBtnLoading(btn, false, '<i class="ri-save-line"></i> Save Changes');
+      showToast('Profile updated successfully!', 'success');
+    } catch(err) {
+      setBtnLoading(btn, false, '<i class="ri-save-line"></i> Save Changes');
+      showToast('Failed to update profile. Please try again.', 'error');
+    }
+  });
+
+  // ── Password strength ─────────────────────────────────────────────
+  document.getElementById('pwd-new')?.addEventListener('input', e => checkPwdStrength(e.target.value));
+
+  // ── Password form ──────────────────────────────────────────────
+  document.getElementById('dash-pwd-form')?.addEventListener('submit', async e => {
+    e.preventDefault();
+    const btn = document.getElementById('pwd-save-btn');
+    const fd = new FormData(e.target);
+    const np = fd.get('new_password'), cp = fd.get('confirm_password');
+    if (np !== cp) { showToast('Passwords do not match', 'error'); document.getElementById('pwd-confirm').classList.add('error'); return; }
+    if (np.length < 8) { showToast('Password must be at least 8 characters', 'error'); return; }
+    document.getElementById('pwd-confirm').classList.remove('error');
+    setBtnLoading(btn, true);
+    try {
+      await LoomAPI.Auth.changePassword({ old_password: fd.get('old_password'), new_password: np });
+      e.target.reset();
+      checkPwdStrength('');
+      setBtnLoading(btn, false, '<i class="ri-shield-check-line"></i> Update Password');
+      showToast('Password changed successfully!', 'success');
+    } catch(err) {
+      setBtnLoading(btn, false, '<i class="ri-shield-check-line"></i> Update Password');
+      showToast('Current password is incorrect', 'error');
+    }
+  });
+
+  // ── Add address form ───────────────────────────────────────────
+  document.getElementById('dash-add-addr-form')?.addEventListener('submit', async e => {
+    e.preventDefault();
+    const btn = document.getElementById('addr-save-btn');
+    const fd = new FormData(e.target);
+    const data = Object.fromEntries(fd);
+    data.is_default = e.target.querySelector('[name="is_default"]').checked;
+    setBtnLoading(btn, true, '<i class="ri-save-line"></i> Save Address');
+    try {
+      const addr = await LoomAPI.Checkout.addAddress(data);
+      if (data.is_default) _addrList = _addrList.map(a => ({ ...a, is_default: false }));
+      _addrList.push(addr);
+      renderAddresses(_addrList);
+      setEl('dash-addresses-count', _addrList.length);
+      setEl('nav-addr-count', _addrList.length);
+      bootstrap.Modal.getInstance(document.getElementById('addAddrModal'))?.hide();
+      e.target.reset();
+      setBtnLoading(btn, false, '<i class="ri-save-line"></i> Save Address');
+      showToast('Address saved!', 'success');
+      switchTab('addresses');
+    } catch(err) {
+      setBtnLoading(btn, false, '<i class="ri-save-line"></i> Save Address');
+      showToast('Failed to save address. Please try again.', 'error');
+    }
+  });
+
+  // ── Logout ─────────────────────────────────────────────────────
+  document.getElementById('logout-btn')?.addEventListener('click', () => {
+    if (!confirm('Are you sure you want to sign out?')) return;
+    if (window.LoomAuth?.logout) {
+      console.log('Logging out via LoomAuth');
+      LoomAuth.logout(); 
+    localStorage.removeItem('loom_auth_token');
+    localStorage.removeItem('loom_token'); 
+    localStorage.removeItem('loom_user');
+  }
+    else {
+      localStorage.removeItem('loom_auth_token');
+       localStorage.removeItem('loom_token'); 
+       localStorage.removeItem('loom_user'); }
+    window.location.href = 'index.html';
+  });
+
+  // ── Wishlist badge ──────────────────────────────────────────────
+  window.LoomWishlist?.updateWishlistBadge?.();
+
+  // ── Page loader ─────────────────────────────────────────────────
+  setTimeout(() => document.getElementById('pageLoader')?.classList.add('hidden'), 700);
+  window.addEventListener('load', () => {
+    setTimeout(() => document.getElementById('pageLoader')?.classList.add('hidden'), 400);
+  });
+});
+</script>
+</body>
+</html>

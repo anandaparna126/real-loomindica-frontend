@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Loom Journal — Stories of craft, artisans, and Indian handloom culture from Loom Indica.">
+  <title>Loom Journal — Loom Indica</title>
+  <link rel="icon" href="../assets/images/logo/loom-logo.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com/">
+  <link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600;700&display=swap">
+  <link id="bootstrap-style" rel="stylesheet" href="../assets/css/vendors/bootstrap/bootstrap.css">
+  <link rel="stylesheet" href="../assets/css/fontawesome.css">
+  <link rel="stylesheet" href="../assets/css/vendors/iconsax.css">
+  <link rel="stylesheet" href="../assets/css/remixicon.css">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="../assets/css/loom-indica.css">
+  <style>
+    .blog-hero {
+      background:linear-gradient(135deg,var(--loom-primary-dark),var(--loom-primary));
+      padding:70px 0 60px; text-align:center;
+    }
+    .blog-hero h1{font-family:var(--font-heading);font-size:clamp(2.2rem,5vw,3.8rem);color:#fff;}
+    .blog-hero p{color:rgba(255,255,255,.75);max-width:500px;margin:12px auto 0;}
+    /* Cards */
+    .loom-blog-card{
+      background:#fff;border-radius:16px;
+      overflow:hidden;box-shadow:var(--shadow-sm);
+      transition:all .3s;height:100%;display:flex;flex-direction:column;
+    }
+    .loom-blog-card:hover{box-shadow:var(--shadow-md);transform:translateY(-4px);}
+    .blog-card-img-wrap{display:block;overflow:hidden;aspect-ratio:16/9;position:relative;}
+    .blog-card-img-wrap img{width:100%;height:100%;object-fit:cover;transition:transform .5s;}
+    .loom-blog-card:hover .blog-card-img-wrap img{transform:scale(1.05);}
+    .blog-cat-badge{
+      position:absolute;top:14px;left:14px;
+      background:var(--loom-primary);color:#fff;
+      font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
+      padding:4px 12px;border-radius:20px;
+    }
+    .blog-card-body{padding:20px;flex:1;display:flex;flex-direction:column;}
+    .blog-meta{display:flex;gap:14px;font-size:12px;color:var(--loom-text-muted);margin-bottom:10px;}
+    .blog-card-title{font-family:var(--font-heading);font-size:1.3rem;line-height:1.3;margin-bottom:10px;}
+    .blog-card-title a{color:var(--loom-text);text-decoration:none;}
+    .blog-card-title a:hover{color:var(--loom-primary);}
+    .blog-card-excerpt{font-size:13px;color:var(--loom-text-muted);line-height:1.7;flex:1;margin-bottom:16px;}
+    .blog-card-footer{display:flex;justify-content:space-between;align-items:center;margin-top:auto;}
+    .blog-author{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--loom-text-muted);}
+    .author-avatar{width:28px;height:28px;border-radius:50%;object-fit:cover;}
+    .read-more-link{font-size:12px;font-weight:700;color:var(--loom-primary);text-decoration:none;white-space:nowrap;}
+    .read-more-link:hover{color:var(--loom-accent);}
+    /* Featured Post */
+    .blog-featured{
+      border-radius:20px;overflow:hidden;
+      box-shadow:var(--shadow-md);
+      display:flex;flex-direction:column;
+      position:relative;min-height:420px;
+      background:var(--loom-primary-dark);
+    }
+    .blog-featured img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.5;}
+    .blog-featured-content{position:relative;z-index:1;padding:40px;margin-top:auto;}
+    .blog-featured-content .badge{background:var(--loom-accent);color:var(--loom-text);font-weight:700;font-size:11px;border-radius:20px;padding:5px 14px;}
+    .blog-featured-content h2{font-family:var(--font-heading);font-size:clamp(1.6rem,3vw,2.4rem);color:#fff;margin:14px 0 10px;}
+    .blog-featured-content p{color:rgba(255,255,255,.75);font-size:14px;margin-bottom:20px;}
+    /* Sidebar */
+    .sidebar-widget{background:#fff;border-radius:16px;padding:24px;box-shadow:var(--shadow-sm);margin-bottom:24px;}
+    .sidebar-widget h4{font-family:var(--font-heading);font-size:1.2rem;margin-bottom:18px;padding-bottom:12px;border-bottom:2px solid var(--loom-border);}
+    .sidebar-search-form{display:flex;gap:8px;}
+    .sidebar-search-input{flex:1;border:1.5px solid var(--loom-border);border-radius:8px;padding:10px 14px;font-size:13px;outline:none;}
+    .sidebar-search-input:focus{border-color:var(--loom-primary);}
+    .sidebar-search-btn{background:var(--loom-primary);color:#fff;border:none;border-radius:8px;padding:10px 16px;cursor:pointer;}
+    #blog-categories li{list-style:none;border-bottom:1px solid var(--loom-border);padding:10px 0;}
+    #blog-categories li:last-child{border-bottom:none;}
+    #blog-categories a{display:flex;justify-content:space-between;color:var(--loom-text-muted);font-size:13px;text-decoration:none;transition:color .2s;}
+    #blog-categories a:hover,#blog-categories a.active{color:var(--loom-primary);font-weight:600;}
+    #blog-categories a span{color:var(--loom-text-light);}
+    .recent-post-item{display:flex;gap:12px;padding:10px 0;border-bottom:1px solid var(--loom-border);}
+    .recent-post-item:last-child{border-bottom:none;}
+    .recent-post-img img{width:64px;height:64px;object-fit:cover;border-radius:10px;}
+    .recent-post-info a{font-size:13px;font-weight:600;color:var(--loom-text);text-decoration:none;display:block;margin-bottom:4px;line-height:1.4;}
+    .recent-post-info a:hover{color:var(--loom-primary);}
+    .recent-post-info small{font-size:11px;color:var(--loom-text-muted);}
+    #blog-tags{display:flex;flex-wrap:wrap;gap:8px;}
+    .tag-pill{
+      display:inline-block;padding:6px 14px;
+      border:1.5px solid var(--loom-border);border-radius:20px;
+      font-size:12px;font-weight:600;color:var(--loom-text-muted);
+      text-decoration:none;transition:all .2s;
+    }
+    .tag-pill:hover,.tag-pill.active{border-color:var(--loom-primary);color:var(--loom-primary);background:rgba(61,43,107,.05);}
+    /* Skeleton */
+    .blog-card-skeleton{border-radius:16px;overflow:hidden;background:#fff;box-shadow:var(--shadow-sm);}
+    .shimmer{background:linear-gradient(90deg,#f0ede8 25%,#e8e2d8 50%,#f0ede8 75%);background-size:200% 100%;animation:shimmer 1.5s infinite;}
+    @keyframes shimmer{0%{background-position:200% 0}100%{background-position:-200% 0}}
+    .skeleton-img{height:200px;}
+  </style>
+</head>
+<body class="color-5">
+<div class="page-loader" id="pageLoader"><div class="custom-loader"></div></div>
+
+<!-- Header -->
+<header class="header-5">
+  <div class="container"><div class="header-wrapper">
+    <button class="navbar-toggler d-lg-none" type="button" data-bs-toggle="collapse" data-bs-target="#blogNav">
+      <i class="ri-menu-line"></i>
+    </button>
+    <a href="index.html" class="logo"><img class="img-fluid" src="../assets/images/logo/loom-logo.jpg" alt="Loom Indica"></a>
+    <nav class="navbar navbar-expand-lg p-0">
+      <div class="collapse navbar-collapse" id="blogNav">
+        <div class="side-menu-header"><h3 class="d-lg-none">menu</h3><button type="button" class="close-btn d-lg-none"><i class="ri-close-line"></i></button></div>
+        <ul class="navbar-nav m-auto">
+          <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="shop.html">Shop</a></li>
+          <li class="nav-item"><a class="nav-link" href="about-us.html">Our Story</a></li>
+          <li class="nav-item"><a class="nav-link active" href="blog.html">Loom Journal</a></li>
+          <li class="nav-item"><a class="nav-link" href="contact-us.html">Contact</a></li>
+        </ul>
+      </div>
+    </nav>
+    <ul class="header-option">
+      <li><a href="search.html"><i class="iconsax" data-icon="search-normal-2"></i></a></li>
+      <li class="cart-option" style="position:relative"><a href="wishlist.html"><i class="iconsax" data-icon="heart"></i><span class="loom-wishlist-count" style="display:none">0</span></a></li>
+      <li class="cart-option" style="position:relative"><a href="cart.html"><i class="iconsax" data-icon="shopping-cart"></i><span class="loom-cart-count" style="display:none">0</span></a></li>
+      <li><a href="user-dashboard.html"><i class="iconsax" data-icon="user-2"></i></a></li>
+    </ul>
+  </div></div>
+</header>
+
+<!-- Hero -->
+<section class="blog-hero">
+  <div class="container">
+    <span class="section-subtitle" style="color:var(--loom-accent-light)">Stories of Craft & Culture</span>
+    <h1>Loom Journal</h1>
+    <p>Artisan stories, weaving traditions, styling guides, and more — straight from the loom.</p>
+  </div>
+</section>
+
+<!-- Breadcrumb -->
+<div style="border-bottom:1px solid var(--loom-border);padding:12px 0">
+  <div class="container"><ol class="breadcrumb mb-0" style="font-size:13px">
+    <li class="breadcrumb-item"><a href="index.html" style="color:var(--loom-primary)">Home</a></li>
+    <li class="breadcrumb-item active">Loom Journal</li>
+  </ol></div>
+</div>
+
+<!-- Main Content -->
+<section class="section-t-space section-b-space">
+  <div class="container">
+    <div class="row g-5">
+
+      <!-- Posts Grid -->
+      <div class="col-lg-8">
+        <div id="blog-grid" class="row g-4">
+          <!-- Populated by JS -->
+        </div>
+        <div id="blog-pagination" class="mt-5"></div>
+      </div>
+
+      <!-- Sidebar -->
+      <div class="col-lg-4">
+        <!-- Search -->
+        <div class="sidebar-widget">
+          <h4><i class="ri-search-line me-2" style="color:var(--loom-accent)"></i>Search Stories</h4>
+          <form id="blog-search-form" class="sidebar-search-form">
+            <input type="text" id="blog-search-input" class="sidebar-search-input" placeholder="Search articles...">
+            <button type="submit" class="sidebar-search-btn"><i class="ri-search-line"></i></button>
+          </form>
+        </div>
+
+        <!-- Categories -->
+        <div class="sidebar-widget">
+          <h4><i class="ri-folder-line me-2" style="color:var(--loom-accent)"></i>Categories</h4>
+          <ul id="blog-categories" style="padding:0;margin:0;list-style:none">
+            <li><a href="blog.html"><span>All Stories</span></a></li>
+          </ul>
+        </div>
+
+        <!-- Recent Posts -->
+        <div class="sidebar-widget">
+          <h4><i class="ri-time-line me-2" style="color:var(--loom-accent)"></i>Recent Stories</h4>
+          <ul id="blog-recent-posts" style="padding:0;margin:0;list-style:none"></ul>
+        </div>
+
+        <!-- Tags -->
+        <div class="sidebar-widget">
+          <h4><i class="ri-price-tag-3-line me-2" style="color:var(--loom-accent)"></i>Topics</h4>
+          <div id="blog-tags"></div>
+        </div>
+
+        <!-- Newsletter promo -->
+        <div class="sidebar-widget" style="background:linear-gradient(135deg,var(--loom-primary),var(--loom-primary-light));border:none">
+          <h4 style="color:#fff;border-bottom-color:rgba(255,255,255,.2)"><i class="ri-mail-line me-2"></i>Loom Letters</h4>
+          <p style="color:rgba(255,255,255,.75);font-size:13px;margin-bottom:16px">Get artisan stories & exclusive offers in your inbox.</p>
+          <form id="blog-newsletter-form" style="display:flex;gap:8px">
+            <input type="email" id="blog-nl-email" style="flex:1;border:1.5px solid rgba(255,255,255,.3);background:rgba(255,255,255,.1);color:#fff;padding:10px 14px;border-radius:8px;font-size:13px;outline:none" placeholder="your@email.com">
+            <button type="submit" style="background:var(--loom-accent);color:var(--loom-text);border:none;border-radius:8px;padding:10px 14px;font-weight:700;cursor:pointer">Join</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Mobile Nav -->
+<div class="menu-mobile-box"><ul>
+  <li><a href="index.html"><i class="iconsax" data-icon="home-2"></i> Home</a></li>
+  <li><a href="cart.html"><i class="iconsax" data-icon="shopping-cart"></i> Cart<span class="loom-cart-count" style="display:none">0</span></a></li>
+  <li><a href="shop.html"><i class="iconsax" data-icon="grid-apps"></i> Shop</a></li>
+  <li><a href="wishlist.html"><i class="iconsax" data-icon="heart"></i> Wishlist</a></li>
+  <li><a href="user-dashboard.html"><i class="iconsax" data-icon="user-1"></i> Account</a></li>
+</ul></div>
+<div class="tap-to-top"><svg class="progress-circle" width="100%" height="100%" viewBox="-1 -1 102 102"><path d="M50,1 a49,49 0 0,1 0,98 a49,49 0 0,1 0,-98" class="progress-background"/><path d="M50,1 a49,49 0 0,1 0,98 a49,49 0 0,1 0,-98" class="progress-path"/></svg><i class="ri-arrow-up-line"></i></div>
+
+<script src="../assets/js/vendors/bootstrap/bootstrap.bundle.js"></script>
+<script src="../assets/js/vendors/iconsax.js"></script>
+<script src="../assets/js/script.js"></script>
+<script src="../assets/js/theme-setting.js"></script>
+<script src="../assets/js/loom-cache.js"></script>
+<script src="../assets/js/loom-utils.js"></script>
+<script src="../assets/js/loom-api.js"></script>
+<script src="../assets/js/loom-auth.js"></script>
+<script src="../assets/js/loom-cart.js"></script>
+<script src="../assets/js/loom-wishlist.js"></script>
+<script src="../assets/js/loom-blog.js"></script>
+<script>
+// Patch: loom-blog.js uses LoomAPI.Blog — map it from LoomAPI.Blogs
+window.LoomAPI.Blog = {
+  list:       (p) => LoomAPI.Blogs.list(p),
+  detail:     (slug) => LoomAPI.Blogs.bySlug(slug),
+  categories: () => LoomAPI.get ? LoomAPI.get('/blogs/categories/') : Promise.resolve([]),
+  tags:       () => LoomAPI.get ? LoomAPI.get('/blogs/tags/') : Promise.resolve([]),
+  comments:   (slug) => fetch(`/api/v1/blogs/${slug}/comments/`).then(r=>r.json()).catch(()=>({count:0,results:[]})),
+  addComment: (slug,data) => fetch(`/api/v1/blogs/${slug}/comments/`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)}).then(r=>r.json()),
+};
+document.addEventListener('DOMContentLoaded', () => LoomBlog.initListing());
+
+// Newsletter
+document.getElementById('blog-newsletter-form').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const email = document.getElementById('blog-nl-email').value.trim();
+  if (!email) return;
+  try {
+    await LoomAPI.Newsletter.subscribe(email);
+    LoomUtils.showToast('You\'re subscribed to Loom Letters!', 'success');
+    e.target.reset();
+  } catch { LoomUtils.showToast('Already subscribed or invalid email.', 'warning'); }
+});
+</script>
+</body>
+</html>
+
+
+

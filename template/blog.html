@@ -1,0 +1,1660 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Loom Journal — Stories of craft, artisans, and Indian handloom culture from Loom Indica.">
+  <meta name="theme-color" content="#3D2B6B">
+  <title>Loom Journal | Loom Indica</title>
+  <link rel="icon" href="../assets/images/favicon/favicon.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com/">
+  <link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,600&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/4.2.0/remixicon.min.css">
+  <link id="bootstrap-style" rel="stylesheet" href="../assets/css/vendors/bootstrap/bootstrap.css">
+  <link rel="stylesheet" href="../assets/css/fontawesome.css">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="../assets/css/loom-indica.css">
+  <link rel="stylesheet" href="../assets/css/loom-nav.css">
+  <link rel="stylesheet" href="../assets/css/loom-nav-fix.css">
+
+  <style>
+  /* ═══════════════════════════════════════════════════════════
+     LOOM INDICA — BLOG LISTING  v2.0
+     Data model aligned with admin panel (blogs-admin.html)
+  ═══════════════════════════════════════════════════════════ */
+  :root {
+    --loom-primary:#3D2B6B; --loom-primary-light:#5A4090; --loom-primary-dark:#291B4A;
+    --loom-accent:#D4A017;  --loom-accent-light:#F0BF3A;  --loom-secondary:#B85C38;
+    --loom-bg:#FAF7F2; --loom-bg-warm:#F3EDE1; --loom-text:#1A1A2E;
+    --loom-text-muted:#6C6C80; --loom-border:#E8E2D8;
+    --font-heading:'Cormorant Garamond',serif; --font-body:'DM Sans',sans-serif;
+    --shadow-sm:0 2px 8px rgba(61,43,107,.08);
+    --shadow-md:0 4px 20px rgba(61,43,107,.12);
+    --shadow-lg:0 8px 40px rgba(61,43,107,.18);
+  }
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:var(--font-body);background:var(--loom-bg);color:var(--loom-text);-webkit-font-smoothing:antialiased}
+  img{max-width:100%;display:block}
+  a{text-decoration:none;color:inherit}
+
+  /* ── PAGE LOADER ── */
+  .page-loader{position:fixed;inset:0;background:var(--loom-bg);display:flex;align-items:center;justify-content:center;z-index:9999;transition:opacity .5s,visibility .5s}
+  .page-loader.hidden{opacity:0;visibility:hidden;pointer-events:none}
+  .li-loader-brand{font-family:var(--font-heading);font-size:1.8rem;color:var(--loom-primary);text-align:center;margin-bottom:16px}
+  .li-loader-dots{display:flex;gap:8px;justify-content:center}
+  .li-loader-dot{width:10px;height:10px;border-radius:50%;animation:dotB 1.2s infinite ease-in-out both}
+  .li-loader-dot:nth-child(1){background:var(--loom-primary)}
+  .li-loader-dot:nth-child(2){background:var(--loom-accent);animation-delay:.2s}
+  .li-loader-dot:nth-child(3){background:var(--loom-secondary);animation-delay:.4s}
+  @keyframes dotB{0%,80%,100%{transform:scale(0)}40%{transform:scale(1)}}
+
+  /* ── PROMO BAR ── */
+  .promo-bar{background:var(--loom-primary);color:rgba(255,255,255,.88);font-size:12.5px;padding:8px 0;text-align:center;letter-spacing:.04em}
+  .promo-bar a{color:var(--loom-accent-light);font-weight:600}
+
+  /* ── MOBILE DRAWER ───────────────────────────────── */
+    .li-mobile-drawer {
+      position: fixed;
+      top: 0;
+      left: -100%;
+      width: 320px;
+      height: 100vh;
+      background: #fff;
+      z-index: 10000;
+      overflow-y: auto;
+      transition: left 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+      box-shadow: 4px 0 32px rgba(0, 0, 0, 0.18);
+    }
+
+    .li-mobile-drawer.open {
+      left: 0;
+    }
+
+    .li-drawer-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.45);
+      z-index: 9999;
+    }
+
+    .li-drawer-overlay.open {
+      display: block;
+    }
+
+    .li-drawer-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--loom-border);
+      background: var(--loom-primary);
+    }
+
+    .li-drawer-header .li-logo-text {
+      color: #fff;
+    }
+
+    .li-drawer-header .li-logo-text span {
+      color: var(--loom-accent);
+    }
+
+    .li-drawer-close {
+      background: none;
+      border: none;
+      color: #fff;
+      font-size: 24px;
+      cursor: pointer;
+    }
+
+    .li-drawer-body {
+      padding: 16px 0;
+    }
+
+    .li-drawer-cat {
+      border-bottom: 1px solid var(--loom-border);
+    }
+
+    .li-drawer-cat-toggle {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 13px 20px;
+      font-size: 14.5px;
+      font-weight: 600;
+      color: var(--loom-text);
+      cursor: pointer;
+      background: none;
+      border: none;
+      width: 100%;
+      text-align: left;
+    }
+
+    .li-drawer-cat-toggle i {
+      font-size: 16px;
+      color: var(--loom-text-muted);
+      transition: transform 0.2s;
+    }
+
+    .li-drawer-cat-toggle.open i {
+      transform: rotate(180deg);
+      color: var(--loom-primary);
+    }
+
+    .li-drawer-sub {
+      display: none;
+      background: var(--loom-bg-warm);
+      padding: 8px 0;
+    }
+
+    .li-drawer-sub.open {
+      display: block;
+    }
+
+    .li-drawer-sub a {
+      display: block;
+      padding: 8px 32px;
+      font-size: 13.5px;
+      color: var(--loom-text-muted);
+      transition: color 0.15s;
+    }
+
+    .li-drawer-sub a:hover {
+      color: var(--loom-primary);
+    }
+
+    .li-drawer-sub .li-drawer-sub-title {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--loom-accent);
+      padding: 10px 20px 4px;
+      display: block;
+    }
+
+    .li-drawer-links {
+      padding: 12px 0;
+    }
+
+    .li-drawer-links a {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 20px;
+      font-size: 14px;
+      color: var(--loom-text);
+      transition: color 0.15s;
+    }
+
+    .li-drawer-links a:hover {
+      color: var(--loom-primary);
+    }
+
+    .li-drawer-links a i {
+      font-size: 18px;
+      color: var(--loom-text-muted);
+    }
+
+
+  /* ── HEADER ── */
+  .li-header {
+      background: #fff;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 2px 16px rgba(61, 43, 107, 0.09);
+    }
+
+    .li-header-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 0;
+      gap: 20px;
+    }
+
+    .li-logo {
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+    }
+
+    .li-logo img {
+      height: 48px;
+      width: auto;
+    }
+
+    .li-logo-text {
+      font-family: var(--font-heading);
+      font-size: 1.7rem;
+      font-weight: 700;
+      color: var(--loom-primary);
+      letter-spacing: 0.02em;
+      line-height: 1;
+    }
+
+    .li-logo-text span {
+      color: var(--loom-accent);
+    }
+
+    /* Search */
+    .li-search-wrap {
+      flex: 1;
+      max-width: 540px;
+      display: flex;
+      align-items: center;
+      border: 1.5px solid var(--loom-border);
+      border-radius: 8px;
+      overflow: hidden;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      background: #fff;
+    }
+
+    .li-search-wrap:focus-within {
+      border-color: var(--loom-primary);
+      box-shadow: 0 0 0 3px rgba(61, 43, 107, 0.08);
+    }
+
+    .li-search-cat {
+      border: none;
+      background: var(--loom-bg-warm);
+      padding: 10px 12px;
+      font-size: 13px;
+      font-family: var(--font-body);
+      color: var(--loom-text);
+      cursor: pointer;
+      outline: none;
+      border-right: 1.5px solid var(--loom-border);
+      min-width: 90px;
+      max-width: 130px;
+    }
+
+    .li-search-input {
+      flex: 1;
+      border: none;
+      padding: 10px 14px;
+      font-size: 14px;
+      font-family: var(--font-body);
+      background: #fff;
+      outline: none;
+      color: var(--loom-text);
+    }
+
+    .li-search-input::placeholder {
+      color: var(--loom-text-muted);
+    }
+
+    .li-search-btn {
+      background: var(--loom-primary);
+      border: none;
+      color: #fff;
+      padding: 10px 20px;
+      cursor: pointer;
+      font-size: 18px;
+      transition: background 0.2s;
+      display: flex;
+      align-items: center;
+    }
+
+    .li-search-btn:hover {
+      background: var(--loom-primary-light);
+    }
+
+    /* Header actions */
+    .li-header-actions {
+      display: flex;
+      align-items: center;
+      gap: 2px;
+      flex-shrink: 0;
+    }
+
+    .li-action-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      padding: 7px 12px;
+      color: var(--loom-text);
+      border-radius: 8px;
+      transition: background 0.2s, color 0.2s;
+      position: relative;
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+    }
+
+    .li-action-btn:hover {
+      background: var(--loom-bg-warm);
+      color: var(--loom-primary);
+    }
+
+    .li-action-btn i {
+      font-size: 22px;
+      line-height: 1;
+    }
+
+    .li-badge {
+      position: absolute;
+      top: 4px;
+      right: 8px;
+      background: var(--loom-secondary);
+      color: #fff;
+      font-size: 9px;
+      font-weight: 700;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid #fff;
+    }
+
+    .li-btn-menu {
+      display: none;
+      background: none;
+      border: none;
+      font-size: 26px;
+      color: var(--loom-text);
+      cursor: pointer;
+      padding: 4px;
+    }
+
+    /* ── MEGA NAV ────────────────────────────────────── */
+    .li-nav-bar {
+      background: var(--loom-primary);
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      overflow: visible !important;
+    }
+
+    .li-nav-bar .container {
+      position: relative;
+    }
+
+    .li-nav-list {
+      display: flex;
+      list-style: none;
+      gap: 0;
+      flex-wrap: wrap;
+      overflow: visible !important;
+      margin-bottom: 0;
+    }
+
+    .li-nav-item {
+      position: relative;
+    }
+
+    .li-nav-item.mega-parent {
+      position: static;
+    }
+
+    .li-nav-item>a {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      padding: 13px 16px;
+      color: rgba(255, 255, 255, 0.88);
+      font-size: 13.5px;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+      transition: background 0.2s, color 0.2s;
+      position: relative;
+    }
+
+    /* Bridge to prevent hover loss between nav item and dropdown */
+    .li-nav-item>a::after {
+      content: '';
+      position: absolute;
+      top: 100%;
+      left: 0;
+      width: 100%;
+      height: 40px;
+      background: transparent;
+      z-index: 10;
+    }
+
+    .li-nav-item>a i {
+      font-size: 13px;
+      opacity: 0.7;
+      transition: transform 0.2s;
+    }
+
+    .li-nav-item:hover>a {
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+    }
+
+    .li-nav-item:hover>a i {
+      transform: rotate(180deg);
+      opacity: 1;
+    }
+
+    .li-nav-item>a.nav-accent {
+      color: var(--loom-accent-light);
+      font-weight: 700;
+    }
+
+    .li-nav-item>a.nav-sale {
+      color: #ff9a6c;
+      font-weight: 700;
+    }
+
+    /* Mega Menu */
+    .li-mega-wrapper {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      width: 100%;
+      background: #fff;
+      border-top: 3px solid var(--loom-accent);
+      box-shadow: 0 16px 48px rgba(0, 0, 0, 0.14);
+      border-radius: 0 0 14px 14px;
+      padding: 0;
+      display: none;
+      z-index: 9999;
+      flex-direction: row;
+    }
+
+    .li-mega-wrapper::before {
+      content: '';
+      position: absolute;
+      top: -20px;
+      left: 0;
+      right: 0;
+      height: 20px;
+      background: transparent;
+    }
+
+    .li-nav-item:hover .li-mega-wrapper {
+      display: flex;
+    }
+
+    /* Mega left sidebar (sub-category groups) */
+    .li-mega-sidebar {
+      width: 200px;
+      flex-shrink: 0;
+      background: var(--loom-bg-warm);
+      border-radius: 0 0 0 14px;
+      padding: 12px 0;
+      border-right: 1px solid var(--loom-border);
+    }
+
+    .li-mega-sidebar ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .li-mega-side-item {
+      padding: 10px 18px;
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--loom-text);
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s;
+      border-left: 3px solid transparent;
+    }
+
+    .li-mega-side-toggle {
+      width: 100%;
+      text-align: left;
+      background: none;
+      border: none;
+      font: inherit;
+      color: inherit;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+      padding: 0;
+    }
+
+    .li-mega-side-item:hover,
+    .li-mega-side-item.active {
+      background: #fff;
+      color: var(--loom-primary);
+      border-left-color: var(--loom-accent);
+    }
+
+    .li-mega-side-item i {
+      font-size: 12px;
+      opacity: 0.5;
+    }
+
+    /* Mega right panel */
+    .li-mega-panel {
+      flex: 1;
+      display: none;
+      padding: 24px 28px;
+      gap: 0;
+      animation: fadeInPanel 0.15s ease;
+    }
+
+    .li-mega-panel.active {
+      display: flex;
+      gap: 20px;
+    }
+
+    @keyframes fadeInPanel {
+      from {
+        opacity: 0;
+        transform: translateX(6px)
+      }
+
+      to {
+        opacity: 1;
+        transform: none
+      }
+    }
+
+    .li-mega-col {
+      flex: 1;
+      min-width: 140px;
+    }
+
+    .li-mega-col+.li-mega-col {
+      padding-left: 20px;
+      border-left: 1px solid var(--loom-border);
+    }
+
+    .li-mega-col-title {
+      font-family: var(--font-body);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--loom-accent);
+      margin-bottom: 14px;
+      padding-bottom: 8px;
+      border-bottom: 1.5px solid var(--loom-border);
+    }
+
+    .li-mega-col ul {
+      list-style: none;
+    }
+
+    .li-mega-col ul li a {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 0;
+      font-size: 13.5px;
+      color: var(--loom-text);
+      transition: color 0.2s, padding-left 0.2s;
+    }
+
+    .li-mega-col ul li a::before {
+      content: '';
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: var(--loom-border);
+      flex-shrink: 0;
+      transition: background 0.2s;
+    }
+
+    .li-mega-col ul li a:hover {
+      color: var(--loom-primary);
+      padding-left: 4px;
+    }
+
+    .li-mega-col ul li a:hover::before {
+      background: var(--loom-accent);
+    }
+
+    .li-mega-banner {
+      width: 160px;
+      flex-shrink: 0;
+      padding-left: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .li-mega-banner-img {
+      width: 100%;
+      aspect-ratio: 2/3;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .li-mega-banner-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .li-mega-banner p {
+      font-size: 12px;
+      color: var(--loom-text-muted);
+      line-height: 1.5;
+    }
+
+    .li-mega-banner a {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--loom-primary);
+      letter-spacing: 0.04em;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .li-mega-banner a:hover {
+      color: var(--loom-accent);
+    }
+
+    /* Simple dropdown */
+    .li-dropdown {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      min-width: 210px;
+      background: #fff;
+      border-top: 3px solid var(--loom-accent);
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.12);
+      border-radius: 0 0 12px 12px;
+      padding: 10px 0;
+      display: none;
+      z-index: 999;
+    }
+
+    .li-dropdown::before {
+      content: '';
+      position: absolute;
+      top: -20px;
+      left: 0;
+      right: 0;
+      height: 20px;
+      background: transparent;
+    }
+
+    .li-nav-item:hover .li-dropdown {
+      display: block;
+    }
+
+    .li-dropdown a {
+      display: block;
+      padding: 9px 20px;
+      font-size: 13.5px;
+      color: var(--loom-text);
+      transition: background 0.15s, color 0.15s, padding 0.15s;
+    }
+
+    .li-dropdown a:hover {
+      background: var(--loom-bg-warm);
+      color: var(--loom-primary);
+      padding-left: 26px;
+    }
+
+    /* Nav skeleton for loading state */
+    .li-nav-skeleton {
+      display: flex;
+      gap: 2px;
+      padding: 6px 0;
+    }
+
+    .li-nav-skel-item {
+      height: 30px;
+      border-radius: 4px;
+      background: rgba(255, 255, 255, 0.15);
+      animation: navShimmer 1.4s infinite;
+    }
+
+    @keyframes navShimmer {
+
+      0%,
+      100% {
+        opacity: 0.4
+      }
+
+      50% {
+        opacity: 0.9
+      }
+    }
+
+  /* ── BREADCRUMB ── */
+  .li-breadcrumb{padding:13px 0;border-bottom:1px solid var(--loom-border);background:#fff}
+  .li-breadcrumb ol{display:flex;align-items:center;gap:6px;list-style:none;font-size:13px;flex-wrap:wrap}
+  .li-breadcrumb li{display:flex;align-items:center;gap:6px;color:var(--loom-text-muted)}
+  .li-breadcrumb li a{color:var(--loom-primary);transition:color .2s}
+  .li-breadcrumb li::after{content:'/';color:var(--loom-border)}
+  .li-breadcrumb li:last-child::after{display:none}
+  .li-breadcrumb li:last-child{color:var(--loom-text);font-weight:600}
+
+  /* ══════════════════════════════════════════════════════════
+     BLOG HERO
+  ══════════════════════════════════════════════════════════ */
+  .blog-hero{
+    background:linear-gradient(110deg,var(--loom-primary-dark) 0%,var(--loom-primary) 60%,#4a3280 100%);
+    padding:56px 0 48px; text-align:center; position:relative; overflow:hidden;
+  }
+  .blog-hero::before{content:'';position:absolute;top:-60px;right:-60px;width:300px;height:300px;border-radius:50%;background:rgba(212,160,23,.08);pointer-events:none}
+  .blog-hero::after{content:'';position:absolute;bottom:0;left:0;right:0;height:4px;background:repeating-linear-gradient(90deg,var(--loom-accent) 0,var(--loom-accent) 30px,var(--loom-primary-dark) 30px,var(--loom-primary-dark) 60px,var(--loom-secondary) 60px,var(--loom-secondary) 90px,var(--loom-accent-light) 90px,var(--loom-accent-light) 120px)}
+  .blog-hero h1{font-family:var(--font-heading);font-size:clamp(2.4rem,5vw,4rem);font-weight:700;color:#fff;margin-bottom:14px;position:relative}
+  .blog-hero h1 em{color:var(--loom-accent-light);font-style:italic}
+  .blog-hero p{font-size:15px;color:rgba(255,255,255,.72);max-width:500px;margin:0 auto;position:relative}
+
+  /* ══════════════════════════════════════════════════════════
+     FEATURED HERO POST (largest card, from admin: featured=true)
+  ══════════════════════════════════════════════════════════ */
+  .blog-featured-section{padding:48px 0 0}
+  .blog-featured-card{
+    position:relative;border-radius:18px;overflow:hidden;
+    min-height:500px;display:flex;align-items:flex-end;
+    cursor:pointer;box-shadow:var(--shadow-lg);
+    background:var(--loom-bg-warm);
+  }
+  .blog-featured-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .5s}
+  .blog-featured-card:hover img{transform:scale(1.04)}
+  .blog-featured-overlay{position:absolute;inset:0;background:linear-gradient(0deg,rgba(20,8,40,.88) 0%,rgba(20,8,40,.4) 50%,rgba(20,8,40,.08) 100%)}
+  .blog-featured-body{position:relative;z-index:2;padding:36px 40px;width:100%}
+  .blog-featured-meta{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+  .blog-cat-tag{display:inline-block;background:var(--loom-accent);color:#1A1A2E;font-size:10.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:4px 12px;border-radius:20px}
+  .blog-featured-body h2{font-family:var(--font-heading);font-size:clamp(1.8rem,3.5vw,3rem);font-weight:700;color:#fff;line-height:1.15;margin-bottom:14px;max-width:680px}
+  .blog-featured-body p{font-size:15px;color:rgba(255,255,255,.75);line-height:1.7;max-width:560px;margin-bottom:22px}
+  .blog-read-btn{display:inline-flex;align-items:center;gap:7px;background:#fff;color:var(--loom-primary);font-weight:700;font-size:13.5px;padding:11px 24px;border-radius:8px;transition:all .2s;border:none;cursor:pointer}
+  .blog-read-btn:hover{background:var(--loom-accent);color:#1A1A2E}
+  .blog-featured-stats{display:flex;align-items:center;gap:18px;margin-top:16px}
+  .blog-featured-stats span{font-size:12.5px;color:rgba(255,255,255,.6);display:flex;align-items:center;gap:5px}
+  .blog-featured-stats i{font-size:14px}
+
+  /* Skeleton for featured card */
+  .blog-featured-skel{min-height:500px;border-radius:18px;background:linear-gradient(90deg,#ede8e0 25%,#f5f0e8 50%,#ede8e0 75%);background-size:200%;animation:shimmer 1.5s infinite}
+  @keyframes shimmer{0%{background-position:200% 0}100%{background-position:-200% 0}}
+
+  /* ══════════════════════════════════════════════════════════
+     MAIN BLOG LAYOUT — grid + sidebar
+  ══════════════════════════════════════════════════════════ */
+  .blog-section{padding:48px 0 72px}
+  .blog-layout{display:grid;grid-template-columns:1fr 320px;gap:36px;align-items:start}
+
+  /* Category filter tabs */
+  .blog-cats-scroll{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px;margin-bottom:32px;flex-wrap:wrap}
+  .blog-cats-scroll::-webkit-scrollbar{display:none}
+  .blog-cat-btn{flex-shrink:0;border:1.5px solid var(--loom-border);background:#fff;border-radius:20px;padding:7px 18px;font-size:13px;font-weight:600;color:var(--loom-text-muted);cursor:pointer;transition:all .2s;font-family:var(--font-body)}
+  .blog-cat-btn:hover{border-color:var(--loom-primary);color:var(--loom-primary)}
+  .blog-cat-btn.active{border-color:var(--loom-primary);background:var(--loom-primary);color:#fff}
+
+  /* Search within blog */
+  .blog-search-bar{display:flex;gap:0;border:1.5px solid var(--loom-border);border-radius:10px;overflow:hidden;margin-bottom:28px;transition:border-color .2s}
+  .blog-search-bar:focus-within{border-color:var(--loom-primary)}
+  .blog-search-bar input{flex:1;border:none;padding:12px 16px;font-size:14px;font-family:var(--font-body);outline:none;background:#fff;color:var(--loom-text)}
+  .blog-search-bar button{background:var(--loom-primary);border:none;color:#fff;padding:12px 20px;font-size:17px;cursor:pointer;transition:background .2s;display:flex;align-items:center}
+  .blog-search-bar button:hover{background:var(--loom-primary-light)}
+
+  /* Result count */
+  .blog-result-info{font-size:13.5px;color:var(--loom-text-muted);margin-bottom:20px}
+  .blog-result-info strong{color:var(--loom-primary);font-weight:700}
+
+  /* ── BLOG CARD GRID ── */
+  .blog-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px}
+
+  /* Blog card */
+  .blog-card{background:#fff;border-radius:14px;overflow:hidden;box-shadow:var(--shadow-sm);transition:all .3s;cursor:pointer;display:flex;flex-direction:column}
+  .blog-card:hover{box-shadow:var(--shadow-lg);transform:translateY(-4px)}
+  .blog-card-img{position:relative;aspect-ratio:16/9;overflow:hidden;background:var(--loom-bg-warm)}
+  .blog-card-img img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+  .blog-card:hover .blog-card-img img{transform:scale(1.06)}
+  .blog-card-cat{position:absolute;top:12px;left:12px;background:var(--loom-accent);color:#1A1A2E;font-size:9.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:3px 10px;border-radius:20px}
+  .blog-card-featured{position:absolute;top:12px;right:12px;background:rgba(255,255,255,.9);color:var(--loom-accent);font-size:12px;width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+  .blog-card-read-time{position:absolute;bottom:10px;right:10px;background:rgba(0,0,0,.5);color:#fff;font-size:10.5px;font-weight:600;padding:3px 9px;border-radius:20px;display:flex;align-items:center;gap:4px}
+  .blog-card-body{padding:18px 20px;flex:1;display:flex;flex-direction:column}
+  .blog-card-category{font-size:10.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--loom-accent);margin-bottom:8px}
+  .blog-card-title{font-family:var(--font-heading);font-size:1.25rem;font-weight:700;color:var(--loom-text);line-height:1.3;margin-bottom:10px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;transition:color .2s}
+  .blog-card:hover .blog-card-title{color:var(--loom-primary)}
+  .blog-card-excerpt{font-size:13.5px;color:var(--loom-text-muted);line-height:1.65;flex:1;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-bottom:14px}
+  .blog-card-footer{display:flex;align-items:center;justify-content:space-between;padding-top:12px;border-top:1px solid var(--loom-border);flex-wrap:wrap;gap:8px}
+  .blog-card-author{display:flex;align-items:center;gap:8px}
+  .blog-author-avatar{width:30px;height:30px;border-radius:50%;background:var(--loom-primary);color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;font-family:var(--font-heading);flex-shrink:0}
+  .blog-card-author-name{font-size:12.5px;font-weight:600;color:var(--loom-text)}
+  .blog-card-author-date{font-size:11px;color:var(--loom-text-muted)}
+  .blog-card-stats{display:flex;align-items:center;gap:12px;font-size:12px;color:var(--loom-text-muted)}
+  .blog-card-stats span{display:flex;align-items:center;gap:4px}
+  .blog-card-tags{display:flex;gap:5px;flex-wrap:wrap;padding-top:8px}
+  .blog-tag{font-size:10.5px;color:var(--loom-text-muted);background:var(--loom-bg-warm);border:1px solid var(--loom-border);border-radius:10px;padding:2px 9px}
+
+  /* Skeleton blog card */
+  .blog-card-skel{background:#fff;border-radius:14px;overflow:hidden;box-shadow:var(--shadow-sm)}
+  .skel{background:linear-gradient(90deg,#ede8e0 25%,#f5f0e8 50%,#ede8e0 75%);background-size:200%;animation:shimmer 1.5s infinite;border-radius:6px}
+
+  /* Load more */
+  .blog-load-more{text-align:center;margin-top:36px}
+  .blog-load-more-btn{display:inline-flex;align-items:center;gap:8px;border:2px solid var(--loom-primary);color:var(--loom-primary);background:none;border-radius:10px;padding:12px 40px;font-weight:700;font-size:14px;cursor:pointer;font-family:var(--font-body);transition:all .25s}
+  .blog-load-more-btn:hover{background:var(--loom-primary);color:#fff}
+  .blog-load-more-btn:disabled{opacity:.5;cursor:not-allowed}
+
+  /* Empty state */
+  .blog-empty{text-align:center;padding:64px 20px;background:#fff;border-radius:14px}
+  .blog-empty i{font-size:48px;color:var(--loom-border);margin-bottom:16px}
+  .blog-empty h3{font-family:var(--font-heading);font-size:1.6rem;color:var(--loom-text);margin-bottom:8px}
+  .blog-empty p{color:var(--loom-text-muted);font-size:14px}
+
+  /* ══════════════════════════════════════════════════════════
+     SIDEBAR
+  ══════════════════════════════════════════════════════════ */
+  .blog-sidebar{position:sticky;top:90px;display:flex;flex-direction:column;gap:24px}
+  .sidebar-widget{background:#fff;border-radius:14px;padding:24px;box-shadow:var(--shadow-sm)}
+  .sidebar-widget-title{font-family:var(--font-heading);font-size:1.2rem;font-weight:700;color:var(--loom-text);margin-bottom:18px;padding-bottom:12px;border-bottom:2px solid var(--loom-border);display:flex;align-items:center;gap:8px}
+  .sidebar-widget-title i{color:var(--loom-accent);font-size:18px}
+
+  /* Categories widget */
+  .sidebar-cats{display:flex;flex-direction:column;gap:6px}
+  .sidebar-cat{display:flex;align-items:center;justify-content:space-between;padding:8px 12px;border-radius:8px;cursor:pointer;transition:all .2s;font-size:13.5px;border:1.5px solid transparent}
+  .sidebar-cat:hover,.sidebar-cat.active{background:rgba(61,43,107,.06);border-color:var(--loom-border);color:var(--loom-primary)}
+  .sidebar-cat.active{background:rgba(61,43,107,.1);border-color:var(--loom-primary);font-weight:600}
+  .sidebar-cat-count{background:var(--loom-bg-warm);font-size:11px;font-weight:700;padding:2px 8px;border-radius:10px;color:var(--loom-text-muted)}
+
+  /* Popular posts */
+  .popular-post{display:flex;gap:12px;padding:10px 0;border-bottom:1px solid var(--loom-border);cursor:pointer;transition:opacity .2s}
+  .popular-post:last-child{border-bottom:none}
+  .popular-post:hover{opacity:.8}
+  .popular-post-img{width:70px;height:60px;border-radius:8px;overflow:hidden;flex-shrink:0;background:var(--loom-bg-warm)}
+  .popular-post-img img{width:100%;height:100%;object-fit:cover}
+  .popular-post-title{font-size:13px;font-weight:600;color:var(--loom-text);line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-bottom:5px;transition:color .2s}
+  .popular-post:hover .popular-post-title{color:var(--loom-primary)}
+  .popular-post-meta{font-size:11.5px;color:var(--loom-text-muted);display:flex;align-items:center;gap:8px}
+
+  /* Tags cloud */
+  .tags-cloud{display:flex;flex-wrap:wrap;gap:8px}
+  .tags-cloud .blog-tag{cursor:pointer;transition:all .2s;font-size:12px;padding:4px 12px}
+  .tags-cloud .blog-tag:hover,.tags-cloud .blog-tag.active{background:var(--loom-primary);color:#fff;border-color:var(--loom-primary)}
+
+  /* Newsletter widget */
+  .sidebar-newsletter-form{display:flex;flex-direction:column;gap:10px;margin-top:4px}
+  .sidebar-newsletter-form input{width:100%;border:1.5px solid var(--loom-border);border-radius:8px;padding:10px 13px;font-size:13.5px;font-family:var(--font-body);outline:none;transition:border-color .2s;background:#fff}
+  .sidebar-newsletter-form input:focus{border-color:var(--loom-primary)}
+  .sidebar-newsletter-form button{background:var(--loom-primary);color:#fff;border:none;border-radius:8px;padding:11px;font-weight:700;font-size:13.5px;cursor:pointer;font-family:var(--font-body);transition:background .2s}
+  .sidebar-newsletter-form button:hover{background:var(--loom-primary-light)}
+
+  /* ── FOOTER (minimal) ── */
+  .li-footer{background:#150e22;color:rgba(255,255,255,.72)}
+  .li-footer-bottom{border-top:1px solid rgba(255,255,255,.07);padding:20px 0;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;font-size:12.5px;color:rgba(255,255,255,.35)}
+  .li-footer-top{padding:48px 0 32px;display:grid;grid-template-columns:2fr 1fr 1fr;gap:28px}
+  .li-footer-col h5{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#fff;margin-bottom:14px}
+  .li-footer-col ul{list-style:none;padding:0}
+  .li-footer-col ul li{margin-bottom:8px}
+  .li-footer-col ul li a{font-size:13px;color:rgba(255,255,255,.58);transition:color .2s}
+  .li-footer-col ul li a:hover{color:var(--loom-accent-light)}
+  .li-footer-desc{font-size:13px;line-height:1.8;color:rgba(255,255,255,.6);max-width:260px;margin-top:10px}
+  .li-footer-logo-text{font-family:var(--font-heading);font-size:1.5rem;color:#fff;font-weight:700}
+  .li-footer-logo-text span{color:var(--loom-accent)}
+  .li-pay-badges{display:flex;gap:6px}
+  .li-pay-badge{background:rgba(255,255,255,.07);border-radius:4px;padding:3px 10px;font-size:10px;font-weight:600;color:rgba(255,255,255,.5)}
+
+  /* ── MOBILE NAV ── */
+  .li-mobile-nav{display:none;position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--loom-border);z-index:1000;padding:6px 0}
+  .li-mobile-nav ul{display:flex;list-style:none;justify-content:space-around}
+  .li-mobile-nav ul li a{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10px;font-weight:600;color:var(--loom-text-muted);padding:4px 8px}
+  .li-mobile-nav ul li a.active{color:var(--loom-primary)}
+  .li-mobile-nav ul li a i{font-size:20px}
+
+  /* Toast */
+  #loom-toast-container{position:fixed;bottom:24px;right:24px;z-index:9000;display:flex;flex-direction:column;gap:8px}
+  .loom-toast{background:#1A1A2E;color:#fff;padding:11px 16px;border-radius:10px;font-size:13.5px;font-weight:500;box-shadow:var(--shadow-md);animation:toastIn .3s ease;max-width:300px;display:flex;align-items:center;gap:8px}
+  .loom-toast.success{background:#1e6641}
+  .loom-toast.error{background:#8b1e1e}
+  @keyframes toastIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+  /* ── RESPONSIVE ── */
+  @media(max-width:1100px){.blog-layout{grid-template-columns:1fr}.blog-sidebar{position:static}}
+  @media(max-width:900px){.blog-grid{grid-template-columns:1fr}}
+  @media(max-width:768px){
+    .li-btn-menu{display:block}.li-search-wrap{display:none}.li-nav-bar{display:none}
+    .li-mobile-nav{display:block}.li-action-label{display:none}
+    body{padding-bottom:70px}
+    .blog-hero{padding:40px 0 32px}
+    .blog-featured-body{padding:24px 20px}
+    .blog-featured-card{min-height:380px}
+    .blog-grid{grid-template-columns:1fr;gap:16px}
+    .li-footer-top{grid-template-columns:1fr}
+    #loom-toast-container{bottom:80px;right:12px}
+  }
+  </style>
+</head>
+<body>
+
+<!-- PAGE LOADER -->
+<!-- <div class="page-loader" id="pageLoader">
+  <div>
+    <div class="li-loader-brand">Loom <span style="color:var(--loom-accent)">Indica</span></div>
+    <div class="li-loader-dots">
+      <span class="li-loader-dot"></span>
+      <span class="li-loader-dot"></span>
+      <span class="li-loader-dot"></span>
+    </div>
+  </div>
+</div> -->
+<div class="page-loader" id="pageLoader">
+  <div class="li-loader">
+    <div class="li-loader-brand"><span style="color:var(--loom-accent);font-size:35px">Loom </span>Indica</div>
+    <div class="li-loader-dots">
+      <span class="li-loader-dot"></span>
+      <span class="li-loader-dot"></span>
+      <span class="li-loader-dot"></span>
+    </div>
+  </div>
+</div>
+
+<!-- PROMO BAR -->
+<div class="promo-bar">
+  <div class="container">
+    🎁 Free shipping on orders over ₹1500 &nbsp;·&nbsp;
+    Use <a href="shop.html">LOOM5</a> for 5% off your first order
+  </div>
+</div>
+
+<!-- ── MOBILE DRAWER OVERLAY ── -->
+  <div class="li-drawer-overlay" id="drawerOverlay"></div>
+
+  <!-- ── MOBILE DRAWER ── -->
+  <aside class="li-mobile-drawer" id="mobileDrawer">
+    <div class="li-drawer-header">
+      <div class="li-logo-text">Loom <span>Indica</span></div>
+      <button class="li-drawer-close" id="drawerClose"><i class="ri-close-line"></i></button>
+    </div>
+    <div class="li-drawer-body">
+      <!-- Dynamically injected by JS -->
+      <div id="drawer-cats-loading" style="padding:20px;color:var(--loom-text-muted);font-size:14px;text-align:center">
+        Loading categories…
+      </div>
+      <div id="drawer-cats"></div>
+      <div class="li-drawer-links">
+        <a href="shop.html?sort=new"><i class="ri-star-line"></i> New Arrivals</a>
+        <a href="shop.html?sort=sale" style="color:var(--loom-secondary)"><i class="ri-fire-line"></i> Sale</a>
+        <a href="about-us.html"><i class="ri-team-line"></i> Our Story</a>
+        <a href="blog.html"><i class="ri-book-open-line"></i> Loom Journal</a>
+      </div>
+    </div>
+  </aside>
+
+<!-- HEADER -->
+<header class="li-header">
+    <div class="container">
+      <div class="li-header-top">
+        <button class="li-btn-menu" id="liBtnMenu"><i class="ri-menu-line"></i></button>
+
+        <a href="index.html" class="li-logo">
+          <img src="../assets/images/logo/loom-logo.jpg" alt="Loom Indica"
+            onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+          <div class="li-logo-text" style="display:none">Loom <span>Indica</span></div>
+        </a>
+
+        <div class="li-search-wrap">
+          <select class="li-search-cat" id="searchCatFilter" aria-label="Category filter">
+            <option value="">All</option>
+            <!-- populated by JS from API -->
+          </select>
+          <input class="li-search-input" type="search" placeholder="Search sarees, fabrics, kurtis…"
+            aria-label="Search products">
+          <button class="li-search-btn" aria-label="Search"><i class="ri-search-line"></i></button>
+        </div>
+
+        <div class="li-header-actions">
+          <a href="wishlist.html" class="li-action-btn">
+            <i class="ri-heart-line"></i>
+            <span class="li-action-label">Wishlist</span>
+            <span class="li-badge loom-wishlist-count" style="display:none">0</span>
+          </a>
+          <a href="cart.html" class="li-action-btn">
+            <i class="ri-shopping-bag-line"></i>
+            <span class="li-action-label">Cart</span>
+            <span class="li-badge loom-cart-count" style="display:none">0</span>
+          </a>
+          <a href="user-dashboard.html" class="li-action-btn">
+            <i class="ri-user-line"></i>
+            <span class="li-action-label">Account</span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── MEGA NAV (dynamically built) ── -->
+    <nav class="li-nav-bar" aria-label="Main navigation">
+      <div class="container">
+        <!-- Skeleton while loading -->
+        <div class="li-nav-skeleton" id="navSkeleton">
+          <div class="li-nav-skel-item" style="width:60px"></div>
+          <div class="li-nav-skel-item" style="width:80px"></div>
+          <div class="li-nav-skel-item" style="width:100px"></div>
+          <div class="li-nav-skel-item" style="width:70px"></div>
+          <div class="li-nav-skel-item" style="width:90px"></div>
+          <div class="li-nav-skel-item" style="width:110px"></div>
+          <div class="li-nav-skel-item" style="width:80px"></div>
+          <div class="li-nav-skel-item" style="width:70px"></div>
+        </div>
+        <ul class="li-nav-list" id="mainNavList" style="display:none"></ul>
+      </div>
+    </nav>
+  </header>
+
+<!-- BREADCRUMB -->
+<div class="li-breadcrumb">
+  <div class="container">
+    <ol>
+      <li><a href="index.html">Home</a></li>
+      <li>Loom Journal</li>
+    </ol>
+  </div>
+</div>
+
+<!-- BLOG HERO -->
+<div class="blog-hero">
+  <div class="container">
+    <h1>The Loom <em>Journal</em></h1>
+    <p>Stories of craft, artisans, and the rich tapestry of Indian textile heritage</p>
+  </div>
+</div>
+
+<!-- FEATURED POST (from admin: featured=true) -->
+<section class="blog-featured-section">
+  <div class="container">
+    <div id="blog-featured-wrap">
+      <!-- Skeleton -->
+      <div class="blog-featured-skel" id="blog-featured-skel"></div>
+    </div>
+  </div>
+</section>
+
+<!-- MAIN BLOG SECTION -->
+<section class="blog-section">
+  <div class="container">
+    <div class="blog-layout">
+
+      <!-- LEFT: Posts -->
+      <div class="blog-main">
+
+        <!-- Category filter tabs (populated from API /blog/categories/) -->
+        <div class="blog-cats-scroll" id="blog-cat-tabs">
+          <button class="blog-cat-btn active" data-cat="">All Stories</button>
+          <!-- populated by JS -->
+        </div>
+
+        <!-- Search within blog -->
+        <div class="blog-search-bar">
+          <input type="search" id="blog-search-inp" placeholder="Search stories, craft guides, artisans…">
+          <button onclick="triggerSearch()"><i class="ri-search-line"></i></button>
+        </div>
+
+        <!-- Result info -->
+        <div class="blog-result-info" id="blog-result-info" style="display:none"></div>
+
+        <!-- Blog grid -->
+        <div class="blog-grid" id="blog-grid">
+          <!-- Skeleton cards -->
+          <div class="blog-card-skel"><div class="skel" style="aspect-ratio:16/9;width:100%"></div><div style="padding:18px 20px;display:flex;flex-direction:column;gap:8px"><div class="skel" style="height:11px;width:40%"></div><div class="skel" style="height:22px;width:90%"></div><div class="skel" style="height:22px;width:70%"></div><div class="skel" style="height:13px;width:80%"></div></div></div>
+          <div class="blog-card-skel"><div class="skel" style="aspect-ratio:16/9;width:100%"></div><div style="padding:18px 20px;display:flex;flex-direction:column;gap:8px"><div class="skel" style="height:11px;width:40%"></div><div class="skel" style="height:22px;width:90%"></div><div class="skel" style="height:22px;width:70%"></div><div class="skel" style="height:13px;width:80%"></div></div></div>
+          <div class="blog-card-skel"><div class="skel" style="aspect-ratio:16/9;width:100%"></div><div style="padding:18px 20px;display:flex;flex-direction:column;gap:8px"><div class="skel" style="height:11px;width:40%"></div><div class="skel" style="height:22px;width:90%"></div><div class="skel" style="height:22px;width:70%"></div><div class="skel" style="height:13px;width:80%"></div></div></div>
+          <div class="blog-card-skel"><div class="skel" style="aspect-ratio:16/9;width:100%"></div><div style="padding:18px 20px;display:flex;flex-direction:column;gap:8px"><div class="skel" style="height:11px;width:40%"></div><div class="skel" style="height:22px;width:90%"></div><div class="skel" style="height:22px;width:70%"></div><div class="skel" style="height:13px;width:80%"></div></div></div>
+        </div>
+
+        <!-- Load more -->
+        <div class="blog-load-more" id="blog-load-more" style="display:none">
+          <button class="blog-load-more-btn" id="blog-load-more-btn">
+            <i class="ri-refresh-line"></i> Load More Stories
+          </button>
+        </div>
+
+      </div><!-- /blog-main -->
+
+      <!-- RIGHT: Sidebar -->
+      <aside class="blog-sidebar">
+
+        <!-- Categories widget (from /blog/categories/) -->
+        <div class="sidebar-widget">
+          <div class="sidebar-widget-title"><i class="ri-folder-3-line"></i>Categories</div>
+          <div class="sidebar-cats" id="sidebar-cats">
+            <div class="skel" style="height:40px;border-radius:8px;margin-bottom:6px"></div>
+            <div class="skel" style="height:40px;border-radius:8px;margin-bottom:6px"></div>
+            <div class="skel" style="height:40px;border-radius:8px"></div>
+          </div>
+        </div>
+
+        <!-- Popular posts (sorted by views) -->
+        <div class="sidebar-widget">
+          <div class="sidebar-widget-title"><i class="ri-fire-line"></i>Popular Stories</div>
+          <div id="sidebar-popular">
+            <div style="display:flex;flex-direction:column;gap:12px">
+              <div style="display:flex;gap:12px;align-items:center">
+                <div class="skel" style="width:70px;height:60px;border-radius:8px;flex-shrink:0"></div>
+                <div style="flex:1;display:flex;flex-direction:column;gap:6px">
+                  <div class="skel" style="height:12px;width:90%"></div>
+                  <div class="skel" style="height:12px;width:70%"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tags cloud (derived from all post tags) -->
+        <div class="sidebar-widget">
+          <div class="sidebar-widget-title"><i class="ri-price-tag-3-line"></i>Topics</div>
+          <div class="tags-cloud" id="sidebar-tags">
+            <div class="skel" style="height:28px;width:70px;border-radius:14px"></div>
+            <div class="skel" style="height:28px;width:90px;border-radius:14px"></div>
+            <div class="skel" style="height:28px;width:55px;border-radius:14px"></div>
+            <div class="skel" style="height:28px;width:80px;border-radius:14px"></div>
+          </div>
+        </div>
+
+        <!-- Newsletter -->
+        <div class="sidebar-widget" style="background:linear-gradient(135deg,var(--loom-primary-dark),var(--loom-primary))">
+          <div class="sidebar-widget-title" style="color:#fff;border-bottom-color:rgba(255,255,255,.15)">
+            <i class="ri-mail-send-line"></i>
+            <span style="color:#fff">The Loom Letter</span>
+          </div>
+          <p style="font-size:13px;color:rgba(255,255,255,.7);line-height:1.65;margin-bottom:14px">
+            Craft stories, new arrivals & artisan spotlights — directly to your inbox.
+          </p>
+          <form class="sidebar-newsletter-form" id="sidebar-nl-form">
+            <input type="email" placeholder="Your email address" required
+                   style="background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.2);color:#fff">
+            <button type="submit">Subscribe <i class="ri-arrow-right-line"></i></button>
+          </form>
+        </div>
+
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<div id="footer-container"></div>
+
+<!-- MOBILE NAV -->
+<nav class="li-mobile-nav">
+  <ul>
+    <li><a href="index.html"><i class="ri-home-line"></i>Home</a></li>
+    <li><a href="shop.html"><i class="ri-store-line"></i>Shop</a></li>
+    <li><a href="wishlist.html"><i class="ri-heart-line"></i>Wishlist</a></li>
+    <li><a href="cart.html"><i class="ri-shopping-bag-line"></i>Cart</a></li>
+    <li><a href="blog.html" class="active"><i class="ri-book-open-line"></i>Journal</a></li>
+  </ul>
+</nav>
+
+<!-- TOAST -->
+<div id="loom-toast-container"></div>
+
+<!-- SCRIPTS -->
+<script src="../assets/js/vendors/bootstrap/bootstrap.bundle.js"></script>
+<script src="../assets/js/vendors/swiper-slider/swiper-bundle.js"></script>
+<script src="../assets/js/script.js"></script>
+<script src="../assets/js/loom-cache.js"></script>
+<script src="../assets/js/loom-utils.js"></script>
+<script src="../assets/js/loom-api.js"></script>
+<script src="../assets/js/loom-store.js"></script>
+<script src="../assets/js/loom-auth.js"></script>
+<script src="../assets/js/loom-nav-fix.js"></script>
+<script src="../assets/js/loom-nav.js"></script>
+<script src="../assets/js/loom-cart.js"></script>
+<script src="../assets/js/loom-wishlist.js"></script>
+
+<script>
+/* ═══════════════════════════════════════════════════════════════════════
+   LOOM INDICA — BLOG LISTING  v2.0
+   All data from API — fields match admin panel's mapApiPost()
+═══════════════════════════════════════════════════════════════════════ */
+
+fetch('footer.html')
+  .then(res => res.text())
+  .then(data => {
+    document.getElementById('footer-container').innerHTML = data;
+  });
+
+/* ── Helpers ── */
+const $ = id => document.getElementById(id);
+function loomToast(msg, type='default') {
+  const t = document.createElement('div');
+  t.className = `loom-toast ${type}`;
+  t.innerHTML = `<i class="ri-information-line"></i> ${msg}`;
+  $('loom-toast-container').appendChild(t);
+  setTimeout(() => t.remove(), 3500);
+}
+function formatDate(iso) {
+  if (!iso) return '';
+  return new Date(iso).toLocaleDateString('en-IN', { day:'2-digit', month:'short', year:'numeric' });
+}
+function readTimeText(min) {
+  return min ? `${min} min read` : '';
+}
+
+/* ── State ── */
+let allPosts      = [];
+let filteredPosts = [];
+let currentCat    = '';
+let currentPage   = 1;
+const PER_PAGE    = 9;
+let hasMore       = false;
+let allTags       = [];
+
+/* ═══════════════════════════════════════════════════════════
+   MOCK DATA (fallback — mirrors exact admin mapApiPost structure)
+═══════════════════════════════════════════════════════════ */
+const MOCK_POSTS = [
+  {
+    id:1, title:'The Art of Ajrakh: 4000 Years of Block Printing', slug:'art-of-ajrakh',
+    category:'Craft Stories', status:'published', featured:true, allow_comments:true,
+    author:'LoomIndica Team', excerpt:'In the arid landscape of Kutch, Gujarat, artisans have been creating intricate Ajrakh prints for over 4000 years using natural dyes from plants and minerals.',
+    content:'<p>In the arid landscape of Kutch...</p>',
+    tags:['ajrakh','block-print','kutch','natural-dyes'],
+    thumbnail:'https://images.unsplash.com/photo-1524117074681-31bd4de22ad3?w=1200&q=80',
+    thumb_alt:'Ajrakh block printing artisan', views:1842, comments_count:23, likes:156,
+    read_time:6, published_at:'2026-04-15', scheduled_at:null, meta_title:'', meta_desc:''
+  },
+  {
+    id:2, title:'Chanderi Silk: The Fabric of Royalty from Madhya Pradesh', slug:'chanderi-silk-royalty',
+    category:'Culture & Heritage', status:'published', featured:false, allow_comments:true,
+    author:'Priya Sharma', excerpt:'Chanderi silk has draped queens and empresses for centuries. Today, the weavers of Chanderi town carry forward this magnificent tradition.',
+    content:'<p>Chanderi silk...</p>',
+    tags:['chanderi','silk','madhya-pradesh','handloom'],
+    thumbnail:'https://images.unsplash.com/photo-1583391733956-6c78276477e0?w=800&q=80',
+    thumb_alt:'Chanderi silk saree', views:1204, comments_count:14, likes:98,
+    read_time:5, published_at:'2026-03-28', scheduled_at:null, meta_title:'', meta_desc:''
+  },
+  {
+    id:3, title:'How to Style Your Handloom Saree for Every Occasion', slug:'style-handloom-saree',
+    category:'Style Guide', status:'published', featured:false, allow_comments:true,
+    author:'Rahul Kumar', excerpt:'From office mornings to festive evenings, your handloom saree is the most versatile garment in your wardrobe. Here\'s how to wear it right.',
+    content:'<p>Style guide...</p>',
+    tags:['styling','saree','fashion','handloom'],
+    thumbnail:'https://images.unsplash.com/photo-1610030469983-98e550d6193c?w=800&q=80',
+    thumb_alt:'Styled handloom saree', views:987, comments_count:8, likes:76,
+    read_time:4, published_at:'2026-03-12', scheduled_at:null, meta_title:'', meta_desc:''
+  },
+  {
+    id:4, title:'Meet the Weavers: Stories from Maheshwar\'s Silk Clusters', slug:'weavers-of-maheshwar',
+    category:'Artisan Spotlight', status:'published', featured:false, allow_comments:true,
+    author:'LoomIndica Team', excerpt:'On the banks of the Narmada river, three generations of the Verma family have been weaving Maheshwari silk for over 80 years.',
+    content:'<p>Artisan spotlight...</p>',
+    tags:['maheshwar','silk','artisan','weavers','narmada'],
+    thumbnail:'https://images.unsplash.com/photo-1558769132-cb1aea458c5e?w=800&q=80',
+    thumb_alt:'Maheshwar weavers', views:743, comments_count:19, likes:134,
+    read_time:7, published_at:'2026-02-20', scheduled_at:null, meta_title:'', meta_desc:''
+  },
+  {
+    id:5, title:'Caring for Your Handwoven Textiles: A Complete Guide', slug:'caring-handwoven-textiles',
+    category:'Care & Tips', status:'published', featured:false, allow_comments:true,
+    author:'Priya Sharma', excerpt:'Your handwoven saree or fabric is an investment in artisan craft. With proper care it will last decades and even become a family heirloom.',
+    content:'<p>Care guide...</p>',
+    tags:['care','tips','textile','maintenance'],
+    thumbnail:'https://images.unsplash.com/photo-1595515106969-1ce5df4b82e0?w=800&q=80',
+    thumb_alt:'Folding handwoven fabric', views:628, comments_count:6, likes:54,
+    read_time:5, published_at:'2026-01-30', scheduled_at:null, meta_title:'', meta_desc:''
+  },
+  {
+    id:6, title:'Behind the Loom: A Day in the Life of an Ikat Weaver', slug:'behind-loom-ikat-weaver',
+    category:'Behind the Loom', status:'published', featured:false, allow_comments:true,
+    author:'Guest Writer', excerpt:'From tying the resist threads at 5am to finishing the last weft at dusk, we follow Odisha\'s Ikat master Ramakrishna Pradhan through his extraordinary day.',
+    content:'<p>Behind the loom...</p>',
+    tags:['ikat','odisha','weaver','handloom','daily-life'],
+    thumbnail:'https://images.unsplash.com/photo-1503342394128-c104d54dba01?w=800&q=80',
+    thumb_alt:'Ikat weaver at work', views:512, comments_count:11, likes:89,
+    read_time:8, published_at:'2026-01-10', scheduled_at:null, meta_title:'', meta_desc:''
+  },
+];
+
+/* ═══════════════════════════════════════════════════════════
+   RENDER FEATURED POST (admin: featured=true, highest views)
+   Uses: thumbnail, title, excerpt, category, author,
+         published_at, read_time, views, likes, comments_count, slug
+═══════════════════════════════════════════════════════════ */
+function renderFeatured(post) {
+  const wrap = $('blog-featured-wrap');
+  const skel = $('blog-featured-skel');
+  if (skel) skel.remove();
+
+  if (!post) { wrap.style.display = 'none'; return; }
+  console.log('Rendering featured post:', post);
+
+  wrap.innerHTML = `
+  <div class="blog-featured-card" onclick="window.location.href='blog-detail.html?slug=${post.slug}'">
+    ${post.thumbnail
+      ? `<img src="${post.thumbnail}" alt="${post.thumb_alt||post.title}"
+              onerror="this.src='https://images.unsplash.com/photo-1524117074681-31bd4de22ad3?w=1200&q=70'">`
+      : '<div style="position:absolute;inset:0;background:var(--loom-primary-dark)"></div>'
+    }
+    <div class="blog-featured-overlay"></div>
+    <div class="blog-featured-body">
+      <div class="blog-featured-meta">
+        <span class="blog-cat-tag">${post.category || ''}</span>
+        <span style="color:rgba(255,255,255,.7);font-size:12.5px;display:flex;align-items:center;gap:4px">
+          <i class="ri-time-line"></i> ${readTimeText(post.read_time)}
+        </span>
+        ${post.featured ? '<span style="color:var(--loom-accent-light);font-size:12.5px">⭐ Featured</span>' : ''}
+      </div>
+      <h2>${post.title}</h2>
+      <p>${post.excerpt || ''}</p>
+      <a href="blog-detail.html?slug=${post.slug}" class="blog-read-btn" onclick="event.stopPropagation()">
+        Read Story <i class="ri-arrow-right-line"></i>
+      </a>
+      <div class="blog-featured-stats">
+        <span><i class="ri-user-line"></i> ${post.author || 'LoomIndica Team'}</span>
+        <span><i class="ri-calendar-line"></i> ${formatDate(post.published_at)}</span>
+        <span><i class="ri-eye-line"></i> ${(post.views||0).toLocaleString('en-IN')}</span>
+        <span><i class="ri-heart-line"></i> ${post.likes||0}</span>
+        <span><i class="ri-chat-3-line"></i> ${post.comments_count||0}</span>
+      </div>
+    </div>
+  </div>`;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   RENDER BLOG CARD
+   Uses: thumbnail, thumb_alt, category, featured, read_time,
+         title, excerpt, author, published_at, views, likes,
+         comments_count, tags, slug
+═══════════════════════════════════════════════════════════ */
+function renderCard(post) {
+  const initial = (post.author || 'L').charAt(0).toUpperCase();
+  return `
+  <div class="blog-card" onclick="window.location.href='blog-detail.html?slug=${post.slug}'">
+    <div class="blog-card-img">
+      ${post.thumbnail
+        ? `<img src="${post.thumbnail}" alt="${post.thumb_alt||post.title}"
+                loading="lazy" onerror="this.parentElement.style.background='var(--loom-bg-warm)'">`
+        : `<div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:48px;background:var(--loom-bg-warm)">📝</div>`
+      }
+      ${post.category ? `<span class="blog-card-cat">${post.category}</span>` : ''}
+      ${post.featured ? '<span class="blog-card-featured">⭐</span>' : ''}
+      ${post.read_time ? `<span class="blog-card-read-time"><i class="ri-time-line"></i> ${post.read_time} min</span>` : ''}
+    </div>
+    <div class="blog-card-body">
+      <div class="blog-card-category">${post.category || ''}</div>
+      <h3 class="blog-card-title">${post.title}</h3>
+      <p class="blog-card-excerpt">${post.excerpt || ''}</p>
+      ${(post.tags||[]).length ? `
+      <div class="blog-card-tags">
+        ${(post.tags||[]).slice(0,3).map(t=>`<span class="blog-tag">#${t}</span>`).join('')}
+      </div>` : ''}
+      <div class="blog-card-footer">
+        <div class="blog-card-author">
+          <div class="blog-author-avatar">${initial}</div>
+          <div>
+            <div class="blog-card-author-name">${post.author || 'LoomIndica Team'}</div>
+            <div class="blog-card-author-date">${formatDate(post.published_at)}</div>
+          </div>
+        </div>
+        <div class="blog-card-stats">
+          <span><i class="ri-eye-line"></i> ${(post.views||0).toLocaleString('en-IN')}</span>
+          <span><i class="ri-heart-line"></i> ${post.likes||0}</span>
+          <span><i class="ri-chat-3-line"></i> ${post.comments_count||0}</span>
+        </div>
+      </div>
+    </div>
+  </div>`;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   RENDER GRID
+═══════════════════════════════════════════════════════════ */
+function renderGrid(posts, reset = true) {
+  const grid = $('blog-grid');
+  if (reset) grid.innerHTML = '';
+  if (!posts.length && reset) {
+    grid.innerHTML = `
+    <div class="blog-empty" style="grid-column:1/-1">
+      <i class="ri-book-open-line"></i>
+      <h3>No stories found</h3>
+      <p>Try adjusting your filters or search term.</p>
+    </div>`;
+    return;
+  }
+  grid.innerHTML += posts.map(renderCard).join('');
+}
+
+/* ═══════════════════════════════════════════════════════════
+   SIDEBAR — CATEGORIES (from /blog/categories/)
+═══════════════════════════════════════════════════════════ */
+function renderSidebarCats(cats) {
+  const wrap = $('sidebar-cats');
+  if (!wrap) return;
+  const catCounts = {};
+  allPosts.forEach(p => { catCounts[p.category] = (catCounts[p.category]||0)+1; });
+
+  wrap.innerHTML = [`<div class="sidebar-cat ${!currentCat?'active':''}" data-cat="" onclick="filterCat('')">
+    <span>All Stories</span><span class="sidebar-cat-count">${allPosts.length}</span>
+  </div>`].concat(
+    cats.map(c => `<div class="sidebar-cat ${currentCat===c?'active':''}" data-cat="${c}" onclick="filterCat('${c}')">
+      <span>${c}</span><span class="sidebar-cat-count">${catCounts[c]||0}</span>
+    </div>`)
+  ).join('');
+}
+
+/* ── Category tabs (top bar) ── */
+function renderCatTabs(cats) {
+  const wrap = $('blog-cat-tabs');
+  if (!wrap) return;
+  wrap.innerHTML = `<button class="blog-cat-btn active" data-cat="" onclick="filterCat('')">All Stories</button>` +
+    cats.map(c => `<button class="blog-cat-btn" data-cat="${c}" onclick="filterCat('${c}')">${c}</button>`).join('');
+}
+
+function filterCat(cat) {
+  currentCat  = cat;
+  currentPage = 1;
+  // Update active state on both tabs and sidebar
+  document.querySelectorAll('.blog-cat-btn').forEach(b => b.classList.toggle('active', b.dataset.cat === cat));
+  document.querySelectorAll('.sidebar-cat').forEach(b => b.classList.toggle('active', b.dataset.cat === cat));
+  applyFilters();
+}
+
+/* ═══════════════════════════════════════════════════════════
+   SIDEBAR — POPULAR POSTS (sorted by views)
+═══════════════════════════════════════════════════════════ */
+function renderPopular(posts) {
+  const wrap = $('sidebar-popular');
+  if (!wrap) return;
+  const sorted = [...posts].sort((a, b) => (b.views||0) - (a.views||0)).slice(0, 5);
+  wrap.innerHTML = sorted.map(p => `
+  <div class="popular-post" onclick="window.location.href='blog-detail.html?slug=${p.slug}'">
+    <div class="popular-post-img">
+      ${p.thumbnail ? `<img src="${p.thumbnail}" alt="${p.title}" loading="lazy">` : '<div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:22px">📝</div>'}
+    </div>
+    <div style="flex:1;min-width:0">
+      <div class="popular-post-title">${p.title}</div>
+      <div class="popular-post-meta">
+        <span><i class="ri-eye-line"></i> ${(p.views||0).toLocaleString('en-IN')}</span>
+        <span>${readTimeText(p.read_time)}</span>
+      </div>
+    </div>
+  </div>`).join('');
+}
+
+/* ═══════════════════════════════════════════════════════════
+   SIDEBAR — TAGS CLOUD
+═══════════════════════════════════════════════════════════ */
+function renderTagsCloud(posts) {
+  const wrap = $('sidebar-tags');
+  if (!wrap) return;
+  const tagSet = new Set();
+  posts.forEach(p => (p.tags||[]).forEach(t => tagSet.add(t)));
+  allTags = [...tagSet];
+  wrap.innerHTML = allTags.slice(0, 20).map(t =>
+    `<span class="blog-tag" onclick="filterByTag('${t}')">#${t}</span>`
+  ).join('');
+}
+
+function filterByTag(tag) {
+  const inp = $('blog-search-inp');
+  if (inp) inp.value = `#${tag}`;
+  currentCat  = '';
+  currentPage = 1;
+  const filtered = allPosts.filter(p => (p.tags||[]).includes(tag));
+  filteredPosts = filtered;
+  updateResultInfo(filtered.length, `tag: #${tag}`);
+  renderGrid(filtered.slice(0, PER_PAGE));
+  paginationState(filtered.length > PER_PAGE);
+}
+
+/* ═══════════════════════════════════════════════════════════
+   SEARCH
+═══════════════════════════════════════════════════════════ */
+function applyFilters() {
+  const q = ($('blog-search-inp')?.value || '').trim().toLowerCase();
+  let result = allPosts;
+  if (currentCat)  result = result.filter(p => p.category === currentCat);
+  if (q) result = result.filter(p =>
+    p.title.toLowerCase().includes(q) ||
+    (p.excerpt||'').toLowerCase().includes(q) ||
+    (p.tags||[]).some(t => t.includes(q)) ||
+    (p.author||'').toLowerCase().includes(q)
+  );
+  filteredPosts = result;
+  const info = [currentCat && `Category: ${currentCat}`, q && `"${q}"`].filter(Boolean).join(' + ');
+  updateResultInfo(result.length, info || null);
+  renderGrid(result.slice(0, PER_PAGE * currentPage));
+  paginationState(result.length > PER_PAGE * currentPage);
+}
+
+function triggerSearch() { currentPage = 1; applyFilters(); }
+function headerSearch() {
+  const q = document.querySelector('.li-search-input')?.value?.trim();
+  if (q) window.location.href = `shop.html?search=${encodeURIComponent(q)}`;
+}
+
+let searchDebounce;
+$('blog-search-inp')?.addEventListener('input', () => {
+  clearTimeout(searchDebounce);
+  searchDebounce = setTimeout(() => { currentPage = 1; applyFilters(); }, 350);
+});
+$('blog-search-inp')?.addEventListener('keydown', e => { if (e.key === 'Enter') triggerSearch(); });
+
+function updateResultInfo(count, label) {
+  const el = $('blog-result-info');
+  if (!el) return;
+  if (label) {
+    el.style.display = 'block';
+    el.innerHTML = `Showing <strong>${count}</strong> ${count===1?'story':'stories'}${label ? ` for <em>${label}</em>` : ''}`;
+  } else {
+    el.style.display = 'none';
+  }
+}
+
+function paginationState(show) {
+  const wrap = $('blog-load-more');
+  const btn  = $('blog-load-more-btn');
+  if (wrap) wrap.style.display = show ? 'block' : 'none';
+  if (btn)  btn.disabled = false;
+}
+
+$('blog-load-more-btn')?.addEventListener('click', () => {
+  currentPage++;
+  const slice = filteredPosts.slice(0, PER_PAGE * currentPage);
+  renderGrid(filteredPosts.slice(PER_PAGE * (currentPage-1), PER_PAGE * currentPage), false);
+  paginationState(filteredPosts.length > PER_PAGE * currentPage);
+});
+
+/* ═══════════════════════════════════════════════════════════
+   NEWSLETTER (sidebar)
+═══════════════════════════════════════════════════════════ */
+$('sidebar-nl-form')?.addEventListener('submit', async function(e) {
+  e.preventDefault();
+  const email = this.querySelector('input').value;
+  const btn   = this.querySelector('button');
+  btn.textContent = 'Subscribing…';
+  try {
+    if (window.LoomAPI) await LoomAPI.Newsletter.subscribe(email);
+    btn.textContent = '✓ Subscribed!';
+    btn.style.background = '#2a9b55';
+    this.querySelector('input').value = '';
+  } catch { btn.textContent = 'Subscribe'; }
+});
+
+/* ═══════════════════════════════════════════════════════════
+   READ URL PARAMS (category pre-filter from footer/nav links)
+═══════════════════════════════════════════════════════════ */
+function readUrlParams() {
+  const p = new URLSearchParams(location.search);
+  if (p.get('category')) currentCat = p.get('category');
+  if (p.get('tag')) {
+    const tag = p.get('tag');
+    setTimeout(() => filterByTag(tag), 500);
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════
+   MAIN INIT
+═══════════════════════════════════════════════════════════ */
+async function initBlogPage() {
+  readUrlParams();
+
+  // 1. Load categories (nav + pills + grid)
+  let categories = [];
+  try {
+    if (window.LoomAPI) {
+      const data = await LoomAPI.Categories.all();
+      categories = data?.results || data?.data || data || [];
+    }
+    if (!categories || !categories.length) throw new Error('empty');
+  } catch {
+    categories = MOCK_CATS;
+  }
+
+  await buildNav(categories);
+  buildDrawer(categories);
+  renderCategoryGrid(categories);
+  renderCatPills(categories);
+
+  let posts = [];
+  try {
+    if (window.LoomAPI) {
+      const res  = await LoomAPI.Blogs.list({ per_page: 100 });
+      // Handle { success, data: { posts: [...] } } wrapper from admin
+      console.log('API response:', res);    
+      const data = res?.data || res;
+      posts      = data?.posts || data?.results || (Array.isArray(data) ? data : []);
+    }
+    if (!posts.length) throw new Error('empty');
+  } catch {
+    posts = MOCK_POSTS;
+  }
+
+  // Only show published posts on website
+  allPosts      = posts.filter(p => p.status === 'published' || !p.status);
+  filteredPosts = [...allPosts];
+
+  // Featured post (first featured=true, or highest views)
+  const featured = allPosts.find(p => p.featured) || [...allPosts].sort((a,b)=>(b.views||0)-(a.views||0))[0];
+  renderFeatured(featured);
+
+  // Collect distinct categories
+  const cats = [...new Set(allPosts.map(p=>p.category).filter(Boolean))].sort();
+
+  // Try to get categories from API
+  let apiCats = cats;
+  try {
+    if (window.LoomAPI) {
+      const res = await LoomAPI.Blogs.categories();
+      const data = res?.data || res;
+      if (Array.isArray(data) && data.length) apiCats = data;
+    }
+  } catch {}
+
+  renderCatTabs(apiCats);
+  renderSidebarCats(apiCats);
+  renderPopular(allPosts);
+  renderTagsCloud(allPosts);
+
+  // Apply initial category filter if URL param
+  if (currentCat) {
+    filterCat(currentCat);
+  } else {
+    renderGrid(allPosts.slice(0, PER_PAGE));
+    paginationState(allPosts.length > PER_PAGE);
+  }
+}
+
+/* Page loader */
+window.addEventListener('load', () => {
+  setTimeout(() => $('pageLoader')?.classList.add('hidden'), 500);
+});
+
+initBlogPage().catch(console.error);
+</script>
+</body>
+</html>

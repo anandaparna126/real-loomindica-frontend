@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Loom Indica — Handwoven Indian clothing celebrating artisan craft. Shop sarees, kurtas, dupattas & more. Free shipping across India.">
+    <meta name="keywords" content="Loom Indica, handwoven, Indian clothing, sarees, kurtas, ethnic wear, artisan fashion">
+    <meta name="author" content="Loom Indica">
+    <meta name="theme-color" content="#3D2B6B">
+    <link rel="icon" href="../assets/images/favicon/icon-192x192.png">
+    <title>Loom Indica — Handwoven Indian Clothing</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com/">
+    <link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap">
+
+    <!-- Vendors -->
+    <link id="bootstrap-style" rel="stylesheet" href="../assets/css/vendors/bootstrap/bootstrap.css">
+    <link rel="stylesheet" href="../assets/css/vendors/swiper-bundle.css">
+    <link rel="stylesheet" href="../assets/css/fontawesome.css">
+    <link rel="stylesheet" href="../assets/css/vendors/iconsax.css">
+    <link rel="stylesheet" href="../assets/css/remixicon.css">
+    
+    <!-- Base & Brand Styles -->
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="stylesheet" href="../assets/css/loom-indica.css">
+    
+    <style>
+        .hero-section { position: relative; height: 80vh; min-height: 500px; background: #f8f9fa; overflow: hidden; }
+        .hero-slide { width: 100%; height: 100%; background-size: cover; background-position: center; display: flex; align-items: center; }
+        .hero-content { max-width: 600px; color: #fff; text-shadow: 0 2px 10px rgba(0,0,0,0.3); }
+        .hero-tag { display: inline-block; background: var(--loom-accent); color: var(--loom-text); padding: 5px 15px; border-radius: 20px; font-weight: 700; font-size: 12px; text-transform: uppercase; margin-bottom: 20px; }
+        .hero-content h1 { font-family: var(--font-heading); font-size: clamp(2.5rem, 5vw, 4.5rem); line-height: 1.1; margin-bottom: 20px; }
+        .hero-desc { font-size: 1.1rem; opacity: 0.9; margin-bottom: 30px; }
+        
+        .section-title { font-family: var(--font-heading); font-size: 2.5rem; text-align: center; margin-bottom: 10px; color: var(--loom-text); }
+        .section-subtitle { text-align: center; color: var(--loom-accent); font-weight: 600; text-transform: uppercase; letter-spacing: 0.1em; font-size: 13px; margin-bottom: 40px; display: block; }
+        
+        .category-box { transition: transform 0.3s; }
+        .category-box:hover { transform: translateY(-5px); }
+        .category-box h6 { font-family: var(--font-heading); font-size: 1.2rem; margin-top: 10px; color: var(--loom-text); }
+        
+        .newsletter-section { background: var(--loom-primary); padding: 80px 0; color: #fff; }
+        .newsletter-wrap { max-width: 600px; margin: 0 auto; text-align: center; }
+        .newsletter-wrap h2 { font-family: var(--font-heading); font-size: 2.5rem; margin-bottom: 15px; }
+        .newsletter-form { display: flex; gap: 10px; margin-top: 30px; }
+        .newsletter-form input { flex: 1; padding: 15px 25px; border-radius: 30px; border: none; font-size: 15px; }
+        .newsletter-form button { padding: 15px 35px; border-radius: 30px; background: var(--loom-accent); color: var(--loom-text); font-weight: 700; border: none; transition: all 0.3s; }
+        .newsletter-form button:hover { background: #fff; transform: scale(1.05); }
+
+        /* Skeleton Pulse */
+        .skeleton-card { background: #f0f0f0; border-radius: 12px; height: 350px; position: relative; overflow: hidden; }
+        .skeleton-card::after { content: ""; position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent); animation: skeleton-pulse 1.5s infinite; }
+        @keyframes skeleton-pulse { 0% { transform: translateX(-100%); } 100% { transform: translateX(100%); } }
+    </style>
+</head>
+
+<body class="color-5">
+    <!-- Loader Start -->
+    <div class="page-loader" id="pageLoader">
+        <div class="custom-loader"></div>
+    </div>
+
+    <!-- Header Section Start -->
+    <header class="header-5">
+        <div class="container">
+            <div class="header-wrapper">
+                <button class="navbar-toggler d-lg-none" type="button" data-bs-toggle="collapse" data-bs-target="#loomNav">
+                    <i class="ri-menu-line fs-2"></i>
+                </button>
+                <a href="index.html" class="logo">
+                    <img class="img-fluid" src="../assets/images/logo/loom-logo.jpg" alt="Loom Indica">
+                </a>
+                <nav class="navbar navbar-expand-lg p-0">
+                    <div class="collapse navbar-collapse" id="loomNav">
+                        <div class="side-menu-header">
+                            <h3 class="d-lg-none">Menu</h3>
+                            <button type="button" class="close-btn d-lg-none"><i class="ri-close-line"></i></button>
+                        </div>
+                        <ul class="navbar-nav m-auto">
+                            <li class="nav-item"><a class="nav-link active" href="index.html">Home</a></li>
+                            <li class="nav-item"><a class="nav-link" href="shop.html">Shop</a></li>
+                            <li class="nav-item"><a class="nav-link" href="about-us.html">Our Story</a></li>
+                            <li class="nav-item"><a class="nav-link" href="blog.html">Loom Journal</a></li>
+                            <li class="nav-item"><a class="nav-link" href="contact-us.html">Contact</a></li>
+                        </ul>
+                    </div>
+                </nav>
+                <ul class="header-option">
+                    <li><a href="search.html"><i class="iconsax" data-icon="search-normal-2"></i></a></li>
+                    <li class="cart-option" style="position:relative"><a href="wishlist.html"><i class="iconsax" data-icon="heart"></i><span class="loom-wishlist-count" style="display:none">0</span></a></li>
+                    <li class="cart-option" style="position:relative"><a href="cart.html"><i class="iconsax" data-icon="shopping-cart"></i><span class="loom-cart-count" style="display:none">0</span></a></li>
+                    <li><a href="user-dashboard.html"><i class="iconsax" data-icon="user-2"></i></a></li>
+                </ul>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Slider -->
+    <section class="hero-section">
+        <div class="swiper hero-slider-5" id="loom-hero-slider">
+            <div class="swiper-wrapper">
+                <!-- Fallback Slide (will be replaced by JS) -->
+                <div class="swiper-slide">
+                    <div class="hero-slide" style="background-image: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), url('https://images.unsplash.com/photo-1610030469983-98e550d6193c?w=1600&q=80')">
+                        <div class="container">
+                            <div class="hero-content">
+                                <span class="hero-tag">New Collection</span>
+                                <h1>The Art of Handwoven Heritage</h1>
+                                <p class="hero-desc">Experience the timeless elegance of authentic Indian craftsmanship, delivered from villages to your doorstep.</p>
+                                <a href="shop.html" class="btn btn-cart mt-3" style="background:var(--loom-accent);color:var(--loom-text);border:none;padding:12px 30px;border-radius:30px;font-weight:700">Explore Collection</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="swiper-pagination"></div>
+        </div>
+    </section>
+
+    <!-- Categories Section -->
+    <section class="section-t-space section-b-space">
+        <div class="container">
+            <span class="section-subtitle">Discover</span>
+            <h2 class="section-title">Shop by Category</h2>
+            <div class="row g-4 mt-2" id="loom-categories-grid">
+                <!-- Loaded via loom-home.js -->
+            </div>
+        </div>
+    </section>
+
+    <!-- New Arrivals -->
+    <section class="section-b-space">
+        <div class="container">
+            <span class="section-subtitle">Freshly Woven</span>
+            <h2 class="section-title">New Arrivals</h2>
+            <div class="row g-4 mt-2" id="loom-new-arrivals">
+                <!-- Loaded via loom-home.js -->
+            </div>
+            <div class="text-center mt-5">
+                <a href="shop.html?sort=newest" class="btn btn-outline-primary px-5 py-2">View All New Arrivals</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Banner Split Section -->
+    <section class="section-b-space overflow-hidden">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-md-6">
+                    <div class="rounded-4 overflow-hidden position-relative" style="height:400px">
+                        <img src="https://images.unsplash.com/photo-1558769132-cb1aea458c5e?w=800&q=80" class="img-fluid h-100 w-100 object-fit-cover" alt="Artisan">
+                        <div class="position-absolute bottom-0 start-0 p-5 text-white">
+                            <h3 class="font-heading mb-2">The Artisan Story</h3>
+                            <p class="mb-4">Supporting over 500 weaver families across India.</p>
+                            <a href="about-us.html" class="btn btn-light btn-sm px-4">Our Story</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="rounded-4 overflow-hidden position-relative" style="height:400px">
+                        <img src="https://images.unsplash.com/photo-1582719471384-894fbb16e074?w=800&q=80" class="img-fluid h-100 w-100 object-fit-cover" alt="Collection">
+                        <div class="position-absolute bottom-0 start-0 p-5 text-white">
+                            <h3 class="font-heading mb-2">Summer Edit '26</h3>
+                            <p class="mb-4">Breathable handloom linens for the conscious soul.</p>
+                            <a href="shop.html?collection=summer" class="btn btn-light btn-sm px-4">Shop Collection</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Best Sellers -->
+    <section class="section-b-space bg-light py-5">
+        <div class="container">
+            <span class="section-subtitle">Most Loved</span>
+            <h2 class="section-title">Best Sellers</h2>
+            <div class="row g-4 mt-2" id="loom-best-sellers">
+                <!-- Loaded via loom-home.js -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Signature Collection -->
+    <section class="section-t-space section-b-space">
+        <div class="container">
+            <span class="section-subtitle">Exclusive</span>
+            <h2 class="section-title">Signature Loom</h2>
+            <div class="row g-4 mt-2" id="loom-collection">
+                <!-- Loaded via loom-home.js -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Journal Section -->
+    <section class="section-b-space">
+        <div class="container">
+            <span class="section-subtitle">From the Journal</span>
+            <h2 class="section-title">Loom Journal</h2>
+            <div class="row g-4 mt-2" id="loom-blogs">
+                <!-- Loaded via loom-home.js -->
+            </div>
+            <div class="text-center mt-5">
+                <a href="blog.html" class="btn btn-outline-primary px-5">Explore Journal</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter -->
+    <section class="newsletter-section">
+        <div class="container">
+            <div class="newsletter-wrap">
+                <i class="ri-mail-send-line mb-3" style="font-size:3rem;color:var(--loom-accent)"></i>
+                <h2>Join the Loom Circle</h2>
+                <p>Subscribe to receive updates on new clusters, artisan stories, and exclusive previews.</p>
+                <form id="loom-newsletter-form" class="newsletter-form">
+                    <input type="email" placeholder="Your email address" required aria-label="Email for newsletter">
+                    <button type="submit">Subscribe</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="section-t-space" style="background:#fff;border-top:1px solid var(--loom-border)">
+        <div class="container">
+            <div class="row g-5">
+                <div class="col-lg-4">
+                    <img src="../assets/images/logo/loom-logo.jpg" alt="Loom Indica" class="img-fluid mb-4" style="height:50px">
+                    <p style="color:var(--loom-text-muted);line-height:1.8">Loom Indica is a tribute to India's weaving heritage. We bring the finest handwoven textiles directly from the master weavers' looms to your wardrobe.</p>
+                    <div class="social-links mt-4 d-flex gap-3">
+                        <a href="#" class="text-muted fs-4"><i class="ri-instagram-line"></i></a>
+                        <a href="#" class="text-muted fs-4"><i class="ri-facebook-box-line"></i></a>
+                        <a href="#" class="text-muted fs-4"><i class="ri-twitter-x-line"></i></a>
+                    </div>
+                </div>
+                <div class="col-6 col-lg-2">
+                    <h5 class="mb-4 font-heading">Shop</h5>
+                    <ul class="list-unstyled text-muted" style="line-height:2">
+                        <li><a href="shop.html?category=sarees" class="text-reset text-decoration-none">Sarees</a></li>
+                        <li><a href="shop.html?category=kurtis" class="text-reset text-decoration-none">Kurtis</a></li>
+                        <li><a href="shop.html?category=dupattas" class="text-reset text-decoration-none">Dupattas</a></li>
+                        <li><a href="shop.html?collection=new" class="text-reset text-decoration-none">New Arrivals</a></li>
+                    </ul>
+                </div>
+                <div class="col-6 col-lg-2">
+                    <h5 class="mb-4 font-heading">Company</h5>
+                    <ul class="list-unstyled text-muted" style="line-height:2">
+                        <li><a href="about-us.html" class="text-reset text-decoration-none">Our Story</a></li>
+                        <li><a href="blog.html" class="text-reset text-decoration-none">Loom Journal</a></li>
+                        <li><a href="contact-us.html" class="text-reset text-decoration-none">Contact Us</a></li>
+                        <li><a href="faq.html" class="text-reset text-decoration-none">FAQs</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-4">
+                    <h5 class="mb-4 font-heading">Contact</h5>
+                    <ul class="list-unstyled text-muted" style="line-height:2">
+                        <li><i class="ri-map-pin-line me-2"></i> Bhubaneswar, Odisha, India</li>
+                        <li><i class="ri-mail-line me-2"></i> Loomindicaa@gmail.com</li>
+                        <li><i class="ri-phone-line me-2"></i> +91 98765 43210</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom py-4 mt-5 border-top text-center text-muted" style="font-size:13px">
+                <p class="mb-0">© 2026 Loom Indica. All Rights Reserved. Crafted with love for Indian Heritage.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Mobile Nav -->
+    <div class="menu-mobile-box">
+        <ul>
+            <li class="active"><a href="index.html"><i class="iconsax" data-icon="home-2"></i> Home</a></li>
+            <li><a href="cart.html"><i class="iconsax" data-icon="shopping-cart"></i> Cart <span class="loom-cart-count" style="display:none">0</span></a></li>
+            <li><a href="shop.html"><i class="iconsax" data-icon="grid-apps"></i> Shop</a></li>
+            <li><a href="wishlist.html"><i class="iconsax" data-icon="heart"></i> Wishlist</a></li>
+            <li><a href="user-dashboard.html"><i class="iconsax" data-icon="user-1"></i> Account</a></li>
+        </ul>
+    </div>
+
+    <!-- Scripts -->
+    <script src="../assets/js/vendors/bootstrap/bootstrap.bundle.js"></script>
+    <script src="../assets/js/vendors/iconsax.js"></script>
+    <script src="../assets/js/vendors/swiper-slider/swiper-bundle.js"></script>
+    <script src="../assets/js/script.js"></script>
+    
+    <!-- Loom Indica Modules -->
+    <script src="../assets/js/loom-cache.js"></script>
+    <script src="../assets/js/loom-utils.js"></script>
+    <script src="../assets/js/loom-api.js"></script>
+    <script src="../assets/js/loom-auth.js"></script>
+    <script src="../assets/js/loom-cart.js"></script>
+    <script src="../assets/js/loom-wishlist.js"></script>
+    <script src="../assets/js/loom-home.js"></script>
+</body>
+</html>
+
+

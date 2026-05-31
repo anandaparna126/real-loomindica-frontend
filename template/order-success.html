@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Order Confirmed | Loom Indica</title>
+  <link rel="icon" href="../assets/images/logo/loom-logo.jpg">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="../assets/css/vendors/bootstrap/bootstrap.css">
+  <link rel="stylesheet" href="../assets/css/remixicon.css">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="../assets/css/loom-indica.css">
+
+  <style>
+    body { background:var(--loom-bg); min-height:100vh; display:flex; align-items:center; justify-content:center; font-family:var(--font-body); }
+    .success-wrap { max-width:580px; width:100%; padding:24px; margin:40px auto; }
+    .success-card { background:#fff; border-radius:20px; padding:48px 40px; box-shadow:var(--shadow-lg); text-align:center; }
+    .success-icon { width:80px; height:80px; background:linear-gradient(135deg,var(--loom-success),#2E7D52); border-radius:50%; display:flex; align-items:center; justify-content:center; margin:0 auto 24px; }
+    .success-icon i { font-size:40px; color:#fff; }
+    .success-title { font-family:var(--font-heading); font-size:2.2rem; color:var(--loom-text); margin-bottom:8px; }
+    .order-id-badge { background:var(--loom-bg); border:1.5px solid var(--loom-border); border-radius:8px; padding:12px 20px; display:inline-block; font-size:13px; color:var(--loom-text-muted); margin:16px 0; }
+    .order-id-badge strong { color:var(--loom-primary); font-size:15px; }
+    .detail-grid { display:grid; grid-template-columns:1fr 1fr; gap:16px; margin:24px 0; text-align:left; }
+    .detail-item { background:var(--loom-bg); border-radius:10px; padding:16px; }
+    .detail-item .label { font-size:11px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--loom-text-muted); margin-bottom:4px; }
+    .detail-item .value { font-size:15px; font-weight:600; color:var(--loom-text); }
+    .action-btns { display:flex; gap:12px; justify-content:center; margin-top:32px; flex-wrap:wrap; }
+    .btn-track { background:var(--loom-primary); color:#fff; border:none; border-radius:10px; padding:13px 28px; font-weight:700; font-size:14px; text-decoration:none; transition:all var(--transition); }
+    .btn-track:hover { background:var(--loom-primary-light); color:#fff; }
+    .btn-continue { background:none; border:2px solid var(--loom-primary); color:var(--loom-primary); border-radius:10px; padding:12px 28px; font-weight:700; font-size:14px; text-decoration:none; transition:all var(--transition); }
+    .btn-continue:hover { background:var(--loom-primary); color:#fff; }
+    .confetti { animation:confettiFall 0.8s ease forwards; }
+    @keyframes confettiFall { from{opacity:0;transform:translateY(-20px)} to{opacity:1;transform:translateY(0)} }
+  </style>
+</head>
+<body>
+  <div class="success-wrap">
+    <a href="index.html" style="display:block;text-align:center;margin-bottom:24px">
+      <img src="../assets/images/logo/loom-logo.jpg" style="height:44px" alt="Loom Indica">
+    </a>
+    <div class="success-card confetti">
+      <div class="success-icon">
+        <i class="ri-checkbox-circle-line"></i>
+      </div>
+      <h1 class="success-title">Order Confirmed!</h1>
+      <p style="color:var(--loom-text-muted);font-size:15px;line-height:1.7">
+        Thank you for shopping with Loom Indica.<br>
+        Your handwoven piece is on its way to you.
+      </p>
+
+      <div class="order-id-badge">
+        Order ID: <strong id="loom-order-id">—</strong>
+      </div>
+
+      <div class="detail-grid">
+        <div class="detail-item">
+          <div class="label">Estimated Delivery</div>
+          <div class="value" id="loom-delivery-date">5–7 Business Days</div>
+        </div>
+        <div class="detail-item">
+          <div class="label">Order Total</div>
+          <div class="value" id="loom-success-total">—</div>
+        </div>
+        <div class="detail-item">
+          <div class="label">Payment Status</div>
+          <div class="value" style="color:var(--loom-success)" id="loom-payment-status">Confirmed</div>
+        </div>
+        <div class="detail-item">
+          <div class="label">Confirmation Email</div>
+          <div class="value" style="font-size:13px" id="loom-confirm-email">Sent to your email</div>
+        </div>
+      </div>
+
+      <div class="action-btns">
+        <a href="#" id="loom-track-btn" class="btn-track"><i class="ri-map-pin-line me-2"></i>Track Order</a>
+        <a href="shop.html" class="btn-continue"><i class="ri-shopping-bag-line me-2"></i>Continue Shopping</a>
+      </div>
+    </div>
+  </div>
+
+  <script src="../assets/js/vendors/bootstrap/bootstrap.bundle.js"></script>
+  <script src="../assets/js/loom-cache.js"></script>
+  <script src="../assets/js/loom-utils.js"></script>
+  <script src="../assets/js/loom-api.js"></script>
+  <script src="../assets/js/loom-auth.js"></script>
+  <script src="../assets/js/loom-store.js"></script>
+  <script src="../assets/js/loom-cart.js"></script>
+  <script src="../assets/js/loom-wishlist.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', async () => {
+      const orderId = LoomUtils.getParam('order_id');
+      if (!orderId) return;
+
+      document.getElementById('loom-order-id').textContent = orderId;
+      document.getElementById('loom-track-btn').href = `order-tracking.html?order_id=${orderId}`;
+
+      // Set delivery date (+7 days)
+      const deliveryDate = new Date();
+      deliveryDate.setDate(deliveryDate.getDate() + 7);
+      document.getElementById('loom-delivery-date').textContent = LoomUtils.formatDate(deliveryDate);
+
+      // Fetch order details if logged in
+      if (LoomAuth.isLoggedIn()) {
+        try {
+          const orderr = await LoomAPI.Orders.detail(orderId);
+          const order = orderr.data;
+          console.log('Order details:', order);
+          if (order) {
+            document.getElementById('loom-order-id').textContent = order.order_number || orderId;
+            document.getElementById('loom-success-total').textContent = LoomUtils.formatPrice(order.payment_details?.amount || order.total_amount || 0);
+            document.getElementById('loom-payment-status').textContent = order.status || 'Confirmed';
+            document.getElementById('loom-confirm-email').textContent = LoomAuth.getUser()?.email || 'your email';
+          }
+        } catch (_) {}
+      }
+
+      // Clear cart cache
+      LoomCache.remove('cart');
+      LoomCart.updateCartBadge();
+    });
+  </script>
+</body>
+</html>
+
+

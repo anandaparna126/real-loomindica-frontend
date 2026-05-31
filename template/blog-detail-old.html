@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Loom Indica Blog — Read our latest artisan stories and handloom guides.">
+  <title id="page-title">Story — Loom Indica</title>
+  <link rel="icon" href="../assets/images/logo/loom-logo.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com/">
+  <link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600;700&display=swap">
+  <link id="bootstrap-style" rel="stylesheet" href="../assets/css/vendors/bootstrap/bootstrap.css">
+  <link rel="stylesheet" href="../assets/css/fontawesome.css">
+  <link rel="stylesheet" href="../assets/css/vendors/iconsax.css">
+  <link rel="stylesheet" href="../assets/css/remixicon.css">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="../assets/css/loom-indica.css">
+  <style>
+    .blog-detail-hero-wrap{width:100%;max-height:520px;overflow:hidden;border-radius:20px;margin-bottom:40px;box-shadow:var(--shadow-lg);}
+    .blog-detail-hero-wrap img{width:100%;height:100%;object-fit:cover;}
+    .blog-detail-header{margin-bottom:32px;}
+    .blog-detail-category{display:inline-block;background:var(--loom-primary);color:#fff;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:5px 14px;border-radius:20px;margin-bottom:16px;}
+    #blog-detail-title{font-family:var(--font-heading);font-size:clamp(1.8rem,4vw,3rem);line-height:1.2;margin-bottom:20px;}
+    .blog-detail-meta{display:flex;flex-wrap:wrap;gap:16px;font-size:13px;color:var(--loom-text-muted);margin-bottom:24px;padding-bottom:24px;border-bottom:1.5px solid var(--loom-border);}
+    .blog-detail-meta span{display:flex;align-items:center;gap:6px;}
+    .author-meta{display:flex;align-items:center;gap:10px;}
+    #blog-detail-author-avatar{width:38px;height:38px;border-radius:50%;object-fit:cover;}
+    .blog-detail-body{font-size:16px;line-height:1.9;color:var(--loom-text);}
+    .blog-detail-body h2,.blog-detail-body h3,.blog-detail-body h4{font-family:var(--font-heading);margin:28px 0 12px;}
+    .blog-detail-body p{margin-bottom:20px;}
+    .blog-detail-body blockquote{border-left:4px solid var(--loom-accent);padding:16px 24px;background:rgba(212,160,23,.06);border-radius:0 12px 12px 0;margin:28px 0;font-family:var(--font-heading);font-size:1.2rem;font-style:italic;color:var(--loom-primary);}
+    .blog-detail-body img{width:100%;border-radius:12px;margin:24px 0;}
+    /* Tags & Share */
+    .blog-tags-share{display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:16px;padding:24px 0;border-top:1px solid var(--loom-border);border-bottom:1px solid var(--loom-border);margin:40px 0;}
+    #blog-detail-tags{display:flex;flex-wrap:wrap;gap:8px;}
+    .tag-pill{display:inline-block;padding:6px 14px;border:1.5px solid var(--loom-border);border-radius:20px;font-size:12px;font-weight:600;color:var(--loom-text-muted);text-decoration:none;transition:all .2s;}
+    .tag-pill:hover{border-color:var(--loom-primary);color:var(--loom-primary);}
+    .share-links{display:flex;gap:8px;}
+    .share-btn{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:16px;text-decoration:none;transition:all .25s;}
+    .share-fb{background:#1877F2;color:#fff;} .share-fb:hover{opacity:.85;color:#fff;}
+    .share-tw{background:#1DA1F2;color:#fff;} .share-tw:hover{opacity:.85;color:#fff;}
+    .share-wa{background:#25D366;color:#fff;} .share-wa:hover{opacity:.85;color:#fff;}
+    .share-copy{background:var(--loom-border);color:var(--loom-text-muted);cursor:pointer;border:none;} .share-copy:hover{background:var(--loom-primary);color:#fff;}
+    /* Related posts */
+    .loom-blog-card-sm{background:#fff;border-radius:14px;overflow:hidden;box-shadow:var(--shadow-sm);transition:all .3s;}
+    .loom-blog-card-sm:hover{box-shadow:var(--shadow-md);transform:translateY(-3px);}
+    .loom-blog-card-sm .blog-card-img-wrap{display:block;overflow:hidden;aspect-ratio:16/9;}
+    .loom-blog-card-sm .blog-card-img-wrap img{width:100%;height:100%;object-fit:cover;transition:transform .4s;}
+    .loom-blog-card-sm:hover img{transform:scale(1.04);}
+    .loom-blog-card-sm .blog-card-body{padding:16px;}
+    .loom-blog-card-sm .blog-card-title{font-family:var(--font-heading);font-size:1.05rem;margin-bottom:4px;}
+    .loom-blog-card-sm .blog-card-title a{color:var(--loom-text);text-decoration:none;}
+    .loom-blog-card-sm .blog-card-title a:hover{color:var(--loom-primary);}
+    /* Comments */
+    .comment-item{display:flex;gap:14px;margin-bottom:24px;padding-bottom:24px;border-bottom:1px solid var(--loom-border);}
+    .comment-item:last-child{border-bottom:none;}
+    .comment-avatar{width:44px;height:44px;border-radius:50%;flex-shrink:0;}
+    .comment-body{flex:1;}
+    .comment-header{display:flex;justify-content:space-between;margin-bottom:6px;}
+    .comment-header strong{font-size:14px;}
+    .comment-date{font-size:12px;color:var(--loom-text-muted);}
+    .comment-body p{font-size:14px;color:var(--loom-text-muted);margin:0;line-height:1.7;}
+    .comment-form-input{width:100%;padding:12px 16px;border:1.5px solid var(--loom-border);border-radius:10px;font-size:14px;outline:none;transition:border-color .2s;margin-bottom:0;}
+    .comment-form-input:focus{border-color:var(--loom-primary);}
+    /* Sidebar */
+    .sidebar-widget{background:#fff;border-radius:16px;padding:24px;box-shadow:var(--shadow-sm);margin-bottom:24px;}
+    .sidebar-widget h4{font-family:var(--font-heading);font-size:1.1rem;margin-bottom:18px;padding-bottom:12px;border-bottom:2px solid var(--loom-border);}
+    .recent-post-item{display:flex;gap:12px;padding:10px 0;border-bottom:1px solid var(--loom-border);}
+    .recent-post-item:last-child{border-bottom:none;}
+    .recent-post-img img{width:60px;height:60px;object-fit:cover;border-radius:8px;}
+    .recent-post-info a{font-size:12px;font-weight:600;color:var(--loom-text);text-decoration:none;display:block;margin-bottom:4px;line-height:1.4;}
+    .recent-post-info a:hover{color:var(--loom-primary);}
+    .recent-post-info small{font-size:11px;color:var(--loom-text-muted);}
+    #blog-categories li{list-style:none;border-bottom:1px solid var(--loom-border);padding:10px 0;}
+    #blog-categories li:last-child{border-bottom:none;}
+    #blog-categories a{display:flex;justify-content:space-between;color:var(--loom-text-muted);font-size:13px;text-decoration:none;}
+    #blog-categories a:hover{color:var(--loom-primary);}
+    #blog-tags{display:flex;flex-wrap:wrap;gap:8px;}
+  </style>
+</head>
+<body class="color-5">
+<div class="page-loader" id="pageLoader"><div class="custom-loader"></div></div>
+
+<!-- Header -->
+<header class="header-5">
+  <div class="container"><div class="header-wrapper">
+    <button class="navbar-toggler d-lg-none" type="button" data-bs-toggle="collapse" data-bs-target="#bdNav">
+      <i class="ri-menu-line"></i>
+    </button>
+    <a href="index.html" class="logo"><img class="img-fluid" src="../assets/images/logo/loom-logo.jpg" alt="Loom Indica"></a>
+    <nav class="navbar navbar-expand-lg p-0">
+      <div class="collapse navbar-collapse" id="bdNav">
+        <div class="side-menu-header"><h3 class="d-lg-none">menu</h3><button type="button" class="close-btn d-lg-none"><i class="ri-close-line"></i></button></div>
+        <ul class="navbar-nav m-auto">
+          <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="shop.html">Shop</a></li>
+          <li class="nav-item"><a class="nav-link" href="about-us.html">Our Story</a></li>
+          <li class="nav-item"><a class="nav-link active" href="blog.html">Loom Journal</a></li>
+          <li class="nav-item"><a class="nav-link" href="contact-us.html">Contact</a></li>
+        </ul>
+      </div>
+    </nav>
+    <ul class="header-option">
+      <li><a href="search.html"><i class="iconsax" data-icon="search-normal-2"></i></a></li>
+      <li class="cart-option" style="position:relative"><a href="wishlist.html"><i class="iconsax" data-icon="heart"></i><span class="loom-wishlist-count" style="display:none">0</span></a></li>
+      <li class="cart-option" style="position:relative"><a href="cart.html"><i class="iconsax" data-icon="shopping-cart"></i><span class="loom-cart-count" style="display:none">0</span></a></li>
+      <li><a href="user-dashboard.html"><i class="iconsax" data-icon="user-2"></i></a></li>
+    </ul>
+  </div></div>
+</header>
+
+<!-- Breadcrumb -->
+<div style="border-bottom:1px solid var(--loom-border);padding:12px 0">
+  <div class="container"><ol class="breadcrumb mb-0" style="font-size:13px">
+    <li class="breadcrumb-item"><a href="index.html" style="color:var(--loom-primary)">Home</a></li>
+    <li class="breadcrumb-item"><a href="blog.html" style="color:var(--loom-primary)">Loom Journal</a></li>
+    <li class="breadcrumb-item active" id="blog-breadcrumb-title">Article</li>
+  </ol></div>
+</div>
+
+<section class="section-t-space section-b-space" id="blog-detail-content">
+  <div class="container">
+    <div class="row g-5">
+      <!-- Main -->
+      <div class="col-lg-8">
+        <article>
+          <!-- Hero Image -->
+          <div class="blog-detail-hero-wrap">
+            <img id="blog-detail-hero" src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=1200&q=80" alt="Blog Featured Image">
+          </div>
+
+          <!-- Header -->
+          <div class="blog-detail-header">
+            <span id="blog-detail-category" class="blog-detail-category">Handloom</span>
+            <h1 id="blog-detail-title">Loading story...</h1>
+            <div class="blog-detail-meta">
+              <div class="author-meta">
+                <img id="blog-detail-author-avatar" src="" alt="Author">
+                <div>
+                  <span style="font-weight:600;font-size:14px;color:var(--loom-text)" id="blog-detail-author">Loom Indica</span>
+                  <div style="font-size:11px;color:var(--loom-text-muted)">Author</div>
+                </div>
+              </div>
+              <span><i class="ri-calendar-line"></i><span id="blog-detail-date"></span></span>
+              <span><i class="ri-time-line"></i><span id="blog-detail-read-time"></span></span>
+              <span><i class="ri-message-3-line"></i><span id="blog-comment-count">0</span> Comments</span>
+            </div>
+          </div>
+
+          <!-- Body -->
+          <div class="blog-detail-body" id="blog-detail-body">
+            <div style="height:200px" class="shimmer" style="border-radius:12px"></div>
+          </div>
+
+          <!-- Tags & Share -->
+          <div class="blog-tags-share">
+            <div>
+              <div style="font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--loom-text-muted);margin-bottom:10px">Topics</div>
+              <div id="blog-detail-tags"></div>
+            </div>
+            <div>
+              <div style="font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--loom-text-muted);margin-bottom:10px">Share</div>
+              <div class="share-links">
+                <a href="#" id="share-facebook" class="share-btn share-fb" target="_blank"><i class="ri-facebook-fill"></i></a>
+                <a href="#" id="share-twitter"  class="share-btn share-tw" target="_blank"><i class="ri-twitter-x-line"></i></a>
+                <a href="#" id="share-whatsapp" class="share-btn share-wa" target="_blank"><i class="ri-whatsapp-line"></i></a>
+                <button id="share-copy-link" class="share-btn share-copy"><i class="ri-link"></i></button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Related Posts -->
+        <section class="mt-5">
+          <h3 style="font-family:var(--font-heading);font-size:1.6rem;margin-bottom:24px">More Stories</h3>
+          <div class="row g-4" id="related-posts-grid"></div>
+        </section>
+
+        <!-- Comments -->
+        <section class="mt-5">
+          <h3 style="font-family:var(--font-heading);font-size:1.6rem;margin-bottom:24px">
+            Comments <span id="blog-comment-count-2" style="font-size:1rem;color:var(--loom-text-muted);font-family:var(--font-body);font-weight:400"></span>
+          </h3>
+          <div id="blog-comments-list" class="mb-5"></div>
+
+          <!-- Comment Form -->
+          <div style="background:var(--loom-bg);border-radius:16px;padding:28px;border:1px solid var(--loom-border)">
+            <h4 style="font-family:var(--font-heading);margin-bottom:20px">Share Your Thoughts</h4>
+            <form id="blog-comment-form">
+              <div class="row g-3">
+                <div class="col-md-6">
+                  <label style="font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--loom-text-muted);margin-bottom:6px;display:block">Name *</label>
+                  <input type="text" id="comment-name" class="comment-form-input" required placeholder="Your name">
+                </div>
+                <div class="col-md-6">
+                  <label style="font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--loom-text-muted);margin-bottom:6px;display:block">Email *</label>
+                  <input type="email" id="comment-email" class="comment-form-input" required placeholder="your@email.com">
+                </div>
+                <div class="col-12">
+                  <label style="font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--loom-text-muted);margin-bottom:6px;display:block">Your Comment *</label>
+                  <textarea id="comment-message" class="comment-form-input" rows="5" required placeholder="What do you think about this story?" style="resize:vertical"></textarea>
+                </div>
+                <div class="col-12">
+                  <button type="submit" class="btn btn-cart" style="padding:12px 28px">
+                    <i class="ri-send-plane-line me-2"></i>Post Comment
+                  </button>
+                  <p style="font-size:12px;color:var(--loom-text-muted);margin-top:10px;margin-bottom:0">Comments are moderated and may take a short time to appear.</p>
+                </div>
+              </div>
+            </form>
+          </div>
+        </section>
+      </div>
+
+      <!-- Sidebar -->
+      <div class="col-lg-4">
+        <div class="sidebar-widget">
+          <h4>Recent Stories</h4>
+          <ul id="blog-recent-posts" style="padding:0;margin:0;list-style:none"></ul>
+        </div>
+        <div class="sidebar-widget">
+          <h4>Categories</h4>
+          <ul id="blog-categories" style="padding:0;margin:0;list-style:none">
+            <li><a href="blog.html">All Stories</a></li>
+          </ul>
+        </div>
+        <div class="sidebar-widget">
+          <h4>Topics</h4>
+          <div id="blog-tags"></div>
+        </div>
+        <div class="sidebar-widget" style="background:var(--loom-primary);border:none">
+          <h4 style="color:#fff;border-bottom-color:rgba(255,255,255,.2)">Explore the Collection</h4>
+          <p style="color:rgba(255,255,255,.75);font-size:13px;margin-bottom:16px">Inspired by this story? Discover handwoven pieces from our artisans.</p>
+          <a href="shop.html" class="btn" style="background:var(--loom-accent);color:var(--loom-text);font-weight:700;border-radius:8px;width:100%;padding:12px">Shop Now</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Mobile Nav -->
+<div class="menu-mobile-box"><ul>
+  <li><a href="index.html"><i class="iconsax" data-icon="home-2"></i> Home</a></li>
+  <li><a href="cart.html"><i class="iconsax" data-icon="shopping-cart"></i> Cart<span class="loom-cart-count" style="display:none">0</span></a></li>
+  <li><a href="shop.html"><i class="iconsax" data-icon="grid-apps"></i> Shop</a></li>
+  <li><a href="wishlist.html"><i class="iconsax" data-icon="heart"></i> Wishlist</a></li>
+  <li><a href="user-dashboard.html"><i class="iconsax" data-icon="user-1"></i> Account</a></li>
+</ul></div>
+<div class="tap-to-top"><svg class="progress-circle" width="100%" height="100%" viewBox="-1 -1 102 102"><path d="M50,1 a49,49 0 0,1 0,98 a49,49 0 0,1 0,-98" class="progress-background"/><path d="M50,1 a49,49 0 0,1 0,98 a49,49 0 0,1 0,-98" class="progress-path"/></svg><i class="ri-arrow-up-line"></i></div>
+
+<script src="../assets/js/vendors/bootstrap/bootstrap.bundle.js"></script>
+<script src="../assets/js/vendors/iconsax.js"></script>
+<script src="../assets/js/script.js"></script>
+<script src="../assets/js/theme-setting.js"></script>
+<script src="../assets/js/loom-cache.js"></script>
+<script src="../assets/js/loom-utils.js"></script>
+<script src="../assets/js/loom-api.js"></script>
+<script src="../assets/js/loom-auth.js"></script>
+<script src="../assets/js/loom-cart.js"></script>
+<script src="../assets/js/loom-wishlist.js"></script>
+<script src="../assets/js/loom-blog.js"></script>
+<script>
+window.LoomAPI.Blog = {
+  list:       (p) => LoomAPI.Blogs.list(p),
+  detail:     (slug) => LoomAPI.Blogs.bySlug(slug),
+  categories: () => Promise.resolve([]),
+  tags:       () => Promise.resolve([]),
+  comments:   (slug) => fetch(`/api/v1/blogs/${slug}/comments/`).then(r=>r.json()).catch(()=>({count:0,results:[]})),
+  addComment: (slug,data) => fetch(`/api/v1/blogs/${slug}/comments/`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)}).then(r=>r.json()),
+};
+document.addEventListener('DOMContentLoaded', () => LoomBlog.initDetail());
+</script>
+</body>
+</html>
+
+
+

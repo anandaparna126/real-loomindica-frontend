@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Track your order — Loom Indica.">
+  <title>Order Tracking — Loom Indica</title>
+  <link rel="icon" href="../assets/images/logo/loom-logo.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com/"><link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500;600;700&display=swap">
+  <link id="bootstrap-style" rel="stylesheet" href="../assets/css/vendors/bootstrap/bootstrap.css">
+  <link rel="stylesheet" href="../assets/css/remixicon.css">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="../assets/css/loom-indica.css">
+  <style>
+    .track-card{background:#fff;border-radius:16px;padding:32px;box-shadow:var(--shadow-sm)}
+    .order-info-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:16px;margin-bottom:32px}
+    .info-box{background:var(--loom-bg);border-radius:10px;padding:16px;text-align:center}
+    .info-box .label{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--loom-text-muted);margin-bottom:6px}
+    .info-box .value{font-size:15px;font-weight:700;color:var(--loom-text)}
+    /* Stepper */
+    .stepper{position:relative;padding:0}
+    .step{display:flex;gap:16px;margin-bottom:0;position:relative}
+    .step:not(:last-child)::after{content:'';position:absolute;left:19px;top:40px;width:2px;height:calc(100% - 0px);background:var(--loom-border);z-index:0}
+    .step.done::after{background:var(--loom-primary)}
+    .step-icon{width:40px;height:40px;border-radius:50%;border:2px solid var(--loom-border);background:#fff;display:flex;align-items:center;justify-content:center;font-size:18px;color:var(--loom-text-light);flex-shrink:0;z-index:1;position:relative;transition:all .3s}
+    .step.done .step-icon{border-color:var(--loom-primary);background:var(--loom-primary);color:#fff}
+    .step.current .step-icon{border-color:var(--loom-primary);background:#fff;color:var(--loom-primary);box-shadow:0 0 0 4px rgba(61,43,107,.15)}
+    .step-body{padding-bottom:28px;flex:1}
+    .step-title{font-weight:700;font-size:14px;color:var(--loom-text);margin-bottom:2px}
+    .step.done .step-title,.step.current .step-title{color:var(--loom-primary)}
+    .step-meta{font-size:12px;color:var(--loom-text-muted)}
+    .step-desc{font-size:13px;color:var(--loom-text-muted);margin-top:4px}
+    /* Items table */
+    .order-item{display:flex;gap:14px;align-items:center;padding:12px 0;border-bottom:1px solid var(--loom-border)}
+    .order-item:last-child{border-bottom:none}
+    .order-item img{width:64px;height:64px;object-fit:cover;border-radius:8px;border:1px solid var(--loom-border)}
+  </style>
+</head>
+<body class="color-5">
+<header class="header-5">
+  <div class="container"><div class="header-wrapper">
+    <a href="index.html" class="logo"><img class="img-fluid" src="../assets/images/logo/loom-logo.jpg" alt="Loom Indica"></a>
+    <ul class="header-option ms-auto">
+      <li><a href="shop.html" style="font-size:13px;font-weight:600;color:var(--loom-text-muted);text-decoration:none;padding:8px 14px"><i class="ri-arrow-left-line me-1"></i>Continue Shopping</a></li>
+      <li><a href="user-dashboard.html" style="font-size:13px;font-weight:600;color:var(--loom-primary);text-decoration:none;padding:8px 14px"><i class="ri-user-line me-1"></i>My Orders</a></li>
+    </ul>
+  </div></div>
+</header>
+
+<section class="section-t-space section-b-space">
+  <div class="container" style="max-width:800px">
+    <div class="d-flex align-items-center gap-3 mb-4">
+      <a href="user-dashboard.html" style="color:var(--loom-text-muted);text-decoration:none;font-size:13px"><i class="ri-arrow-left-line me-1"></i>Back to orders</a>
+    </div>
+    <h1 style="font-family:var(--font-heading);font-size:2rem;margin-bottom:8px">Order Tracking</h1>
+    <p id="track-order-id" style="color:var(--loom-text-muted);font-size:14px;margin-bottom:28px"></p>
+
+    <!-- Order Info -->
+    <div class="order-info-grid" id="track-info">
+      <div class="info-box"><div class="label">Order ID</div><div class="value" id="ti-id">—</div></div>
+      <div class="info-box"><div class="label">Order Date</div><div class="value" id="ti-date">—</div></div>
+      <div class="info-box"><div class="label">Order Total</div><div class="value" id="ti-total">—</div></div>
+      <div class="info-box"><div class="label">Payment</div><div class="value" id="ti-payment">—</div></div>
+    </div>
+
+    <div class="row g-4">
+      <!-- Tracker -->
+      <div class="col-lg-6">
+        <div class="track-card">
+          <h5 style="font-family:var(--font-heading);font-size:1.3rem;margin-bottom:24px">Shipment Status</h5>
+          <div class="stepper" id="track-stepper">
+            <div class="loom-empty-state"><i class="ri-loader-4-line"></i><p>Loading tracking info...</p></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Order Items -->
+      <div class="col-lg-6">
+        <div class="track-card">
+          <h5 style="font-family:var(--font-heading);font-size:1.3rem;margin-bottom:20px">Order Items</h5>
+          <div id="track-items"></div>
+          <div class="d-flex justify-content-between mt-3 pt-2" style="border-top:1.5px solid var(--loom-border)">
+            <span style="font-weight:700">Total</span>
+            <span id="track-total-display" style="font-weight:700;color:var(--loom-primary);font-family:var(--font-heading);font-size:1.1rem"></span>
+          </div>
+        </div>
+
+        <!-- Delivery Address -->
+        <div class="track-card mt-4" id="track-addr-card" style="display:none">
+          <h5 style="font-family:var(--font-heading);font-size:1.1rem;margin-bottom:12px"><i class="ri-map-pin-line me-2" style="color:var(--loom-primary)"></i>Delivery Address</h5>
+          <p id="track-addr" style="font-size:14px;color:var(--loom-text-muted);line-height:1.7;margin:0"></p>
+        </div>
+      </div>
+    </div>
+
+    <div class="text-center mt-4">
+      <a href="shop.html" class="btn btn-cart px-5"><i class="ri-shopping-bag-line me-2"></i>Continue Shopping</a>
+    </div>
+  </div>
+</section>
+
+<script src="../assets/js/vendors/bootstrap/bootstrap.bundle.js"></script>
+<script src="../assets/js/loom-cache.js"></script>
+<script src="../assets/js/loom-utils.js"></script>
+<script src="../assets/js/loom-api.js"></script>
+<script src="../assets/js/loom-auth.js"></script>
+<script src="../assets/js/loom-store.js"></script>
+<script src="../assets/js/loom-cart.js"></script>
+<script src="../assets/js/loom-wishlist.js"></script>
+<script>
+
+async function initOrderTrackingPage() {
+  console.log('Initializing Order Tracking Page');
+  // document.addEventListener('DOMContentLoaded', async () => {
+  const orderId = LoomUtils.getParam('order_id');
+  console.log('Order ID from URL:', orderId);
+  if (!orderId) { document.querySelector('.container').innerHTML = '<div class="loom-empty-state"><i class="ri-error-warning-line"></i><p>No order ID specified.</p><a href="user-dashboard.html" class="btn btn-cart">My Orders</a></div>'; return; }
+  document.getElementById('track-order-id').textContent = `Order #${orderId}`;
+  document.getElementById('ti-id').textContent = `#${orderId}`;
+
+  try {
+    const [order, tracking] = await Promise.all([
+      LoomAPI.Orders.detail(orderId),
+      LoomAPI.Orders.track(orderId),
+    ]);
+
+    console.log('Order:', order);
+    console.log('Tracking:', tracking);
+    // Info
+    if (order) {
+      document.getElementById('ti-date').textContent    = LoomUtils.formatDate(order.data.created_at);
+      document.getElementById('ti-total').textContent   = LoomUtils.formatPrice(order.data.total_amount);
+      document.getElementById('ti-payment').textContent = order.data.payment.gateway?.toUpperCase() || '—';
+      document.getElementById('track-total-display').textContent = LoomUtils.formatPrice(order.data.total_amount);
+
+      // Items
+      const itemsEl = document.getElementById('track-items');
+      const items = order.data.items || [];
+      itemsEl.innerHTML = items.length
+        ? items.map(i=>`<div class="order-item"><img src="${i.image||'../assets/images/placeholder.jpg'}" alt="${i.product_name}"><div><p class="mb-0" style="font-size:13px;font-weight:600">${i.product_name}</p><p class="mb-0" style="font-size:12px;color:var(--loom-text-muted)">${[i.size,i.color].filter(Boolean).join(' · ')} · Qty ${i.quantity}</p><p class="mb-0" style="font-size:13px;font-weight:700;color:var(--loom-primary)">${LoomUtils.formatPrice(i.subtotal||i.price*i.quantity)}</p></div></div>`).join('')
+        : '<p class="text-muted">No items found.</p>';
+
+      // Address
+      if (order.data.billing_address) {
+        const a = order.data.billing_address;
+        document.getElementById('track-addr-card').style.display = 'block';
+        document.getElementById('track-addr').innerHTML = `<strong>${a.name}</strong><br>${a.line1}${a.line2?', '+a.line2:''}<br>${a.city}, ${a.state} — ${a.pincode}<br>📱 ${a.phone}`;
+      }
+    }
+
+    // Stepper
+    const stepperEl = document.getElementById('track-stepper');
+    const timeline  = tracking?.data.timeline || [];
+    const STEPS = [
+      { key:'pending',    icon:'ri-shopping-bag-check-line', label:'Order Placed'  },
+      { key:'confirmed',  icon:'ri-checkbox-circle-line',    label:'Confirmed'     },
+      { key:'processing', icon:'ri-settings-3-line',         label:'Processing'    },
+      { key:'shipped',    icon:'ri-truck-line',              label:'Shipped'       },
+      { key:'out_for_delivery', icon:'ri-map-2-line',        label:'Out for Delivery' },
+      { key:'delivered',  icon:'ri-home-smile-line',         label:'Delivered'     },
+    ];
+
+    // Find current step index
+    const doneKeys = timeline.map(t => t.status?.toLowerCase());
+    const currentStatus = (tracking?.data.status || order?.data.status || '').toLowerCase();
+    let currentIdx = -1;
+    STEPS.forEach((s,i) => { if (doneKeys.includes(s.key) || s.key === currentStatus) currentIdx = i; });
+
+    stepperEl.innerHTML = STEPS.map((s, i) => {
+      const isDone    = i < currentIdx;
+      const isCurrent = i === currentIdx;
+      const tl = timeline.find(t => t.status?.toLowerCase() === s.key);
+      return `<div class="step ${isDone?'done':''} ${isCurrent?'current':''}">
+        <div class="step-icon"><i class="${s.icon}"></i></div>
+        <div class="step-body">
+          <div class="step-title">${s.label}</div>
+          ${tl ? `<div class="step-meta">${LoomUtils.formatDate(tl.timestamp,'datetime')}</div>` : ''}
+          ${tl?.description ? `<div class="step-desc">${tl.description}</div>` : ''}
+        </div>
+      </div>`;
+    }).join('');
+
+    // If cancelled
+    if (order?.data.status?.toLowerCase() === 'cancelled') {
+      stepperEl.innerHTML = `<div class="loom-empty-state" style="padding:24px"><i class="ri-close-circle-line" style="color:var(--loom-error)"></i><p style="color:var(--loom-error);font-weight:600">Order Cancelled</p>${order.cancel_reason?`<p class="text-muted" style="font-size:13px">${order.cancel_reason}</p>`:''}</div>`;
+    }
+  } catch (e) {
+    console.error('Error loading order tracking info:', e);
+    document.getElementById('track-stepper').innerHTML = '<div class="loom-empty-state"><i class="ri-wifi-off-line"></i><p>Unable to load tracking info. Please try again later.</p></div>';
+  }
+// });
+}
+document.addEventListener('DOMContentLoaded', async () => {
+  const orderId = LoomUtils.getParam('order_id');
+  if (!orderId) { document.querySelector('.container').innerHTML = '<div class="loom-empty-state"><i class="ri-error-warning-line"></i><p>No order ID specified.</p><a href="user-dashboard.html" class="btn btn-cart">My Orders</a></div>'; return; }
+  document.getElementById('track-order-id').textContent = `Order #${orderId}`;
+  document.getElementById('ti-id').textContent = `#${orderId}`;
+
+  try {
+    const [order, tracking] = await Promise.all([
+      LoomAPI.Orders.detail(orderId),
+      LoomAPI.Orders.tracking(orderId),
+    ]);
+
+    console.log('Order:', order);
+    console.log('Tracking:', tracking);
+    // Info
+    if (order) {
+      document.getElementById('ti-date').textContent    = LoomUtils.formatDate(order.data.created_at);
+      document.getElementById('ti-total').textContent   = LoomUtils.formatPrice(order.data.total_amount);
+      document.getElementById('ti-payment').textContent = order.data.payment_method?.toUpperCase() || '—';
+      document.getElementById('track-total-display').textContent = LoomUtils.formatPrice(order.data.total_amount);
+
+      // Items
+      const itemsEl = document.getElementById('track-items');
+      const items = order.data.items || [];
+      itemsEl.innerHTML = items.length
+        ? items.map(i=>`<div class="order-item"><img src="${i.image||'../assets/images/placeholder.jpg'}" alt="${i.product_name}"><div><p class="mb-0" style="font-size:13px;font-weight:600">${i.product_name}</p><p class="mb-0" style="font-size:12px;color:var(--loom-text-muted)">${[i.size,i.color].filter(Boolean).join(' · ')} · Qty ${i.quantity}</p><p class="mb-0" style="font-size:13px;font-weight:700;color:var(--loom-primary)">${LoomUtils.formatPrice(i.subtotal||i.price*i.quantity)}</p></div></div>`).join('')
+        : '<p class="text-muted">No items found.</p>';
+
+      // Address
+      if (order.data.delivery_address) {
+        const a = order.data.delivery_address;
+        document.getElementById('track-addr-card').style.display = 'block';
+        document.getElementById('track-addr').innerHTML = `<strong>${a.name}</strong><br>${a.line1}${a.line2?', '+a.line2:''}<br>${a.city}, ${a.state} — ${a.pincode}<br>📱 ${a.phone}`;
+      }
+    }
+
+    // Stepper
+    const stepperEl = document.getElementById('track-stepper');
+    const timeline  = tracking?.timeline || [];
+    const STEPS = [
+      { key:'ordered',    icon:'ri-shopping-bag-check-line', label:'Order Placed'  },
+      { key:'confirmed',  icon:'ri-checkbox-circle-line',    label:'Confirmed'     },
+      { key:'processing', icon:'ri-settings-3-line',         label:'Processing'    },
+      { key:'shipped',    icon:'ri-truck-line',              label:'Shipped'       },
+      { key:'out_for_delivery', icon:'ri-map-2-line',        label:'Out for Delivery' },
+      { key:'delivered',  icon:'ri-home-smile-line',         label:'Delivered'     },
+    ];
+
+    // Find current step index
+    const doneKeys = timeline.map(t => t.status?.toLowerCase());
+    const currentStatus = (tracking?.data.status || order?.data.status || '').toLowerCase();
+    let currentIdx = -1;
+    STEPS.forEach((s,i) => { if (doneKeys.includes(s.key) || s.key === currentStatus) currentIdx = i; });
+
+    stepperEl.innerHTML = STEPS.map((s, i) => {
+      const isDone    = i < currentIdx;
+      const isCurrent = i === currentIdx;
+      const tl = timeline.find(t => t.status?.toLowerCase() === s.key);
+      return `<div class="step ${isDone?'done':''} ${isCurrent?'current':''}">
+        <div class="step-icon"><i class="${s.icon}"></i></div>
+        <div class="step-body">
+          <div class="step-title">${s.label}</div>
+          ${tl ? `<div class="step-meta">${LoomUtils.formatDate(tl.timestamp,'datetime')}</div>` : ''}
+          ${tl?.description ? `<div class="step-desc">${tl.description}</div>` : ''}
+        </div>
+      </div>`;
+    }).join('');
+
+    // If cancelled
+    if (order?.data.status?.toLowerCase() === 'cancelled') {
+      stepperEl.innerHTML = `<div class="loom-empty-state" style="padding:24px"><i class="ri-close-circle-line" style="color:var(--loom-error)"></i><p style="color:var(--loom-error);font-weight:600">Order Cancelled</p>${order.data.cancel_reason?`<p class="text-muted" style="font-size:13px">${order.data.cancel_reason}</p>`:''}</div>`;
+    }
+  } catch (e) {
+    document.getElementById('track-stepper').innerHTML = '<div class="loom-empty-state"><i class="ri-wifi-off-line"></i><p>Unable to load tracking info. Please try again later.</p></div>';
+  }
+});
+
+initOrderTrackingPage().catch(console.error);
+</script>
+</body>
+</html>
+
+

@@ -1,0 +1,62 @@
+<!-- ── HEADER ── -->
+ <link rel="stylesheet" href="../assets/css/header.css">
+<div id ="header-container">
+ <header class="li-header">
+    <div class="container">
+      <div class="li-header-top">
+        <button class="li-btn-menu" id="liBtnMenu"><i class="ri-menu-line"></i></button>
+
+        <a href="index.html" class="li-logo">
+          <img src="../assets/images/logo/loom-logo.jpg" alt="Loom Indica"
+            onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+          <div class="li-logo-text" style="display:none">Loom <span>Indica</span></div>
+        </a>
+
+        <div class="li-search-wrap">
+          <select class="li-search-cat" id="searchCatFilter" aria-label="Category filter">
+            <option value="">All</option>
+            <!-- populated by JS from API -->
+          </select>
+          <input class="li-search-input" type="search" placeholder="Search sarees, fabrics, kurtis…"
+            aria-label="Search products">
+          <button class="li-search-btn" aria-label="Search"><i class="ri-search-line"></i></button>
+        </div>
+
+        <div class="li-header-actions">
+          <a href="wishlist.html" class="li-action-btn">
+            <i class="ri-heart-line"></i>
+            <span class="li-action-label">Wishlist</span>
+            <span class="li-badge loom-wishlist-count" style="display:none">0</span>
+          </a>
+          <a href="cart.html" class="li-action-btn">
+            <i class="ri-shopping-bag-line"></i>
+            <span class="li-action-label">Cart</span>
+            <span class="li-badge loom-cart-count" style="display:none">0</span>
+          </a>
+          <a href="user-dashboard.html" class="li-action-btn">
+            <i class="ri-user-line"></i>
+            <span class="li-action-label">Account</span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── MEGA NAV (dynamically built) ── -->
+    <nav class="li-nav-bar" aria-label="Main navigation">
+      <div class="container">
+        <!-- Skeleton while loading -->
+        <div class="li-nav-skeleton" id="navSkeleton">
+          <div class="li-nav-skel-item" style="width:60px"></div>
+          <div class="li-nav-skel-item" style="width:80px"></div>
+          <div class="li-nav-skel-item" style="width:100px"></div>
+          <div class="li-nav-skel-item" style="width:70px"></div>
+          <div class="li-nav-skel-item" style="width:90px"></div>
+          <div class="li-nav-skel-item" style="width:110px"></div>
+          <div class="li-nav-skel-item" style="width:80px"></div>
+          <div class="li-nav-skel-item" style="width:70px"></div>
+        </div>
+        <ul class="li-nav-list" id="mainNavList" style="display:none"></ul>
+      </div>
+    </nav>
+  </header>
+</div>

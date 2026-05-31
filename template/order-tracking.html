@@ -1,0 +1,1329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Track your order — Loom Indica.">
+  <meta name="theme-color" content="#3D2B6B">
+  <title>Order Tracking | Loom Indica</title>
+  <link rel="icon" href="../assets/images/logo/loom-logo.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,400;1,600&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/4.2.0/remixicon.min.css">
+
+  <style>
+    /* ═══════════════════════════════════════
+       DESIGN TOKENS — matches index.html
+    ═══════════════════════════════════════ */
+    :root {
+      --loom-primary:       #3D2B6B;
+      --loom-primary-light: #5A4090;
+      --loom-primary-dark:  #291B4A;
+      --loom-accent:        #D4A017;
+      --loom-accent-light:  #F0BF3A;
+      --loom-secondary:     #B85C38;
+      --loom-success:       #15803D;
+      --loom-success-bg:    #DCFCE7;
+      --loom-warning:       #D97706;
+      --loom-warning-bg:    #FEF3C7;
+      --loom-error:         #DC2626;
+      --loom-error-bg:      #FEE2E2;
+      --loom-bg:            #FAF7F2;
+      --loom-bg-warm:       #F3EDE1;
+      --loom-bg-card:       #FFFFFF;
+      --loom-text:          #1A1A2E;
+      --loom-text-muted:    #6C6C80;
+      --loom-text-light:    #A0A0B0;
+      --loom-border:        #E8E2D8;
+      --shadow-xs:  0 1px 4px rgba(61,43,107,.06);
+      --shadow-sm:  0 2px 12px rgba(61,43,107,.08);
+      --shadow-md:  0 4px 24px rgba(61,43,107,.12);
+      --shadow-lg:  0 8px 40px rgba(61,43,107,.18);
+      --font-heading: 'Cormorant Garamond', serif;
+      --font-body:    'DM Sans', sans-serif;
+      --radius:       14px;
+      --radius-sm:    8px;
+      --transition:   0.26s cubic-bezier(0.4,0,0.2,1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--font-body);
+      background: var(--loom-bg);
+      color: var(--loom-text);
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+    }
+    a  { text-decoration: none; color: inherit; }
+    img { max-width: 100%; display: block; }
+
+    /* ═══════════════════════════════════════
+       PAGE LOADER
+    ═══════════════════════════════════════ */
+    #pageLoader {
+      position: fixed; inset: 0; background: var(--loom-bg);
+      display: flex; align-items: center; justify-content: center;
+      z-index: 9999; transition: opacity .4s, visibility .4s;
+    }
+    #pageLoader.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+    .loader-inner { text-align: center; }
+    .loader-brand { font-family: var(--font-heading); font-size: 1.7rem; color: var(--loom-primary); margin-bottom: 18px; letter-spacing: .03em; }
+    .loader-brand span { color: var(--loom-accent); }
+    .loader-dots  { display: flex; gap: 8px; justify-content: center; }
+    .loader-dot   { width: 9px; height: 9px; border-radius: 50%; animation: dotPulse 1.2s infinite ease-in-out both; }
+    .loader-dot:nth-child(1) { background: var(--loom-primary); }
+    .loader-dot:nth-child(2) { background: var(--loom-accent); animation-delay: .18s; }
+    .loader-dot:nth-child(3) { background: var(--loom-secondary); animation-delay: .36s; }
+    @keyframes dotPulse { 0%,80%,100%{transform:scale(0)} 40%{transform:scale(1)} }
+
+    /* ═══════════════════════════════════════
+       MINIMAL HEADER (tracking-specific)
+    ═══════════════════════════════════════ */
+    .track-header {
+      background: #fff;
+      border-bottom: 1px solid var(--loom-border);
+      box-shadow: var(--shadow-xs);
+      position: sticky; top: 0; z-index: 100;
+    }
+    .track-header-inner {
+      max-width: 1100px; margin: 0 auto; padding: 0 24px;
+      height: 64px; display: flex; align-items: center; justify-content: space-between; gap: 20px;
+    }
+    .track-logo {
+      font-family: var(--font-heading); font-size: 1.55rem; font-weight: 700;
+      color: var(--loom-primary); display: flex; align-items: center; gap: 10px;
+    }
+    .track-logo span { color: var(--loom-accent); }
+    .track-logo img { height: 40px; width: auto; border-radius: 6px; }
+    .track-header-links { display: flex; align-items: center; gap: 6px; }
+    .track-hlink {
+      display: flex; align-items: center; gap: 6px;
+      padding: 8px 14px; border-radius: 8px;
+      font-size: 13px; font-weight: 600; color: var(--loom-text-muted);
+      transition: var(--transition);
+    }
+    .track-hlink:hover { background: var(--loom-bg-warm); color: var(--loom-primary); }
+    .track-hlink.primary { color: var(--loom-primary); background: var(--loom-bg-warm); }
+    .track-hlink.primary:hover { background: var(--loom-primary); color: #fff; }
+
+    /* ═══════════════════════════════════════
+       HERO BANNER (status-coloured)
+    ═══════════════════════════════════════ */
+    .track-hero {
+      background: linear-gradient(135deg, var(--loom-primary-dark) 0%, var(--loom-primary) 60%, var(--loom-primary-light) 100%);
+      padding: 36px 24px 32px;
+      position: relative; overflow: hidden;
+    }
+    .track-hero::before {
+      content: ''; position: absolute;
+      top: -80px; right: -80px; width: 300px; height: 300px; border-radius: 50%;
+      background: rgba(212,160,23,.08); pointer-events: none;
+    }
+    .track-hero::after {
+      content: ''; position: absolute;
+      bottom: 0; left: 0; right: 0; height: 4px;
+      background: repeating-linear-gradient(90deg,
+        var(--loom-accent) 0,var(--loom-accent) 30px,
+        var(--loom-primary-light) 30px,var(--loom-primary-light) 60px,
+        var(--loom-secondary) 60px,var(--loom-secondary) 90px,
+        var(--loom-accent-light) 90px,var(--loom-accent-light) 120px);
+    }
+    .track-hero-inner {
+      max-width: 1100px; margin: 0 auto;
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 20px; position: relative; z-index: 1; flex-wrap: wrap;
+    }
+    .track-hero-left { display: flex; align-items: center; gap: 16px; }
+    .track-hero-icon {
+      width: 56px; height: 56px; border-radius: 50%;
+      background: rgba(255,255,255,.15); backdrop-filter: blur(8px);
+      border: 2px solid rgba(255,255,255,.25);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 26px; flex-shrink: 0;
+    }
+    .track-hero-text .eyebrow {
+      font-size: 11px; font-weight: 700; letter-spacing: .16em;
+      text-transform: uppercase; color: var(--loom-accent-light);
+      margin-bottom: 5px;
+    }
+    .track-hero-text h1 {
+      font-family: var(--font-heading); font-size: clamp(1.4rem,3vw,2rem);
+      font-weight: 700; color: #fff; line-height: 1.1; margin-bottom: 4px;
+    }
+    .track-hero-text .sub {
+      font-size: 13px; color: rgba(255,255,255,.65);
+    }
+    .track-hero-status-pill {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 10px 20px; border-radius: 30px;
+      background: rgba(255,255,255,.15); backdrop-filter: blur(8px);
+      border: 1px solid rgba(255,255,255,.22);
+      font-size: 14px; font-weight: 700; color: #fff;
+    }
+    .track-hero-status-pill .dot {
+      width: 9px; height: 9px; border-radius: 50%;
+      background: var(--loom-accent-light);
+      animation: pulse 1.8s infinite;
+    }
+    @keyframes pulse { 0%,100%{transform:scale(1);opacity:1} 50%{transform:scale(1.4);opacity:.7} }
+
+    /* ═══════════════════════════════════════
+       LAYOUT
+    ═══════════════════════════════════════ */
+    .track-wrap {
+      max-width: 1100px; margin: 0 auto;
+      padding: 36px 24px 64px;
+    }
+
+    /* breadcrumb back-link */
+    .track-back {
+      display: inline-flex; align-items: center; gap: 7px;
+      font-size: 13px; font-weight: 600; color: var(--loom-text-muted);
+      margin-bottom: 28px; padding: 7px 12px 7px 8px;
+      border-radius: 8px; transition: var(--transition);
+    }
+    .track-back:hover { background: var(--loom-bg-warm); color: var(--loom-primary); }
+
+    .track-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+    @media (max-width: 860px) { .track-grid { grid-template-columns: 1fr; } }
+
+    /* ═══════════════════════════════════════
+       CARDS
+    ═══════════════════════════════════════ */
+    .lcard {
+      background: var(--loom-bg-card);
+      border: 1px solid var(--loom-border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+    }
+    .lcard + .lcard { margin-top: 20px; }
+    .lcard-header {
+      padding: 18px 22px 16px;
+      border-bottom: 1px solid var(--loom-border);
+      display: flex; align-items: center; gap: 10px;
+    }
+    .lcard-header-icon {
+      width: 36px; height: 36px; border-radius: 9px;
+      background: var(--loom-bg-warm);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 18px; flex-shrink: 0; color: var(--loom-primary);
+    }
+    .lcard-title {
+      font-family: var(--font-heading); font-size: 1.2rem;
+      font-weight: 700; color: var(--loom-text);
+    }
+    .lcard-body { padding: 22px; }
+
+    /* ═══════════════════════════════════════
+       ORDER SUMMARY CHIPS (top 4 boxes)
+    ═══════════════════════════════════════ */
+    .order-chips {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-bottom: 28px;
+    }
+    @media (max-width: 700px) { .order-chips { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 380px) { .order-chips { grid-template-columns: 1fr; } }
+
+    .order-chip {
+      background: var(--loom-bg-card);
+      border: 1px solid var(--loom-border);
+      border-radius: var(--radius-sm);
+      padding: 16px 14px;
+      transition: var(--transition);
+    }
+    .order-chip:hover { box-shadow: var(--shadow-sm); transform: translateY(-2px); }
+    .order-chip-label {
+      font-size: 10.5px; font-weight: 700; letter-spacing: .1em;
+      text-transform: uppercase; color: var(--loom-text-muted);
+      margin-bottom: 7px; display: flex; align-items: center; gap: 6px;
+    }
+    .order-chip-label i { font-size: 13px; color: var(--loom-accent); }
+    .order-chip-value {
+      font-size: 15px; font-weight: 700; color: var(--loom-text);
+      line-height: 1.2; word-break: break-all;
+    }
+    .order-chip-value.accent  { color: var(--loom-primary); }
+    .order-chip-value.success { color: var(--loom-success); }
+
+    /* ═══════════════════════════════════════
+       TIMELINE / STEPPER
+    ═══════════════════════════════════════ */
+    .stepper { display: flex; flex-direction: column; gap: 0; position: relative; }
+
+    .step-row {
+      display: flex; gap: 16px;
+      position: relative;
+    }
+
+    /* Vertical connecting line */
+    .step-row:not(:last-child) .step-icon-wrap::after {
+      content: '';
+      position: absolute;
+      left: 17px; top: 40px;
+      width: 2px;
+      height: calc(100% - 2px);
+      background: var(--loom-border);
+      z-index: 0;
+    }
+    .step-row.done:not(:last-child) .step-icon-wrap::after { background: var(--loom-primary); }
+    .step-row.current:not(:last-child) .step-icon-wrap::after {
+      background: linear-gradient(to bottom, var(--loom-primary) 40%, var(--loom-border) 100%);
+    }
+
+    .step-icon-wrap {
+      position: relative; flex-shrink: 0;
+      width: 36px; display: flex; flex-direction: column; align-items: center;
+    }
+    .step-circle {
+      width: 36px; height: 36px; border-radius: 50%;
+      border: 2px solid var(--loom-border);
+      background: var(--loom-bg-card);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 16px; color: var(--loom-text-light);
+      z-index: 1; position: relative;
+      transition: all .35s cubic-bezier(.4,0,.2,1);
+      flex-shrink: 0;
+    }
+    .step-row.done    .step-circle {
+      border-color: var(--loom-primary); background: var(--loom-primary); color: #fff;
+    }
+    .step-row.current .step-circle {
+      border-color: var(--loom-primary); background: #fff; color: var(--loom-primary);
+      box-shadow: 0 0 0 5px rgba(61,43,107,.12);
+    }
+    .step-row.future  .step-circle { opacity: .45; }
+
+    .step-content { padding-bottom: 28px; flex: 1; min-width: 0; }
+    .step-row:last-child .step-content { padding-bottom: 0; }
+
+    .step-label {
+      font-size: 14px; font-weight: 700; color: var(--loom-text-muted);
+      margin-bottom: 3px; line-height: 1.3;
+    }
+    .step-row.done    .step-label { color: var(--loom-primary); }
+    .step-row.current .step-label { color: var(--loom-primary); font-size: 15px; }
+
+    .step-time {
+      font-size: 11.5px; color: var(--loom-text-light);
+      display: flex; align-items: center; gap: 4px; margin-bottom: 5px;
+    }
+    .step-time i { font-size: 12px; }
+    .step-desc {
+      font-size: 13px; color: var(--loom-text-muted); line-height: 1.65;
+      background: var(--loom-bg-warm); border-radius: 7px; padding: 8px 12px;
+      border-left: 3px solid var(--loom-accent);
+      margin-top: 4px;
+    }
+
+    /* Future step faded pill */
+    .step-upcoming {
+      display: inline-block; font-size: 11px; font-weight: 600;
+      color: var(--loom-text-light); background: var(--loom-bg-warm);
+      border-radius: 20px; padding: 2px 10px; margin-top: 4px;
+      border: 1px dashed var(--loom-border);
+    }
+
+    /* Tracking number badge */
+    .tracking-badge {
+      display: flex; align-items: center; gap: 10px;
+      padding: 12px 16px; margin-top: 16px;
+      background: var(--loom-bg-warm); border-radius: 9px;
+      border: 1px solid var(--loom-border);
+      font-size: 13px;
+    }
+    .tracking-badge i { font-size: 18px; color: var(--loom-primary); flex-shrink: 0; }
+    .tracking-badge strong { display: block; font-size: 12px; color: var(--loom-text-muted); margin-bottom: 2px; }
+    .tracking-badge a { color: var(--loom-primary); font-weight: 700; font-size: 14px; }
+    .tracking-badge span.tn { font-family: monospace; font-size: 14px; font-weight: 700; color: var(--loom-text); }
+
+    /* Cancelled state */
+    .cancelled-box {
+      display: flex; flex-direction: column; align-items: center;
+      text-align: center; padding: 32px 20px; gap: 10px;
+    }
+    .cancelled-box i { font-size: 48px; color: var(--loom-error); }
+    .cancelled-box h3 { font-size: 18px; font-weight: 700; color: var(--loom-error); }
+    .cancelled-box p  { font-size: 13.5px; color: var(--loom-text-muted); }
+
+    /* ═══════════════════════════════════════
+       ORDER ITEMS
+    ═══════════════════════════════════════ */
+    .item-row {
+      display: flex; gap: 14px; align-items: flex-start;
+      padding: 14px 0; border-bottom: 1px solid var(--loom-border);
+    }
+    .item-row:last-child { border-bottom: none; }
+    .item-thumb {
+      width: 66px; height: 66px; border-radius: 10px;
+      object-fit: cover; border: 1px solid var(--loom-border);
+      flex-shrink: 0; background: var(--loom-bg-warm);
+    }
+    .item-thumb-ph {
+      width: 66px; height: 66px; border-radius: 10px;
+      background: var(--loom-bg-warm); flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 24px; border: 1px solid var(--loom-border);
+    }
+    .item-info { flex: 1; min-width: 0; }
+    .item-name { font-size: 14px; font-weight: 700; color: var(--loom-text); margin-bottom: 4px; line-height: 1.3; }
+    .item-meta { font-size: 12px; color: var(--loom-text-muted); margin-bottom: 5px; display: flex; gap: 10px; flex-wrap: wrap; }
+    .item-meta span { display: flex; align-items: center; gap: 4px; }
+    .item-price { font-size: 14px; font-weight: 700; color: var(--loom-primary); margin-top: 2px; }
+    .item-sku { font-size: 11px; font-family: monospace; background: var(--loom-bg-warm); color: var(--loom-text-muted); padding: 2px 7px; border-radius: 4px; }
+
+    /* Price summary */
+    .price-summary { border-top: 1.5px solid var(--loom-border); margin-top: 4px; padding-top: 14px; }
+    .price-row { display: flex; justify-content: space-between; align-items: center; font-size: 13.5px; margin-bottom: 8px; }
+    .price-row span:first-child { color: var(--loom-text-muted); }
+    .price-row.total { font-size: 16px; font-weight: 800; border-top: 1.5px solid var(--loom-border); padding-top: 12px; margin-top: 6px; }
+    .price-row.total span:last-child { font-family: var(--font-heading); color: var(--loom-primary); font-size: 1.25rem; }
+    .price-row.discount span:last-child { color: var(--loom-success); }
+    .price-row .free-ship { color: var(--loom-success); font-weight: 700; }
+
+    /* ═══════════════════════════════════════
+       ADDRESS
+    ═══════════════════════════════════════ */
+    .addr-block { font-size: 14px; line-height: 1.8; color: var(--loom-text-muted); }
+    .addr-block strong { color: var(--loom-text); font-weight: 700; display: block; margin-bottom: 2px; font-size: 15px; }
+    .addr-phone { display: flex; align-items: center; gap: 7px; margin-top: 6px; font-weight: 600; color: var(--loom-text); }
+    .addr-phone i { color: var(--loom-primary); }
+    .addr-badge { display: inline-flex; align-items: center; gap: 5px; font-size: 11px; font-weight: 700; padding: 3px 10px; border-radius: 20px; margin-bottom: 10px; }
+    .addr-badge.shipping { background: #EDE9FE; color: #5B21B6; }
+    .addr-badge.billing  { background: var(--loom-bg-warm); color: var(--loom-text-muted); }
+
+    /* ═══════════════════════════════════════
+       PAYMENT BLOCK
+    ═══════════════════════════════════════ */
+    .payment-row {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 12px 0; border-bottom: 1px solid var(--loom-border);
+      font-size: 13.5px;
+    }
+    .payment-row:last-child { border-bottom: none; }
+    .payment-row .pk { color: var(--loom-text-muted); display: flex; align-items: center; gap: 8px; }
+    .payment-row .pv { font-weight: 700; color: var(--loom-text); }
+    .payment-row .pv.paid { color: var(--loom-success); }
+    .payment-row .pv.pending { color: var(--loom-warning); }
+    .gateway-badge {
+      display: inline-flex; align-items: center; gap: 5px;
+      background: var(--loom-primary); color: #fff;
+      padding: 3px 10px; border-radius: 20px; font-size: 11px; font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    /* ═══════════════════════════════════════
+       HELP / ACTION FOOTER
+    ═══════════════════════════════════════ */
+    .track-footer-actions {
+      margin-top: 32px;
+      display: flex; gap: 14px; flex-wrap: wrap; align-items: center;
+      justify-content: center;
+    }
+    .btn-primary {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 12px 26px; border-radius: 9px; font-size: 14px; font-weight: 700;
+      background: var(--loom-primary); color: #fff;
+      border: 2px solid var(--loom-primary);
+      cursor: pointer; transition: var(--transition);
+    }
+    .btn-primary:hover { background: var(--loom-primary-dark); border-color: var(--loom-primary-dark); box-shadow: var(--shadow-md); }
+    .btn-outline {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 12px 26px; border-radius: 9px; font-size: 14px; font-weight: 700;
+      background: transparent; color: var(--loom-primary);
+      border: 2px solid var(--loom-primary);
+      cursor: pointer; transition: var(--transition);
+    }
+    .btn-outline:hover { background: var(--loom-bg-warm); }
+    .btn-danger-outline {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 12px 26px; border-radius: 9px; font-size: 14px; font-weight: 700;
+      background: transparent; color: var(--loom-error);
+      border: 2px solid var(--loom-error);
+      cursor: pointer; transition: var(--transition);
+    }
+    .btn-danger-outline:hover { background: var(--loom-error-bg); }
+
+    /* ═══════════════════════════════════════
+       STATUS-SPECIFIC HERO OVERRIDES
+    ═══════════════════════════════════════ */
+    .track-hero.status-delivered  { background: linear-gradient(135deg, #064E3B, var(--loom-success), #059669); }
+    .track-hero.status-cancelled  { background: linear-gradient(135deg, #7F1D1D, var(--loom-error), #DC2626); }
+    .track-hero.status-shipped    { background: linear-gradient(135deg, #312E81, #4338CA, #6366F1); }
+    .track-hero.status-confirmed  { background: linear-gradient(135deg, var(--loom-primary-dark), var(--loom-primary), #6D4FC4); }
+
+    /* ═══════════════════════════════════════
+       SKELETON LOADER
+    ═══════════════════════════════════════ */
+    .skel {
+      background: linear-gradient(90deg, var(--loom-bg-warm) 25%, #EDE8DC 50%, var(--loom-bg-warm) 75%);
+      background-size: 200% 100%;
+      animation: skelShimmer 1.4s infinite;
+      border-radius: 7px;
+    }
+    @keyframes skelShimmer { from{background-position:200% 0} to{background-position:-200% 0} }
+    .skel-chip { height: 72px; }
+    .skel-text { height: 16px; width: 65%; margin-bottom: 8px; }
+    .skel-text.w80 { width: 80%; }
+    .skel-text.w40 { width: 40%; }
+    .skel-step { height: 48px; margin-bottom: 14px; }
+
+    /* ═══════════════════════════════════════
+       ERROR STATE
+    ═══════════════════════════════════════ */
+    .error-state {
+      text-align: center; padding: 64px 24px;
+    }
+    .error-state i { font-size: 56px; color: var(--loom-error); opacity: .6; margin-bottom: 16px; }
+    .error-state h2 { font-family: var(--font-heading); font-size: 1.8rem; margin-bottom: 10px; }
+    .error-state p { font-size: 14px; color: var(--loom-text-muted); margin-bottom: 24px; }
+
+    /* ═══════════════════════════════════════
+       RESPONSIVE
+    ═══════════════════════════════════════ */
+    @media (max-width: 540px) {
+      .track-wrap { padding: 24px 16px 48px; }
+      .track-header-inner { padding: 0 16px; }
+      .track-hlink.hide-sm { display: none; }
+      .lcard-body { padding: 16px; }
+      .lcard-header { padding: 14px 16px 12px; }
+      .order-chip-value { font-size: 13.5px; }
+      .track-hero { padding: 28px 16px 24px; }
+      .btn-primary, .btn-outline, .btn-danger-outline { padding: 11px 18px; font-size: 13px; }
+    }
+    @media (max-width: 380px) {
+      .track-hero-left { flex-direction: column; align-items: flex-start; }
+    }
+
+
+
+    .cancelled-box {
+    background: #fff;
+    border-radius: 24px;
+    padding: 32px;
+    border: 1px solid #f1f1f1;
+    text-align: center;
+    max-width: 620px;
+    margin: auto;
+    }
+
+    .cancelled-icon {
+    width: 80px;
+    height: 80px;
+    margin: 0 auto 18px;
+    border-radius: 24px;
+    background: #fff1f1;
+    color: #dc2626;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 42px;
+    }
+
+    .cancelled-box h3 {
+    font-size: 1.6rem;
+    margin-bottom: 8px;
+    }
+
+    .cancelled-sub {
+    color: #666;
+    font-size: 14px;
+    margin-bottom: 24px;
+    }
+
+    .cancel-refund-info {
+    display: flex;
+    gap: 14px;
+    text-align: left;
+    padding: 18px;
+    border-radius: 16px;
+    background: #f8f8f8;
+    margin-top: 16px;
+    }
+
+    .cancel-refund-info i {
+    font-size: 22px;
+    margin-top: 2px;
+    }
+
+    .cancel-refund-info strong {
+    display: block;
+    margin-bottom: 4px;
+    font-size: 14px;
+    }
+
+    .cancel-refund-info p {
+    margin: 0;
+    font-size: 13px;
+    color: #666;
+    line-height: 1.6;
+    }
+
+    .cancel-refund-info.pending {
+    background: #fff8eb;
+    color: #9a6700;
+    }
+
+    .cancel-refund-info.success {
+    background: #edfdf3;
+    color: #15803d;
+    }
+
+    .cancel-refund-info.neutral {
+    background: #f5f5f5;
+    color: #444;
+    }
+
+    .cancelled-actions {
+    margin-top: 26px;
+    }
+
+    .cancel-support-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 14px 22px;
+
+    border-radius: 14px;
+
+    background: var(--loom-primary);
+    color: #fff;
+
+    font-size: 14px;
+    font-weight: 600;
+
+    text-decoration: none;
+
+    transition: all .2s ease;
+    }
+
+    .cancel-support-btn:hover {
+    transform: translateY(-1px);
+    opacity: .92;
+    }
+
+.page-loader {
+  position: fixed; inset: 0; background: var(--loom-bg);
+  display: flex; align-items: center; justify-content: center;
+  z-index: 9999; transition: opacity 0.5s, visibility 0.5s;
+}
+.page-loader.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+.li-loader { display: flex; flex-direction: column; align-items: center; gap: 18px; }
+.li-loader-brand { font-family: var(--font-heading); font-size: 1.8rem; color: var(--loom-primary); }
+.li-loader-dots { display: flex; gap: 8px; }
+.li-loader-dot {
+  width: 10px; height: 10px; border-radius: 50%;
+  animation: dot-bounce 1.2s infinite ease-in-out both;
+}
+.li-loader-dot:nth-child(1) { background: var(--loom-primary); }
+.li-loader-dot:nth-child(2) { background: var(--loom-accent); animation-delay: .2s; }
+.li-loader-dot:nth-child(3) { background: var(--loom-secondary); animation-delay: .4s; }
+@keyframes dot-bounce { 0%,80%,100%{transform:scale(0)} 40%{transform:scale(1)} }
+
+  </style>
+</head>
+<body>
+
+<!-- PAGE LOADER -->
+<!-- <div id="pageLoader">
+  <div class="loader-inner">
+    <div class="loader-brand">Loom <span>Indica</span></div>
+    <div class="loader-dots">
+      <span class="loader-dot"></span>
+      <span class="loader-dot"></span>
+      <span class="loader-dot"></span>
+    </div>
+  </div>
+</div> -->
+<div class="page-loader" id="pageLoader">
+  <div class="li-loader">
+    <div class="li-loader-brand"><span style="color:var(--loom-accent);font-size:35px">Loom </span>Indica</div>
+    <div class="li-loader-dots">
+      <span class="li-loader-dot"></span>
+      <span class="li-loader-dot"></span>
+      <span class="li-loader-dot"></span>
+    </div>
+  </div>
+</div>
+
+<!-- MINIMAL HEADER -->
+<header class="track-header">
+  <div class="track-header-inner">
+    <a href="index.html" class="track-logo">
+      <img src="../assets/images/logo/loom-logo.jpg" alt="Loom Indica"
+           onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+      <span style="display:none">Loom <span>Indica</span></span>
+    </a>
+    <div class="track-header-links">
+      <a href="shop.html" class="track-hlink hide-sm">
+        <i class="ri-shopping-bag-line"></i> Continue Shopping
+      </a>
+      <a href="user-dashboard.html" class="track-hlink primary">
+        <i class="ri-user-line"></i> My Orders
+      </a>
+    </div>
+  </div>
+</header>
+
+<!-- HERO (filled by JS) -->
+<div class="track-hero" id="trackHero">
+  <div class="track-hero-inner">
+    <div class="track-hero-left">
+      <div class="track-hero-icon" id="heroIcon">🧵</div>
+      <div class="track-hero-text">
+        <div class="eyebrow">✦ Order Tracking ✦</div>
+        <h1 id="heroOrderNum">Loading order…</h1>
+        <div class="sub" id="heroDate">Please wait</div>
+      </div>
+    </div>
+    <div class="track-hero-status-pill" id="heroStatusPill">
+      <span class="dot"></span>
+      <span id="heroStatusText">—</span>
+    </div>
+  </div>
+</div>
+
+<!-- MAIN WRAP -->
+<div class="track-wrap">
+
+  <a href="user-dashboard.html" class="track-back">
+    <i class="ri-arrow-left-s-line" style="font-size:18px;"></i>
+    Back to my orders
+  </a>
+
+  <!-- ERROR STATE (hidden until needed) -->
+  <div class="error-state" id="errorState" style="display:none;">
+    <i class="ri-error-warning-line"></i>
+    <h2>Couldn't load your order</h2>
+    <p id="errorMsg">Something went wrong. Please check the link or try again.</p>
+    <a href="user-dashboard.html" class="btn-primary">
+      <i class="ri-list-check"></i> My Orders
+    </a>
+  </div>
+
+  <!-- CONTENT SKELETON (shown while loading) -->
+  <div id="loadingSkeleton">
+    <div class="order-chips">
+      <div class="order-chip skel skel-chip"></div>
+      <div class="order-chip skel skel-chip"></div>
+      <div class="order-chip skel skel-chip"></div>
+      <div class="order-chip skel skel-chip"></div>
+    </div>
+    <div class="track-grid">
+      <div class="lcard">
+        <div class="lcard-body">
+          <div class="skel skel-step"></div>
+          <div class="skel skel-step"></div>
+          <div class="skel skel-step"></div>
+        </div>
+      </div>
+      <div class="lcard">
+        <div class="lcard-body">
+          <div class="skel skel-text w80"></div>
+          <div class="skel skel-text w40"></div>
+          <div class="skel skel-text" style="height:66px;"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ACTUAL CONTENT (hidden until loaded) -->
+  <div id="trackContent" style="display:none;">
+
+    <!-- ── ORDER CHIPS ── -->
+    <div class="order-chips">
+      <div class="order-chip">
+        <div class="order-chip-label"><i class="ri-file-list-3-line"></i>Order Number</div>
+        <div class="order-chip-value accent" id="chipOrderNum">—</div>
+      </div>
+      <div class="order-chip">
+        <div class="order-chip-label"><i class="ri-calendar-line"></i>Order Date</div>
+        <div class="order-chip-value" id="chipDate">—</div>
+      </div>
+      <div class="order-chip">
+        <div class="order-chip-label"><i class="ri-price-tag-3-line"></i>Order Total</div>
+        <div class="order-chip-value" id="chipTotal">—</div>
+      </div>
+      <div class="order-chip">
+        <div class="order-chip-label"><i class="ri-secure-payment-line"></i>Payment</div>
+        <div class="order-chip-value success" id="chipPayment">—</div>
+      </div>
+    </div>
+
+    <!-- ── MAIN GRID ── -->
+    <div class="track-grid">
+
+      <!-- LEFT: Timeline + Tracking -->
+      <div>
+        <div class="lcard">
+          <div class="lcard-header">
+            <div class="lcard-header-icon"><i class="ri-map-pin-2-line"></i></div>
+            <div class="lcard-title">Shipment Timeline</div>
+          </div>
+          <div class="lcard-body">
+            <div class="stepper" id="trackStepper"></div>
+
+            <!-- Tracking number (if available) -->
+            <div id="trackingNumWrap" style="display:none;">
+              <div class="tracking-badge">
+                <i class="ri-truck-line"></i>
+                <div style="flex:1;">
+                  <strong>Tracking Number</strong>
+                  <div>
+                    <span class="tn" id="trackingNumVal">—</span>
+                    <a href="#" id="trackingUrlLink" target="_blank" rel="noopener"
+                       style="margin-left:12px;font-size:12px;color:var(--loom-primary);">
+                      Track on courier site →
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Payment details -->
+        <div class="lcard">
+          <div class="lcard-header">
+            <div class="lcard-header-icon"><i class="ri-secure-payment-line"></i></div>
+            <div class="lcard-title">Payment Details</div>
+          </div>
+          <div class="lcard-body" style="padding-top:10px;">
+            <div class="payment-row">
+              <span class="pk"><i class="ri-bank-card-line"></i>Gateway</span>
+              <span class="pv" id="payGateway">—</span>
+            </div>
+            <div class="payment-row">
+              <span class="pk"><i class="ri-checkbox-circle-line"></i>Status</span>
+              <span class="pv" id="payStatus">—</span>
+            </div>
+            <div class="payment-row">
+              <span class="pk"><i class="ri-currency-line"></i>Amount Paid</span>
+              <span class="pv" id="payAmount">—</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT: Items + Address -->
+      <div>
+        <div class="lcard">
+          <div class="lcard-header">
+            <div class="lcard-header-icon"><i class="ri-shopping-bag-line"></i></div>
+            <div class="lcard-title">Order Items</div>
+          </div>
+          <div class="lcard-body" style="padding-top:8px;">
+            <div id="itemsList"></div>
+            <!-- Price summary -->
+            <div class="price-summary" id="priceSummary"></div>
+          </div>
+        </div>
+
+        <!-- Shipping address -->
+        <div class="lcard" id="shippingAddrCard" style="display:none;">
+          <div class="lcard-header">
+            <div class="lcard-header-icon"><i class="ri-map-pin-line"></i></div>
+            <div class="lcard-title">Shipping Address</div>
+          </div>
+          <div class="lcard-body" id="shippingAddrBody"></div>
+        </div>
+
+        <!-- Notes (if present) -->
+        <div class="lcard" id="notesCard" style="display:none;">
+          <div class="lcard-header">
+            <div class="lcard-header-icon"><i class="ri-sticky-note-line"></i></div>
+            <div class="lcard-title">Order Notes</div>
+          </div>
+          <div class="lcard-body">
+            <p style="font-size:14px;color:var(--loom-text-muted);line-height:1.7;" id="notesBody"></p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ACTIONS -->
+    <div class="track-footer-actions" id="trackActions">
+      <a href="shop.html" class="btn-primary">
+        <i class="ri-shopping-bag-line"></i> Continue Shopping
+      </a>
+      <a href="contact-us.html" class="btn-outline">
+        <i class="ri-customer-service-line"></i> Need Help?
+      </a>
+      <button class="btn-danger-outline" id="cancelOrderBtn" style="display:none;" onclick="handleCancelOrder()">
+        <i class="ri-close-circle-line"></i> Cancel Order
+      </button>
+    </div>
+
+  </div><!-- /trackContent -->
+</div><!-- /track-wrap -->
+
+<!-- SCRIPTS -->
+<script src="../assets/js/loom-cache.js"></script>
+<script src="../assets/js/loom-utils.js"></script>
+<script src="../assets/js/loom-api.js"></script>
+<script src="../assets/js/loom-auth.js"></script>
+<script src="../assets/js/loom-store.js"></script>
+
+<script>
+/* ═══════════════════════════════════════════════════════════════
+   ORDER TRACKING PAGE
+   API response shape (from real backend data):
+   ─────────────────────────────────────────────
+   order.data.order_number       "LOOM-20260518-BFC42C"
+   order.data.id                 30
+   order.data.created_at         ISO string
+   order.data.status             "confirmed" | "pending" | "processing" | "shipped" | "out_for_delivery" | "delivered" | "cancelled"
+   order.data.subtotal           1500
+   order.data.shipping_charge    0
+   order.data.discount_amount    0
+   order.data.tax_amount         0
+   order.data.total_amount       1500
+   order.data.payment.gateway    "razorpay"
+   order.data.payment.status     "paid" | "pending" | "failed"
+   order.data.payment.amount     1500
+   order.data.payment.currency   "INR"
+   order.data.items[].product_name
+   order.data.items[].sku
+   order.data.items[].quantity
+   order.data.items[].price
+   order.data.items[].total
+   order.data.items[].variant_name
+   order.data.items[].unit_type
+   order.data.items[].image      (may be undefined — use placeholder)
+   order.data.shipping_address.{ name, line1, line2, city, state, pincode, phone }
+   order.data.billing_address.{ same fields }
+   order.data.notes              ""
+
+   tracking.data.status          "confirmed"
+   tracking.data.timeline[]      [{ status, completed, timestamp, description }]
+   tracking.data.tracking_number null | "TRK123456"
+   tracking.data.tracking_url    null | "https://…"
+═══════════════════════════════════════════════════════════════ */
+
+/* ── Step definitions — must map to backend status values ── */
+const STEPS = [
+  { key:'pending',          icon:'ri-shopping-bag-check-line',  label:'Order Placed',       emoji:'🛒' },
+  { key:'confirmed',        icon:'ri-checkbox-circle-line',     label:'Order Confirmed',     emoji:'✅' },
+  { key:'processing',       icon:'ri-settings-3-line',          label:'Processing',          emoji:'⚙️' },
+  { key:'shipped',          icon:'ri-truck-line',               label:'Shipped',             emoji:'🚚' },
+  { key:'out_for_delivery', icon:'ri-map-2-line',               label:'Out for Delivery',    emoji:'📍' },
+  { key:'delivered',        icon:'ri-home-smile-line',          label:'Delivered',           emoji:'🎁' },
+];
+
+/* Status-to-hero config */
+const STATUS_META = {
+  pending:          { heroClass:'',                       icon:'⏳', label:'Pending',           dot: true  },
+  confirmed:        { heroClass:'status-confirmed',       icon:'✅', label:'Confirmed',         dot: true  },
+  processing:       { heroClass:'status-confirmed',       icon:'⚙️', label:'Processing',        dot: true  },
+  shipped:          { heroClass:'status-shipped',         icon:'🚚', label:'Shipped',           dot: true  },
+  out_for_delivery: { heroClass:'status-shipped',         icon:'📍', label:'Out for Delivery',  dot: true  },
+  delivered:        { heroClass:'status-delivered',       icon:'🎁', label:'Delivered',         dot: false },
+  cancelled:        { heroClass:'status-cancelled',       icon:'❌', label:'Cancelled',         dot: false },
+};
+
+/* ── Helpers ─────────────────────────────────────────────────── */
+function fmt(n) {
+  // formatPrice — use LoomUtils if available, else inline
+  if (window.LoomUtils?.formatPrice) return LoomUtils.formatPrice(n);
+  return '₹' + Number(n || 0).toLocaleString('en-IN');
+}
+
+function fmtDate(iso, mode = 'date') {
+  if (!iso) return '—';
+  if (window.LoomUtils?.formatDate) return LoomUtils.formatDate(iso, mode);
+  const d = new Date(iso);
+  if (mode === 'datetime') return d.toLocaleString('en-IN', { day:'2-digit', month:'short', year:'numeric', hour:'2-digit', minute:'2-digit' });
+  return d.toLocaleDateString('en-IN', { day:'2-digit', month:'long', year:'numeric' });
+}
+
+function getParam(k) {
+  if (window.LoomUtils?.getParam) return LoomUtils.getParam(k);
+  return new URLSearchParams(window.location.search).get(k);
+}
+
+function show(el)     { if (el) el.style.display = ''; }
+function hide(el)     { if (el) el.style.display = 'none'; }
+function byId(id)     { return document.getElementById(id); }
+function setText(id,v){ const el=byId(id); if(el) el.textContent = v || '—'; }
+function setHtml(id,v){ const el=byId(id); if(el) el.innerHTML = v; }
+
+/* ── Render Stepper ──────────────────────────────────────────── */
+function renderStepper(timeline, currentStatus, isCancelled, order) {
+  const stepperEl = byId('trackStepper');
+  
+
+  if (isCancelled) {
+    const refundStatus = order.refund_status || '';
+    const payment_details = order.payment_detail || {};
+    const isPrepaid = payment_details.gateway !== 'cod';
+    console.log('Order is cancelled. Rendering refund info.', order);
+    console.log('Refund status:', refundStatus, 'Is prepaid:', isPrepaid , 'Payment details:', payment_details , payment_details.gateway);
+    let refundHTML = '';
+    if (isPrepaid) {
+      if (refundStatus === 'initiated') {
+
+        refundHTML = `
+            <div class="cancel-refund-info pending">
+                <i class="ri-refresh-line"></i>
+                    <div>
+                        <strong>Refund Initiated</strong>
+                        <p>Your refund is being processed and should reflect within 5–7 business days.</p>
+                    </div>
+            </div>
+        `;
+
+        } else if (refundStatus === 'completed') {
+
+            refundHTML = `
+                <div class="cancel-refund-info success">
+                <i class="ri-check-double-line"></i>
+                <div>
+                    <strong>Refund Completed</strong>
+                    <p>The refund has been successfully credited to your original payment method.</p>
+                </div>
+                </div>
+            `;
+
+        } else {
+
+            refundHTML = `
+                <div class="cancel-refund-info">
+                <i class="ri-information-line"></i>
+                <div>
+                    <strong>Refund Pending</strong>
+                    <p>Our team is preparing your refund.</p>
+                </div>
+                </div>
+            `;
+        }
+    }else{
+        refundHTML = `
+        <div class="cancel-refund-info neutral">
+            <i class="ri-wallet-3-line"></i>
+            <div>
+            <strong>Cash on Delivery Order</strong>
+            <p>No payment was collected for this order.</p>
+            </div>
+        </div>`;
+    } 
+    stepperEl.innerHTML = `
+        <div class="cancelled-box">
+
+        <div class="cancelled-icon">
+            <i class="ri-close-circle-fill"></i>
+        </div>
+
+        <h3>Order Cancelled</h3>
+
+        <p class="cancelled-sub">
+            This order was cancelled successfully.
+        </p>
+
+        ${refundHTML}
+
+        <div class="cancelled-actions">
+            <a href="contact-us.html" class="cancel-support-btn">
+            Contact Support
+            </a>
+        </div>
+
+        </div>`;
+
+    return;
+  }
+
+  /* Build a map: step_key → timeline entry (if exists) */
+  const tlMap = {};
+  (timeline || []).forEach(t => { tlMap[t.status?.toLowerCase()] = t; });
+
+  /* Determine the current step index based on completed flags + currentStatus */
+  const completedKeys = (timeline || []).filter(t => t.completed).map(t => t.status?.toLowerCase());
+  const status = (currentStatus || '').toLowerCase();
+
+  let currentIdx = -1;
+  STEPS.forEach((s, i) => {
+    if (completedKeys.includes(s.key) || s.key === status) currentIdx = i;
+  });
+
+  stepperEl.innerHTML = STEPS.map((s, i) => {
+    const tl        = tlMap[s.key];
+    const isDone    = i < currentIdx;
+    const isCurrent = i === currentIdx;
+    const isFuture  = i > currentIdx;
+
+    return `
+      <div class="step-row ${isDone ? 'done' : ''} ${isCurrent ? 'current' : ''} ${isFuture ? 'future' : ''}">
+        <div class="step-icon-wrap">
+          <div class="step-circle">
+            ${isDone
+              ? `<i class="ri-check-line" style="font-size:17px;font-weight:900;"></i>`
+              : `<i class="${s.icon}"></i>`}
+          </div>
+        </div>
+        <div class="step-content">
+          <div class="step-label">
+            ${s.emoji} ${s.label}
+            ${isCurrent ? `<span style="font-size:11px;background:var(--loom-primary);color:#fff;border-radius:20px;padding:2px 8px;margin-left:8px;font-family:var(--font-body);vertical-align:middle;">Current</span>` : ''}
+          </div>
+          ${tl?.timestamp ? `
+            <div class="step-time">
+              <i class="ri-time-line"></i>
+              ${fmtDate(tl.timestamp, 'datetime')}
+            </div>
+          ` : ''}
+          ${tl?.description ? `<div class="step-desc">${tl.description}</div>` : ''}
+          ${isFuture ? `<span class="step-upcoming">Upcoming</span>` : ''}
+        </div>
+      </div>`;
+  }).join('');
+}
+
+/* ── Render Items ────────────────────────────────────────────── */
+function renderItems(items) {
+  if (!items?.length) {
+    setHtml('itemsList', '<p style="color:var(--loom-text-muted);font-size:13.5px;">No items found.</p>');
+    return;
+  }
+  setHtml('itemsList', items.map(item => `
+    <div class="item-row">
+      ${item.image
+        ? `<img class="item-thumb" src="${item.image}" alt="${item.product_name}" loading="lazy">`
+        : `<div class="item-thumb-ph">🧵</div>`}
+      <div class="item-info">
+        <div class="item-name">${item.product_name}</div>
+        <div class="item-meta">
+          ${item.variant_name && item.variant_name !== 'Default' ? `<span><i class="ri-palette-line"></i>${item.variant_name}</span>` : ''}
+          ${item.unit_type ? `<span><i class="ri-stack-line"></i>${item.unit_type}</span>` : ''}
+          <span><i class="ri-hashtag"></i>Qty ${item.quantity}</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+          <div class="item-price">${fmt(item.total || item.price * item.quantity)}</div>
+          <span class="item-sku">${item.sku}</span>
+        </div>
+      </div>
+    </div>
+  `).join(''));
+}
+
+/* ── Render Price Summary ────────────────────────────────────── */
+function renderPriceSummary(order) {
+  const d = order.data;
+  let html = '';
+  html += `<div class="price-row"><span>Subtotal</span><span>${fmt(d.subtotal)}</span></div>`;
+  if (d.shipping_charge > 0) {
+    html += `<div class="price-row"><span>Shipping</span><span>${fmt(d.shipping_charge)}</span></div>`;
+  } else {
+    html += `<div class="price-row"><span>Shipping</span><span class="free-ship">FREE</span></div>`;
+  }
+  if (d.discount_amount > 0) {
+    html += `<div class="price-row discount"><span>Discount</span><span>–${fmt(d.discount_amount)}</span></div>`;
+  }
+  if (d.tax_amount > 0) {
+    html += `<div class="price-row"><span>Tax (GST)</span><span>${fmt(d.tax_amount)}</span></div>`;
+  }
+  html += `<div class="price-row total"><span>Total</span><span>${fmt(d.total_amount)}</span></div>`;
+  setHtml('priceSummary', html);
+}
+
+/* ── Render Address ──────────────────────────────────────────── */
+function renderAddress(addr, containerId, cardId) {
+  if (!addr) return;
+  const card = byId(cardId);
+  if (card) show(card);
+  setHtml(containerId, `
+    <div class="addr-badge shipping"><i class="ri-map-pin-line"></i>Delivery Address</div>
+    <div class="addr-block">
+      <strong>${addr.name}</strong>
+      ${addr.line1}${addr.line2 ? ', ' + addr.line2 : ''},<br>
+      ${addr.city},<br>
+      ${addr.state} — ${addr.pincode}<br>
+      ${addr.country}
+    </div>
+    <div class="addr-phone"><i class="ri-phone-line"></i>${addr.phone}</div>
+  `);
+}
+
+/* ── Render Hero ─────────────────────────────────────────────── */
+function renderHero(order, currentStatus) {
+  const statusLow = (currentStatus || order.data.status || '').toLowerCase();
+  const meta      = STATUS_META[statusLow] || STATUS_META.pending;
+
+  byId('trackHero')?.classList.add(meta.heroClass);
+  setText('heroOrderNum', order.data.order_number || `Order #${order.data.id}`);
+  setText('heroDate', `Placed on ${fmtDate(order.data.created_at)}`);
+  setText('heroStatusText', meta.label);
+  byId('heroIcon').textContent = meta.icon;
+
+  const dot = byId('heroStatusPill')?.querySelector('.dot');
+  if (dot && !meta.dot) dot.style.animation = 'none';
+}
+
+/* ── Render Payment ──────────────────────────────────────────── */
+function renderPayment(payment) {
+  if (!payment) return;
+  const gateway = (payment.gateway || '').toUpperCase();
+  const isPaid  = (payment.status || '').toLowerCase() === 'paid';
+  setHtml('payGateway', `<span class="gateway-badge">${gateway || 'Online'}</span>`);
+  setHtml('payStatus',  `<span class="pv ${isPaid?'paid':'pending'}">${isPaid?'✅ Paid':'⏳ Pending'}</span>`);
+  setText('payAmount', fmt(payment.amount));
+}
+
+/* ── Main Loader ─────────────────────────────────────────────── */
+async function initPage() {
+  const orderId = getParam('order_id');
+
+  if (!orderId) {
+    hide(byId('loadingSkeleton'));
+    setHtml('errorState', `
+      <i class="ri-error-warning-line"></i>
+      <h2>No Order ID</h2>
+      <p>Please open this page from your order confirmation email or the My Orders section.</p>
+      <a href="user-dashboard.html" class="btn-primary"><i class="ri-list-check"></i> My Orders</a>
+    `);
+    show(byId('errorState'));
+    byId('pageLoader')?.classList.add('hidden');
+    return;
+  }
+
+  try {
+    /* ── Parallel fetch: order detail + tracking ── */
+    const [orderRes, trackingRes] = await Promise.all([
+      LoomAPI.Orders.detail(orderId),
+      LoomAPI.Orders.track(orderId),
+    ]);
+
+    /* Defensive: handle both wrapped and unwrapped API responses */
+    const order    = orderRes?.success !== false ? orderRes : null;
+    const tracking = trackingRes?.success !== false ? trackingRes : null;
+
+    if (!order?.data) throw new Error(orderRes?.message || 'Order not found');
+    console.log('[OrderTracking] Tracking:', tracking?.data);
+    console.log('[OrderTracking] Order:', order.data);
+    const d              = order.data;
+    const currentStatus  = tracking?.data?.status || d.status || '';
+    const timeline       = tracking?.data?.timeline || [];
+    const isCancelled    = currentStatus.toLowerCase() === 'cancelled';
+    const trackingNumber = tracking?.data?.tracking_number;
+    const trackingUrl    = tracking?.data?.tracking_url;
+
+    /* ── Hero ── */
+    renderHero(order, currentStatus);
+
+    /* ── Chips ── */
+    setText('chipOrderNum', d.order_number || `#${d.id}`);
+    setText('chipDate',     fmtDate(d.created_at));
+    setText('chipTotal',    fmt(d.total_amount));
+    if (d.payment_detail) {
+      const isPaid = d.payment_detail.status?.toLowerCase() === 'paid';
+      setHtml('chipPayment', `
+        <span style="color:${isPaid?'var(--loom-success)':'var(--loom-warning)'}">
+          ${isPaid?'✅ Paid':'⏳ ' + (d.payment_detail.status || 'Pending')}
+        </span><br>
+        <span style="font-size:12px;color:var(--loom-text-muted);font-weight:400;">${(d.payment_detail.gateway||'').toUpperCase()}</span>
+      `);
+    }
+
+    /* ── Stepper ── */
+    renderStepper(timeline, currentStatus, isCancelled,order.data);
+
+    /* ── Tracking number ── */
+    if (trackingNumber) {
+      show(byId('trackingNumWrap'));
+      setText('trackingNumVal', trackingNumber);
+      if (trackingUrl) {
+        byId('trackingUrlLink').href = trackingUrl;
+      } else {
+        hide(byId('trackingUrlLink'));
+      }
+    }
+
+    /* ── Payment ── */
+    renderPayment(d.payment_detail);
+
+    /* ── Items ── */
+    renderItems(d.order_items);
+
+    /* ── Price summary ── */
+    renderPriceSummary(order);
+
+    /* ── Shipping address ── */
+    renderAddress(d.shipping_address, 'shippingAddrBody', 'shippingAddrCard');
+
+    /* ── Notes ── */
+    if (d.notes && d.notes.trim()) {
+      show(byId('notesCard'));
+      setText('notesBody', d.notes);
+    }
+
+    /* ── Cancel button: only for pending / confirmed ── */
+    if (['pending','confirmed'].includes(currentStatus.toLowerCase())) {
+      show(byId('cancelOrderBtn'));
+      byId('cancelOrderBtn').dataset.orderId = d.id;
+    }
+
+    /* ── Show content ── */
+    hide(byId('loadingSkeleton'));
+    show(byId('trackContent'));
+
+  } catch (err) {
+    console.error('[OrderTracking] Error:', err);
+    hide(byId('loadingSkeleton'));
+    const msg = err?.message || 'Unable to load order details. Please try again later.';
+    setHtml('errorState', `
+      <i class="ri-wifi-off-line"></i>
+      <h2>Something went wrong</h2>
+      <p>${msg}</p>
+      <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:8px;">
+        <button class="btn-outline" onclick="window.location.reload()">
+          <i class="ri-refresh-line"></i> Try Again
+        </button>
+        <a href="user-dashboard.html" class="btn-primary">
+          <i class="ri-list-check"></i> My Orders
+        </a>
+      </div>
+    `);
+    show(byId('errorState'));
+  }
+
+  byId('pageLoader')?.classList.add('hidden');
+}
+
+/* ── Cancel Order ────────────────────────────────────────────── */
+async function handleCancelOrder() {
+  const orderId = byId('cancelOrderBtn')?.dataset.orderId;
+  if (!orderId) return;
+  if (!confirm('Are you sure you want to cancel this order?\nThis action cannot be undone.')) return;
+  const btn = byId('cancelOrderBtn');
+  btn.disabled = true;
+  btn.innerHTML = '<i class="ri-loader-4-line"></i> Cancelling…';
+  try {
+    await LoomAPI.Orders.cancel(orderId);
+    window.location.reload();
+  } catch(e) {
+    alert('Could not cancel order. Please contact support.');
+    btn.disabled = false;
+    btn.innerHTML = '<i class="ri-close-circle-line"></i> Cancel Order';
+  }
+}
+
+/* ── Boot ────────────────────────────────────────────────────── */
+document.addEventListener('DOMContentLoaded', () => {
+  initPage().catch(err => {
+    console.error('[OrderTracking] Fatal:', err);
+    byId('pageLoader')?.classList.add('hidden');
+  });
+});
+</script>
+</body>
+</html>

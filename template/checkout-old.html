@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Checkout — Loom Indica. Secure payment with Razorpay.">
+  <meta name="theme-color" content="#3D2B6B">
+  <title>Checkout — Loom Indica</title>
+  <link rel="icon" href="../assets/images/logo/loom-logo.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com/">
+  <link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600;700&display=swap">
+  <link id="bootstrap-style" rel="stylesheet" href="../assets/css/vendors/bootstrap/bootstrap.css">
+  <link rel="stylesheet" href="../assets/css/fontawesome.css">
+  <link rel="stylesheet" href="../assets/css/vendors/iconsax.css">
+  <link rel="stylesheet" href="../assets/css/remixicon.css">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="../assets/css/loom-indica.css">
+  <style>
+    .checkout-section-title { font-family:var(--font-heading); font-size:1.4rem; color:var(--loom-text); margin-bottom:20px; padding-bottom:10px; border-bottom:2px solid var(--loom-border); }
+    .checkout-card { background:#fff; border-radius:14px; padding:28px; box-shadow:var(--shadow-sm); margin-bottom:24px; }
+    .summary-card { background:var(--loom-bg); border-radius:14px; padding:24px; border:1.5px solid var(--loom-border); position:sticky; top:80px; }
+    .summary-row { display:flex; justify-content:space-between; padding:8px 0; font-size:14px; border-bottom:1px solid var(--loom-border); }
+    .summary-row:last-child { border-bottom:none; }
+    .summary-row.total { font-weight:700; font-size:16px; padding-top:14px; }
+    .summary-row.total span:last-child { color:var(--loom-primary); font-size:1.2rem; font-family:var(--font-heading); }
+    .payment-option { border:1.5px solid var(--loom-border); border-radius:10px; padding:16px; margin-bottom:12px; cursor:pointer; transition:all var(--transition); }
+    .payment-option:hover,.payment-option.selected { border-color:var(--loom-primary); background:rgba(61,43,107,.04); }
+    .payment-option input[type="radio"] { accent-color:var(--loom-primary); }
+    .payment-option label { cursor:pointer; font-weight:600; font-size:14px; margin-left:10px; }
+    .btn-place-order { width:100%; background:var(--loom-primary); color:#fff; border:none; border-radius:12px;
+                       padding:16px; font-weight:700; font-size:16px; transition:all var(--transition); margin-top:16px; }
+    .btn-place-order:hover { background:var(--loom-primary-light); box-shadow:0 8px 24px rgba(61,43,107,.3); transform:translateY(-2px); }
+    .btn-place-order:disabled { opacity:.6; transform:none; }
+    .coupon-wrap { display:flex; gap:8px; }
+    .coupon-input { flex:1; border:1.5px solid var(--loom-border); border-radius:8px; padding:10px 14px; font-size:13px; }
+    .coupon-input:focus { outline:none; border-color:var(--loom-primary); }
+    .btn-coupon { background:var(--loom-primary); color:#fff; border:none; border-radius:8px; padding:10px 18px; font-weight:700; font-size:13px; cursor:pointer; white-space:nowrap; }
+    .secure-note { text-align:center; font-size:12px; color:var(--loom-text-muted); margin-top:12px; }
+    .secure-note i { color:var(--loom-success); margin-right:4px; }
+    .rzp-logo { height:18px; vertical-align:middle; margin-left:4px; }
+    #loom-checkout-items .checkout-item:last-child { border-bottom:none !important; }
+  </style>
+</head>
+<body class="color-5">
+
+  <!-- Header (minimal) -->
+  <header class="header-5">
+    <div class="container">
+      <div class="header-wrapper" style="justify-content:space-between">
+        <a href="index.html" class="logo">
+          <img class="img-fluid" src="../assets/images/logo/loom-logo.jpg" alt="Loom Indica">
+        </a>
+        <div style="display:flex;align-items:center;gap:12px;font-size:13px;color:var(--loom-text-muted)">
+          <i class="ri-shield-check-line" style="color:var(--loom-success);font-size:18px"></i>
+          Secure Checkout
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Breadcrumb -->
+  <div style="border-bottom:1px solid var(--loom-border);padding:12px 0;">
+    <div class="container">
+      <nav aria-label="breadcrumb">
+        <ol class="breadcrumb mb-0" style="font-size:13px">
+          <li class="breadcrumb-item"><a href="cart.html" style="color:var(--loom-primary)">Cart</a></li>
+          <li class="breadcrumb-item active">Checkout</li>
+        </ol>
+      </nav>
+    </div>
+  </div>
+
+  <!-- Checkout Body -->
+  <section class="section-t-space section-b-space">
+    <div class="container">
+      <div class="row g-4">
+
+        <!-- LEFT: Address + Payment -->
+        <div class="col-lg-7">
+          <!-- Delivery Address -->
+          <div class="checkout-card">
+            <div class="d-flex justify-content-between align-items-center mb-3" style="border-bottom:2px solid var(--loom-border);padding-bottom:12px">
+              <h2 class="checkout-section-title mb-0">Delivery Address</h2>
+              <button class="btn btn-sm btn-outline-primary" data-bs-toggle="modal" data-bs-target="#addAddressModal">
+                <i class="ri-add-line me-1"></i>Add New
+              </button>
+            </div>
+            <div id="loom-address-list">
+              <div class="skeleton-line pulse" style="height:80px;border-radius:10px;margin-bottom:12px"></div>
+              <div class="skeleton-line pulse" style="height:80px;border-radius:10px"></div>
+            </div>
+          </div>
+
+          <!-- Payment Method -->
+          <div class="checkout-card">
+            <h2 class="checkout-section-title">Payment Method</h2>
+            <div class="payment-option selected" onclick="this.classList.add('selected');document.getElementById('pay-razorpay').checked=true;document.querySelector('.payment-option:not(:first-child)')?.classList.remove('selected')">
+              <input type="radio" name="payment-method" id="pay-razorpay" value="razorpay" checked>
+              <label for="pay-razorpay">
+                <i class="ri-bank-card-line" style="color:var(--loom-primary)"></i>
+                Pay Online (UPI, Cards, Net Banking)
+                <span style="font-size:11px;color:var(--loom-text-muted);font-weight:400;display:block;margin-left:22px;margin-top:2px">via Razorpay — 100% Secure</span>
+              </label>
+            </div>
+            <div class="payment-option" onclick="this.classList.add('selected');document.getElementById('pay-cod').checked=true;document.querySelector('.payment-option:first-child')?.classList.remove('selected')">
+              <input type="radio" name="payment-method" id="pay-cod" value="cod">
+              <label for="pay-cod">
+                <i class="ri-money-rupee-circle-line" style="color:var(--loom-accent)"></i>
+                Cash on Delivery
+                <span style="font-size:11px;color:var(--loom-text-muted);font-weight:400;display:block;margin-left:22px;margin-top:2px">Pay when your order arrives</span>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <!-- RIGHT: Order Summary -->
+        <div class="col-lg-5">
+          <div class="summary-card">
+            <h2 style="font-family:var(--font-heading);font-size:1.3rem;margin-bottom:16px">Order Summary</h2>
+
+            <!-- Items -->
+            <div id="loom-checkout-items" class="mb-3" style="max-height:280px;overflow-y:auto">
+              <div class="skeleton-line pulse" style="height:72px;border-radius:8px;margin-bottom:8px"></div>
+              <div class="skeleton-line pulse" style="height:72px;border-radius:8px"></div>
+            </div>
+
+            <!-- Coupon -->
+            <div class="mb-3">
+              <div class="coupon-wrap">
+                <input type="text" id="loom-coupon-input" class="coupon-input" placeholder="Coupon code">
+                <button class="btn-coupon" id="loom-apply-coupon">Apply</button>
+              </div>
+            </div>
+
+            <!-- Price Breakdown -->
+            <div class="summary-row"><span>Subtotal</span><span id="loom-subtotal">—</span></div>
+            <div class="summary-row"><span>Shipping</span><span id="loom-shipping">—</span></div>
+            <div class="summary-row" style="color:var(--loom-success)"><span>Discount</span><span id="loom-discount">—</span></div>
+            <div class="summary-row total"><span>Total</span><span id="loom-order-total">—</span></div>
+
+            <button class="btn-place-order" id="loom-place-order-btn">
+              <i class="ri-shield-check-line me-2"></i>Place Order
+            </button>
+            <p class="secure-note"><i class="ri-lock-line"></i>Your data is protected. Payments via Razorpay.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Add Address Modal -->
+  <div class="modal fade" id="addAddressModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content" style="border-radius:16px">
+        <div class="modal-header border-0 pb-0">
+          <h5 class="modal-title" style="font-family:var(--font-heading)">Add New Address</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <form id="loom-add-address-form">
+            <div class="row g-3">
+              <div class="col-6"><label class="form-label" style="font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--loom-text-muted)">Full Name</label><input name="name" type="text" class="form-control" required placeholder="Your Name"></div>
+              <div class="col-6"><label class="form-label" style="font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--loom-text-muted)">Phone</label><input name="phone" type="tel" class="form-control" required placeholder="+91"></div>
+              <div class="col-12"><label class="form-label" style="font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--loom-text-muted)">Address Line 1</label><input name="line1" type="text" class="form-control" required placeholder="House No., Street"></div>
+              <div class="col-12"><label class="form-label" style="font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--loom-text-muted)">Address Line 2 (Optional)</label><input name="line2" type="text" class="form-control" placeholder="Area, Landmark"></div>
+              <div class="col-4"><label class="form-label" style="font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--loom-text-muted)">City</label><input name="city" type="text" class="form-control" required placeholder="City"></div>
+              <div class="col-4"><label class="form-label" style="font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--loom-text-muted)">State</label><input name="state" type="text" class="form-control" required placeholder="State"></div>
+              <div class="col-4"><label class="form-label" style="font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--loom-text-muted)">Pincode</label><input name="pincode" type="text" class="form-control" required placeholder="400001"></div>
+              <div class="col-12 d-flex align-items-center gap-2">
+                <input name="is_default" type="checkbox" id="addr-default" style="accent-color:var(--loom-primary);width:16px;height:16px">
+                <label for="addr-default" style="font-size:13px;cursor:pointer">Set as default address</label>
+              </div>
+            </div>
+            <button type="submit" class="btn w-100 mt-3" style="background:var(--loom-primary);color:#fff;border-radius:10px;font-weight:700;padding:12px">Save Address</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="../assets/js/vendors/bootstrap/bootstrap.bundle.js"></script>
+  <script src="../assets/js/vendors/iconsax.js"></script>
+  <!-- Razorpay SDK -->
+  <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+  <!-- Loom Indica -->
+  <script src="../assets/js/loom-cache.js"></script>
+  <script src="../assets/js/loom-utils.js"></script>
+  <script src="../assets/js/loom-api.js"></script>
+  <script src="../assets/js/loom-auth.js"></script>
+  <script src="../assets/js/loom-cart.js"></script>
+  <script src="../assets/js/loom-wishlist.js"></script>
+  <script src="../assets/js/loom-checkout.js"></script>
+</body>
+</html>
+
+

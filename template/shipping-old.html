@@ -1,0 +1,1832 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Loom Indica Shipping & Returns — Free delivery above ₹1500, easy returns, COD available across India.">
+  <meta name="theme-color" content="#3D2B6B">
+  <title>Shipping & Returns | Loom Indica</title>
+  <link rel="icon" href="../assets/images/favicon/favicon.ico">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,400;1,600&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/4.2.0/remixicon.min.css">
+    <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="../assets/css/loom-indica.css">
+  <link rel="stylesheet" href="../assets/css/loom-nav.css">
+  <link rel="stylesheet" href="../assets/css/loom-nav-fix.css">
+
+  <style>
+    /* ══════════════════════════════════════════════════════════
+       LOOM INDICA — DESIGN TOKENS (matches index.html exactly)
+    ══════════════════════════════════════════════════════════ */
+    :root {
+      --loom-primary:       #3D2B6B;
+      --loom-primary-light: #5A4090;
+      --loom-primary-dark:  #291B4A;
+      --loom-accent:        #D4A017;
+      --loom-accent-light:  #F0BF3A;
+      --loom-secondary:     #B85C38;
+      --loom-bg:            #FAF7F2;
+      --loom-bg-warm:       #F3EDE1;
+      --loom-bg-card:       #FFFFFF;
+      --loom-text:          #1A1A2E;
+      --loom-text-muted:    #6C6C80;
+      --loom-border:        #E8E2D8;
+      --font-heading: 'Cormorant Garamond', 'Playfair Display', serif;
+      --font-body:    'DM Sans', sans-serif;
+      --shadow-sm:    0 2px 8px rgba(61,43,107,.08);
+      --shadow-md:    0 4px 20px rgba(61,43,107,.12);
+      --shadow-lg:    0 8px 40px rgba(61,43,107,.18);
+      --transition:   0.28s cubic-bezier(0.4,0,0.2,1);
+      --radius:       12px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: var(--font-body); background: var(--loom-bg); color: var(--loom-text); -webkit-font-smoothing: antialiased; padding-bottom: 70px; }
+    img  { max-width: 100%; display: block; }
+    a    { text-decoration: none; color: inherit; }
+
+    .container { max-width: 1240px; margin: 0 auto; padding: 0 20px; }
+    @media (max-width: 768px) { body { padding-bottom: 72px; } }
+
+    /* ── PAGE LOADER ─────────────────────────────────── */
+    .page-loader { position: fixed; inset: 0; background: var(--loom-bg); display: flex; align-items: center; justify-content: center; z-index: 9999; transition: opacity .5s, visibility .5s; }
+    .page-loader.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+    .li-loader { display: flex; flex-direction: column; align-items: center; gap: 18px; }
+    .li-loader-brand { font-family: var(--font-heading); font-size: 1.8rem; color: var(--loom-primary); letter-spacing: .05em; }
+    .li-loader-dots  { display: flex; gap: 8px; }
+    .li-loader-dot   { width: 10px; height: 10px; border-radius: 50%; animation: dotBounce 1.2s infinite ease-in-out both; }
+    .li-loader-dot:nth-child(1) { background: var(--loom-primary); }
+    .li-loader-dot:nth-child(2) { background: var(--loom-accent); animation-delay: .2s; }
+    .li-loader-dot:nth-child(3) { background: var(--loom-secondary); animation-delay: .4s; }
+    @keyframes dotBounce { 0%,80%,100%{transform:scale(0)} 40%{transform:scale(1)} }
+
+    /* ── PROMO BAR ───────────────────────────────────── */
+    .promo-bar { background: var(--loom-primary); color: rgba(255,255,255,.88); font-size: 12.5px; letter-spacing: .05em; padding: 9px 0; text-align: center; }
+    .promo-items { display: flex; justify-content: center; gap: 36px; flex-wrap: wrap; align-items: center; }
+    .promo-items span { display: flex; align-items: center; gap: 6px; }
+    .promo-items a { color: var(--loom-accent-light); font-weight: 600; }
+    .promo-sep { color: rgba(255,255,255,.25); font-size: 16px; }
+
+    
+   /* ── MOBILE DRAWER ───────────────────────────────── */
+    .li-mobile-drawer {
+      position: fixed;
+      top: 0;
+      left: -100%;
+      width: 320px;
+      height: 100vh;
+      background: #fff;
+      z-index: 10000;
+      overflow-y: auto;
+      transition: left 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+      box-shadow: 4px 0 32px rgba(0, 0, 0, 0.18);
+    }
+
+    .li-mobile-drawer.open {
+      left: 0;
+    }
+
+    .li-drawer-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.45);
+      z-index: 9999;
+    }
+
+    .li-drawer-overlay.open {
+      display: block;
+    }
+
+    .li-drawer-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--loom-border);
+      background: var(--loom-primary);
+    }
+
+    .li-drawer-header .li-logo-text {
+      color: #fff;
+    }
+
+    .li-drawer-header .li-logo-text span {
+      color: var(--loom-accent);
+    }
+
+    .li-drawer-close {
+      background: none;
+      border: none;
+      color: #fff;
+      font-size: 24px;
+      cursor: pointer;
+    }
+
+    .li-drawer-body {
+      padding: 16px 0;
+    }
+
+    .li-drawer-cat {
+      border-bottom: 1px solid var(--loom-border);
+    }
+
+    .li-drawer-cat-toggle {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 13px 20px;
+      font-size: 14.5px;
+      font-weight: 600;
+      color: var(--loom-text);
+      cursor: pointer;
+      background: none;
+      border: none;
+      width: 100%;
+      text-align: left;
+    }
+
+    .li-drawer-cat-toggle i {
+      font-size: 16px;
+      color: var(--loom-text-muted);
+      transition: transform 0.2s;
+    }
+
+    .li-drawer-cat-toggle.open i {
+      transform: rotate(180deg);
+      color: var(--loom-primary);
+    }
+
+    .li-drawer-sub {
+      display: none;
+      background: var(--loom-bg-warm);
+      padding: 8px 0;
+    }
+
+    .li-drawer-sub.open {
+      display: block;
+    }
+
+    .li-drawer-sub a {
+      display: block;
+      padding: 8px 32px;
+      font-size: 13.5px;
+      color: var(--loom-text-muted);
+      transition: color 0.15s;
+    }
+
+    .li-drawer-sub a:hover {
+      color: var(--loom-primary);
+    }
+
+    .li-drawer-sub .li-drawer-sub-title {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--loom-accent);
+      padding: 10px 20px 4px;
+      display: block;
+    }
+
+    .li-drawer-links {
+      padding: 12px 0;
+    }
+
+    .li-drawer-links a {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 20px;
+      font-size: 14px;
+      color: var(--loom-text);
+      transition: color 0.15s;
+    }
+
+    .li-drawer-links a:hover {
+      color: var(--loom-primary);
+    }
+
+    .li-drawer-links a i {
+      font-size: 18px;
+      color: var(--loom-text-muted);
+    }
+
+
+  /* Drawer */
+  .li-drawer-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:9999}
+  .li-drawer-overlay.open{display:block}
+  .li-mobile-drawer{position:fixed;top:0;left:-100%;width:320px;height:100vh;background:#fff;z-index:10000;overflow-y:auto;transition:left .35s cubic-bezier(.4,0,.2,1);box-shadow:4px 0 32px rgba(0,0,0,.18)}
+  .li-mobile-drawer.open{left:0}
+  .li-drawer-header{display:flex;align-items:center;justify-content:space-between;padding:16px 20px;background:var(--loom-primary)}
+  .li-drawer-logo{font-family:var(--font-heading);font-size:1.5rem;font-weight:700;color:#fff}
+  .li-drawer-logo span{color:var(--loom-accent)}
+  .li-drawer-close{background:none;border:none;color:#fff;font-size:24px;cursor:pointer}
+  .li-drawer-body{padding:8px 0}
+  .li-drawer-link{display:flex;align-items:center;justify-content:space-between;padding:14px 20px;font-size:14px;color:var(--loom-text);border-bottom:1px solid var(--loom-border);cursor:pointer;background:none;border-left:none;border-right:none;border-top:none;width:100%;font-family:var(--font-body);text-align:left;transition:color .2s,background .2s}
+  .li-drawer-link:hover{color:var(--loom-primary);background:var(--loom-bg-warm)}
+  .li-drawer-link i{font-size:16px;color:var(--loom-text-muted);transition:transform .2s}
+
+    /* ── HEADER ──────────────────────────────────────── */
+    /* ── HEADER ── */
+.li-header {
+      background: #fff;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 2px 16px rgba(61, 43, 107, 0.09);
+    }
+
+    .li-header-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 0;
+      gap: 20px;
+    }
+
+    .li-logo {
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+    }
+
+    .li-logo img {
+      height: 48px;
+      width: auto;
+    }
+
+    .li-logo-text {
+      font-family: var(--font-heading);
+      font-size: 1.7rem;
+      font-weight: 700;
+      color: var(--loom-primary);
+      letter-spacing: 0.02em;
+      line-height: 1;
+    }
+
+    .li-logo-text span {
+      color: var(--loom-accent);
+    }
+
+    /* Search */
+    .li-search-wrap {
+      flex: 1;
+      max-width: 540px;
+      display: flex;
+      align-items: center;
+      border: 1.5px solid var(--loom-border);
+      border-radius: 8px;
+      overflow: hidden;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      background: #fff;
+    }
+
+    .li-search-wrap:focus-within {
+      border-color: var(--loom-primary);
+      box-shadow: 0 0 0 3px rgba(61, 43, 107, 0.08);
+    }
+
+    .li-search-cat {
+      border: none;
+      background: var(--loom-bg-warm);
+      padding: 10px 12px;
+      font-size: 13px;
+      font-family: var(--font-body);
+      color: var(--loom-text);
+      cursor: pointer;
+      outline: none;
+      border-right: 1.5px solid var(--loom-border);
+      min-width: 90px;
+      max-width: 130px;
+    }
+
+    .li-search-input {
+      flex: 1;
+      border: none;
+      padding: 10px 14px;
+      font-size: 14px;
+      font-family: var(--font-body);
+      background: #fff;
+      outline: none;
+      color: var(--loom-text);
+    }
+
+    .li-search-input::placeholder {
+      color: var(--loom-text-muted);
+    }
+
+    .li-search-btn {
+      background: var(--loom-primary);
+      border: none;
+      color: #fff;
+      padding: 10px 20px;
+      cursor: pointer;
+      font-size: 18px;
+      transition: background 0.2s;
+      display: flex;
+      align-items: center;
+    }
+
+    .li-search-btn:hover {
+      background: var(--loom-primary-light);
+    }
+
+
+
+    /* Header actions */
+    .li-header-actions {
+      display: flex;
+      align-items: center;
+      gap: 2px;
+      flex-shrink: 0;
+    }
+
+    .li-action-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      padding: 7px 12px;
+      color: var(--loom-text);
+      border-radius: 8px;
+      transition: background 0.2s, color 0.2s;
+      position: relative;
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+    }
+
+    .li-action-btn:hover {
+      background: var(--loom-bg-warm);
+      color: var(--loom-primary);
+    }
+
+    .li-action-btn i {
+      font-size: 22px;
+      line-height: 1;
+    }
+
+    .li-badge {
+      position: absolute;
+      top: 4px;
+      right: 8px;
+      background: var(--loom-secondary);
+      color: #fff;
+      font-size: 9px;
+      font-weight: 700;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid #fff;
+    }
+
+    .li-btn-menu {
+      display: none;
+      background: none;
+      border: none;
+      font-size: 26px;
+      color: var(--loom-text);
+      cursor: pointer;
+      padding: 4px;
+    }
+
+    /* ── MEGA NAV ────────────────────────────────────── */
+    .li-nav-bar {
+      background: var(--loom-primary);
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      overflow: visible !important;
+    }
+
+    .li-nav-bar .container {
+      position: relative;
+    }
+
+    .li-nav-list {
+      display: flex;
+      list-style: none;
+      gap: 0;
+      flex-wrap: wrap;
+      overflow: visible !important;
+      margin-bottom: 0;
+    }
+
+    .li-nav-item {
+      position: relative;
+    }
+
+    .li-nav-item.mega-parent {
+      position: static;
+    }
+
+    .li-nav-item>a {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      padding: 13px 16px;
+      color: rgba(255, 255, 255, 0.88);
+      font-size: 13.5px;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+      transition: background 0.2s, color 0.2s;
+      position: relative;
+    }
+
+    /* Bridge to prevent hover loss between nav item and dropdown */
+    .li-nav-item>a::after {
+      content: '';
+      position: absolute;
+      top: 100%;
+      left: 0;
+      width: 100%;
+      height: 40px;
+      background: transparent;
+      z-index: 10;
+    }
+
+    .li-nav-item>a i {
+      font-size: 13px;
+      opacity: 0.7;
+      transition: transform 0.2s;
+    }
+
+    .li-nav-item:hover>a {
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+    }
+
+    .li-nav-item:hover>a i {
+      transform: rotate(180deg);
+      opacity: 1;
+    }
+
+    .li-nav-item>a.nav-accent {
+      color: var(--loom-accent-light);
+      font-weight: 700;
+    }
+
+    .li-nav-item>a.nav-sale {
+      color: #ff9a6c;
+      font-weight: 700;
+    }
+
+    /* Mega Menu */
+    .li-mega-wrapper {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      width: 100%;
+      background: #fff;
+      border-top: 3px solid var(--loom-accent);
+      box-shadow: 0 16px 48px rgba(0, 0, 0, 0.14);
+      border-radius: 0 0 14px 14px;
+      padding: 0;
+      display: none;
+      z-index: 9999;
+      flex-direction: row;
+    }
+
+    .li-mega-wrapper::before {
+      content: '';
+      position: absolute;
+      top: -20px;
+      left: 0;
+      right: 0;
+      height: 20px;
+      background: transparent;
+    }
+
+    .li-nav-item:hover .li-mega-wrapper {
+      display: flex;
+    }
+
+    /* Mega left sidebar (sub-category groups) */
+    .li-mega-sidebar {
+      width: 200px;
+      flex-shrink: 0;
+      background: var(--loom-bg-warm);
+      border-radius: 0 0 0 14px;
+      padding: 12px 0;
+      border-right: 1px solid var(--loom-border);
+    }
+
+    .li-mega-sidebar ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .li-mega-side-item {
+      padding: 10px 18px;
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--loom-text);
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s;
+      border-left: 3px solid transparent;
+    }
+
+    .li-mega-side-toggle {
+      width: 100%;
+      text-align: left;
+      background: none;
+      border: none;
+      font: inherit;
+      color: inherit;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+      padding: 0;
+    }
+
+    .li-mega-side-item:hover,
+    .li-mega-side-item.active {
+      background: #fff;
+      color: var(--loom-primary);
+      border-left-color: var(--loom-accent);
+    }
+
+    .li-mega-side-item i {
+      font-size: 12px;
+      opacity: 0.5;
+    }
+
+    /* Mega right panel */
+    .li-mega-panel {
+      flex: 1;
+      display: none;
+      padding: 24px 28px;
+      gap: 0;
+      animation: fadeInPanel 0.15s ease;
+    }
+
+    .li-mega-panel.active {
+      display: flex;
+      gap: 20px;
+    }
+
+    @keyframes fadeInPanel {
+      from {
+        opacity: 0;
+        transform: translateX(6px)
+      }
+
+      to {
+        opacity: 1;
+        transform: none
+      }
+    }
+
+    .li-mega-col {
+      flex: 1;
+      min-width: 140px;
+    }
+
+    .li-mega-col+.li-mega-col {
+      padding-left: 20px;
+      border-left: 1px solid var(--loom-border);
+    }
+
+    .li-mega-col-title {
+      font-family: var(--font-body);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--loom-accent);
+      margin-bottom: 14px;
+      padding-bottom: 8px;
+      border-bottom: 1.5px solid var(--loom-border);
+    }
+
+    .li-mega-col ul {
+      list-style: none;
+    }
+
+    .li-mega-col ul li a {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 0;
+      font-size: 13.5px;
+      color: var(--loom-text);
+      transition: color 0.2s, padding-left 0.2s;
+    }
+
+    .li-mega-col ul li a::before {
+      content: '';
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: var(--loom-border);
+      flex-shrink: 0;
+      transition: background 0.2s;
+    }
+
+    .li-mega-col ul li a:hover {
+      color: var(--loom-primary);
+      padding-left: 4px;
+    }
+
+    .li-mega-col ul li a:hover::before {
+      background: var(--loom-accent);
+    }
+
+    .li-mega-banner {
+      width: 160px;
+      flex-shrink: 0;
+      padding-left: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .li-mega-banner-img {
+      width: 100%;
+      aspect-ratio: 2/3;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .li-mega-banner-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .li-mega-banner p {
+      font-size: 12px;
+      color: var(--loom-text-muted);
+      line-height: 1.5;
+    }
+
+    .li-mega-banner a {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--loom-primary);
+      letter-spacing: 0.04em;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .li-mega-banner a:hover {
+      color: var(--loom-accent);
+    }
+
+    /* Simple dropdown */
+    .li-dropdown {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      min-width: 210px;
+      background: #fff;
+      border-top: 3px solid var(--loom-accent);
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.12);
+      border-radius: 0 0 12px 12px;
+      padding: 10px 0;
+      display: none;
+      z-index: 999;
+    }
+
+    .li-dropdown::before {
+      content: '';
+      position: absolute;
+      top: -20px;
+      left: 0;
+      right: 0;
+      height: 20px;
+      background: transparent;
+    }
+
+    .li-nav-item:hover .li-dropdown {
+      display: block;
+    }
+
+    .li-dropdown a {
+      display: block;
+      padding: 9px 20px;
+      font-size: 13.5px;
+      color: var(--loom-text);
+      transition: background 0.15s, color 0.15s, padding 0.15s;
+    }
+
+    .li-dropdown a:hover {
+      background: var(--loom-bg-warm);
+      color: var(--loom-primary);
+      padding-left: 26px;
+    }
+
+    /* Nav skeleton for loading state */
+    .li-nav-skeleton {
+      display: flex;
+      gap: 2px;
+      padding: 6px 0;
+    }
+
+    .li-nav-skel-item {
+      height: 30px;
+      border-radius: 4px;
+      background: rgba(255, 255, 255, 0.15);
+      animation: navShimmer 1.4s infinite;
+    }
+
+    @keyframes navShimmer {
+
+      0%,
+      100% {
+        opacity: 0.4
+      }
+
+      50% {
+        opacity: 0.9
+      }
+    }
+
+    /* ── BREADCRUMB ──────────────────────────────────── */
+    .li-breadcrumb { background: var(--loom-bg-warm); border-bottom: 1px solid var(--loom-border); padding: 12px 0; }
+    .li-breadcrumb ol { display: flex; align-items: center; gap: 6px; list-style: none; font-size: 12.5px; color: var(--loom-text-muted); flex-wrap: wrap; }
+    .li-breadcrumb ol li a { color: var(--loom-text-muted); transition: color .2s; }
+    .li-breadcrumb ol li a:hover { color: var(--loom-primary); }
+    .li-breadcrumb .sep::before { content: '/'; color: var(--loom-border); }
+    .li-breadcrumb ol li:last-child { color: var(--loom-text); font-weight: 600; }
+
+    /* ── PAGE HERO ────────────────────────────────────── */
+    .page-hero {
+      background: linear-gradient(135deg, var(--loom-primary-dark) 0%, var(--loom-primary) 60%, var(--loom-primary-light) 100%);
+      padding: 64px 0 56px;
+      position: relative;
+      overflow: hidden;
+      text-align: center;
+    }
+    .page-hero::before {
+      content: '';
+      position: absolute; top: -80px; right: -80px;
+      width: 360px; height: 360px; border-radius: 50%;
+      background: rgba(212,160,23,.08); pointer-events: none;
+    }
+    .page-hero::after {
+      content: '';
+      position: absolute; bottom: 0; left: 0; right: 0; height: 5px;
+      background: repeating-linear-gradient(90deg, var(--loom-accent) 0, var(--loom-accent) 30px, var(--loom-primary-light) 30px, var(--loom-primary-light) 60px, var(--loom-secondary) 60px, var(--loom-secondary) 90px, var(--loom-accent-light) 90px, var(--loom-accent-light) 120px);
+    }
+    .page-hero-eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      color: var(--loom-accent-light); font-size: 11px; font-weight: 700;
+      letter-spacing: .18em; text-transform: uppercase; margin-bottom: 14px;
+    }
+    .page-hero h1 {
+      font-family: var(--font-heading); font-size: clamp(2.2rem, 4vw, 3.6rem);
+      font-weight: 700; color: #fff; line-height: 1.1; margin-bottom: 14px;
+    }
+    .page-hero p {
+      font-size: 16px; color: rgba(255,255,255,.72); max-width: 560px; margin: 0 auto;
+      line-height: 1.75;
+    }
+
+    /* ── MAIN LAYOUT ─────────────────────────────────── */
+    .shipping-layout {
+      display: grid;
+      grid-template-columns: 260px 1fr;
+      gap: 40px;
+      padding: 52px 0 72px;
+      align-items: start;
+    }
+    @media (max-width: 900px) {
+      .shipping-layout { grid-template-columns: 1fr; }
+      .ship-sidebar { display: none; }
+    }
+
+    /* ── SIDEBAR TOC ─────────────────────────────────── */
+    .ship-sidebar {
+      position: sticky;
+      top: 90px;
+    }
+    .ship-sidebar-inner {
+      background: #fff;
+      border: 1px solid var(--loom-border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+    }
+    .ship-sidebar-header {
+      background: var(--loom-primary);
+      padding: 16px 20px;
+      color: #fff;
+      font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase;
+    }
+    .ship-toc { list-style: none; padding: 8px 0; }
+    .ship-toc li a {
+      display: flex; align-items: center; gap: 10px;
+      padding: 11px 20px; font-size: 13.5px; color: var(--loom-text-muted);
+      border-left: 3px solid transparent; transition: var(--transition);
+    }
+    .ship-toc li a:hover, .ship-toc li a.active {
+      color: var(--loom-primary); background: var(--loom-bg-warm);
+      border-left-color: var(--loom-accent);
+    }
+    .ship-toc li a i { font-size: 16px; }
+
+    .ship-contact-box {
+      margin-top: 20px;
+      background: linear-gradient(135deg, var(--loom-primary-dark), var(--loom-primary));
+      border-radius: var(--radius);
+      padding: 24px 20px;
+      text-align: center;
+    }
+    .ship-contact-box p { font-size: 13px; color: rgba(255,255,255,.72); margin-bottom: 14px; line-height: 1.6; }
+    .ship-contact-box a { display: inline-flex; align-items: center; gap: 6px; background: var(--loom-accent); color: #1a1a2e; padding: 10px 20px; border-radius: 6px; font-size: 13px; font-weight: 700; transition: var(--transition); }
+    .ship-contact-box a:hover { background: var(--loom-accent-light); }
+
+    /* ── CONTENT SECTIONS ────────────────────────────── */
+    .ship-content { min-width: 0; }
+    .ship-section { margin-bottom: 52px; scroll-margin-top: 100px; }
+
+    .ship-section-header {
+      display: flex; align-items: center; gap: 16px;
+      margin-bottom: 28px;
+      padding-bottom: 16px;
+      border-bottom: 2px solid var(--loom-border);
+    }
+    .ship-section-icon {
+      width: 52px; height: 52px; border-radius: 12px;
+      background: var(--loom-primary); color: #fff;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 24px; flex-shrink: 0;
+    }
+    .ship-section h2 {
+      font-family: var(--font-heading);
+      font-size: clamp(1.6rem, 2.5vw, 2rem);
+      font-weight: 700; color: var(--loom-text); line-height: 1.2;
+    }
+    .ship-section h2 small { display: block; font-size: .7em; font-family: var(--font-body); color: var(--loom-text-muted); font-weight: 400; margin-top: 4px; }
+
+    /* Info cards */
+    .ship-card {
+      background: #fff; border: 1px solid var(--loom-border);
+      border-radius: var(--radius); padding: 24px 28px;
+      margin-bottom: 16px; box-shadow: var(--shadow-sm);
+      transition: box-shadow .25s, transform .25s;
+    }
+    .ship-card:hover { box-shadow: var(--shadow-md); transform: translateY(-2px); }
+    .ship-card-header { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
+    .ship-card-icon { width: 40px; height: 40px; border-radius: 10px; background: var(--loom-bg-warm); display: flex; align-items: center; justify-content: center; font-size: 20px; flex-shrink: 0; }
+    .ship-card h3 { font-size: 16px; font-weight: 700; color: var(--loom-text); }
+    .ship-card p  { font-size: 14px; color: var(--loom-text-muted); line-height: 1.8; margin-bottom: 10px; }
+    .ship-card p:last-child { margin-bottom: 0; }
+    .ship-card strong { color: var(--loom-text); font-weight: 600; }
+
+    /* Highlight box */
+    .ship-highlight {
+      background: linear-gradient(135deg, var(--loom-bg-warm), #fff);
+      border: 1.5px solid var(--loom-accent);
+      border-radius: var(--radius); padding: 20px 24px;
+      display: flex; align-items: flex-start; gap: 14px;
+      margin-bottom: 16px;
+    }
+    .ship-highlight i { font-size: 22px; color: var(--loom-accent); flex-shrink: 0; margin-top: 2px; }
+    .ship-highlight p { font-size: 14px; color: var(--loom-text); line-height: 1.75; }
+    .ship-highlight strong { color: var(--loom-primary); }
+
+    /* Table */
+    .ship-table-wrap { overflow-x: auto; border-radius: var(--radius); border: 1px solid var(--loom-border); margin-bottom: 16px; }
+    .ship-table { width: 100%; border-collapse: collapse; min-width: 480px; }
+    .ship-table thead { background: var(--loom-primary); }
+    .ship-table thead th { padding: 13px 18px; text-align: left; font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: rgba(255,255,255,.9); white-space: nowrap; }
+    .ship-table tbody tr { border-bottom: 1px solid var(--loom-border); transition: background .15s; }
+    .ship-table tbody tr:last-child { border-bottom: none; }
+    .ship-table tbody tr:hover { background: var(--loom-bg-warm); }
+    .ship-table td { padding: 13px 18px; font-size: 13.5px; color: var(--loom-text); }
+    .ship-table td:first-child { font-weight: 600; }
+    .badge-free    { background: #d1fae5; color: #065f46; padding: 3px 10px; border-radius: 20px; font-size: 11px; font-weight: 700; }
+    .badge-paid    { background: #fef3c7; color: #92400e; padding: 3px 10px; border-radius: 20px; font-size: 11px; font-weight: 700; }
+    .badge-express { background: #ede9fe; color: #5b21b6; padding: 3px 10px; border-radius: 20px; font-size: 11px; font-weight: 700; }
+
+    /* Steps */
+    .ship-steps { display: flex; flex-direction: column; gap: 0; counter-reset: step; }
+    .ship-step {
+      display: flex; gap: 18px; align-items: flex-start;
+      padding: 20px 0; border-bottom: 1px dashed var(--loom-border);
+      position: relative;
+    }
+    .ship-step:last-child { border-bottom: none; }
+    .ship-step-num {
+      width: 36px; height: 36px; border-radius: 50%;
+      background: var(--loom-primary); color: #fff;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 14px; font-weight: 800; flex-shrink: 0;
+      counter-increment: step;
+    }
+    .ship-step-body h4 { font-size: 15px; font-weight: 700; margin-bottom: 5px; }
+    .ship-step-body p  { font-size: 13.5px; color: var(--loom-text-muted); line-height: 1.7; }
+
+    /* Grid of policies */
+    .policy-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 16px; }
+    @media (max-width: 640px) { .policy-grid { grid-template-columns: 1fr; } }
+    .policy-card {
+      background: #fff; border: 1px solid var(--loom-border);
+      border-radius: var(--radius); padding: 22px;
+      box-shadow: var(--shadow-sm); transition: box-shadow .25s;
+    }
+    .policy-card:hover { box-shadow: var(--shadow-md); }
+    .policy-card-icon { font-size: 28px; margin-bottom: 12px; }
+    .policy-card h4  { font-size: 15px; font-weight: 700; margin-bottom: 8px; }
+    .policy-card p   { font-size: 13.5px; color: var(--loom-text-muted); line-height: 1.75; }
+
+    /* Note box */
+    .ship-note { background: #fef3c7; border: 1px solid #f6d860; border-radius: 10px; padding: 16px 20px; display: flex; align-items: flex-start; gap: 10px; font-size: 13.5px; color: #92400e; }
+    .ship-note i { font-size: 18px; flex-shrink: 0; margin-top: 1px; }
+    .ship-danger { background: #fff1f2; border: 1px solid #fecdd3; color: #be123c; }
+
+    /* ── TRUST BAR ───────────────────────────────────── */
+    .trust-bar { background: #fff; border-top: 1px solid var(--loom-border); border-bottom: 1px solid var(--loom-border); padding: 22px 0; }
+    .trust-bar-inner { display: flex; align-items: center; justify-content: center; gap: 40px; flex-wrap: wrap; }
+    .trust-item { display: flex; align-items: center; gap: 12px; }
+    .trust-icon { width: 44px; height: 44px; border-radius: 50%; background: var(--loom-bg-warm); display: flex; align-items: center; justify-content: center; font-size: 20px; color: var(--loom-primary); flex-shrink: 0; }
+    .trust-text strong { display: block; font-size: 13.5px; font-weight: 700; color: var(--loom-text); }
+    .trust-text span   { font-size: 12px; color: var(--loom-text-muted); }
+
+    /* ── MOBILE DRAWER ───────────────────────────────── */
+    .li-mobile-drawer { position: fixed; top: 0; left: -100%; width: 320px; height: 100vh; background: #fff; z-index: 10000; overflow-y: auto; transition: left .35s cubic-bezier(.4,0,.2,1); box-shadow: 4px 0 32px rgba(0,0,0,.18); }
+    .li-mobile-drawer.open { left: 0; }
+    .li-drawer-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,.45); z-index: 9999; }
+    .li-drawer-overlay.open { display: block; }
+    .li-drawer-header { display: flex; align-items: center; justify-content: space-between; padding: 16px 20px; border-bottom: 1px solid var(--loom-border); background: var(--loom-primary); }
+    .li-drawer-header .li-logo-text { color: #fff; }
+    .li-drawer-header .li-logo-text span { color: var(--loom-accent); }
+    .li-drawer-close { background: none; border: none; color: #fff; font-size: 24px; cursor: pointer; }
+    .li-drawer-body  { padding: 16px 0; }
+    .li-drawer-links a { display: flex; align-items: center; gap: 10px; padding: 12px 20px; font-size: 14px; color: var(--loom-text); transition: color .15s; }
+    .li-drawer-links a:hover { color: var(--loom-primary); }
+    .li-drawer-links a i { font-size: 18px; color: var(--loom-text-muted); }
+    .li-drawer-cat-toggle { display: flex; align-items: center; justify-content: space-between; padding: 13px 20px; font-size: 14.5px; font-weight: 600; color: var(--loom-text); cursor: pointer; background: none; border: none; border-bottom: 1px solid var(--loom-border); width: 100%; text-align: left; }
+    .li-drawer-cat-toggle i { font-size: 16px; color: var(--loom-text-muted); transition: transform .2s; }
+    .li-drawer-cat-toggle.open i { transform: rotate(180deg); color: var(--loom-primary); }
+    .li-drawer-sub   { display: none; background: var(--loom-bg-warm); padding: 8px 0; }
+    .li-drawer-sub.open { display: block; }
+    .li-drawer-sub a { display: block; padding: 8px 32px; font-size: 13.5px; color: var(--loom-text-muted); transition: color .15s; }
+    .li-drawer-sub a:hover { color: var(--loom-primary); }
+
+    /* ── NEWSLETTER ──────────────────────────────────── */
+    .li-newsletter { background: linear-gradient(135deg, var(--loom-primary-dark) 0%, var(--loom-primary) 60%, #4a3280 100%); padding: 64px 0; position: relative; overflow: hidden; }
+    .li-newsletter::before { content: ''; position: absolute; top: -60px; right: -60px; width: 300px; height: 300px; border-radius: 50%; background: rgba(212,160,23,.08); pointer-events: none; }
+    .li-newsletter-inner { max-width: 600px; margin: 0 auto; text-align: center; position: relative; }
+    .li-newsletter-inner h2 { font-family: var(--font-heading); font-size: clamp(1.8rem, 3vw, 2.6rem); color: #fff; margin-bottom: 10px; }
+    .li-newsletter-inner p  { font-size: 14.5px; color: rgba(255,255,255,.72); margin-bottom: 28px; }
+    .li-newsletter-form { display: flex; gap: 0; max-width: 480px; margin: 0 auto; }
+    .li-newsletter-form input  { flex: 1; padding: 14px 20px; border: none; font-size: 14px; font-family: var(--font-body); border-radius: 8px 0 0 8px; outline: none; }
+    .li-newsletter-form button { background: var(--loom-accent); color: #1A1A2E; border: none; padding: 14px 26px; font-weight: 700; font-size: 14px; border-radius: 0 8px 8px 0; cursor: pointer; white-space: nowrap; transition: background .2s; }
+    .li-newsletter-form button:hover { background: var(--loom-accent-light); }
+    .li-newsletter-note { font-size: 12px; color: rgba(255,255,255,.42); margin-top: 12px; }
+
+    /* ── FOOTER ──────────────────────────────────────── */
+    .li-footer { background: #140A28; color: rgba(255,255,255,.72); }
+    .li-footer-top { padding: 56px 0 40px; display: grid; grid-template-columns: 2fr 1fr 1fr 1fr 1.4fr; gap: 32px; }
+    .li-footer-brand p { font-size: 13.5px; line-height: 1.8; margin-top: 14px; max-width: 250px; }
+    .li-footer-logo { font-family: var(--font-heading); font-size: 1.5rem; color: #fff; font-weight: 700; }
+    .li-footer-logo span { color: var(--loom-accent); }
+    .li-footer-social { display: flex; gap: 10px; margin-top: 18px; }
+    .li-social-btn { width: 36px; height: 36px; border-radius: 8px; background: rgba(255,255,255,.07); display: flex; align-items: center; justify-content: center; color: rgba(255,255,255,.55); font-size: 17px; transition: all .2s; }
+    .li-social-btn:hover { background: var(--loom-accent); color: #1A1A2E; }
+    .li-footer-col h5  { font-size: 12.5px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: #fff; margin-bottom: 18px; }
+    .li-footer-col ul  { list-style: none; }
+    .li-footer-col ul li { margin-bottom: 10px; }
+    .li-footer-col ul li a { font-size: 13.5px; color: rgba(255,255,255,.58); transition: color .2s; }
+    .li-footer-col ul li a:hover { color: var(--loom-accent-light); }
+    .li-footer-contact li { font-size: 13.5px; display: flex; align-items: flex-start; gap: 10px; margin-bottom: 12px; }
+    .li-footer-contact li i { color: var(--loom-accent); margin-top: 2px; flex-shrink: 0; }
+    .li-footer-divider { border: none; border-top: 1px solid rgba(255,255,255,.07); }
+    .li-footer-bottom { padding: 20px 0; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; font-size: 12.5px; color: rgba(255,255,255,.38); }
+    .li-footer-pay  { display: flex; gap: 8px; align-items: center; }
+    .li-pay-badge   { background: rgba(255,255,255,.07); border-radius: 4px; padding: 4px 10px; font-size: 11px; font-weight: 600; color: rgba(255,255,255,.55); }
+
+    /* ── MOBILE NAV ──────────────────────────────────── */
+    .li-mobile-nav { display: none; position: fixed; bottom: 0; left: 0; right: 0; background: #fff; border-top: 1px solid var(--loom-border); z-index: 1000; padding: 6px 0; }
+    .li-mobile-nav ul { display: flex; list-style: none; justify-content: space-around; }
+
+    /* ── RESPONSIVE ──────────────────────────────────── */
+    @media (max-width: 1100px) { .li-footer-top { grid-template-columns: 1fr 1fr; gap: 24px; } }
+    @media (max-width: 768px) {
+      .li-btn-menu  { display: block; }
+      .li-search-wrap { display: none; }
+      .li-nav-bar   { display: none; }
+      .li-mobile-nav { display: block; }
+      .li-footer-top { grid-template-columns: 1fr 1fr; }
+      .li-newsletter-form { flex-direction: column; }
+      .li-newsletter-form input  { border-radius: 8px; }
+      .li-newsletter-form button { border-radius: 8px; }
+      .promo-items span:not(:first-child) { display: none; }
+      .ship-section-header { flex-direction: column; align-items: flex-start; }
+      .ship-table { min-width: 360px; }
+    }
+    @media (max-width: 540px) {
+      .li-footer-top { grid-template-columns: 1fr; }
+      .page-hero { padding: 44px 0 40px; }
+      .ship-highlight { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- PAGE LOADER -->
+<div class="page-loader" id="pageLoader">
+  <div class="li-loader">
+    <div class="li-loader-brand">Loom <span style="color:var(--loom-accent)">Indica</span></div>
+    <div class="li-loader-dots">
+      <span class="li-loader-dot"></span>
+      <span class="li-loader-dot"></span>
+      <span class="li-loader-dot"></span>
+    </div>
+  </div>
+</div>
+
+<!-- DRAWER OVERLAY -->
+<div class="li-drawer-overlay" id="drawerOverlay"></div>
+
+<!-- MOBILE DRAWER -->
+<aside class="li-mobile-drawer" id="mobileDrawer">
+  <div class="li-drawer-header">
+    <div class="li-logo-text">Loom <span>Indica</span></div>
+    <button class="li-drawer-close" id="drawerClose"><i class="ri-close-line"></i></button>
+  </div>
+  <div class="li-drawer-body">
+    <div id="drawer-cats"></div>
+    <div class="li-drawer-links">
+      <a href="shop.html?sort=new"><i class="ri-star-line"></i> New Arrivals</a>
+      <a href="shop.html?sort=sale" style="color:var(--loom-secondary)"><i class="ri-fire-line"></i> Sale</a>
+      <a href="about-us.html"><i class="ri-team-line"></i> Our Story</a>
+      <a href="blog.html"><i class="ri-book-open-line"></i> Loom Journal</a>
+      <a href="shipping.html" style="color:var(--loom-primary);font-weight:600"><i class="ri-truck-line"></i> Shipping & Returns</a>
+      <a href="faq.html"><i class="ri-question-line"></i> FAQs</a>
+      <a href="contact.html"><i class="ri-customer-service-line"></i> Contact Us</a>
+    </div>
+  </div>
+</aside>
+
+<!-- PROMO BAR -->
+<div class="promo-bar">
+  <div class="container">
+    <div class="promo-items">
+      <span>🎁 Free shipping on orders over ₹1500</span>
+      <span class="promo-sep">|</span>
+      <span>✨ New: Maheshwari Silk Collection</span>
+      <span class="promo-sep">|</span>
+      <span>Use <a href="shop.html">LOOM5</a> for 5% off your first order</span>
+    </div>
+  </div>
+</div>
+
+ <!-- ── MOBILE DRAWER OVERLAY ── -->
+  <div class="li-drawer-overlay" id="drawerOverlay"></div>
+
+  <!-- ── MOBILE DRAWER ── -->
+  <aside class="li-mobile-drawer" id="mobileDrawer">
+    <div class="li-drawer-header">
+      <div class="li-logo-text">Loom <span>Indica</span></div>
+      <button class="li-drawer-close" id="drawerClose"><i class="ri-close-line"></i></button>
+    </div>
+    <div class="li-drawer-body">
+      <!-- Dynamically injected by JS -->
+      <div id="drawer-cats-loading" style="padding:20px;color:var(--loom-text-muted);font-size:14px;text-align:center">
+        Loading categories…
+      </div>
+      <div id="drawer-cats"></div>
+      <div class="li-drawer-links">
+        <a href="shop.html?sort=new"><i class="ri-star-line"></i> New Arrivals</a>
+        <a href="shop.html?sort=sale" style="color:var(--loom-secondary)"><i class="ri-fire-line"></i> Sale</a>
+        <a href="about-us.html"><i class="ri-team-line"></i> Our Story</a>
+        <a href="blog.html"><i class="ri-book-open-line"></i> Loom Journal</a>
+      </div>
+    </div>
+  </aside>
+
+<!-- HEADER -->
+<header class="li-header">
+  <div class="container">
+    <div class="li-header-top">
+      <button class="li-btn-menu" id="liBtnMenu"><i class="ri-menu-line"></i></button>
+      <a href="index.html" class="li-logo">
+        <img src="../assets/images/logo/loom-logo.jpg" alt="Loom Indica"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+        <div class="li-logo-text" style="display:none">Loom <span>Indica</span></div>
+      </a>
+      <div class="li-search-wrap">
+        <select class="li-search-cat" id="searchCatFilter" aria-label="Category filter">
+          <option value="">All</option>
+        </select>
+        <input class="li-search-input" type="search" id="header-search"
+               placeholder="Search sarees, fabrics, kurtis…" aria-label="Search products">
+        <button class="li-search-btn" aria-label="Search"><i class="ri-search-line"></i></button>
+      </div>
+      <div class="li-header-actions">
+        <a href="wishlist.html" class="li-action-btn">
+          <i class="ri-heart-line"></i>
+          <span>Wishlist</span>
+          <span class="li-badge loom-wishlist-count" style="display:none">0</span>
+        </a>
+        <a href="cart.html" class="li-action-btn">
+          <i class="ri-shopping-bag-line"></i>
+          <span>Cart</span>
+          <span class="li-badge loom-cart-count" style="display:none">0</span>
+        </a>
+        <a href="user-dashboard.html" class="li-action-btn">
+          <i class="ri-user-line"></i>
+          <span>Account</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- MEGA NAV -->
+  <nav class="li-nav-bar" aria-label="Main navigation">
+    <div class="container">
+      <div class="li-nav-skeleton" id="navSkeleton">
+        <div class="li-nav-skel-item" style="width:60px"></div>
+        <div class="li-nav-skel-item" style="width:80px"></div>
+        <div class="li-nav-skel-item" style="width:100px"></div>
+        <div class="li-nav-skel-item" style="width:70px"></div>
+        <div class="li-nav-skel-item" style="width:90px"></div>
+        <div class="li-nav-skel-item" style="width:60px"></div>
+      </div>
+      <ul class="li-nav-list" id="mainNavList" style="display:none"></ul>
+    </div>
+  </nav>
+</header>
+
+<!-- BREADCRUMB -->
+<div class="li-breadcrumb">
+  <div class="container">
+    <ol>
+      <li><a href="index.html">Home</a></li>
+      <li class="sep"></li>
+      <li>Shipping &amp; Returns</li>
+    </ol>
+  </div>
+</div>
+
+<!-- PAGE HERO -->
+<section class="page-hero">
+  <div class="container" style="position:relative;z-index:1;">
+    <div class="page-hero-eyebrow">✦ Hassle-free Delivery ✦</div>
+    <h1>Shipping &amp; Returns</h1>
+    <p>We deliver handwoven heritage right to your doorstep — safely, swiftly, and with care. Here's everything you need to know.</p>
+  </div>
+</section>
+
+<!-- TRUST BAR -->
+<div class="trust-bar">
+  <div class="container">
+    <div class="trust-bar-inner">
+      <div class="trust-item">
+        <div class="trust-icon"><i class="ri-truck-line"></i></div>
+        <div class="trust-text"><strong>Free Shipping</strong><span>Orders above ₹1500</span></div>
+      </div>
+      <div class="trust-item">
+        <div class="trust-icon"><i class="ri-map-pin-2-line"></i></div>
+        <div class="trust-text"><strong>Pan-India Delivery</strong><span>All major cities &amp; towns</span></div>
+      </div>
+      <div class="trust-item">
+        <div class="trust-icon"><i class="ri-rotate-lock-line"></i></div>
+        <div class="trust-text"><strong>Easy Returns</strong><span>Within 7 days</span></div>
+      </div>
+      <div class="trust-item">
+        <div class="trust-icon"><i class="ri-secure-payment-line"></i></div>
+        <div class="trust-text"><strong>COD Available</strong><span>Pay on delivery</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MAIN CONTENT -->
+<div class="container">
+  <div class="shipping-layout">
+
+    <!-- SIDEBAR TOC -->
+    <aside class="ship-sidebar">
+      <div class="ship-sidebar-inner">
+        <div class="ship-sidebar-header">On This Page</div>
+        <ul class="ship-toc">
+          <li><a href="#delivery-charges" class="active"><i class="ri-truck-line"></i> Delivery Charges</a></li>
+          <li><a href="#delivery-time"><i class="ri-time-line"></i> Delivery Timeframe</a></li>
+          <li><a href="#order-tracking"><i class="ri-map-pin-2-line"></i> Order Tracking</a></li>
+          <li><a href="#cod-policy"><i class="ri-money-rupee-circle-line"></i> COD Policy</a></li>
+          <li><a href="#returns"><i class="ri-arrow-go-back-line"></i> Returns Policy</a></li>
+          <li><a href="#exchange"><i class="ri-exchange-line"></i> Exchanges</a></li>
+          <li><a href="#damaged-goods"><i class="ri-error-warning-line"></i> Damaged / Wrong Items</a></li>
+          <li><a href="#non-returnable"><i class="ri-close-circle-line"></i> Non-Returnable</a></li>
+          <li><a href="#refunds"><i class="ri-refund-2-line"></i> Refunds</a></li>
+        </ul>
+      </div>
+
+      <div class="ship-contact-box">
+        <p>Need help with your order? Our team is available Mon–Sat, 10am – 6pm.</p>
+        <a href="contact.html"><i class="ri-customer-service-line"></i> Contact Support</a>
+      </div>
+    </aside>
+
+    <!-- CONTENT -->
+    <main class="ship-content">
+
+      <!-- ═══ 1. DELIVERY CHARGES ═══ -->
+      <section class="ship-section" id="delivery-charges">
+        <div class="ship-section-header">
+          <div class="ship-section-icon"><i class="ri-truck-line"></i></div>
+          <h2>Delivery Charges<small>How we calculate shipping costs</small></h2>
+        </div>
+
+        <div class="ship-highlight">
+          <i class="ri-gift-2-line"></i>
+          <p><strong>Free Standard Shipping on all orders above ₹1500!</strong> For orders below ₹1500, a flat shipping charge of ₹80 applies. We believe good craft should reach you without unnecessary extra cost.</p>
+        </div>
+
+        <div class="ship-table-wrap">
+          <table class="ship-table">
+            <thead>
+              <tr>
+                <th>Order Value</th>
+                <th>Shipping Type</th>
+                <th>Charge</th>
+                <th>Estimated Time</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Below ₹1500</td>
+                <td>Standard Shipping</td>
+                <td><span class="badge-paid">₹80</span></td>
+                <td>5–8 business days</td>
+              </tr>
+              <tr>
+                <td>₹1500 and above</td>
+                <td>Standard Shipping</td>
+                <td><span class="badge-free">FREE</span></td>
+                <td>5–8 business days</td>
+              </tr>
+              <tr>
+                <td>Any amount</td>
+                <td>Express Shipping</td>
+                <td><span class="badge-express">₹200</span></td>
+                <td>2–3 business days</td>
+              </tr>
+              <tr>
+                <td>Any amount (COD)</td>
+                <td>Cash on Delivery</td>
+                <td><span class="badge-paid">₹60 extra</span></td>
+                <td>5–8 business days</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="ship-note">
+          <i class="ri-information-line"></i>
+          <span>Shipping charges are calculated at checkout before payment. The total you see at checkout is exactly what you pay — no hidden fees.</span>
+        </div>
+      </section>
+
+      <!-- ═══ 2. DELIVERY TIME ═══ -->
+      <section class="ship-section" id="delivery-time">
+        <div class="ship-section-header">
+          <div class="ship-section-icon"><i class="ri-time-line"></i></div>
+          <h2>Delivery Timeframe<small>When will my order arrive?</small></h2>
+        </div>
+
+        <div class="policy-grid" style="margin-bottom:20px;">
+          <div class="policy-card">
+            <div class="policy-card-icon">🏙️</div>
+            <h4>Metro Cities</h4>
+            <p>Delhi, Mumbai, Bangalore, Chennai, Hyderabad, Kolkata — <strong>3–5 business days</strong> for standard shipping.</p>
+          </div>
+          <div class="policy-card">
+            <div class="policy-card-icon">🏘️</div>
+            <h4>Tier 2 &amp; 3 Cities</h4>
+            <p>Most other cities and towns across India — <strong>5–8 business days</strong> for standard shipping.</p>
+          </div>
+          <div class="policy-card">
+            <div class="policy-card-icon">🏔️</div>
+            <h4>Remote / North-East</h4>
+            <p>Remote areas, J&amp;K, Ladakh, and North-East states — <strong>8–12 business days</strong>. Please plan accordingly.</p>
+          </div>
+          <div class="policy-card">
+            <div class="policy-card-icon">⚡</div>
+            <h4>Express Delivery</h4>
+            <p>Need it faster? Choose Express at checkout — guaranteed delivery in <strong>2–3 business days</strong> to most cities.</p>
+          </div>
+        </div>
+
+        <div class="ship-card">
+          <div class="ship-card-header">
+            <div class="ship-card-icon">📦</div>
+            <h3>Order Processing Time</h3>
+          </div>
+          <p>Orders are processed within <strong>1–2 business days</strong> of payment confirmation. Orders placed on weekends or public holidays are processed the next business day.</p>
+          <p>For made-to-order or customised items (stitching, blouse fall, etc.), please allow an additional <strong>3–5 business days</strong> for preparation before dispatch.</p>
+        </div>
+
+        <div class="ship-note">
+          <i class="ri-calendar-line"></i>
+          <span><strong>Business days</strong> are Monday to Saturday, excluding public holidays. Delivery timelines start from the dispatch date, not the order date.</span>
+        </div>
+      </section>
+
+      <!-- ═══ 3. ORDER TRACKING ═══ -->
+      <section class="ship-section" id="order-tracking">
+        <div class="ship-section-header">
+          <div class="ship-section-icon"><i class="ri-map-pin-2-line"></i></div>
+          <h2>Order Tracking<small>Stay updated on your shipment</small></h2>
+        </div>
+
+        <div class="ship-steps">
+          <div class="ship-step">
+            <div class="ship-step-num">1</div>
+            <div class="ship-step-body">
+              <h4>Order Confirmed</h4>
+              <p>You'll receive an email + SMS confirmation immediately after your order is placed with your Order ID.</p>
+            </div>
+          </div>
+          <div class="ship-step">
+            <div class="ship-step-num">2</div>
+            <div class="ship-step-body">
+              <h4>Order Dispatched</h4>
+              <p>Once your order is packed and handed to our courier partner, you'll receive a tracking number via email and SMS.</p>
+            </div>
+          </div>
+          <div class="ship-step">
+            <div class="ship-step-num">3</div>
+            <div class="ship-step-body">
+              <h4>Track in Real Time</h4>
+              <p>Use the tracking number on your courier partner's website, or log into your <a href="user-dashboard.html" style="color:var(--loom-primary);font-weight:600">Loom Indica account</a> to see live order status.</p>
+            </div>
+          </div>
+          <div class="ship-step">
+            <div class="ship-step-num">4</div>
+            <div class="ship-step-body">
+              <h4>Delivered to Your Door</h4>
+              <p>Our courier partner will attempt delivery at your address. If you're unavailable, they will reattempt once more or leave a delivery notice.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="ship-card" style="margin-top:20px;">
+          <div class="ship-card-header">
+            <div class="ship-card-icon">🚚</div>
+            <h3>Our Courier Partners</h3>
+          </div>
+          <p>We ship via reputed courier partners including <strong>Delhivery, Bluedart, Ekart, and India Post</strong> depending on your location and delivery preference. The courier is assigned automatically for the fastest service in your area.</p>
+        </div>
+      </section>
+
+      <!-- ═══ 4. COD POLICY ═══ -->
+      <section class="ship-section" id="cod-policy">
+        <div class="ship-section-header">
+          <div class="ship-section-icon"><i class="ri-money-rupee-circle-line"></i></div>
+          <h2>Cash on Delivery<small>How COD works at Loom Indica</small></h2>
+        </div>
+
+        <div class="ship-highlight">
+          <i class="ri-hand-coin-line"></i>
+          <p><strong>COD is available across India</strong> for orders up to ₹5,000. An additional COD handling fee of ₹60 applies, which covers the cost of cash collection by our courier partner.</p>
+        </div>
+
+        <div class="ship-card">
+          <div class="ship-card-header">
+            <div class="ship-card-icon">🔐</div>
+            <h3>Token Amount for COD Orders</h3>
+          </div>
+          <p>To reduce order cancellations and ensure our artisans are fairly compensated, <strong>COD orders above ₹1,500 require a token advance of ₹200</strong> to be paid online at the time of placing the order.</p>
+          <p>This token amount is fully adjusted against your total order value — you only pay the remaining balance on delivery. The token is <strong>non-refundable</strong> if the order is cancelled after dispatch.</p>
+        </div>
+
+        <div class="policy-grid">
+          <div class="policy-card">
+            <div class="policy-card-icon">✅</div>
+            <h4>COD Available For</h4>
+            <p>All orders below ₹5,000 across India. Please have exact change ready for the courier at the time of delivery.</p>
+          </div>
+          <div class="policy-card">
+            <div class="policy-card-icon">❌</div>
+            <h4>COD Not Available For</h4>
+            <p>Orders above ₹5,000, personalised / stitched items, and orders to certain remote PIN codes where COD isn't supported by our courier.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ═══ 5. RETURNS ═══ -->
+      <section class="ship-section" id="returns">
+        <div class="ship-section-header">
+          <div class="ship-section-icon"><i class="ri-arrow-go-back-line"></i></div>
+          <h2>Returns Policy<small>7-day return window</small></h2>
+        </div>
+
+        <div class="ship-highlight">
+          <i class="ri-shield-check-line"></i>
+          <p>We want you to love every piece you receive. If for any reason you're not satisfied, you may <strong>initiate a return within 7 days of delivery</strong>. Please read the conditions below carefully.</p>
+        </div>
+
+        <div class="ship-card">
+          <div class="ship-card-header">
+            <div class="ship-card-icon">✅</div>
+            <h3>Items Eligible for Return</h3>
+          </div>
+          <p>Items that qualify for return must meet <strong>all</strong> of the following conditions:</p>
+          <ul style="list-style:none;display:flex;flex-direction:column;gap:10px;margin-top:12px;">
+            <li style="display:flex;align-items:flex-start;gap:10px;font-size:14px;">
+              <span style="color:var(--loom-primary);margin-top:2px;"><i class="ri-checkbox-circle-line" style="font-size:18px;"></i></span>
+              <span>Returned within 7 calendar days of delivery date</span>
+            </li>
+            <li style="display:flex;align-items:flex-start;gap:10px;font-size:14px;">
+              <span style="color:var(--loom-primary);margin-top:2px;"><i class="ri-checkbox-circle-line" style="font-size:18px;"></i></span>
+              <span>Item is unused, unwashed, and in its original condition</span>
+            </li>
+            <li style="display:flex;align-items:flex-start;gap:10px;font-size:14px;">
+              <span style="color:var(--loom-primary);margin-top:2px;"><i class="ri-checkbox-circle-line" style="font-size:18px;"></i></span>
+              <span>All original tags, packaging, and polybag are intact</span>
+            </li>
+            <li style="display:flex;align-items:flex-start;gap:10px;font-size:14px;">
+              <span style="color:var(--loom-primary);margin-top:2px;"><i class="ri-checkbox-circle-line" style="font-size:18px;"></i></span>
+              <span>Return is accompanied by the original invoice</span>
+            </li>
+            <li style="display:flex;align-items:flex-start;gap:10px;font-size:14px;">
+              <span style="color:var(--loom-primary);margin-top:2px;"><i class="ri-checkbox-circle-line" style="font-size:18px;"></i></span>
+              <span>Return request was raised via our website or customer support before sending the item back</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="ship-card">
+          <div class="ship-card-header">
+            <div class="ship-card-icon">📋</div>
+            <h3>How to Initiate a Return</h3>
+          </div>
+          <div class="ship-steps" style="margin-top:8px;">
+            <div class="ship-step">
+              <div class="ship-step-num" style="background:var(--loom-accent);color:#1a1a2e;">1</div>
+              <div class="ship-step-body">
+                <h4>Contact Us First</h4>
+                <p>Email us at <a href="mailto:Loomindicaa@gmail.com" style="color:var(--loom-primary);font-weight:600">Loomindicaa@gmail.com</a> or WhatsApp us at +91 8010666345 within 7 days. Please share your Order ID and the reason for return along with clear photos of the item.</p>
+              </div>
+            </div>
+            <div class="ship-step">
+              <div class="ship-step-num" style="background:var(--loom-accent);color:#1a1a2e;">2</div>
+              <div class="ship-step-body">
+                <h4>Get Return Approval</h4>
+                <p>Our team will review your request within 24–48 hours and send you a Return Authorisation along with the return shipping address.</p>
+              </div>
+            </div>
+            <div class="ship-step">
+              <div class="ship-step-num" style="background:var(--loom-accent);color:#1a1a2e;">3</div>
+              <div class="ship-step-body">
+                <h4>Pack &amp; Ship the Item</h4>
+                <p>Pack the item securely in its original packaging. Ship it to the provided address via any reputed courier. <strong>Please use a trackable shipping service</strong> — Loom Indica is not responsible for items lost in transit during return.</p>
+              </div>
+            </div>
+            <div class="ship-step">
+              <div class="ship-step-num" style="background:var(--loom-accent);color:#1a1a2e;">4</div>
+              <div class="ship-step-body">
+                <h4>Quality Check &amp; Refund</h4>
+                <p>Once we receive and inspect the returned item (usually 2–3 days), we will process your refund or exchange as requested.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="ship-note ship-danger">
+          <i class="ri-error-warning-line"></i>
+          <span><strong>Return Shipping Cost:</strong> Customers bear the return shipping cost. A <strong>₹50 quality-handling deduction</strong> is applied on the refund amount for all returns (except in cases of defective or wrong items).</span>
+        </div>
+      </section>
+
+      <!-- ═══ 6. EXCHANGE ═══ -->
+      <section class="ship-section" id="exchange">
+        <div class="ship-section-header">
+          <div class="ship-section-icon"><i class="ri-exchange-line"></i></div>
+          <h2>Exchanges<small>Wrong size? We'll sort it.</small></h2>
+        </div>
+
+        <div class="ship-card">
+          <div class="ship-card-header">
+            <div class="ship-card-icon">🔄</div>
+            <h3>Size &amp; Colour Exchanges</h3>
+          </div>
+          <p>We offer <strong>one-time free exchange</strong> if you'd like a different size or colour of the same product, subject to availability. The item must meet all return eligibility criteria above.</p>
+          <p>To request an exchange, contact us within 7 days of delivery. If the requested size or colour is out of stock, we will issue a store credit or full refund instead.</p>
+        </div>
+
+        <div class="ship-note">
+          <i class="ri-information-line"></i>
+          <span>Exchanges for a different product (not same item, different size/colour) are not directly offered — you would need to return the original item and place a new order.</span>
+        </div>
+      </section>
+
+      <!-- ═══ 7. DAMAGED / WRONG ═══ -->
+      <section class="ship-section" id="damaged-goods">
+        <div class="ship-section-header">
+          <div class="ship-section-icon" style="background:var(--loom-secondary);"><i class="ri-error-warning-line"></i></div>
+          <h2>Damaged or Wrong Items<small>We take full responsibility</small></h2>
+        </div>
+
+        <div class="ship-highlight" style="border-color:var(--loom-secondary);">
+          <i class="ri-shield-star-line" style="color:var(--loom-secondary);"></i>
+          <p>If you receive a <strong>damaged, defective, or wrong item</strong> — we sincerely apologise. We take full responsibility and will resolve this at <strong>absolutely no cost</strong> to you, including return shipping.</p>
+        </div>
+
+        <div class="ship-card">
+          <div class="ship-card-header">
+            <div class="ship-card-icon">📸</div>
+            <h3>What to Do</h3>
+          </div>
+          <p>Please <strong>do not return the item yet</strong>. Instead:</p>
+          <ol style="padding-left:20px;display:flex;flex-direction:column;gap:10px;margin-top:10px;font-size:14px;color:var(--loom-text-muted);line-height:1.7;">
+            <li>Take clear photographs of the damaged / wrong item including the packaging.</li>
+            <li>Email us at <a href="mailto:Loomindicaa@gmail.com" style="color:var(--loom-primary);font-weight:600">Loomindicaa@gmail.com</a> with your Order ID and photos within <strong>48 hours of delivery</strong>.</li>
+            <li>Our team will arrange pickup at our cost and send a replacement or full refund within 3–5 business days.</li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- ═══ 8. NON-RETURNABLE ═══ -->
+      <section class="ship-section" id="non-returnable">
+        <div class="ship-section-header">
+          <div class="ship-section-icon" style="background:#dc2626;"><i class="ri-close-circle-line"></i></div>
+          <h2>Non-Returnable Items<small>Please read before ordering</small></h2>
+        </div>
+
+        <div class="ship-card">
+          <p>The following items <strong>cannot be returned</strong> due to hygiene, customisation, or the handmade nature of the product:</p>
+          <ul style="list-style:none;display:flex;flex-direction:column;gap:10px;margin-top:14px;">
+            <li style="display:flex;align-items:center;gap:10px;font-size:14px;"><span style="color:#dc2626;font-size:18px;"><i class="ri-close-circle-line"></i></span> Stitched or customised garments (blouses, petticoats, altered items)</li>
+            <li style="display:flex;align-items:center;gap:10px;font-size:14px;"><span style="color:#dc2626;font-size:18px;"><i class="ri-close-circle-line"></i></span> Items purchased during flash sales or marked as "Final Sale"</li>
+            <li style="display:flex;align-items:center;gap:10px;font-size:14px;"><span style="color:#dc2626;font-size:18px;"><i class="ri-close-circle-line"></i></span> Yardage / fabric by the metre (cut fabric)</li>
+            <li style="display:flex;align-items:center;gap:10px;font-size:14px;"><span style="color:#dc2626;font-size:18px;"><i class="ri-close-circle-line"></i></span> Items with broken or missing original tags or tampered packaging</li>
+            <li style="display:flex;align-items:center;gap:10px;font-size:14px;"><span style="color:#dc2626;font-size:18px;"><i class="ri-close-circle-line"></i></span> Items returned after the 7-day window has passed</li>
+            <li style="display:flex;align-items:center;gap:10px;font-size:14px;"><span style="color:#dc2626;font-size:18px;"><i class="ri-close-circle-line"></i></span> Items that show signs of use, wash, or damage not present at time of delivery</li>
+          </ul>
+        </div>
+
+        <div class="ship-note">
+          <i class="ri-information-line"></i>
+          <span>Natural colour variation, slight irregularities in weave, or minor differences from product photographs are inherent characteristics of handmade textiles and are <strong>not grounds for return or exchange</strong>.</span>
+        </div>
+      </section>
+
+      <!-- ═══ 9. REFUNDS ═══ -->
+      <section class="ship-section" id="refunds">
+        <div class="ship-section-header">
+          <div class="ship-section-icon"><i class="ri-refund-2-line"></i></div>
+          <h2>Refunds<small>How and when you get your money back</small></h2>
+        </div>
+
+        <div class="ship-table-wrap">
+          <table class="ship-table">
+            <thead>
+              <tr>
+                <th>Payment Method</th>
+                <th>Refund Destination</th>
+                <th>Estimated Time</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Credit / Debit Card</td>
+                <td>Original card</td>
+                <td>5–7 business days</td>
+              </tr>
+              <tr>
+                <td>UPI / Net Banking</td>
+                <td>Original account</td>
+                <td>3–5 business days</td>
+              </tr>
+              <tr>
+                <td>Razorpay / PhonePe</td>
+                <td>Original payment source</td>
+                <td>3–5 business days</td>
+              </tr>
+              <tr>
+                <td>Cash on Delivery (COD)</td>
+                <td>Bank transfer (NEFT)</td>
+                <td>5–7 business days after bank details received</td>
+              </tr>
+              <tr>
+                <td>Store Credit / Cashback</td>
+                <td>Loom Indica wallet</td>
+                <td>Within 24 hours</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="ship-card">
+          <div class="ship-card-header">
+            <div class="ship-card-icon">💬</div>
+            <h3>Important Refund Notes</h3>
+          </div>
+          <p>Refunds are initiated from our end within <strong>2 business days</strong> of approving the returned item. The time to appear in your account depends on your bank or payment provider.</p>
+          <p>For COD refunds, please share your bank account details (account number, IFSC, and account holder name) with our support team. We do not process COD refunds in cash.</p>
+          <p>If you haven't received your refund after the estimated period, please check with your bank first. If the issue persists, write to us at <a href="mailto:Loomindicaa@gmail.com" style="color:var(--loom-primary);font-weight:600">Loomindicaa@gmail.com</a>.</p>
+        </div>
+      </section>
+
+    </main>
+  </div>
+</div>
+
+<!-- NEWSLETTER -->
+<section class="li-newsletter">
+  <div class="container">
+    <div class="li-newsletter-inner">
+      <div style="display:inline-flex;align-items:center;gap:8px;color:var(--loom-accent-light);font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;margin-bottom:14px;">✦ Stay Connected ✦</div>
+      <h2>The Loom Letter</h2>
+      <p>Stories from the loom, new arrivals, craft heritage guides, and exclusive subscriber discounts — delivered to your inbox.</p>
+      <form class="li-newsletter-form" id="loom-newsletter-form">
+        <input type="email" placeholder="Your email address" required>
+        <button type="submit">Subscribe</button>
+      </form>
+      <div class="li-newsletter-note">No spam. Unsubscribe anytime.</div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<!-- <footer class="li-footer">
+  <div class="container">
+    <div class="li-footer-top">
+      <div class="li-footer-brand">
+        <div class="li-footer-logo">Loom <span>Indica</span></div>
+        <p>Celebrating India's handwoven heritage — connecting master weavers with a world that values authentic craft.</p>
+        <div class="li-footer-social">
+          <a href="#" class="li-social-btn" aria-label="Instagram"><i class="ri-instagram-line"></i></a>
+          <a href="#" class="li-social-btn" aria-label="Facebook"><i class="ri-facebook-line"></i></a>
+          <a href="#" class="li-social-btn" aria-label="Pinterest"><i class="ri-pinterest-line"></i></a>
+          <a href="#" class="li-social-btn" aria-label="YouTube"><i class="ri-youtube-line"></i></a>
+        </div>
+      </div>
+      <div class="li-footer-col">
+        <h5>Quick Links</h5>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="shop.html">All Products</a></li>
+          <li><a href="shop.html?sort=new">New Arrivals</a></li>
+          <li><a href="shop.html?sort=sale">Sale</a></li>
+          <li><a href="about-us.html">Our Story</a></li>
+          <li><a href="blog.html">Loom Journal</a></li>
+        </ul>
+      </div>
+      <div class="li-footer-col">
+        <h5>Help</h5>
+        <ul>
+          <li><a href="faq.html">FAQs</a></li>
+          <li><a href="shipping.html" style="color:var(--loom-accent-light);font-weight:600;">Shipping &amp; Returns</a></li>
+          <li><a href="size-guide.html">Size Guide</a></li>
+          <li><a href="care-guide.html">Care Instructions</a></li>
+          <li><a href="contact.html">Contact Us</a></li>
+        </ul>
+      </div>
+      <div class="li-footer-col">
+        <h5>Policies</h5>
+        <ul>
+          <li><a href="privacy.html">Privacy Policy</a></li>
+          <li><a href="terms.html">Terms of Service</a></li>
+          <li><a href="return-policy.html">Return Policy</a></li>
+        </ul>
+      </div>
+      <div class="li-footer-col">
+        <h5>Contact</h5>
+        <ul class="li-footer-contact">
+          <li><i class="ri-mail-line"></i><span>Loomindicaa@gmail.com</span></li>
+          <li><i class="ri-phone-line"></i><span>+91 98765 43210</span></li>
+          <li><i class="ri-map-pin-line"></i><span>Lucknow, Uttar Pradesh, India</span></li>
+          <li><i class="ri-time-line"></i><span>Mon–Sat, 10am – 6pm IST</span></li>
+        </ul>
+      </div>
+    </div>
+    <hr class="li-footer-divider">
+    <div class="li-footer-bottom">
+      <span>© 2026 Loom Indica. All rights reserved.</span>
+      <div class="li-footer-pay">
+        <span class="li-pay-badge">UPI</span>
+        <span class="li-pay-badge">Visa</span>
+        <span class="li-pay-badge">Mastercard</span>
+        <span class="li-pay-badge">Razorpay</span>
+        <span class="li-pay-badge">COD</span>
+      </div>
+    </div>
+  </div>
+</footer> -->
+<div id="footer-container"></div>
+
+<!-- MOBILE NAV -->
+<nav class="li-mobile-nav" aria-label="Mobile navigation">
+  <ul>
+    <a href="index.html" class="li-action-btn"><i class="ri-home-line"></i><span style="font-size:10px;font-weight:600">Home</span></a>
+    <a href="shop.html"  class="li-action-btn"><i class="ri-store-line"></i><span style="font-size:10px;font-weight:600">Shop</span></a>
+    <a href="wishlist.html" class="li-action-btn"><i class="ri-heart-line"></i><span style="font-size:10px;font-weight:600">Wishlist</span><span class="li-badge loom-wishlist-count" style="display:none">0</span></a>
+    <a href="cart.html"  class="li-action-btn"><i class="ri-shopping-bag-line"></i><span style="font-size:10px;font-weight:600">Cart</span><span class="li-badge loom-cart-count" style="display:none">0</span></a>
+    <a href="user-dashboard.html" class="li-action-btn"><i class="ri-user-line"></i><span style="font-size:10px;font-weight:600">Account</span></a>
+  </ul>
+</nav>
+
+<div id="loom-toast-container" aria-live="polite"></div>
+
+<!-- SCRIPTS -->
+<script src="../assets/js/loom-api.js"></script>
+<script src="../assets/js/loom-store.js"></script>
+<script src="../assets/js/loom-nav.js"></script>
+<script src="../assets/js/loom-wishlist.js"></script>
+
+<script>
+
+
+fetch('footer.html')
+  .then(res => res.text())
+  .then(data => {
+    document.getElementById('footer-container').innerHTML = data;
+  });
+/* ─── Mobile Drawer ─────────────────────────────── */
+// const menuBtn    = document.getElementById('liBtnMenu');
+const drawerEl   = document.getElementById('mobileDrawer');
+// const closeBtn   = document.getElementById('drawerClose');
+const overlayEl  = document.getElementById('drawerOverlay');
+// const openDrawer  = () => { drawerEl.classList.add('open');  overlayEl.classList.add('open');  document.body.style.overflow = 'hidden'; };
+// const closeDrawer = () => { drawerEl.classList.remove('open'); overlayEl.classList.remove('open'); document.body.style.overflow = ''; };
+menuBtn?.addEventListener('click', openDrawer);
+closeBtn?.addEventListener('click', closeDrawer);
+overlayEl?.addEventListener('click', closeDrawer);
+
+/* ─── Sidebar TOC Active State on Scroll ────────── */
+const tocLinks   = document.querySelectorAll('.ship-toc a');
+const sections   = document.querySelectorAll('.ship-section');
+
+function updateTOC() {
+  let current = '';
+  sections.forEach(sec => {
+    if (window.scrollY >= sec.offsetTop - 120) current = sec.id;
+  });
+  tocLinks.forEach(link => {
+    link.classList.toggle('active', link.getAttribute('href') === '#' + current);
+  });
+}
+window.addEventListener('scroll', updateTOC, { passive: true });
+updateTOC();
+
+/* ─── Header Search ─────────────────────────────── */
+document.getElementById('header-search')?.addEventListener('keydown', e => {
+  if (e.key === 'Enter') {
+    const q = e.target.value.trim();
+    if (q) window.location.href = `shop.html?q=${encodeURIComponent(q)}`;
+  }
+});
+
+/* ─── Newsletter ─────────────────────────────────── */
+document.getElementById('loom-newsletter-form')?.addEventListener('submit', async e => {
+  e.preventDefault();
+  const email = e.target.querySelector('input[type=email]').value.trim();
+  if (!email) return;
+  const btn = e.target.querySelector('button');
+  const orig = btn.textContent;
+  btn.disabled = true; btn.textContent = 'Subscribing…';
+  try {
+    if (window.LoomAPI) await LoomAPI.Newsletter.subscribe(email);
+    btn.textContent = '✓ Subscribed!';
+    e.target.reset();
+  } catch { btn.textContent = 'Try again'; }
+  setTimeout(() => { btn.disabled = false; btn.textContent = orig; }, 3000);
+});
+
+/* ─── Page Loader ───────────────────────────────── */
+setTimeout(() => document.getElementById('pageLoader')?.classList.add('hidden'), 600);
+window.addEventListener('load', () => setTimeout(() => document.getElementById('pageLoader')?.classList.add('hidden'), 300));
+
+/* ─── Nav build (matches index.html pattern) ────── */
+document.addEventListener('DOMContentLoaded', async () => {
+  try {
+    if (window.LoomAPI) {
+      const data = await LoomAPI.Categories.all().catch(() => null);
+      const cats = data?.results || data?.data || data || [];
+      if (cats.length && typeof buildNav === 'function') {
+        await buildNav(cats);
+        if (typeof buildDrawer === 'function') buildDrawer(cats);
+        const catSel = document.getElementById('searchCatFilter');
+        if (catSel) cats.forEach(c => {
+          const o = document.createElement('option');
+          o.value = c.slug || c.id; o.textContent = c.name;
+          catSel.appendChild(o);
+        });
+      }
+    }
+  } catch(e) { console.warn('[Nav] categories failed:', e.message); }
+  window.LoomWishlist?.updateWishlistBadge?.();
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,2977 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="My Wishlist — Loom Indica handwoven Indian clothing. Save your favourite handwoven pieces.">
+    <meta name="theme-color" content="#3D2B6B">
+    <title>Wishlist — Loom Indica</title>
+    <link rel="icon" href="../assets/images/favicon/icon-192x192.png">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com/">
+    <link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,600&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/4.2.0/remixicon.min.css">
+
+    <!-- Vendors -->
+    <link id="bootstrap-style" rel="stylesheet" href="../assets/css/vendors/bootstrap/bootstrap.css">
+    <link rel="stylesheet" href="../assets/css/fontawesome.css">
+    <link rel="stylesheet" href="../assets/css/vendors/iconsax.css">
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="stylesheet" href="../assets/css/loom-indica.css">
+    <link rel="stylesheet" href="../assets/css/loom-nav.css">
+    <link rel="stylesheet" href="../assets/css/loom-nav-fix.css">
+
+    <style>
+
+         .li-mobile-nav{display:none;position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--loom-border);z-index:1000;padding:6px 0}
+    .li-mobile-nav ul{display:flex;list-style:none;justify-content:space-around;margin:0;padding:0}
+    .li-mobile-nav ul li a{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10px;font-weight:600;color:var(--loom-text-muted);padding:4px 8px}
+    .li-mobile-nav ul li a i{font-size:20px}
+
+     .li-header-actions {
+      display: flex;
+      align-items: center;
+      gap: 2px;
+      flex-shrink: 0;
+    }
+
+    .li-action-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      padding: 7px 12px;
+      color: var(--loom-text);
+      border-radius: 8px;
+      transition: background 0.2s, color 0.2s;
+      position: relative;
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+    }
+
+    .li-action-btn:hover {
+      background: var(--loom-bg-warm);
+      color: var(--loom-primary);
+    }
+
+    .li-action-btn i {
+      font-size: 22px;
+      line-height: 1;
+    }
+
+    .li-badge {
+      position: absolute;
+      top: 4px;
+      right: 8px;
+      background: var(--loom-secondary);
+      color: #fff;
+      font-size: 9px;
+      font-weight: 700;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid #fff;
+    }
+
+    .li-btn-menu {
+      display: none;
+      background: none;
+      border: none;
+      font-size: 26px;
+      color: var(--loom-text);
+      cursor: pointer;
+      padding: 4px;
+    }
+        /* ══════════════════════════════════════════════════════════
+     
+    ══════════════════════════════════════════════════════════ */
+        :root {
+            --loom-primary: #3D2B6B;
+            --loom-primary-light: #5A4090;
+            --loom-primary-dark: #291B4A;
+            --loom-accent: #D4A017;
+            --loom-accent-light: #F0BF3A;
+            --loom-secondary: #B85C38;
+            --loom-bg: #FAF7F2;
+            --loom-bg-warm: #F3EDE1;
+            --loom-bg-card: #FFFFFF;
+            --loom-text: #1A1A2E;
+            --loom-text-muted: #6C6C80;
+            --loom-border: #E8E2D8;
+            --font-heading: 'Cormorant Garamond', serif;
+            --font-body: 'DM Sans', sans-serif;
+            --shadow-sm: 0 2px 8px rgba(61, 43, 107, 0.08);
+            --shadow-md: 0 4px 20px rgba(61, 43, 107, 0.12);
+            --shadow-lg: 0 8px 40px rgba(61, 43, 107, 0.18);
+            --transition: 0.28s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-body);
+            background: var(--loom-bg);
+            color: var(--loom-text);
+            -webkit-font-smoothing: antialiased;
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* ── PAGE LOADER ── */
+        .page-loader {
+            position: fixed;
+            inset: 0;
+            background: var(--loom-bg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            transition: opacity 0.5s, visibility 0.5s;
+        }
+
+        .page-loader.hidden {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        .li-loader {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 18px;
+        }
+
+        .li-loader-brand {
+            font-family: var(--font-heading);
+            font-size: 1.8rem;
+            color: var(--loom-primary);
+            letter-spacing: 0.05em;
+        }
+
+        .li-loader-dots {
+            display: flex;
+            gap: 8px;
+        }
+
+        .li-loader-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            animation: dot-bounce 1.2s infinite ease-in-out both;
+        }
+
+        .li-loader-dot:nth-child(1) {
+            background: var(--loom-primary);
+        }
+
+        .li-loader-dot:nth-child(2) {
+            background: var(--loom-accent);
+            animation-delay: 0.2s;
+        }
+
+        .li-loader-dot:nth-child(3) {
+            background: var(--loom-secondary);
+            animation-delay: 0.4s;
+        }
+
+        @keyframes dot-bounce {
+
+            0%,
+            80%,
+            100% {
+                transform: scale(0)
+            }
+
+            40% {
+                transform: scale(1)
+            }
+        }
+
+        /* ── PROMO BAR ── */
+        .promo-bar {
+            background: var(--loom-primary);
+            color: rgba(255, 255, 255, 0.88);
+            font-size: 12.5px;
+            letter-spacing: 0.05em;
+            padding: 9px 0;
+            text-align: center;
+        }
+
+        .promo-items {
+            display: flex;
+            justify-content: center;
+            gap: 36px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .promo-items span {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .promo-items a {
+            color: var(--loom-accent-light);
+            font-weight: 600;
+        }
+
+        .promo-sep {
+            color: rgba(255, 255, 255, 0.25);
+            font-size: 16px;
+        }
+
+        /* ── HEADER ── */
+       .li-header {
+      background: #fff;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 2px 16px rgba(61, 43, 107, 0.09);
+    }
+
+    .li-header-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 0;
+      gap: 20px;
+    }
+
+    .li-logo {
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+    }
+
+    .li-logo img {
+      height: 48px;
+      width: auto;
+    }
+
+    .li-logo-text {
+      font-family: var(--font-heading);
+      font-size: 1.7rem;
+      font-weight: 700;
+      color: var(--loom-primary);
+      letter-spacing: 0.02em;
+      line-height: 1;
+    }
+
+    .li-logo-text span {
+      color: var(--loom-accent);
+    }
+
+    /* Search */
+    .li-search-wrap {
+      flex: 1;
+      max-width: 540px;
+      display: flex;
+      align-items: center;
+      border: 1.5px solid var(--loom-border);
+      border-radius: 8px;
+      overflow: hidden;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      background: #fff;
+    }
+
+    .li-search-wrap:focus-within {
+      border-color: var(--loom-primary);
+      box-shadow: 0 0 0 3px rgba(61, 43, 107, 0.08);
+    }
+
+    .li-search-cat {
+      border: none;
+      background: var(--loom-bg-warm);
+      padding: 10px 12px;
+      font-size: 13px;
+      font-family: var(--font-body);
+      color: var(--loom-text);
+      cursor: pointer;
+      outline: none;
+      border-right: 1.5px solid var(--loom-border);
+      min-width: 90px;
+      max-width: 130px;
+    }
+
+    .li-search-input {
+      flex: 1;
+      border: none;
+      padding: 10px 14px;
+      font-size: 14px;
+      font-family: var(--font-body);
+      background: #fff;
+      outline: none;
+      color: var(--loom-text);
+    }
+
+    .li-search-input::placeholder {
+      color: var(--loom-text-muted);
+    }
+
+    .li-search-btn {
+      background: var(--loom-primary);
+      border: none;
+      color: #fff;
+      padding: 10px 20px;
+      cursor: pointer;
+      font-size: 18px;
+      transition: background 0.2s;
+      display: flex;
+      align-items: center;
+    }
+
+    .li-search-btn:hover {
+      background: var(--loom-primary-light);
+    }
+
+    /* Header actions */
+    .li-header-actions {
+      display: flex;
+      align-items: center;
+      gap: 2px;
+      flex-shrink: 0;
+    }
+
+    .li-action-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      padding: 7px 12px;
+      color: var(--loom-text);
+      border-radius: 8px;
+      transition: background 0.2s, color 0.2s;
+      position: relative;
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+    }
+
+    .li-action-btn:hover {
+      background: var(--loom-bg-warm);
+      color: var(--loom-primary);
+    }
+
+    .li-action-btn i {
+      font-size: 22px;
+      line-height: 1;
+    }
+
+    .li-badge {
+      position: absolute;
+      top: 4px;
+      right: 8px;
+      background: var(--loom-secondary);
+      color: #fff;
+      font-size: 9px;
+      font-weight: 700;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid #fff;
+    }
+
+    .li-btn-menu {
+      display: none;
+      background: none;
+      border: none;
+      font-size: 26px;
+      color: var(--loom-text);
+      cursor: pointer;
+      padding: 4px;
+    }
+
+    /* ── MEGA NAV ────────────────────────────────────── */
+    .li-nav-bar {
+      background: var(--loom-primary);
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      overflow: visible !important;
+    }
+
+    .li-nav-bar .container {
+      position: relative;
+    }
+
+    .li-nav-list {
+      display: flex;
+      list-style: none;
+      gap: 0;
+      flex-wrap: wrap;
+      overflow: visible !important;
+      margin-bottom: 0;
+    }
+
+    .li-nav-item {
+      position: relative;
+    }
+
+    .li-nav-item.mega-parent {
+      position: static;
+    }
+
+    .li-nav-item>a {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      padding: 13px 16px;
+      color: rgba(255, 255, 255, 0.88);
+      font-size: 13.5px;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+      transition: background 0.2s, color 0.2s;
+      position: relative;
+    }
+
+    /* Bridge to prevent hover loss between nav item and dropdown */
+    .li-nav-item>a::after {
+      content: '';
+      position: absolute;
+      top: 100%;
+      left: 0;
+      width: 100%;
+      height: 40px;
+      background: transparent;
+      z-index: 10;
+    }
+
+    .li-nav-item>a i {
+      font-size: 13px;
+      opacity: 0.7;
+      transition: transform 0.2s;
+    }
+
+    .li-nav-item:hover>a {
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+    }
+
+    .li-nav-item:hover>a i {
+      transform: rotate(180deg);
+      opacity: 1;
+    }
+
+    .li-nav-item>a.nav-accent {
+      color: var(--loom-accent-light);
+      font-weight: 700;
+    }
+
+    .li-nav-item>a.nav-sale {
+      color: #ff9a6c;
+      font-weight: 700;
+    }
+
+    /* Mega Menu */
+    .li-mega-wrapper {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      width: 100%;
+      background: #fff;
+      border-top: 3px solid var(--loom-accent);
+      box-shadow: 0 16px 48px rgba(0, 0, 0, 0.14);
+      border-radius: 0 0 14px 14px;
+      padding: 0;
+      display: none;
+      z-index: 9999;
+      flex-direction: row;
+    }
+
+    .li-mega-wrapper::before {
+      content: '';
+      position: absolute;
+      top: -20px;
+      left: 0;
+      right: 0;
+      height: 20px;
+      background: transparent;
+    }
+
+    .li-nav-item:hover .li-mega-wrapper {
+      display: flex;
+    }
+
+    /* Mega left sidebar (sub-category groups) */
+    .li-mega-sidebar {
+      width: 200px;
+      flex-shrink: 0;
+      background: var(--loom-bg-warm);
+      border-radius: 0 0 0 14px;
+      padding: 12px 0;
+      border-right: 1px solid var(--loom-border);
+    }
+
+    .li-mega-sidebar ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .li-mega-side-item {
+      padding: 10px 18px;
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--loom-text);
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s;
+      border-left: 3px solid transparent;
+    }
+
+    .li-mega-side-toggle {
+      width: 100%;
+      text-align: left;
+      background: none;
+      border: none;
+      font: inherit;
+      color: inherit;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+      padding: 0;
+    }
+
+    .li-mega-side-item:hover,
+    .li-mega-side-item.active {
+      background: #fff;
+      color: var(--loom-primary);
+      border-left-color: var(--loom-accent);
+    }
+
+    .li-mega-side-item i {
+      font-size: 12px;
+      opacity: 0.5;
+    }
+
+    /* Mega right panel */
+    .li-mega-panel {
+      flex: 1;
+      display: none;
+      padding: 24px 28px;
+      gap: 0;
+      animation: fadeInPanel 0.15s ease;
+    }
+
+    .li-mega-panel.active {
+      display: flex;
+      gap: 20px;
+    }
+
+    @keyframes fadeInPanel {
+      from {
+        opacity: 0;
+        transform: translateX(6px)
+      }
+
+      to {
+        opacity: 1;
+        transform: none
+      }
+    }
+
+    .li-mega-col {
+      flex: 1;
+      min-width: 140px;
+    }
+
+    .li-mega-col+.li-mega-col {
+      padding-left: 20px;
+      border-left: 1px solid var(--loom-border);
+    }
+
+    .li-mega-col-title {
+      font-family: var(--font-body);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--loom-accent);
+      margin-bottom: 14px;
+      padding-bottom: 8px;
+      border-bottom: 1.5px solid var(--loom-border);
+    }
+
+    .li-mega-col ul {
+      list-style: none;
+    }
+
+    .li-mega-col ul li a {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 0;
+      font-size: 13.5px;
+      color: var(--loom-text);
+      transition: color 0.2s, padding-left 0.2s;
+    }
+
+    .li-mega-col ul li a::before {
+      content: '';
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: var(--loom-border);
+      flex-shrink: 0;
+      transition: background 0.2s;
+    }
+
+    .li-mega-col ul li a:hover {
+      color: var(--loom-primary);
+      padding-left: 4px;
+    }
+
+    .li-mega-col ul li a:hover::before {
+      background: var(--loom-accent);
+    }
+
+    .li-mega-banner {
+      width: 160px;
+      flex-shrink: 0;
+      padding-left: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .li-mega-banner-img {
+      width: 100%;
+      aspect-ratio: 2/3;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .li-mega-banner-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .li-mega-banner p {
+      font-size: 12px;
+      color: var(--loom-text-muted);
+      line-height: 1.5;
+    }
+
+    .li-mega-banner a {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--loom-primary);
+      letter-spacing: 0.04em;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .li-mega-banner a:hover {
+      color: var(--loom-accent);
+    }
+
+    /* Simple dropdown */
+    .li-dropdown {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      min-width: 210px;
+      background: #fff;
+      border-top: 3px solid var(--loom-accent);
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.12);
+      border-radius: 0 0 12px 12px;
+      padding: 10px 0;
+      display: none;
+      z-index: 999;
+    }
+
+    .li-dropdown::before {
+      content: '';
+      position: absolute;
+      top: -20px;
+      left: 0;
+      right: 0;
+      height: 20px;
+      background: transparent;
+    }
+
+    .li-nav-item:hover .li-dropdown {
+      display: block;
+    }
+
+    .li-dropdown a {
+      display: block;
+      padding: 9px 20px;
+      font-size: 13.5px;
+      color: var(--loom-text);
+      transition: background 0.15s, color 0.15s, padding 0.15s;
+    }
+
+    .li-dropdown a:hover {
+      background: var(--loom-bg-warm);
+      color: var(--loom-primary);
+      padding-left: 26px;
+    }
+
+    /* Nav skeleton for loading state */
+    .li-nav-skeleton {
+      display: flex;
+      gap: 2px;
+      padding: 6px 0;
+    }
+
+    .li-nav-skel-item {
+      height: 30px;
+      border-radius: 4px;
+      background: rgba(255, 255, 255, 0.15);
+      animation: navShimmer 1.4s infinite;
+    }
+
+    @keyframes navShimmer {
+
+      0%,
+      100% {
+        opacity: 0.4
+      }
+
+      50% {
+        opacity: 0.9
+      }
+    }
+
+        /* ══════════════════════════════════════════
+       MOBILE DRAWER (identical to index.html)
+    ══════════════════════════════════════════ */
+        .li-mobile-drawer {
+            position: fixed;
+            top: 0;
+            left: -100%;
+            width: 320px;
+            height: 100vh;
+            background: #fff;
+            z-index: 10000;
+            overflow-y: auto;
+            transition: left 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 4px 0 32px rgba(0, 0, 0, 0.18);
+        }
+
+        .li-mobile-drawer.open {
+            left: 0;
+        }
+
+        .li-drawer-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.45);
+            z-index: 9999;
+        }
+
+        .li-drawer-overlay.open {
+            display: block;
+        }
+
+        .li-drawer-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 16px 20px;
+            border-bottom: 1px solid var(--loom-border);
+            background: var(--loom-primary);
+        }
+
+        .li-drawer-header .li-logo-text {
+            color: #fff;
+        }
+
+        .li-drawer-header .li-logo-text span {
+            color: var(--loom-accent);
+        }
+
+        .li-drawer-close {
+            background: none;
+            border: none;
+            color: #fff;
+            font-size: 24px;
+            cursor: pointer;
+        }
+
+        .li-drawer-body {
+            padding: 16px 0;
+        }
+
+        .li-drawer-cat {
+            border-bottom: 1px solid var(--loom-border);
+        }
+
+        .li-drawer-cat-toggle {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 13px 20px;
+            font-size: 14.5px;
+            font-weight: 600;
+            color: var(--loom-text);
+            cursor: pointer;
+            background: none;
+            border: none;
+            width: 100%;
+            text-align: left;
+        }
+
+        .li-drawer-cat-toggle i {
+            font-size: 16px;
+            color: var(--loom-text-muted);
+            transition: transform 0.2s;
+        }
+
+        .li-drawer-cat-toggle.open i {
+            transform: rotate(180deg);
+            color: var(--loom-primary);
+        }
+
+        .li-drawer-sub {
+            display: none;
+            background: var(--loom-bg-warm);
+            padding: 8px 0;
+        }
+
+        .li-drawer-sub.open {
+            display: block;
+        }
+
+        .li-drawer-sub a {
+            display: block;
+            padding: 8px 32px;
+            font-size: 13.5px;
+            color: var(--loom-text-muted);
+            transition: color 0.15s;
+        }
+
+        .li-drawer-sub a:hover {
+            color: var(--loom-primary);
+        }
+
+        .li-drawer-sub .li-drawer-sub-title {
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--loom-accent);
+            padding: 10px 20px 4px;
+            display: block;
+        }
+
+        .li-drawer-links {
+            padding: 12px 0;
+        }
+
+        .li-drawer-links a {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 20px;
+            font-size: 14px;
+            color: var(--loom-text);
+            transition: color 0.15s;
+        }
+
+        .li-drawer-links a:hover {
+            color: var(--loom-primary);
+        }
+
+        .li-drawer-links a i {
+            font-size: 18px;
+            color: var(--loom-text-muted);
+        }
+
+        /* ── BREADCRUMB ── */
+        .li-breadcrumb {
+            border-bottom: 1px solid var(--loom-border);
+            padding: 10px 0;
+            background: #fff;
+        }
+
+        .li-breadcrumb ol {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            list-style: none;
+            font-size: 12.5px;
+            color: var(--loom-text-muted);
+        }
+
+        .li-breadcrumb a {
+            color: var(--loom-primary);
+        }
+
+        .li-breadcrumb .sep::before {
+            content: '/';
+            color: var(--loom-border);
+        }
+
+        /* ══════════════════════════════════════════
+       WISHLIST HERO STRIP
+    ══════════════════════════════════════════ */
+        .wl-hero {
+            background: linear-gradient(135deg, var(--loom-primary) 0%, var(--loom-primary-dark) 100%);
+            padding: 40px 0 36px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .wl-hero::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-image: radial-gradient(circle at 80% 50%, rgba(212, 160, 23, 0.12) 0%, transparent 60%),
+                radial-gradient(circle at 20% 80%, rgba(184, 92, 56, 0.1) 0%, transparent 50%);
+        }
+
+        .wl-hero-motif {
+            position: absolute;
+            right: 5%;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 120px;
+            opacity: 0.06;
+            color: #fff;
+            line-height: 1;
+            pointer-events: none;
+            font-family: var(--font-heading);
+        }
+
+        .wl-hero-inner {
+            position: relative;
+            z-index: 1;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .wl-hero-eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--loom-accent-light);
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+        }
+
+        .wl-hero-title {
+            font-family: var(--font-heading);
+            font-size: clamp(2rem, 4vw, 2.8rem);
+            font-weight: 600;
+            color: #fff;
+            line-height: 1.1;
+            margin-bottom: 6px;
+        }
+
+        .wl-hero-sub {
+            font-size: 13.5px;
+            color: rgba(255, 255, 255, 0.62);
+        }
+
+        .wl-hero-actions {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .wl-btn-add-all {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--loom-accent);
+            color: var(--loom-primary-dark);
+            border: none;
+            border-radius: 8px;
+            padding: 11px 22px;
+            font-size: 13.5px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background 0.2s, transform 0.15s;
+            font-family: var(--font-body);
+        }
+
+        .wl-btn-add-all:hover {
+            background: var(--loom-accent-light);
+            transform: translateY(-1px);
+        }
+
+        .wl-btn-add-all:disabled {
+            opacity: 0.65;
+            pointer-events: none;
+        }
+
+        .wl-btn-share {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255, 255, 255, 0.12);
+            color: #fff;
+            border: 1.5px solid rgba(255, 255, 255, 0.25);
+            border-radius: 8px;
+            padding: 10px 18px;
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background 0.2s;
+            font-family: var(--font-body);
+            backdrop-filter: blur(4px);
+        }
+
+        .wl-btn-share:hover {
+            background: rgba(255, 255, 255, 0.22);
+        }
+
+        .wl-btn-clear {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(184, 92, 56, 0.18);
+            color: #ffb9a0;
+            border: 1.5px solid rgba(184, 92, 56, 0.35);
+            border-radius: 8px;
+            padding: 10px 18px;
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background 0.2s;
+            font-family: var(--font-body);
+        }
+
+        .wl-btn-clear:hover {
+            background: rgba(184, 92, 56, 0.30);
+        }
+
+        /* ══════════════════════════════════════════
+       GUEST LOGIN BANNER
+    ══════════════════════════════════════════ */
+        .wl-login-banner {
+            background: linear-gradient(135deg, #fff8ee 0%, #fdf4e4 100%);
+            border: 1.5px solid rgba(212, 160, 23, 0.3);
+            border-radius: 14px;
+            padding: 20px 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 16px;
+            margin-bottom: 28px;
+            box-shadow: 0 2px 12px rgba(212, 160, 23, 0.1);
+        }
+
+        .wl-login-banner-left {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .wl-login-banner-icon {
+            width: 46px;
+            height: 46px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, var(--loom-accent), var(--loom-secondary));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-size: 20px;
+            flex-shrink: 0;
+        }
+
+        .wl-login-banner-text h4 {
+            font-family: var(--font-heading);
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--loom-primary);
+            margin-bottom: 2px;
+        }
+
+        .wl-login-banner-text p {
+            font-size: 12.5px;
+            color: var(--loom-text-muted);
+        }
+
+        .wl-login-banner-actions {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .wl-btn-login {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            background: var(--loom-primary);
+            color: #fff;
+            border-radius: 8px;
+            padding: 9px 18px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s;
+            font-family: var(--font-body);
+            border: none;
+        }
+
+        .wl-btn-login:hover {
+            background: var(--loom-primary-light);
+        }
+
+        .wl-btn-register {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            background: transparent;
+            color: var(--loom-primary);
+            border: 1.5px solid var(--loom-primary);
+            border-radius: 8px;
+            padding: 8px 18px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-family: var(--font-body);
+        }
+
+        .wl-btn-register:hover {
+            background: var(--loom-primary);
+            color: #fff;
+        }
+
+        /* ══════════════════════════════════════════
+       FILTER / SORT BAR
+    ══════════════════════════════════════════ */
+        .wl-filter-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+
+        .wl-count-label {
+            font-size: 14px;
+            color: var(--loom-text-muted);
+        }
+
+        .wl-count-label strong {
+            color: var(--loom-text);
+            font-weight: 600;
+        }
+
+        .wl-sort-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .wl-sort-label {
+            font-size: 13px;
+            color: var(--loom-text-muted);
+        }
+
+        .wl-sort-select {
+            border: 1.5px solid var(--loom-border);
+            border-radius: 8px;
+            padding: 7px 28px 7px 12px;
+            font-size: 13px;
+            font-family: var(--font-body);
+            color: var(--loom-text);
+            background: #fff;
+            cursor: pointer;
+            outline: none;
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%236C6C80'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 10px center;
+        }
+
+        .wl-sort-select:focus {
+            border-color: var(--loom-primary);
+        }
+
+        .wl-view-toggle {
+            display: flex;
+            gap: 4px;
+        }
+
+        .wl-view-btn {
+            width: 34px;
+            height: 34px;
+            border-radius: 7px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1.5px solid var(--loom-border);
+            background: #fff;
+            color: var(--loom-text-muted);
+            cursor: pointer;
+            transition: all 0.2s;
+            font-size: 16px;
+        }
+
+        .wl-view-btn.active {
+            border-color: var(--loom-primary);
+            background: var(--loom-primary);
+            color: #fff;
+        }
+
+        /* ══════════════════════════════════════════
+       SKELETON LOADER
+    ══════════════════════════════════════════ */
+        .wl-skeleton-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .wl-skel-card {
+            background: #fff;
+            border-radius: 14px;
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .wl-skel-img {
+            width: 100%;
+            aspect-ratio: 3/4;
+            background: linear-gradient(90deg, #f0e8d8 0%, #f8f2e8 50%, #f0e8d8 100%);
+            background-size: 200% 100%;
+            animation: shimmer 1.5s infinite;
+        }
+
+        .wl-skel-body {
+            padding: 14px;
+        }
+
+        .wl-skel-line {
+            height: 12px;
+            border-radius: 6px;
+            margin-bottom: 8px;
+            background: linear-gradient(90deg, #f0e8d8 0%, #f8f2e8 50%, #f0e8d8 100%);
+            background-size: 200% 100%;
+            animation: shimmer 1.5s infinite;
+        }
+
+        .wl-skel-line.short {
+            width: 60%;
+        }
+
+        .wl-skel-line.xshort {
+            width: 40%;
+        }
+
+        .wl-skel-btn {
+            height: 36px;
+            border-radius: 8px;
+            margin-top: 10px;
+            background: linear-gradient(90deg, #f0e8d8 0%, #f8f2e8 50%, #f0e8d8 100%);
+            background-size: 200% 100%;
+            animation: shimmer 1.5s infinite;
+        }
+
+        @keyframes shimmer {
+            0% {
+                background-position: 200% 0
+            }
+
+            100% {
+                background-position: -200% 0
+            }
+        }
+
+        /* ══════════════════════════════════════════
+       PRODUCT GRID
+    ══════════════════════════════════════════ */
+        #wl-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 20px;
+        }
+
+        #wl-grid.list-view {
+            grid-template-columns: 1fr;
+        }
+
+        /* ── PRODUCT CARD ── */
+        .wl-card {
+            background: var(--loom-bg-card);
+            border-radius: 14px;
+            overflow: hidden;
+            position: relative;
+            box-shadow: var(--shadow-sm);
+            transition: transform var(--transition), box-shadow var(--transition);
+            animation: card-in 0.4s ease both;
+        }
+
+        .wl-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-md);
+        }
+
+        @keyframes card-in {
+            from {
+                opacity: 0;
+                transform: translateY(16px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .wl-card-img-wrap {
+            position: relative;
+            overflow: hidden;
+            aspect-ratio: 3/4;
+        }
+
+        .wl-card-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.45s ease;
+        }
+
+        .wl-card:hover .wl-card-img {
+            transform: scale(1.06);
+        }
+
+        .wl-card-img-placeholder {
+            width: 100%;
+            height: 100%;
+            background: var(--loom-bg-warm);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 40px;
+            color: var(--loom-border);
+        }
+
+        /* Badges */
+        .wl-card-badges {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            z-index: 2;
+        }
+
+        .wl-badge {
+            display: inline-flex;
+            align-items: center;
+            padding: 3px 9px;
+            border-radius: 20px;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+        }
+
+        .wl-badge-sale {
+            background: var(--loom-secondary);
+            color: #fff;
+        }
+
+        .wl-badge-new {
+            background: var(--loom-primary);
+            color: #fff;
+        }
+
+        .wl-badge-sold {
+            background: #6c6c80;
+            color: #fff;
+        }
+
+        /* Remove button */
+        .wl-remove-btn {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.9);
+            border: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 15px;
+            color: var(--loom-secondary);
+            cursor: pointer;
+            z-index: 4;
+            transition: background 0.2s, transform 0.15s;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .wl-remove-btn:hover {
+            background: #fff;
+            transform: scale(1.1);
+        }
+
+        /* Hover overlay */
+        .wl-card-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(29, 18, 50, 0.7) 0%, transparent 55%);
+            opacity: 0;
+            transition: opacity 0.3s;
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            padding: 14px;
+            z-index: 3;
+        }
+
+        .wl-card:hover .wl-card-overlay {
+            opacity: 1;
+        }
+
+        .wl-overlay-btn {
+            flex: 1;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            background: rgba(255, 255, 255, 0.95);
+            color: var(--loom-primary);
+            border: none;
+            border-radius: 8px;
+            padding: 9px 12px;
+            font-size: 12.5px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.18s, transform 0.15s;
+            font-family: var(--font-body);
+        }
+
+        .wl-overlay-btn:hover {
+            background: #fff;
+            transform: translateY(-1px);
+        }
+
+        .wl-overlay-btn.danger {
+            color: var(--loom-secondary);
+        }
+
+        .wl-overlay-gap {
+            width: 8px;
+        }
+
+        /* Card body */
+        .wl-card-body {
+            padding: 14px 16px 16px;
+        }
+
+        .wl-card-brand {
+            font-size: 10.5px;
+            color: var(--loom-text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-bottom: 4px;
+        }
+
+        .wl-card-name {
+            font-family: var(--font-heading);
+            font-size: 1.05rem;
+            font-weight: 600;
+            color: var(--loom-text);
+            line-height: 1.3;
+            margin-bottom: 8px;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .wl-card-name a {
+            color: inherit;
+        }
+
+        .wl-card-name a:hover {
+            color: var(--loom-primary);
+        }
+
+        .wl-card-price {
+            display: flex;
+            align-items: baseline;
+            gap: 8px;
+            margin-bottom: 10px;
+        }
+
+        .wl-price-current {
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: var(--loom-primary);
+        }
+
+        .wl-price-original {
+            font-size: 0.85rem;
+            color: var(--loom-text-muted);
+            text-decoration: line-through;
+        }
+
+        .wl-price-off {
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--loom-secondary);
+            background: rgba(184, 92, 56, 0.1);
+            padding: 2px 7px;
+            border-radius: 20px;
+        }
+
+        .wl-card-meta {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 12px;
+            flex-wrap: wrap;
+        }
+
+        .wl-stars {
+            display: flex;
+            align-items: center;
+            gap: 2px;
+            font-size: 11px;
+            color: var(--loom-accent);
+        }
+
+        .wl-stars span {
+            color: var(--loom-text-muted);
+            font-size: 10.5px;
+            margin-left: 3px;
+        }
+
+        .wl-stock {
+            font-size: 11px;
+            font-weight: 600;
+            padding: 2px 8px;
+            border-radius: 20px;
+        }
+
+        .wl-stock.in {
+            color: #1e7e34;
+            background: rgba(30, 126, 52, 0.1);
+        }
+
+        .wl-stock.low {
+            color: #d4780a;
+            background: rgba(212, 120, 10, 0.1);
+        }
+
+        .wl-stock.out {
+            color: #6c6c80;
+            background: rgba(108, 108, 128, 0.1);
+        }
+
+        /* Add to cart */
+        .wl-atc-btn {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+            background: var(--loom-primary);
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            padding: 10px 14px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s, transform 0.15s;
+            font-family: var(--font-body);
+        }
+
+        .wl-atc-btn:hover {
+            background: var(--loom-primary-light);
+            transform: translateY(-1px);
+        }
+
+        .wl-atc-btn:disabled {
+            opacity: 0.6;
+            pointer-events: none;
+        }
+
+        .wl-atc-btn.added {
+            background: #1e7e34;
+        }
+
+        .wl-atc-btn.out-of-stock {
+            background: #e8e2d8;
+            color: var(--loom-text-muted);
+            cursor: not-allowed;
+        }
+
+        /* ── LIST VIEW ── */
+        #wl-grid.list-view .wl-card {
+            display: flex;
+            flex-direction: row;
+            border-radius: 14px;
+            overflow: hidden;
+        }
+
+        #wl-grid.list-view .wl-card-img-wrap {
+            width: 160px;
+            min-width: 160px;
+            aspect-ratio: auto;
+            height: 180px;
+        }
+
+        #wl-grid.list-view .wl-card-overlay {
+            display: none;
+        }
+
+        #wl-grid.list-view .wl-card-body {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        #wl-grid.list-view .wl-atc-btn {
+            max-width: 220px;
+        }
+
+        /* ══════════════════════════════════════════
+       EMPTY STATE
+    ══════════════════════════════════════════ */
+        .wl-empty {
+            text-align: center;
+            padding: 80px 20px;
+            display: none;
+        }
+
+        .wl-empty-icon {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--loom-bg-warm), #eedfc7);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 24px;
+            font-size: 42px;
+            color: var(--loom-primary-light);
+        }
+
+        .wl-empty h3 {
+            font-family: var(--font-heading);
+            font-size: 1.8rem;
+            color: var(--loom-primary);
+            margin-bottom: 10px;
+        }
+
+        .wl-empty p {
+            color: var(--loom-text-muted);
+            font-size: 14.5px;
+            max-width: 360px;
+            margin: 0 auto 24px;
+        }
+
+        .wl-empty-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--loom-primary);
+            color: #fff;
+            border-radius: 8px;
+            padding: 12px 28px;
+            font-size: 14px;
+            font-weight: 600;
+            transition: background 0.2s, transform 0.15s;
+        }
+
+        .wl-empty-btn:hover {
+            background: var(--loom-primary-light);
+            transform: translateY(-1px);
+            color: #fff;
+        }
+
+        /* ══════════════════════════════════════════
+       UNDO BAR
+    ══════════════════════════════════════════ */
+        .wl-undo-bar {
+            position: fixed;
+            bottom: 80px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--loom-primary-dark);
+            color: #fff;
+            border-radius: 10px;
+            padding: 12px 20px;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            box-shadow: var(--shadow-lg);
+            z-index: 5000;
+            font-size: 13.5px;
+            min-width: 280px;
+            animation: undo-in 0.3s ease;
+            white-space: nowrap;
+        }
+
+        @keyframes undo-in {
+            from {
+                opacity: 0;
+                transform: translateX(-50%) translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateX(-50%) translateY(0);
+            }
+        }
+
+        .wl-undo-text {
+            flex: 1;
+        }
+
+        .wl-undo-btn {
+            background: var(--loom-accent);
+            color: var(--loom-primary-dark);
+            border: none;
+            border-radius: 6px;
+            padding: 5px 12px;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            font-family: var(--font-body);
+        }
+
+        /* ══════════════════════════════════════════
+       TOAST
+    ══════════════════════════════════════════ */
+        #wl-toast-container {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            z-index: 9999;
+            pointer-events: none;
+        }
+
+        .wl-toast {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: var(--loom-primary-dark);
+            color: #fff;
+            padding: 12px 18px;
+            border-radius: 10px;
+            font-size: 13.5px;
+            min-width: 240px;
+            max-width: 340px;
+            box-shadow: var(--shadow-lg);
+            pointer-events: auto;
+            animation: toast-in 0.3s ease;
+        }
+
+        @keyframes toast-in {
+            from {
+                opacity: 0;
+                transform: translateY(20px)
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0)
+            }
+        }
+
+        .wl-toast.success {
+            border-left: 3px solid #34c771;
+        }
+
+        .wl-toast.info {
+            border-left: 3px solid var(--loom-accent);
+        }
+
+        .wl-toast.error {
+            border-left: 3px solid var(--loom-secondary);
+        }
+
+        .wl-toast-icon {
+            font-size: 17px;
+            flex-shrink: 0;
+        }
+
+        .wl-toast.success .wl-toast-icon {
+            color: #34c771;
+        }
+
+        .wl-toast.info .wl-toast-icon {
+            color: var(--loom-accent);
+        }
+
+        .wl-toast.error .wl-toast-icon {
+            color: var(--loom-secondary);
+        }
+
+        /* Section spacing */
+        .wl-section {
+            padding: 40px 0 60px;
+        }
+
+        /* ── FOOTER ── */
+        .li-footer {
+            background: #140A28;
+            color: rgba(255, 255, 255, 0.72);
+        }
+
+        .li-footer-top {
+            padding: 60px 0 44px;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr 1.4fr;
+            gap: 32px;
+        }
+
+        .li-footer-brand p {
+            font-size: 13.5px;
+            line-height: 1.8;
+            margin-top: 14px;
+            max-width: 250px;
+        }
+
+        .li-footer-logo {
+            font-family: var(--font-heading);
+            font-size: 1.5rem;
+            color: #fff;
+            font-weight: 700;
+        }
+
+        .li-footer-logo span {
+            color: var(--loom-accent);
+        }
+
+        .li-footer-social {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .li-social-btn {
+            width: 36px;
+            height: 36px;
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.07);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: rgba(255, 255, 255, 0.55);
+            font-size: 17px;
+            transition: all 0.2s;
+        }
+
+        .li-social-btn:hover {
+            background: var(--loom-accent);
+            color: #1A1A2E;
+        }
+
+        .li-footer-col h5 {
+            font-size: 12.5px;
+            font-weight: 700;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: #fff;
+            margin-bottom: 20px;
+        }
+
+        .li-footer-col ul {
+            list-style: none;
+        }
+
+        .li-footer-col ul li {
+            margin-bottom: 10px;
+        }
+
+        .li-footer-col ul li a {
+            font-size: 13.5px;
+            color: rgba(255, 255, 255, 0.58);
+            transition: color 0.2s;
+        }
+
+        .li-footer-col ul li a:hover {
+            color: var(--loom-accent-light);
+        }
+
+        .li-footer-contact li {
+            font-size: 13.5px;
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+
+        .li-footer-contact li i {
+            color: var(--loom-accent);
+            margin-top: 2px;
+            flex-shrink: 0;
+        }
+
+        .li-footer-divider {
+            border: none;
+            border-top: 1px solid rgba(255, 255, 255, 0.07);
+        }
+
+        .li-footer-bottom {
+            padding: 20px 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            font-size: 12.5px;
+            color: rgba(255, 255, 255, 0.38);
+        }
+
+        .li-footer-pay {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+        }
+
+        .li-pay-badge {
+            background: rgba(255, 255, 255, 0.07);
+            border-radius: 4px;
+            padding: 4px 10px;
+            font-size: 11px;
+            font-weight: 600;
+            color: rgba(255, 255, 255, 0.55);
+        }
+
+        /* ── MOBILE NAV ── */
+        .li-mobile-nav {
+            display: none;
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: #fff;
+            border-top: 1px solid var(--loom-border);
+            z-index: 1000;
+            padding: 6px 0;
+        }
+
+        .li-mobile-nav ul {
+            display: flex;
+            list-style: none;
+            justify-content: space-around;
+        }
+
+        .li-mobile-nav ul li a {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 3px;
+            font-size: 10px;
+            font-weight: 600;
+            color: var(--loom-text-muted);
+            padding: 4px 8px;
+            position: relative;
+        }
+
+        .li-mobile-nav ul li a.active {
+            color: var(--loom-primary);
+        }
+
+        .li-mobile-nav ul li a i {
+            font-size: 20px;
+        }
+
+        /* ── RESPONSIVE ── */
+        @media (max-width: 768px) {
+            .li-btn-menu {
+                display: block;
+            }
+
+            .li-search-wrap {
+                display: none;
+            }
+
+            .li-nav-bar {
+                display: none;
+            }
+
+            .li-mobile-nav {
+                display: block;
+            }
+
+            body {
+                padding-bottom: 70px;
+            }
+
+            .wl-hero {
+                padding: 28px 0 24px;
+            }
+
+            .wl-hero-title {
+                font-size: 1.8rem;
+            }
+
+            .wl-hero-actions {
+                width: 100%;
+            }
+
+            .wl-btn-add-all {
+                width: 100%;
+                justify-content: center;
+            }
+
+            #wl-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 12px;
+            }
+
+            .li-footer-top {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .li-action-label {
+                display: none;
+            }
+        }
+
+        @media (max-width: 480px) {
+            #wl-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .li-footer-top {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 480px) {
+            #wl-grid.list-view .wl-card {
+                flex-direction: column;
+            }
+
+            #wl-grid.list-view .wl-card-img-wrap {
+                width: 100%;
+                height: auto;
+                aspect-ratio: 3/4;
+            }
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ── PAGE LOADER ── -->
+    <div class="page-loader" id="pageLoader">
+        <div class="li-loader">
+            <div class="li-loader-brand">Loom <span style="color:var(--loom-accent)">Indica</span></div>
+            <div class="li-loader-dots">
+                <span class="li-loader-dot"></span>
+                <span class="li-loader-dot"></span>
+                <span class="li-loader-dot"></span>
+            </div>
+        </div>
+    </div>
+
+    <!-- ── MOBILE DRAWER OVERLAY ── -->
+    <div class="li-drawer-overlay" id="drawerOverlay"></div>
+
+    <!-- ── MOBILE DRAWER ── -->
+    <aside class="li-mobile-drawer" id="mobileDrawer">
+        <div class="li-drawer-header">
+            <div class="li-logo-text">Loom <span>Indica</span></div>
+            <button class="li-drawer-close" id="drawerClose"><i class="ri-close-line"></i></button>
+        </div>
+        <div class="li-drawer-body">
+            <div id="drawer-cats-loading"
+                style="padding:20px;color:var(--loom-text-muted);font-size:14px;text-align:center">
+                Loading categories…
+            </div>
+            <div id="drawer-cats"></div>
+            <div class="li-drawer-links">
+                <a href="shop.html?sort=new"><i class="ri-star-line"></i> New Arrivals</a>
+                <a href="shop.html?sort=sale" style="color:var(--loom-secondary)"><i class="ri-fire-line"></i> Sale</a>
+                <a href="wishlist.html" style="color:var(--loom-primary)"><i class="ri-heart-line"></i> Wishlist</a>
+                <a href="about-us.html"><i class="ri-team-line"></i> Our Story</a>
+                <a href="blog.html"><i class="ri-book-open-line"></i> Loom Journal</a>
+                <a href="contact-us.html"><i class="ri-phone-line"></i> Contact</a>
+            </div>
+        </div>
+    </aside>
+
+    <!-- ── PROMO BAR ── -->
+    <div class="promo-bar">
+        <div class="container">
+            <div class="promo-items">
+                <span>🎁 Free shipping on orders over ₹1500</span>
+                <span class="promo-sep">|</span>
+                <span>✨ New: Maheshwari Silk Collection</span>
+                <span class="promo-sep">|</span>
+                <span>Use <a href="shop.html">LOOM5</a> for 15% off your first order</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- ── HEADER ── -->
+ <header class="li-header">
+    <div class="container">
+      <div class="li-header-top">
+        <button class="li-btn-menu" id="liBtnMenu"><i class="ri-menu-line"></i></button>
+
+        <a href="index.html" class="li-logo">
+          <img src="../assets/images/logo/loom-logo.jpg" alt="Loom Indica"
+            onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+          <div class="li-logo-text" style="display:none">Loom <span>Indica</span></div>
+        </a>
+
+        <div class="li-search-wrap">
+          <select class="li-search-cat" id="searchCatFilter" aria-label="Category filter">
+            <option value="">All</option>
+            <!-- populated by JS from API -->
+          </select>
+          <input class="li-search-input" type="search" placeholder="Search sarees, fabrics, kurtis…"
+            aria-label="Search products">
+          <button class="li-search-btn" aria-label="Search"><i class="ri-search-line"></i></button>
+        </div>
+
+        <div class="li-header-actions">
+          <a href="wishlist.html" class="li-action-btn">
+            <i class="ri-heart-line"></i>
+            <span class="li-action-label">Wishlist</span>
+            <span class="li-badge loom-wishlist-count" style="display:none">0</span>
+          </a>
+          <a href="cart.html" class="li-action-btn">
+            <i class="ri-shopping-bag-line"></i>
+            <span class="li-action-label">Cart</span>
+            <span class="li-badge loom-cart-count" style="display:none">0</span>
+          </a>
+          <a href="user-dashboard.html" class="li-action-btn">
+            <i class="ri-user-line"></i>
+            <span class="li-action-label">Account</span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── MEGA NAV (dynamically built) ── -->
+    <nav class="li-nav-bar" aria-label="Main navigation">
+      <div class="container">
+        <!-- Skeleton while loading -->
+        <div class="li-nav-skeleton" id="navSkeleton">
+          <div class="li-nav-skel-item" style="width:60px"></div>
+          <div class="li-nav-skel-item" style="width:80px"></div>
+          <div class="li-nav-skel-item" style="width:100px"></div>
+          <div class="li-nav-skel-item" style="width:70px"></div>
+          <div class="li-nav-skel-item" style="width:90px"></div>
+          <div class="li-nav-skel-item" style="width:110px"></div>
+          <div class="li-nav-skel-item" style="width:80px"></div>
+          <div class="li-nav-skel-item" style="width:70px"></div>
+        </div>
+        <ul class="li-nav-list" id="mainNavList" style="display:none"></ul>
+      </div>
+    </nav>
+  </header>
+
+    <!-- ── BREADCRUMB ── -->
+    <div class="li-breadcrumb">
+        <div class="container">
+            <ol>
+                <li><a href="index.html">Home</a></li>
+                <li class="sep">Wishlist</li>
+            </ol>
+        </div>
+    </div>
+
+    <!-- ══════════════════════════════════════════════
+     WISHLIST HERO
+══════════════════════════════════════════════ -->
+    <div class="wl-hero" id="wl-hero">
+        <div class="wl-hero-motif">♥</div>
+        <div class="container">
+            <div class="wl-hero-inner">
+                <div class="wl-hero-left">
+                    <div class="wl-hero-eyebrow">✦ Your Collection ✦</div>
+                    <h1 class="wl-hero-title">My Wishlist</h1>
+                    <p class="wl-hero-sub" id="wl-hero-sub">Loading your saved items…</p>
+                </div>
+                <div class="wl-hero-actions" id="wl-hero-actions" style="display:none">
+                    <button class="wl-btn-add-all" id="wl-add-all-btn">
+                        <i class="ri-shopping-bag-line"></i> Add All to Cart
+                    </button>
+                    <button class="wl-btn-share" id="wl-share-btn">
+                        <i class="ri-share-line"></i> Share
+                    </button>
+                    <button class="wl-btn-clear" id="wl-clear-btn">
+                        <i class="ri-delete-bin-line"></i> Clear All
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ══════════════════════════════════════════════
+     MAIN WISHLIST SECTION
+══════════════════════════════════════════════ -->
+    <section class="wl-section">
+        <div class="container">
+
+            <!-- Guest Login Banner -->
+            <div class="wl-login-banner" id="wl-login-banner" style="display:none">
+                <div class="wl-login-banner-left">
+                    <div class="wl-login-banner-icon"><i class="ri-shield-star-line"></i></div>
+                    <div class="wl-login-banner-text">
+                        <h4>Sign in to sync your wishlist</h4>
+                        <p>Your saved items are stored locally. Log in to keep them safe across all devices.</p>
+                    </div>
+                </div>
+                <div class="wl-login-banner-actions">
+                    <button class="wl-btn-login" onclick="window.location.href='login.html?redirect=wishlist.html'">
+                        <i class="ri-login-box-line"></i> Sign In
+                    </button>
+                    <button class="wl-btn-register"
+                        onclick="window.location.href='register.html?redirect=wishlist.html'">
+                        Create Account
+                    </button>
+                </div>
+            </div>
+
+            <!-- Filter Bar -->
+            <div class="wl-filter-bar" id="wl-filter-bar" style="display:none">
+                <div class="wl-count-label">
+                    Showing <strong id="wl-count-text">0</strong> saved items
+                </div>
+                <div class="wl-sort-row">
+                    <span class="wl-sort-label">Sort:</span>
+                    <select class="wl-sort-select" id="wl-sort-select">
+                        <option value="default">Date Added</option>
+                        <option value="price-asc">Price: Low to High</option>
+                        <option value="price-desc">Price: High to Low</option>
+                        <option value="name-asc">Name A–Z</option>
+                    </select>
+                    <div class="wl-view-toggle">
+                        <button class="wl-view-btn active" id="grid-view-btn" title="Grid view"
+                            onclick="setView('grid')">
+                            <i class="ri-grid-line"></i>
+                        </button>
+                        <button class="wl-view-btn" id="list-view-btn" title="List view" onclick="setView('list')">
+                            <i class="ri-list-unordered"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Skeleton -->
+            <div class="wl-skeleton-grid" id="wl-skeleton">
+                <div class="wl-skel-card">
+                    <div class="wl-skel-img"></div>
+                    <div class="wl-skel-body">
+                        <div class="wl-skel-line short"></div>
+                        <div class="wl-skel-line"></div>
+                        <div class="wl-skel-line xshort"></div>
+                        <div class="wl-skel-btn"></div>
+                    </div>
+                </div>
+                <div class="wl-skel-card">
+                    <div class="wl-skel-img"></div>
+                    <div class="wl-skel-body">
+                        <div class="wl-skel-line short"></div>
+                        <div class="wl-skel-line"></div>
+                        <div class="wl-skel-line xshort"></div>
+                        <div class="wl-skel-btn"></div>
+                    </div>
+                </div>
+                <div class="wl-skel-card">
+                    <div class="wl-skel-img"></div>
+                    <div class="wl-skel-body">
+                        <div class="wl-skel-line short"></div>
+                        <div class="wl-skel-line"></div>
+                        <div class="wl-skel-line xshort"></div>
+                        <div class="wl-skel-btn"></div>
+                    </div>
+                </div>
+                <div class="wl-skel-card">
+                    <div class="wl-skel-img"></div>
+                    <div class="wl-skel-body">
+                        <div class="wl-skel-line short"></div>
+                        <div class="wl-skel-line"></div>
+                        <div class="wl-skel-line xshort"></div>
+                        <div class="wl-skel-btn"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Product Grid -->
+            <div id="wl-grid"></div>
+
+            <!-- Empty State -->
+            <div class="wl-empty" id="wl-empty">
+                <div class="wl-empty-icon"><i class="ri-heart-line"></i></div>
+                <h3>Your wishlist is empty</h3>
+                <p>Discover handwoven pieces you'll love and save them here for later.</p>
+                <a href="shop.html" class="wl-empty-btn">
+                    <i class="ri-store-line"></i> Browse Collection
+                </a>
+                <div class="mt-5">
+                    <p
+                        style="font-family:var(--font-heading);font-size:1.2rem;color:var(--loom-text);margin-bottom:16px">
+                        Popular right now</p>
+                    <div class="row g-3" id="wl-suggestions"></div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ── FOOTER ── -->
+    <footer class="li-footer">
+        <div class="container">
+            <div class="li-footer-top">
+                <div class="li-footer-brand">
+                    <div class="li-footer-logo">Loom <span>Indica</span></div>
+                    <p>Celebrating India's handwoven heritage — connecting master weavers with a world that values
+                        authentic craft.</p>
+                    <div class="li-footer-social">
+                        <a href="#" class="li-social-btn"><i class="ri-instagram-line"></i></a>
+                        <a href="#" class="li-social-btn"><i class="ri-facebook-line"></i></a>
+                        <a href="#" class="li-social-btn"><i class="ri-pinterest-line"></i></a>
+                        <a href="#" class="li-social-btn"><i class="ri-youtube-line"></i></a>
+                    </div>
+                </div>
+                <div class="li-footer-col">
+                    <h5>Quick Links</h5>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="shop.html">All Products</a></li>
+                        <li><a href="shop.html?sort=new">New Arrivals</a></li>
+                        <li><a href="shop.html?sort=sale">Sale</a></li>
+                        <li><a href="about-us.html">Our Story</a></li>
+                        <li><a href="blog.html">Loom Journal</a></li>
+                    </ul>
+                </div>
+                <div class="li-footer-col">
+                    <h5>Help</h5>
+                    <ul>
+                        <li><a href="faq.html">FAQs</a></li>
+                        <li><a href="shipping.html">Shipping & Returns</a></li>
+                        <li><a href="size-guide.html">Size Guide</a></li>
+                        <li><a href="care-guide.html">Care Instructions</a></li>
+                        <li><a href="contact.html">Contact Us</a></li>
+                    </ul>
+                </div>
+                <div class="li-footer-col">
+                    <h5>Policies</h5>
+                    <ul>
+                        <li><a href="privacy.html">Privacy Policy</a></li>
+                        <li><a href="terms.html">Terms of Service</a></li>
+                        <li><a href="refund.html">Refund Policy</a></li>
+                        <li><a href="artisans.html">Our Artisans</a></li>
+                    </ul>
+                </div>
+                <div class="li-footer-col">
+                    <h5>Contact</h5>
+                    <ul class="li-footer-contact">
+                        <li><i class="ri-mail-line"></i><span>Loomindicaa@gmail.com</span></li>
+                        <li><i class="ri-phone-line"></i><span>+91 98765 43210</span></li>
+                        <li><i class="ri-map-pin-line"></i><span>Bhopal, Madhya Pradesh, India</span></li>
+                        <li><i class="ri-time-line"></i><span>Mon–Sat, 10am – 6pm IST</span></li>
+                    </ul>
+                </div>
+            </div>
+            <hr class="li-footer-divider">
+            <div class="li-footer-bottom">
+                <span>© 2026 Loom Indica. All rights reserved.</span>
+                <div class="li-footer-pay">
+                    <span class="li-pay-badge">UPI</span>
+                    <span class="li-pay-badge">Visa</span>
+                    <span class="li-pay-badge">Mastercard</span>
+                    <span class="li-pay-badge">Razorpay</span>
+                    <span class="li-pay-badge">COD</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ── MOBILE NAV ── -->
+    <!-- <nav class="li-mobile-nav" aria-label="Mobile navigation">
+        <ul>
+            <li><a href="index.html"><i class="ri-home-line"></i>Home</a></li>
+            <li><a href="shop.html"><i class="ri-store-line"></i>Shop</a></li>
+            <li><a href="wishlist.html" class="active"><i class="ri-heart-fill"></i>Wishlist</a></li>
+            <li><a href="cart.html"><i class="ri-shopping-bag-line"></i>Cart<span class="li-badge loom-cart-count"
+                        style="display:none">0</span></a></li>
+            <li><a href="user-dashboard.html" class="loom-header-user-link"><i class="ri-user-line"></i>Account</a></li>
+        </ul>
+    </nav> -->
+    <nav class="li-mobile-nav">
+    <ul>
+        <!-- <li><a href="index.html"><i class="ri-home-line"></i>Home</a></li> -->
+         <a href="index.html" class="li-action-btn">
+            <i class="ri-home-line"></i>
+            <span class="li-action-label">Home</span>
+          </a>
+        <!-- <li><a href="shop.html"><i class="ri-store-line"></i>Shop</a></li> -->
+         <a href="shop.html" class="li-action-btn">
+            <i class="ri-store-line"></i>
+            <span class="li-action-label">Account</span>
+          </a>
+        <!-- <li><a href="wishlist.html"><i class="ri-heart-line"></i>Wishlist</a></li> -->
+         <a href="wishlist.html" class="li-action-btn">
+            <i class="ri-heart-line"></i>
+            <span class="li-action-label">Wishlist</span>
+            <span class="li-badge loom-wishlist-count" style="display:none">0</span>
+          </a>
+        <!-- <li><a href="cart.html"><i class="ri-shopping-bag-line"></i>Cart</a></li> -->
+          <a href="cart.html" class="li-action-btn">
+            <i class="ri-shopping-bag-line"></i>
+            <span class="li-action-label">Cart</span>
+            <span class="li-badge loom-cart-count" style="display:none">0</span>
+          </a>
+        <!-- <li><a href="user-dashboard.html"><i class="ri-user-line"></i>Account</a></li> -->
+         <a href="user-dashboard.html" class="li-action-btn">
+            <i class="ri-user-line"></i>
+            <span class="li-action-label">Account</span>
+          </a>
+    </ul>
+    <!-- <div class="li-header-actions">
+          <a href="wishlist.html" class="li-action-btn">
+            <i class="ri-heart-line"></i>
+            <span class="li-action-label">Wishlist</span>
+            <span class="li-badge loom-wishlist-count" style="display:none">0</span>
+          </a>
+          <a href="cart.html" class="li-action-btn">
+            <i class="ri-shopping-bag-line"></i>
+            <span class="li-action-label">Cart</span>
+            <span class="li-badge loom-cart-count" style="display:none">0</span>
+          </a>
+          <a href="user-dashboard.html" class="li-action-btn">
+            <i class="ri-user-line"></i>
+            <span class="li-action-label">Account</span>
+          </a>
+        </div> -->
+</nav>
+
+    <!-- ── TOAST CONTAINER ── -->
+    <div id="wl-toast-container"></div>
+    <div id="loom-toast-container" aria-live="polite"></div>
+
+    <!-- ── SCRIPTS ── -->
+    <script src="../assets/js/vendors/bootstrap/bootstrap.bundle.js"></script>
+    <script src="../assets/js/loom-cache.js"></script>
+    <script src="../assets/js/loom-utils.js"></script>
+    <script src="../assets/js/loom-api.js"></script>
+    <script src="../assets/js/loom-store.js"></script>  
+    <script src="../assets/js/loom-auth.js"></script>
+    <script src="../assets/js/loom-nav.js"></script>
+    <script src="../assets/js/loom-cart.js"></script>
+    <script src="../assets/js/loom-wishlist.js"></script>
+
+    <script>
+        /* ═══════════════════════════════════════════════════════════════════
+           LOOM INDICA — WISHLIST PAGE CONTROLLER
+           Handles: guest + logged-in wishlist, sorting, view toggle,
+                    remove-with-undo, add-to-cart, share, clear-all,
+                    mega-nav init (via loom-nav.js)
+        ═══════════════════════════════════════════════════════════════════ */
+
+        // ── State ───────────────────────────────────────────────────────────
+        let _allItems = [];
+        let _currentView = 'grid';
+        let _undoTimer = null;
+        let _removedItem = null;
+
+        // ── Helpers ─────────────────────────────────────────────────────────
+        function formatPrice(v) {
+            return '₹' + Number(v).toLocaleString('en-IN');
+        }
+        function discountPct(original, sale) {
+            if (!original || !sale || original <= sale) return 0;
+            return Math.round((1 - sale / original) * 100);
+        }
+        function renderStars(rating = 0) {
+            const r = Math.round(rating * 2) / 2;
+            let html = '';
+            for (let i = 1; i <= 5; i++) {
+                if (r >= i) html += '<i class="ri-star-fill"></i>';
+                else if (r >= i - 0.5) html += '<i class="ri-star-half-line"></i>';
+                else html += '<i class="ri-star-line" style="color:var(--loom-border)"></i>';
+            }
+            return html;
+        }
+        function stockBadge(qty) {
+            if (qty === undefined || qty === null) return '';
+            if (qty <= 0) return '<span class="wl-stock out">Out of Stock</span>';
+            if (qty <= 5) return `<span class="wl-stock low">Only ${qty} left</span>`;
+            return '<span class="wl-stock in">In Stock</span>';
+        }
+        function isOutOfStock(p) {
+            return p.stock !== undefined && p.stock !== null && p.stock <= 0;
+        }
+
+        // ── Build card HTML ─────────────────────────────────────────────────
+        function buildCard(item, idx) {
+            const p = item.product || item;
+            const name = p.name || 'Handwoven Piece';
+            const slug = p.slug || '';
+            const price = parseFloat(p.price || p.sale_price || 0);
+            const mrp = parseFloat(p.mrp || p.original_price || p.compare_price || 0);
+            const img = p.thumbnail || p.image || p.images?.[0]?.url || '';
+            const rating = p.rating || p.avg_rating || 0;
+            const ratingCount = p.rating_count || p.reviews_count || 0;
+            const brand = p.category?.name || p.craft || '';
+            const outOfStock = isOutOfStock(p);
+            const off = discountPct(mrp, price);
+
+            const badges = [
+                p.is_new ? '<span class="wl-badge wl-badge-new">New</span>' : '',
+                off > 0 ? `<span class="wl-badge wl-badge-sale">${off}% Off</span>` : '',
+                outOfStock ? '<span class="wl-badge wl-badge-sold">Sold Out</span>' : '',
+            ].filter(Boolean).join('');
+
+            const imgHtml = img
+                ? `<img class="wl-card-img" src="${img}" alt="${name}" loading="lazy"
+           onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">`
+                : '';
+            const imgPlaceholder = `<div class="wl-card-img-placeholder" ${img ? 'style="display:none"' : ''}>
+    <i class="ri-image-line"></i></div>`;
+
+            return `
+    <div class="wl-card" data-product-id="${p.id}" data-idx="${idx}"
+         style="animation-delay:${Math.min(idx * 0.05, 0.4)}s">
+      <div class="wl-card-img-wrap">
+        ${imgHtml}${imgPlaceholder}
+        <div class="wl-card-badges">${badges}</div>
+        <button class="wl-remove-btn" title="Remove from wishlist"
+                onclick="removeItem(${idx})" aria-label="Remove ${name}">
+          <i class="ri-close-line"></i>
+        </button>
+        <div class="wl-card-overlay">
+          <button class="wl-overlay-btn" onclick="window.location.href='product.html?slug=${slug}'">
+            <i class="ri-eye-line"></i> View
+          </button>
+          <div class="wl-overlay-gap"></div>
+          <button class="wl-overlay-btn danger" onclick="removeItem(${idx})">
+            <i class="ri-heart-line"></i> Remove
+          </button>
+        </div>
+      </div>
+      <div class="wl-card-body">
+        ${brand ? `<div class="wl-card-brand">${brand}</div>` : ''}
+        <div class="wl-card-name">
+          <a href="product.html?slug=${slug}">${name}</a>
+        </div>
+        <div class="wl-card-price">
+          <span class="wl-price-current">${formatPrice(price)}</span>
+          ${mrp > price ? `<span class="wl-price-original">${formatPrice(mrp)}</span>` : ''}
+          ${off > 0 ? `<span class="wl-price-off">${off}% off</span>` : ''}
+        </div>
+        <div class="wl-card-meta">
+          ${rating > 0 ? `<div class="wl-stars">${renderStars(rating)}<span>(${ratingCount})</span></div>` : ''}
+          ${stockBadge(p.stock)}
+        </div>
+        <button class="wl-atc-btn ${outOfStock ? 'out-of-stock' : ''}"
+                data-product-id="${p.id}"
+                ${outOfStock ? 'disabled' : ''}
+                onclick="addOneToCart(this, ${idx})">
+          ${outOfStock
+                    ? '<i class="ri-close-circle-line"></i> Out of Stock'
+                    : '<i class="ri-shopping-bag-line"></i> Add to Cart'}
+        </button>
+      </div>
+    </div>`;
+        }
+
+        // ── Render grid ─────────────────────────────────────────────────────
+        function renderGrid(items) {
+            const grid = document.getElementById('wl-grid');
+            grid.innerHTML = items.length ? items.map((item, i) => buildCard(item, i)).join('') : '';
+            grid.classList.toggle('list-view', _currentView === 'list');
+        }
+
+        // ── Sort ────────────────────────────────────────────────────────────
+        function sortedItems(items, mode) {
+            const clone = [...items];
+            if (mode === 'price-asc') return clone.sort((a, b) => parseFloat((a.product || a).price || 0) - parseFloat((b.product || b).price || 0));
+            if (mode === 'price-desc') return clone.sort((a, b) => parseFloat((b.product || b).price || 0) - parseFloat((a.product || a).price || 0));
+            if (mode === 'name-asc') return clone.sort((a, b) => ((a.product || a).name || '').localeCompare((b.product || b).name || ''));
+            return clone;
+        }
+
+        // ── Set view ────────────────────────────────────────────────────────
+        function setView(mode) {
+            _currentView = mode;
+            document.getElementById('wl-grid').classList.toggle('list-view', mode === 'list');
+            document.getElementById('grid-view-btn').classList.toggle('active', mode === 'grid');
+            document.getElementById('list-view-btn').classList.toggle('active', mode === 'list');
+        }
+
+        // ── Remove with undo ────────────────────────────────────────────────
+        async function removeItem(idx) {
+            const item = _allItems[idx];
+            if (!item) return;
+            const p = item.product || item;
+
+            _removedItem = { item, idx };
+            _allItems.splice(idx, 1);
+            updateUI();
+
+            try {
+                if (window.LoomAuth?.isLoggedIn()) {
+                    await LoomAPI.Wishlist.remove(p.id);
+                    LoomCache.remove('wishlist');
+                } else {
+                    const list = JSON.parse(localStorage.getItem('loom_guest_wishlist') || '[]');
+                    const fi = list.indexOf(String(p.id));
+                    if (fi >= 0) { list.splice(fi, 1); localStorage.setItem('loom_guest_wishlist', JSON.stringify(list)); }
+                }
+                window.LoomWishlist?.updateWishlistBadge?.();
+            } catch (e) { console.warn('Wishlist remove error:', e); }
+
+            showUndoBar(p.name || 'Item');
+        }
+
+        // ── Undo ────────────────────────────────────────────────────────────
+        function undoRemove() {
+            if (!_removedItem) return;
+            const { item, idx } = _removedItem;
+            const p = item.product || item;
+            _allItems.splice(idx, 0, item);
+            _removedItem = null;
+            clearUndoBar();
+            updateUI();
+            try {
+                if (window.LoomAuth?.isLoggedIn()) {
+                    LoomAPI.Wishlist.add(p.id).then(() => { LoomCache.remove('wishlist'); window.LoomWishlist?.updateWishlistBadge?.(); });
+                } else {
+                    const list = JSON.parse(localStorage.getItem('loom_guest_wishlist') || '[]');
+                    if (!list.includes(String(p.id))) { list.push(String(p.id)); localStorage.setItem('loom_guest_wishlist', JSON.stringify(list)); }
+                    window.LoomWishlist?.updateWishlistBadge?.();
+                }
+            } catch (e) { }
+            showToast('Item restored to wishlist!', 'success');
+        }
+
+        // ── Undo bar ────────────────────────────────────────────────────────
+        let _undoBarEl = null;
+        function showUndoBar(name) {
+            clearUndoBar();
+            _undoBarEl = document.createElement('div');
+            _undoBarEl.className = 'wl-undo-bar';
+            _undoBarEl.innerHTML = `
+    <span class="wl-undo-text"><i class="ri-heart-line" style="margin-right:6px"></i>
+      <strong>${name.length > 30 ? name.slice(0, 28) + '…' : name}</strong> removed
+    </span>
+    <button class="wl-undo-btn" onclick="undoRemove()">Undo</button>`;
+            document.body.appendChild(_undoBarEl);
+            _undoTimer = setTimeout(clearUndoBar, 5000);
+        }
+        function clearUndoBar() {
+            if (_undoTimer) clearTimeout(_undoTimer);
+            if (_undoBarEl) { _undoBarEl.remove(); _undoBarEl = null; }
+        }
+
+        // ── Add one to cart ─────────────────────────────────────────────────
+        async function addOneToCart(btn, idx) {
+            const item = _allItems[idx];
+            if (!item) return;
+            const p = item.product || item;
+            btn.disabled = true;
+            btn.innerHTML = '<svg style="animation:spin 0.8s linear infinite;width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" stroke-opacity=".25"/><path d="M12 2a10 10 0 0 1 10 10"/></svg> Adding…';
+            try {
+                if (window.LoomCart) {
+                    await LoomCart.add({ product_id: p.id, name: p.name, slug: p.slug, price: p.price || p.sale_price, image: p.thumbnail || p.image, quantity: 1 });
+                }
+                btn.innerHTML = '<i class="ri-check-line"></i> Added!';
+                btn.classList.add('added');
+                showToast(`${p.name || 'Item'} added to cart!`, 'success');
+                setTimeout(() => { btn.innerHTML = '<i class="ri-shopping-bag-line"></i> Add to Cart'; btn.classList.remove('added'); btn.disabled = false; }, 2000);
+            } catch (e) {
+                btn.innerHTML = '<i class="ri-shopping-bag-line"></i> Add to Cart';
+                btn.disabled = false;
+                showToast('Could not add to cart. Try again.', 'error');
+            }
+        }
+
+        // ── Add ALL to cart ─────────────────────────────────────────────────
+        async function addAllToCart() {
+            const btn = document.getElementById('wl-add-all-btn');
+            if (!btn || !_allItems.length) return;
+            btn.disabled = true;
+            btn.innerHTML = '<svg style="animation:spin 0.8s linear infinite;width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;margin-right:6px" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" stroke-opacity=".25"/><path d="M12 2a10 10 0 0 1 10 10"/></svg> Adding…';
+            let added = 0;
+            for (const item of _allItems) {
+                const p = item.product || item;
+                if (isOutOfStock(p)) continue;
+                try { if (window.LoomCart) { await LoomCart.add({ product_id: p.id, name: p.name, slug: p.slug, price: p.price || p.sale_price, image: p.thumbnail || p.image, quantity: 1 }); added++; } } catch (e) { console.warn('Add to cart error for', p.name, e);}
+            }
+            btn.disabled = false;
+            btn.innerHTML = '<i class="ri-check-line"></i> Added to Cart';
+            showToast(`${added} item${added !== 1 ? 's' : ''} added to cart!`, 'success');
+            setTimeout(() => { btn.innerHTML = '<i class="ri-shopping-bag-line"></i> Add All to Cart'; }, 3000);
+        }
+
+        // ── Clear all ───────────────────────────────────────────────────────
+        async function clearAll() {
+            if (!_allItems.length) return;
+            if (!confirm('Remove all items from your wishlist?')) return;
+            clearUndoBar();
+            const ids = _allItems.map(item => (item.product || item).id);
+            _allItems = [];
+            updateUI();
+            try {
+                if (window.LoomAuth?.isLoggedIn()) {
+                    await Promise.all(ids.map(id => LoomAPI.Wishlist.remove(id).catch(() => { })));
+                    LoomCache.remove('wishlist');
+                } else {
+                    localStorage.setItem('loom_guest_wishlist', JSON.stringify([]));
+                }
+                window.LoomWishlist?.updateWishlistBadge?.();
+            } catch (e) { }
+            showToast('Wishlist cleared.', 'info');
+        }
+
+        // ── Share ───────────────────────────────────────────────────────────
+        function shareWishlist() {
+            if (navigator.share) {
+                navigator.share({ title: 'My Loom Indica Wishlist', url: window.location.href });
+            } else {
+                navigator.clipboard.writeText(window.location.href)
+                    .then(() => showToast('Wishlist link copied!', 'success'))
+                    .catch(() => showToast('Could not copy link.', 'error'));
+            }
+        }
+
+        // ── Update UI ───────────────────────────────────────────────────────
+        function updateUI() {
+            const grid = document.getElementById('wl-grid');
+            const emptyEl = document.getElementById('wl-empty');
+            const filterBar = document.getElementById('wl-filter-bar');
+            const heroActions = document.getElementById('wl-hero-actions');
+            const heroSub = document.getElementById('wl-hero-sub');
+            const countText = document.getElementById('wl-count-text');
+            const sortVal = document.getElementById('wl-sort-select')?.value || 'default';
+            const count = _allItems.length;
+
+            if (countText) countText.textContent = count;
+            if (heroSub) heroSub.textContent = count ? `${count} item${count !== 1 ? 's' : ''} saved` : 'No items saved yet';
+
+            if (!count) {
+                grid.innerHTML = '';
+                emptyEl.style.display = 'block';
+                filterBar && (filterBar.style.display = 'none');
+                heroActions && (heroActions.style.display = 'none');
+                loadSuggestions();
+                return;
+            }
+            emptyEl.style.display = 'none';
+            filterBar && (filterBar.style.display = 'flex');
+            heroActions && (heroActions.style.display = 'flex');
+            renderGrid(sortedItems(_allItems, sortVal));
+        }
+
+        // ── Suggestions (empty state) ───────────────────────────────────────
+        async function loadSuggestions() {
+            const container = document.getElementById('wl-suggestions');
+            if (!container) return;
+            try {
+                let products = [];
+                if (window.LoomAPI) {
+                    const data = await (LoomAPI.Products.featured?.() || LoomAPI.Products.list?.({ limit: 4 }));
+                    products = data?.results || data?.data || data || [];
+                }
+                if (!products.length) return;
+                container.innerHTML = products.slice(0, 4).map(p => {
+                    const img = p.thumbnail || p.image || '';
+                    const price = parseFloat(p.price || p.sale_price || 0);
+                    return `
+        <div class="col-6 col-md-3">
+          <a href="product.html?slug=${p.slug}"
+             style="display:block;background:#fff;border-radius:12px;overflow:hidden;box-shadow:var(--shadow-sm);transition:transform 0.2s"
+             onmouseenter="this.style.transform='translateY(-3px)'"
+             onmouseleave="this.style.transform=''">
+            ${img
+                            ? `<img src="${img}" alt="${p.name}" style="width:100%;aspect-ratio:3/4;object-fit:cover">`
+                            : `<div style="aspect-ratio:3/4;background:var(--loom-bg-warm);display:flex;align-items:center;justify-content:center;font-size:30px;color:var(--loom-border)"><i class="ri-image-line"></i></div>`}
+            <div style="padding:10px 12px">
+              <div style="font-family:var(--font-heading);font-size:0.95rem;font-weight:600;color:var(--loom-text);margin-bottom:4px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis">${p.name}</div>
+              <div style="font-size:13px;font-weight:700;color:var(--loom-primary)">${formatPrice(price)}</div>
+            </div>
+          </a>
+        </div>`;
+                }).join('');
+            } catch (e) { }
+        }
+
+        // ── Toast ───────────────────────────────────────────────────────────
+        function showToast(msg, type = 'info') {
+            if (window.LoomUtils?.showToast) { LoomUtils.showToast(msg, type); return; }
+            const container = document.getElementById('wl-toast-container');
+            if (!container) return;
+            const icons = { success: 'ri-check-circle-line', info: 'ri-information-line', error: 'ri-error-warning-line' };
+            const toast = document.createElement('div');
+            toast.className = `wl-toast ${type}`;
+            toast.innerHTML = `<i class="wl-toast-icon ${icons[type] || icons.info}"></i><span>${msg}</span>`;
+            container.appendChild(toast);
+            setTimeout(() => { toast.style.opacity = '0'; toast.style.transform = 'translateY(20px)'; toast.style.transition = 'all 0.3s'; setTimeout(() => toast.remove(), 300); }, 3500);
+        }
+
+        // ── Search ──────────────────────────────────────────────────────────
+        function doSearch() {
+            const q = document.getElementById('header-search')?.value?.trim();
+            if (q) window.location.href = `search.html?q=${encodeURIComponent(q)}`;
+        }
+        document.getElementById('header-search')?.addEventListener('keydown', e => { if (e.key === 'Enter') doSearch(); });
+        document.getElementById('wl-sort-select')?.addEventListener('change', () => updateUI());
+
+        /* ═══════════════════════════════════════════════════════════════════
+           INIT
+        ═══════════════════════════════════════════════════════════════════ */
+        document.addEventListener('DOMContentLoaded', async () => {
+
+            // ── 1. Wire mobile drawer (same pattern as index.html) ──────────
+            const menuBtn = document.getElementById('liBtnMenu');
+            const closeBtn = document.getElementById('drawerClose');
+            const overlay = document.getElementById('drawerOverlay');
+            const drawer = document.getElementById('mobileDrawer');
+            function openDrawer() { drawer?.classList.add('open'); overlay?.classList.add('open'); document.body.style.overflow = 'hidden'; }
+            function closeDrawer() { drawer?.classList.remove('open'); overlay?.classList.remove('open'); document.body.style.overflow = ''; }
+            menuBtn?.addEventListener('click', openDrawer);
+            closeBtn?.addEventListener('click', closeDrawer);
+            overlay?.addEventListener('click', closeDrawer);
+
+            // ── 2. Load categories into mega nav + drawer via loom-nav.js ───
+            //    loom-nav.js exposes: buildNav(cats), buildDrawer(cats)
+            //    It reads #mainNavList, #navSkeleton, #drawer-cats, etc.
+            let categories = [];
+            try {
+                if (window.LoomAPI) {
+                    const data = await LoomAPI.Categories.all();
+                    categories = data?.results || data?.data || data || [];
+                }
+                if (!categories.length) throw new Error('empty');
+            } catch (e) {
+                // Graceful degradation — nav stays as skeleton, drawer shows static links
+                document.getElementById('navSkeleton')?.remove();
+                console.warn('[Wishlist] Categories not loaded:', e.message);
+            }
+
+            if (categories.length) {
+                // These functions come from loom-nav.js (same as index.html)
+                if (typeof buildNav === 'function') await buildNav(categories);
+                if (typeof buildDrawer === 'function') buildDrawer(categories);
+
+                // Populate search category filter dropdown
+                const catSelect = document.getElementById('searchCatFilter');
+                if (catSelect) {
+                    categories.forEach(cat => {
+                        const opt = document.createElement('option');
+                        opt.value = cat.slug || cat.id;
+                        opt.textContent = cat.name;
+                        catSelect.appendChild(opt);
+                    });
+                }
+            }
+
+            // ── 3. Guest login banner ────────────────────────────────────────
+            const isLoggedIn = window.LoomAuth?.isLoggedIn?.() || false;
+            if (!isLoggedIn) {
+                document.getElementById('wl-login-banner').style.display = 'flex';
+            }
+
+            // ── 4. Wire hero action buttons ─────────────────────────────────
+            document.getElementById('wl-add-all-btn')?.addEventListener('click', addAllToCart);
+            document.getElementById('wl-share-btn')?.addEventListener('click', shareWishlist);
+            document.getElementById('wl-clear-btn')?.addEventListener('click', clearAll);
+
+            // ── 5. Fetch wishlist items ──────────────────────────────────────
+            try {
+                let items = [];
+                if (isLoggedIn && window.LoomWishlist) {
+                    const data = await LoomWishlist.getAll().catch(() => []);
+                    items = data?.items || data || [];
+                } else {
+                    // Guest: read IDs then resolve product details
+                    const guestIds = (() => {
+                        try { return JSON.parse(localStorage.getItem('loom_guest_wishlist')) || []; }
+                        catch { return []; }
+                    })();
+                    if (guestIds.length && window.LoomAPI) {
+                        const results = await Promise.all(
+                            guestIds.map(id => LoomAPI.Products.detail?.(id).catch(() => null))
+                        );
+                        items = results.filter(Boolean).map(p => ({ product: p }));
+                    } else if (guestIds.length) {
+                        items = guestIds.map(id => ({ product: { id, name: 'Saved Item', price: 0 } }));
+                    }
+                }
+                _allItems = items;
+            } catch (e) {
+                console.error('[Wishlist] Load error:', e);
+                _allItems = [];
+            }
+
+            // ── 6. Render ────────────────────────────────────────────────────
+            document.getElementById('wl-skeleton').style.display = 'none';
+            updateUI();
+            window.LoomWishlist?.updateWishlistBadge?.();
+
+            // ── 7. Page loader ───────────────────────────────────────────────
+            setTimeout(() => document.getElementById('pageLoader')?.classList.add('hidden'), 700);
+            window.addEventListener('load', () => {
+                setTimeout(() => document.getElementById('pageLoader')?.classList.add('hidden'), 400);
+            });
+        });
+    </script>
+</body>
+
+</html>

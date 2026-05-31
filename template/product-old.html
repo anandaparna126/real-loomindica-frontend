@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Product detail — Loom Indica handwoven Indian clothing.">
+  <meta name="theme-color" content="#3D2B6B">
+  <title>Product — Loom Indica</title>
+  <link rel="icon" href="../assets/images/logo/loom-logo.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com/">
+  <link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600;700&display=swap">
+  <link id="bootstrap-style" rel="stylesheet" href="../assets/css/vendors/bootstrap/bootstrap.css">
+  <link rel="stylesheet" href="../assets/css/vendors/swiper-bundle.css">
+  <link rel="stylesheet" href="../assets/css/fontawesome.css">
+  <link rel="stylesheet" href="../assets/css/vendors/iconsax.css">
+  <link rel="stylesheet" href="../assets/css/remixicon.css">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="../assets/css/loom-indica.css">
+  <style>
+    /* ── Product Page Specific ── */
+    #loom-main-image-wrap { border-radius:12px; overflow:hidden; background:#F5F0EA; position:relative; cursor:zoom-in; }
+    #loom-main-image-wrap img { width:100%; display:block; transition:transform 0.3s ease; }
+    .loom-thumb-img { border:2px solid transparent; border-radius:8px; cursor:pointer; transition:border-color var(--transition); object-fit:cover; height:80px; width:100%; }
+    .loom-thumb-img.active { border-color:var(--loom-primary); }
+    .loom-thumb-img:hover   { border-color:var(--loom-accent); }
+    .product-detail-card { background:#fff; border-radius:16px; padding:32px; box-shadow:var(--shadow-sm); }
+    .product-price-wrap { display:flex; align-items:center; gap:12px; flex-wrap:wrap; margin:12px 0; }
+    #loom-product-price { font-family:var(--font-heading); font-size:2rem; font-weight:700; color:var(--loom-primary); }
+    .size-options { display:flex; gap:8px; flex-wrap:wrap; margin:8px 0; }
+    .size-btn { border:1.5px solid var(--loom-border); background:#fff; border-radius:6px;
+                padding:7px 16px; font-size:13px; font-weight:600; cursor:pointer; transition:all var(--transition); }
+    .size-btn:hover,.size-btn.active { border-color:var(--loom-primary); background:var(--loom-primary); color:#fff; }
+    .color-swatch-btn { width:32px; height:32px; border-radius:50%; border:3px solid transparent;
+                        cursor:pointer; transition:all var(--transition); box-shadow:0 0 0 1px rgba(0,0,0,.1); }
+    .color-swatch-btn.active { border-color:var(--loom-primary); transform:scale(1.15); }
+    .color-swatch-btn:hover  { transform:scale(1.1); }
+    .qty-wrap { display:flex; align-items:center; border:1.5px solid var(--loom-border); border-radius:8px; overflow:hidden; width:fit-content; }
+    .qty-wrap button { width:38px; height:42px; background:none; border:none; font-size:18px; cursor:pointer; transition:background var(--transition); }
+    .qty-wrap button:hover { background:var(--loom-bg); }
+    .qty-wrap input { width:52px; height:42px; border:none; border-left:1px solid var(--loom-border);
+                      border-right:1px solid var(--loom-border); text-align:center; font-weight:600; font-size:15px; }
+    .btn-atc { background:var(--loom-primary); color:#fff; border:none; border-radius:10px;
+               padding:14px 32px; font-weight:700; font-size:15px; flex:1; transition:all var(--transition); }
+    .btn-atc:hover { background:var(--loom-primary-light); box-shadow:0 6px 20px rgba(61,43,107,.3); transform:translateY(-2px); }
+    .btn-atc:disabled { opacity:.6; transform:none; }
+    .btn-wishlist { background:none; border:1.5px solid var(--loom-border); border-radius:10px;
+                    padding:14px 20px; font-weight:600; font-size:14px; cursor:pointer; transition:all var(--transition); }
+    .btn-wishlist:hover,.btn-wishlist.active { border-color:var(--loom-secondary); color:var(--loom-secondary); }
+    .trust-badges { display:flex; gap:16px; flex-wrap:wrap; padding:16px 0; border-top:1px solid var(--loom-border); border-bottom:1px solid var(--loom-border); margin:20px 0; }
+    .trust-badge { display:flex; align-items:center; gap:8px; font-size:12px; color:var(--loom-text-muted); }
+    .trust-badge i { font-size:18px; color:var(--loom-primary); }
+    .product-tabs .nav-link { font-family:var(--font-body); font-weight:600; font-size:14px;
+                              color:var(--loom-text-muted); border:none; border-bottom:2px solid transparent; border-radius:0; padding:10px 20px; }
+    .product-tabs .nav-link.active { color:var(--loom-primary); border-bottom-color:var(--loom-primary); }
+    .review-card { padding:16px 0; }
+    #loom-related-products { min-height:200px; }
+    .fade-in { animation:fadeIn .3s ease; }
+    @keyframes fadeIn { from{opacity:0} to{opacity:1} }
+    .section-label { font-size:11px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:var(--loom-text-muted); margin-bottom:6px; }
+  </style>
+</head>
+<body class="color-5">
+
+  <!-- Loader -->
+  <div class="page-loader" id="pageLoader"><div class="custom-loader"></div></div>
+
+  <!-- Header -->
+  <header class="header-5">
+    <div class="container">
+      <div class="header-wrapper">
+        <button class="navbar-toggler d-lg-none d-block" type="button" data-bs-toggle="collapse" data-bs-target="#prodNav">
+          <i class="ri-menu-line"></i>
+        </button>
+        <a href="index.html" class="logo">
+          <img class="img-fluid light" src="../assets/images/logo/loom-logo.jpg" alt="Loom Indica">
+          <img class="img-fluid dark"  src="../assets/images/logo/loom-logo.jpg" alt="Loom Indica">
+        </a>
+        <nav class="navbar navbar-expand-lg p-0">
+          <div class="collapse navbar-collapse" id="prodNav">
+            <div class="side-menu-header">
+              <h3 class="d-lg-none">menu</h3>
+              <button type="button" class="close-btn d-lg-none"><i class="ri-close-line"></i></button>
+            </div>
+            <ul class="navbar-nav m-auto">
+              <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+              <li class="nav-item"><a class="nav-link" href="shop.html">Shop</a></li>
+              <li class="nav-item"><a class="nav-link" href="about-us.html">Our Story</a></li>
+              <li class="nav-item"><a class="nav-link" href="blog-page(no-sidebar).html">Loom Journal</a></li>
+              <li class="nav-item"><a class="nav-link" href="contact-us.html">Contact</a></li>
+            </ul>
+          </div>
+        </nav>
+        <ul class="header-option">
+          <li><a href="search.html"><i class="iconsax" data-icon="search-normal-2"></i></a></li>
+          <li class="cart-option" style="position:relative">
+            <a href="#wishlistOffcanvas" data-bs-toggle="offcanvas">
+              <i class="iconsax" data-icon="heart"></i>
+              <span class="loom-wishlist-count" style="display:none">0</span>
+            </a>
+          </li>
+          <li class="cart-option" style="position:relative">
+            <a data-bs-toggle="offcanvas" href="#addToCart">
+              <i class="iconsax" data-icon="shopping-cart"></i>
+              <span class="loom-cart-count" style="display:none">0</span>
+            </a>
+          </li>
+          <li><a href="sign-in.html" class="loom-header-user-link"><i class="iconsax" data-icon="user-2"></i></a></li>
+        </ul>
+      </div>
+    </div>
+  </header>
+
+  <!-- Breadcrumb -->
+  <section class="py-3" style="border-bottom:1px solid var(--loom-border)">
+    <div class="container">
+      <nav aria-label="breadcrumb">
+        <ol class="breadcrumb mb-0" style="font-size:13px">
+          <li class="breadcrumb-item"><a href="index.html" style="color:var(--loom-primary)">Home</a></li>
+          <li class="breadcrumb-item"><a href="shop.html" style="color:var(--loom-primary)">Shop</a></li>
+          <li class="breadcrumb-item active" id="loom-product-breadcrumb">Product</li>
+        </ol>
+      </nav>
+    </div>
+  </section>
+
+  <!-- Product Detail -->
+  <section class="section-t-space section-b-space">
+    <div class="container">
+      <div class="row g-4 g-lg-5" id="loom-product-wrap">
+        <!-- ── GALLERY ── -->
+        <div class="col-lg-6">
+          <div id="loom-main-image-wrap" style="aspect-ratio:3/4;max-height:560px">
+            <img id="loom-main-image" src="../assets/images/placeholder.jpg" alt="Product Image">
+          </div>
+          <div class="swiper mt-3" id="loom-thumb-swiper" style="height:90px">
+            <div class="swiper-wrapper" id="loom-gallery-thumbs"></div>
+            <div class="swiper-button-next" style="color:var(--loom-primary)"></div>
+            <div class="swiper-button-prev" style="color:var(--loom-primary)"></div>
+          </div>
+        </div>
+
+        <!-- ── INFO ── -->
+        <div class="col-lg-6">
+          <div class="product-detail-card">
+            <!-- Category -->
+            <p class="section-label mb-1" id="loom-product-category"></p>
+
+            <!-- Name -->
+            <h1 style="font-family:var(--font-heading);font-size:clamp(1.5rem,3vw,2.2rem);line-height:1.2;margin-bottom:8px" id="loom-product-name">
+              <div class="skeleton-line pulse" style="height:36px;width:80%"></div>
+            </h1>
+
+            <!-- Rating -->
+            <div id="loom-product-rating" class="mb-2"></div>
+
+            <!-- Price -->
+            <div class="product-price-wrap">
+              <span id="loom-product-price" class="skeleton-line pulse" style="height:40px;width:120px"></span>
+              <span id="loom-product-mrp" style="display:none"></span>
+            </div>
+
+            <!-- Stock -->
+            <div id="loom-product-stock" class="mb-3" style="font-size:13px;font-weight:600"></div>
+
+            <!-- Color -->
+            <div id="loom-color-wrap" class="mb-3">
+              <p class="section-label">Color: <span id="loom-selected-color" style="font-weight:700;color:var(--loom-text)"></span></p>
+              <div id="loom-color-options" class="d-flex gap-2 flex-wrap"></div>
+            </div>
+
+            <!-- Size -->
+            <div id="loom-size-wrap" class="mb-3">
+              <div class="d-flex align-items-center justify-content-between mb-2">
+                <p class="section-label mb-0">Size: <span id="loom-selected-size" style="font-weight:700;color:var(--loom-text)"></span></p>
+                <a href="#size-guide" class="text-decoration-none" style="font-size:12px;color:var(--loom-primary)">
+                  <i class="ri-ruler-line me-1"></i>Size Guide
+                </a>
+              </div>
+              <div class="size-options" id="loom-size-options"></div>
+            </div>
+
+            <!-- Qty + ATC -->
+            <div class="d-flex gap-3 align-items-center mb-4 flex-wrap">
+              <div class="qty-wrap">
+                <button id="loom-qty-minus">−</button>
+                <input type="number" id="loom-qty-input" value="1" min="1" max="10" readonly>
+                <button id="loom-qty-plus">+</button>
+              </div>
+              <button class="btn-atc" id="loom-add-to-cart-main">
+                <i class="ri-shopping-cart-line me-2"></i>Add to Cart
+              </button>
+              <button class="btn-wishlist" id="loom-product-wishlist-btn">
+                <i class="ri-heart-line me-2"></i>Wishlist
+              </button>
+            </div>
+
+            <!-- Trust Badges -->
+            <div class="trust-badges">
+              <div class="trust-badge"><i class="ri-truck-line"></i><span>Free shipping ₹1499+</span></div>
+              <div class="trust-badge"><i class="ri-shield-check-line"></i><span>Authentic handwoven</span></div>
+              <div class="trust-badge"><i class="ri-refresh-line"></i><span>Easy 7-day returns</span></div>
+              <div class="trust-badge"><i class="ri-secure-payment-line"></i><span>Secure checkout</span></div>
+            </div>
+
+            <!-- Product Meta -->
+            <div style="font-size:13px;color:var(--loom-text-muted)">
+              <div class="d-flex gap-2 mb-1"><span>SKU:</span><span id="loom-product-sku"></span></div>
+              <div class="d-flex gap-2 mb-1"><span>Fabric:</span><span id="loom-product-fabric"></span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product Tabs: Description, Care, Reviews -->
+      <div class="row mt-5">
+        <div class="col-12">
+          <ul class="nav product-tabs border-bottom mb-4" id="productTabs" role="tablist">
+            <li class="nav-item" role="presentation">
+              <button class="nav-link active" id="desc-tab" data-bs-toggle="tab" data-bs-target="#tab-desc" type="button">Description</button>
+            </li>
+            <li class="nav-item" role="presentation">
+              <button class="nav-link" id="care-tab" data-bs-toggle="tab" data-bs-target="#tab-care" type="button">Care Instructions</button>
+            </li>
+            <li class="nav-item" role="presentation">
+              <button class="nav-link" id="review-tab" data-bs-toggle="tab" data-bs-target="#tab-reviews" type="button">Reviews</button>
+            </li>
+          </ul>
+          <div class="tab-content">
+            <div class="tab-pane fade show active" id="tab-desc" role="tabpanel">
+              <p id="loom-product-description" style="color:var(--loom-text-muted);line-height:1.8;max-width:720px"></p>
+            </div>
+            <div class="tab-pane fade" id="tab-care" role="tabpanel">
+              <p id="loom-product-care" style="color:var(--loom-text-muted);line-height:1.8;max-width:720px">
+                Gentle machine wash or hand wash in cold water. Do not bleach. Dry in shade. Iron on low heat.
+              </p>
+            </div>
+            <div class="tab-pane fade" id="tab-reviews" role="tabpanel">
+              <div id="loom-reviews-list" class="mb-4"></div>
+              <!-- Review Form (only for logged in users) -->
+              <div id="loom-review-form-wrap" style="background:var(--loom-bg);border-radius:12px;padding:24px">
+                <h6 style="font-family:var(--font-heading);margin-bottom:16px">Write a Review</h6>
+                <form id="loom-review-form">
+                  <div class="mb-3">
+                    <label style="font-size:13px;font-weight:600;margin-bottom:8px;display:block">Rating</label>
+                    <div class="d-flex gap-2">
+                      <button type="button" class="loom-star-rating" data-rating="1" style="background:none;border:none;font-size:24px;cursor:pointer;color:#ccc">★</button>
+                      <button type="button" class="loom-star-rating" data-rating="2" style="background:none;border:none;font-size:24px;cursor:pointer;color:#ccc">★</button>
+                      <button type="button" class="loom-star-rating" data-rating="3" style="background:none;border:none;font-size:24px;cursor:pointer;color:#ccc">★</button>
+                      <button type="button" class="loom-star-rating" data-rating="4" style="background:none;border:none;font-size:24px;cursor:pointer;color:#ccc">★</button>
+                      <button type="button" class="loom-star-rating" data-rating="5" style="background:none;border:none;font-size:24px;cursor:pointer;color:#ccc">★</button>
+                    </div>
+                  </div>
+                  <div class="mb-3">
+                    <textarea id="loom-review-comment" rows="4" class="form-control" placeholder="Share your experience with this product..." style="border-color:var(--loom-border);border-radius:8px;font-family:var(--font-body);font-size:14px"></textarea>
+                  </div>
+                  <button type="submit" class="btn btn-cart">Submit Review</button>
+                </form>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Related Products -->
+      <section class="mt-5">
+        <div class="title-wrapper mb-4">
+          <span class="section-subtitle d-block">You May Also Like</span>
+          <h2 style="font-family:var(--font-heading);font-size:2rem">Related Products</h2>
+        </div>
+        <div class="row g-3" id="loom-related-products"></div>
+      </section>
+    </div>
+  </section>
+
+  <!-- Mobile Bottom Nav -->
+  <div class="menu-mobile-box">
+    <ul>
+      <li><a href="index.html"><i class="iconsax" data-icon="home-2"></i> Home</a></li>
+      <li><a data-bs-toggle="offcanvas" href="#addToCart"><i class="iconsax" data-icon="shopping-cart"></i> Cart<span class="loom-cart-count" style="display:none">0</span></a></li>
+      <li><a href="shop.html"><i class="iconsax" data-icon="grid-apps"></i> Shop</a></li>
+      <li><a href="wishlist.html"><i class="iconsax" data-icon="heart"></i> Wishlist</a></li>
+      <li><a href="sign-in.html" class="loom-header-user-link"><i class="iconsax" data-icon="user-1"></i> Account</a></li>
+    </ul>
+  </div>
+
+  <!-- Cart Offcanvas -->
+  <div class="offcanvas offcanvas-end cart-offcanvas" id="addToCart" tabindex="-1">
+    <div class="offcanvas-header">
+      <h5 class="offcanvas-title" style="font-family:var(--font-heading)">Shopping Cart</h5>
+      <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+    </div>
+    <div class="offcanvas-body" id="loom-cart-offcanvas-body">
+      <div class="loom-empty-state"><i class="ri-shopping-cart-line"></i><p>Your cart is empty</p></div>
+    </div>
+    <div class="offcanvas-footer p-3 border-top">
+      <a href="cart.html" class="btn w-100 btn-cart">View Full Cart</a>
+    </div>
+  </div>
+
+  <!-- Star Rating Script -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const stars = document.querySelectorAll('.loom-star-rating');
+      stars.forEach(star => {
+        star.addEventListener('click', () => {
+          const r = parseInt(star.dataset.rating);
+          stars.forEach((s, i) => { s.style.color = i < r ? 'var(--loom-accent)' : '#ccc'; s.classList.toggle('active', i < r); });
+        });
+        star.addEventListener('mouseenter', () => {
+          const r = parseInt(star.dataset.rating);
+          stars.forEach((s, i) => { s.style.color = i < r ? 'var(--loom-accent)' : '#ccc'; });
+        });
+        star.addEventListener('mouseleave', () => {
+          const active = document.querySelectorAll('.loom-star-rating.active').length;
+          stars.forEach((s, i) => { s.style.color = i < active ? 'var(--loom-accent)' : '#ccc'; });
+        });
+      });
+      // Color selection label
+      document.getElementById('loom-color-options')?.addEventListener('click', e => {
+        const btn = e.target.closest('.color-swatch-btn');
+        if (btn) document.getElementById('loom-selected-color').textContent = btn.dataset.color;
+      });
+      // Size selection label
+      document.getElementById('loom-size-options')?.addEventListener('click', e => {
+        const btn = e.target.closest('.size-btn');
+        if (btn) document.getElementById('loom-selected-size').textContent = btn.dataset.size;
+      });
+    });
+  </script>
+
+  <!-- Scripts -->
+  <script src="../assets/js/vendors/bootstrap/bootstrap.bundle.js"></script>
+  <script src="../assets/js/vendors/iconsax.js"></script>
+  <script src="../assets/js/vendors/swiper-slider/swiper-bundle.js"></script>
+  <script src="../assets/js/vendors/swiper-slider/custom-slider.js"></script>
+  <script src="../assets/js/script.js"></script>
+  <script src="../assets/js/theme-setting.js"></script>
+  <!-- Loom Indica -->
+  <script src="../assets/js/loom-cache.js"></script>
+  <script src="../assets/js/loom-utils.js"></script>
+  <script src="../assets/js/loom-api.js"></script>
+  <script src="../assets/js/loom-auth.js"></script>
+  <script src="../assets/js/loom-cart.js"></script>
+  <script src="../assets/js/loom-wishlist.js"></script>
+  <script src="../assets/js/loom-product.js"></script>
+</body>
+</html>
+
+
+

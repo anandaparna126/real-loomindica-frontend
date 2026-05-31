@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Browse handwoven Indian clothing at Loom Indica. Filter by category, fabric, price and more.">
+  <meta name="theme-color" content="#3D2B6B">
+  <title>Shop — Loom Indica</title>
+  <link rel="icon" href="../assets/images/logo/loom-logo.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com/">
+  <link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600;700&display=swap">
+  <link id="bootstrap-style" rel="stylesheet" href="../assets/css/vendors/bootstrap/bootstrap.css">
+  <link rel="stylesheet" href="../assets/css/vendors/swiper-bundle.css">
+  <link rel="stylesheet" href="../assets/css/fontawesome.css">
+  <link rel="stylesheet" href="../assets/css/vendors/iconsax.css">
+  <link rel="stylesheet" href="../assets/css/remixicon.css">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="../assets/css/loom-indica.css">
+  <style>
+    /* ── Shop Page Specific ── */
+    .shop-sidebar { background:#fff; border-radius:12px; padding:24px; box-shadow:var(--shadow-sm); }
+    .filter-section { border-bottom:1px solid var(--loom-border); padding-bottom:20px; margin-bottom:20px; }
+    .filter-section:last-child { border-bottom:none; margin-bottom:0; padding-bottom:0; }
+    .filter-title { font-family:var(--font-body); font-weight:700; font-size:13px; letter-spacing:0.08em;
+                    text-transform:uppercase; color:var(--loom-text); margin-bottom:14px; }
+    .filter-check { display:flex; align-items:center; gap:8px; padding:4px 0; }
+    .filter-check input[type="checkbox"] { accent-color:var(--loom-primary); width:15px; height:15px; cursor:pointer; }
+    .filter-check label { font-size:13px; color:var(--loom-text-muted); cursor:pointer; transition:color var(--transition); }
+    .filter-check label:hover { color:var(--loom-primary); }
+    .filter-check .count { color:var(--loom-text-light); font-size:11px; }
+    .size-btn { border:1.5px solid var(--loom-border); background:#fff; border-radius:6px;
+                padding:5px 12px; font-size:12px; font-weight:600; cursor:pointer; transition:all var(--transition); }
+    .size-btn:hover, .size-btn.active { border-color:var(--loom-primary); background:var(--loom-primary); color:#fff; }
+    .shop-toolbar { background:#fff; border-radius:10px; padding:14px 20px; box-shadow:var(--shadow-sm);
+                    display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; }
+    .shop-toolbar .result-count { font-size:13px; color:var(--loom-text-muted); }
+    .shop-toolbar .result-count strong { color:var(--loom-primary); }
+    .sort-select { border:1.5px solid var(--loom-border); border-radius:8px; padding:6px 12px;
+                   font-size:13px; color:var(--loom-text); font-family:var(--font-body); cursor:pointer; }
+    .sort-select:focus { outline:none; border-color:var(--loom-primary); }
+    .price-input-wrap { display:flex; gap:8px; align-items:center; }
+    .price-input { border:1.5px solid var(--loom-border); border-radius:6px; padding:6px 10px;
+                   font-size:12px; width:90px; font-family:var(--font-body); }
+    .price-input:focus { outline:none; border-color:var(--loom-primary); }
+    .btn-apply-price { background:var(--loom-primary); color:#fff; border:none; border-radius:6px;
+                       padding:6px 14px; font-size:12px; font-weight:600; cursor:pointer; }
+    #loom-load-more-btn { background:none; border:2px solid var(--loom-primary); color:var(--loom-primary);
+                          border-radius:8px; padding:12px 40px; font-weight:600; font-size:14px;
+                          transition:all var(--transition); cursor:pointer; }
+    #loom-load-more-btn:hover { background:var(--loom-primary); color:#fff; }
+    .active-filters { display:flex; gap:8px; flex-wrap:wrap; }
+    .filter-tag { background:var(--loom-bg); border:1px solid var(--loom-border); border-radius:20px;
+                  padding:4px 12px; font-size:12px; display:flex; align-items:center; gap:6px; }
+    .filter-tag button { background:none; border:none; color:var(--loom-text-muted); cursor:pointer; font-size:14px; }
+    #loom-products-grid { min-height:300px; }
+    .shop-search-wrap { position:relative; }
+    .shop-search-wrap input { padding-left:36px; border-radius:8px; border:1.5px solid var(--loom-border);
+                               font-size:13px; width:100%; padding-top:8px; padding-bottom:8px; }
+    .shop-search-wrap i { position:absolute; left:10px; top:50%; transform:translateY(-50%); color:var(--loom-text-light); }
+  </style>
+</head>
+<body class="color-5">
+
+  <!-- Page Loader -->
+  <div class="page-loader" id="pageLoader"><div class="custom-loader"></div></div>
+
+  <!-- Header (same as index) -->
+  <header class="header-5">
+    <div class="container">
+      <div class="header-wrapper">
+        <button class="navbar-toggler d-lg-none d-block" type="button" data-bs-toggle="collapse" data-bs-target="#shopNav">
+          <i class="ri-menu-line"></i>
+        </button>
+        <a href="index.html" class="logo">
+          <img class="img-fluid light" src="../assets/images/logo/loom-logo.jpg" alt="Loom Indica">
+          <img class="img-fluid dark"  src="../assets/images/logo/loom-logo.jpg" alt="Loom Indica">
+        </a>
+        <nav class="navbar navbar-expand-lg p-0">
+          <div class="collapse navbar-collapse" id="shopNav">
+            <div class="side-menu-header">
+              <h3 class="d-lg-none">menu</h3>
+              <button type="button" class="close-btn d-lg-none"><i class="ri-close-line"></i></button>
+            </div>
+            <ul class="navbar-nav m-auto">
+              <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+              <li class="nav-item"><a class="nav-link active" href="shop.html">Shop</a></li>
+              <li class="nav-item"><a class="nav-link" href="about-us.html">Our Story</a></li>
+              <li class="nav-item"><a class="nav-link" href="blog-page(no-sidebar).html">Loom Journal</a></li>
+              <li class="nav-item"><a class="nav-link" href="contact-us.html">Contact</a></li>
+            </ul>
+          </div>
+        </nav>
+        <ul class="header-option">
+          <li><a href="search.html" aria-label="Search"><i class="iconsax" data-icon="search-normal-2"></i></a></li>
+          <li class="cart-option" style="position:relative">
+            <a href="#wishlistOffcanvas" data-bs-toggle="offcanvas" aria-label="Wishlist">
+              <i class="iconsax" data-icon="heart"></i>
+              <span class="loom-wishlist-count" style="display:none">0</span>
+            </a>
+          </li>
+          <li class="cart-option" style="position:relative">
+            <a href="cart.html" aria-label="Cart">
+              <i class="iconsax" data-icon="shopping-cart"></i>
+              <span class="loom-cart-count" style="display:none">0</span>
+            </a>
+          </li>
+          <li><a href="sign-in.html" class="loom-header-user-link" aria-label="Account"><i class="iconsax" data-icon="user-2"></i></a></li>
+        </ul>
+      </div>
+    </div>
+  </header>
+
+  <!-- Breadcrumb -->
+  <section class="breadcrumb-section pt-0">
+    <div class="container">
+      <div class="row">
+        <div class="col-12">
+          <nav aria-label="breadcrumb" class="py-3">
+            <ol class="breadcrumb mb-0" style="font-size:13px">
+              <li class="breadcrumb-item"><a href="index.html" style="color:var(--loom-primary)">Home</a></li>
+              <li class="breadcrumb-item active" aria-current="page" id="loom-shop-heading">Shop</li>
+            </ol>
+          </nav>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Shop -->
+  <section class="section-t-space section-b-space">
+    <div class="container">
+      <div class="row g-4">
+
+        <!-- ── SIDEBAR ──────────────────────────────────────────── -->
+        <div class="col-lg-3 d-none d-lg-block">
+          <div class="shop-sidebar">
+
+            <!-- Search -->
+            <div class="filter-section">
+              <p class="filter-title">Search Products</p>
+              <div class="shop-search-wrap">
+                <i class="ri-search-line"></i>
+                <input type="text" id="loom-shop-search" placeholder="Search..." class="form-control">
+              </div>
+            </div>
+
+            <!-- Categories -->
+            <div class="filter-section">
+              <p class="filter-title">Categories</p>
+              <ul class="list-unstyled mb-0" id="loom-category-list">
+                <li><div class="filter-check"><div class="skeleton-line pulse" style="width:140px;height:14px"></div></div></li>
+                <li><div class="filter-check"><div class="skeleton-line pulse" style="width:120px;height:14px"></div></div></li>
+                <li><div class="filter-check"><div class="skeleton-line pulse" style="width:160px;height:14px"></div></div></li>
+              </ul>
+            </div>
+
+            <!-- Price Range -->
+            <div class="filter-section">
+              <p class="filter-title">Price Range</p>
+              <div class="price-input-wrap mb-2">
+                <input type="number" id="loom-min-price" class="price-input" placeholder="₹ Min">
+                <span style="color:var(--loom-text-light)">—</span>
+                <input type="number" id="loom-max-price" class="price-input" placeholder="₹ Max">
+              </div>
+              <button id="loom-price-apply" class="btn-apply-price w-100 mt-1">Apply</button>
+            </div>
+
+            <!-- Size -->
+            <div class="filter-section">
+              <p class="filter-title">Size</p>
+              <div class="d-flex flex-wrap gap-2">
+                <button class="size-btn loom-size-filter" data-size="XS">XS</button>
+                <button class="size-btn loom-size-filter" data-size="S">S</button>
+                <button class="size-btn loom-size-filter" data-size="M">M</button>
+                <button class="size-btn loom-size-filter" data-size="L">L</button>
+                <button class="size-btn loom-size-filter" data-size="XL">XL</button>
+                <button class="size-btn loom-size-filter" data-size="XXL">XXL</button>
+                <button class="size-btn loom-size-filter" data-size="Free">Free</button>
+              </div>
+            </div>
+
+            <!-- Collections -->
+            <div class="filter-section">
+              <p class="filter-title">Collections</p>
+              <ul class="list-unstyled mb-0">
+                <li class="filter-check"><a href="shop.html?collection=festive" class="text-decoration-none" style="font-size:13px;color:var(--loom-text-muted)">Festive Edit</a></li>
+                <li class="filter-check"><a href="shop.html?collection=signature" class="text-decoration-none" style="font-size:13px;color:var(--loom-text-muted)">Signature Loom</a></li>
+                <li class="filter-check"><a href="shop.html?collection=summer" class="text-decoration-none" style="font-size:13px;color:var(--loom-text-muted)">Summer Collection</a></li>
+                <li class="filter-check"><a href="shop.html?is_sale=true" class="text-decoration-none" style="font-size:13px;color:var(--loom-secondary)">Sale Items</a></li>
+              </ul>
+            </div>
+
+            <!-- Clear -->
+            <button id="loom-clear-filters" class="btn btn-outline-secondary w-100 btn-sm mt-2">
+              <i class="ri-filter-off-line me-1"></i> Clear All Filters
+            </button>
+          </div>
+        </div>
+
+        <!-- ── PRODUCTS AREA ────────────────────────────────────── -->
+        <div class="col-lg-9">
+
+          <!-- Toolbar -->
+          <div class="shop-toolbar mb-4">
+            <p class="result-count mb-0">
+              Showing <strong id="loom-product-count">—</strong> products
+            </p>
+            <div class="d-flex align-items-center gap-3">
+              <!-- Mobile Filter Toggle -->
+              <button class="btn btn-sm d-lg-none" data-bs-toggle="offcanvas" data-bs-target="#mobileFilters"
+                      style="border:1.5px solid var(--loom-border);border-radius:8px;font-size:13px">
+                <i class="ri-filter-3-line me-1"></i>Filters
+              </button>
+              <select id="loom-sort-select" class="sort-select">
+                <option value="newest">Newest First</option>
+                <option value="price_asc">Price: Low to High</option>
+                <option value="price_desc">Price: High to Low</option>
+                <option value="popularity">Most Popular</option>
+                <option value="rating">Top Rated</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Product Grid -->
+          <div class="row g-3" id="loom-products-grid">
+            <!-- Skeleton while loading -->
+            <div class="col-6 col-md-4"><div class="product-box loom-skeleton"><div class="skeleton-img pulse"></div><div class="product-detail"><div class="skeleton-line short pulse"></div><div class="skeleton-line pulse"></div><div class="skeleton-line medium pulse"></div></div></div></div>
+            <div class="col-6 col-md-4"><div class="product-box loom-skeleton"><div class="skeleton-img pulse"></div><div class="product-detail"><div class="skeleton-line short pulse"></div><div class="skeleton-line pulse"></div><div class="skeleton-line medium pulse"></div></div></div></div>
+            <div class="col-6 col-md-4"><div class="product-box loom-skeleton"><div class="skeleton-img pulse"></div><div class="product-detail"><div class="skeleton-line short pulse"></div><div class="skeleton-line pulse"></div><div class="skeleton-line medium pulse"></div></div></div></div>
+          </div>
+
+          <!-- Load More -->
+          <div class="text-center mt-5">
+            <button id="loom-load-more-btn" style="display:none">
+              <i class="ri-refresh-line me-2"></i>Load More Products
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Mobile Filters Offcanvas -->
+  <div class="offcanvas offcanvas-start" id="mobileFilters" tabindex="-1">
+    <div class="offcanvas-header border-bottom">
+      <h5 class="offcanvas-title" style="font-family:var(--font-heading)">Filters</h5>
+      <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+    </div>
+    <div class="offcanvas-body">
+      <div class="filter-section">
+        <p class="filter-title">Categories</p>
+        <ul class="list-unstyled mb-0" id="loom-category-list-mobile"></ul>
+      </div>
+      <div class="filter-section">
+        <p class="filter-title">Size</p>
+        <div class="d-flex flex-wrap gap-2">
+          <button class="size-btn loom-size-filter" data-size="XS">XS</button>
+          <button class="size-btn loom-size-filter" data-size="S">S</button>
+          <button class="size-btn loom-size-filter" data-size="M">M</button>
+          <button class="size-btn loom-size-filter" data-size="L">L</button>
+          <button class="size-btn loom-size-filter" data-size="XL">XL</button>
+          <button class="size-btn loom-size-filter" data-size="XXL">XXL</button>
+        </div>
+      </div>
+      <div class="filter-section">
+        <p class="filter-title">Price</p>
+        <div class="price-input-wrap mb-2">
+          <input type="number" id="loom-min-price-m" class="price-input" placeholder="₹ Min">
+          <span>—</span>
+          <input type="number" id="loom-max-price-m" class="price-input" placeholder="₹ Max">
+        </div>
+        <button class="btn-apply-price w-100" id="loom-price-apply-m">Apply</button>
+      </div>
+      <button id="loom-clear-filters-m" class="btn btn-outline-secondary w-100">Clear All</button>
+    </div>
+  </div>
+
+  <!-- Tap to Top -->
+  <div class="tap-to-top">
+    <svg class="progress-circle" width="100%" height="100%" viewBox="-1 -1 102 102">
+      <path d="M50,1 a49,49 0 0,1 0,98 a49,49 0 0,1 0,-98" class="progress-background"/>
+      <path d="M50,1 a49,49 0 0,1 0,98 a49,49 0 0,1 0,-98" class="progress-path"/>
+    </svg>
+    <i class="ri-arrow-up-line"></i>
+  </div>
+
+  <!-- Mobile Bottom Nav -->
+  <div class="menu-mobile-box">
+    <ul>
+      <li><a href="index.html"><i class="iconsax" data-icon="home-2"></i> Home</a></li>
+      <li><a data-bs-toggle="offcanvas" href="#addToCart"><i class="iconsax" data-icon="shopping-cart"></i> Cart<span class="loom-cart-count" style="display:none">0</span></a></li>
+      <li class="active"><a href="shop.html"><i class="iconsax" data-icon="grid-apps"></i> Shop</a></li>
+      <li><a href="#wishlistOffcanvas" data-bs-toggle="offcanvas"><i class="iconsax" data-icon="heart"></i> Wishlist</a></li>
+      <li><a href="sign-in.html" class="loom-header-user-link"><i class="iconsax" data-icon="user-1"></i> Account</a></li>
+    </ul>
+  </div>
+
+  <!-- Scripts -->
+  <script src="../assets/js/vendors/bootstrap/bootstrap.bundle.js"></script>
+  <script src="../assets/js/vendors/iconsax.js"></script>
+  <script src="../assets/js/script.js"></script>
+  <script src="../assets/js/theme-setting.js"></script>
+  <!-- Loom Indica -->
+  <script src="../assets/js/loom-cache.js"></script>
+  <script src="../assets/js/loom-utils.js"></script>
+  <script src="../assets/js/loom-api.js"></script>
+  <script src="../assets/js/loom-store.js"></script>  
+  <script src="../assets/js/loom-auth.js"></script>
+  <script src="../assets/js/loom-cart.js"></script>
+  <script src="../assets/js/loom-wishlist.js"></script>
+  <script src="../assets/js/loom-shop.js"></script>
+</body>
+</html>
+
+
+

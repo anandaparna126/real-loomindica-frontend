@@ -1,0 +1,3361 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description"
+    content="Loom Indica — Handwoven Indian clothing celebrating artisan craft. Shop sarees, kurtas, dupattas & more. Free shipping across India.">
+  <meta name="keywords" content="Loom Indica, handwoven, Indian clothing, sarees, kurtas, ethnic wear, artisan fashion">
+  <meta name="author" content="Loom Indica">
+  <meta name="theme-color" content="#3D2B6B">
+  <link rel="icon" href="../assets/images/favicon/favicon.ico">
+  <title>Loom Indica | Handwoven Indian Clothing</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com/">
+  <link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,600&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/4.2.0/remixicon.min.css">
+
+  <!-- Vendors (project paths) -->
+  <link id="bootstrap-style" rel="stylesheet" href="../assets/css/vendors/bootstrap/bootstrap.css">
+  <link rel="stylesheet" href="../assets/css/vendors/swiper-bundle.css">
+  <link rel="stylesheet" href="../assets/css/fontawesome.css">
+  <link rel="stylesheet" href="../assets/css/vendors/iconsax.css">
+
+  <!-- Base & Brand Styles -->
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="../assets/css/loom-indica.css">
+  <link rel="stylesheet" href="../assets/css/loom-nav.css">
+  <link rel="stylesheet" href="../assets/css/loom-nav-fix.css">
+
+
+  
+  <style>
+
+
+
+    /* ══════════════════════════════════════════════════════════════════
+       LOOM INDICA — HOMEPAGE v2
+       Colors: Deep Indigo #3D2B6B · Saffron Gold #D4A017 · Ivory #FAF7F2
+    ══════════════════════════════════════════════════════════════════ */
+    :root {
+      --loom-primary: #3D2B6B;
+      --loom-primary-light: #5A4090;
+      --loom-primary-dark: #291B4A;
+      --loom-accent: #D4A017;
+      --loom-accent-light: #F0BF3A;
+      --loom-secondary: #B85C38;
+      --loom-bg: #FAF7F2;
+      --loom-bg-warm: #F3EDE1;
+      --loom-bg-card: #FFFFFF;
+      --loom-text: #1A1A2E;
+      --loom-text-muted: #6C6C80;
+      --loom-border: #E8E2D8;
+      --font-heading: 'Cormorant Garamond', 'Playfair Display', serif;
+      --font-body: 'DM Sans', sans-serif;
+      --shadow-sm: 0 2px 8px rgba(61, 43, 107, 0.08);
+      --shadow-md: 0 4px 20px rgba(61, 43, 107, 0.12);
+      --shadow-lg: 0 8px 40px rgba(61, 43, 107, 0.18);
+      --transition: 0.28s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--font-body);
+      background: var(--loom-bg);
+      color: var(--loom-text);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    a {
+      text-decoration: none;
+    }
+
+    /* ── PAGE LOADER ────────────────────────────────── */
+    .page-loader {
+      position: fixed;
+      inset: 0;
+      background: var(--loom-bg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 9999;
+      transition: opacity 0.5s, visibility 0.5s;
+    }
+
+    .page-loader.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .li-loader {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .li-loader-brand {
+      font-family: var(--font-heading);
+      font-size: 1.8rem;
+      color: var(--loom-primary);
+      letter-spacing: 0.05em;
+    }
+
+    .li-loader-dots {
+      display: flex;
+      gap: 8px;
+    }
+
+    .li-loader-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      animation: dot-bounce 1.2s infinite ease-in-out both;
+    }
+
+    .li-loader-dot:nth-child(1) {
+      background: var(--loom-primary);
+    }
+
+    .li-loader-dot:nth-child(2) {
+      background: var(--loom-accent);
+      animation-delay: 0.2s;
+    }
+
+    .li-loader-dot:nth-child(3) {
+      background: var(--loom-secondary);
+      animation-delay: 0.4s;
+    }
+
+    @keyframes dot-bounce {
+
+      0%,
+      80%,
+      100% {
+        transform: scale(0)
+      }
+
+      40% {
+        transform: scale(1)
+      }
+    }
+
+    /* ── PROMO BAR ──────────────────────────────────── */
+    .promo-bar {
+      background: var(--loom-primary);
+      color: rgba(255, 255, 255, 0.88);
+      font-size: 12.5px;
+      letter-spacing: 0.05em;
+      padding: 9px 0;
+      text-align: center;
+      font-family: var(--font-body);
+    }
+
+    .promo-items {
+      display: flex;
+      justify-content: center;
+      gap: 36px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .promo-items span {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .promo-items a {
+      color: var(--loom-accent-light);
+      font-weight: 600;
+    }
+
+    .promo-sep {
+      color: rgba(255, 255, 255, 0.25);
+      font-size: 16px;
+    }
+
+    /* ── HEADER ─────────────────────────────────────── */
+    .li-header {
+      background: #fff;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 2px 16px rgba(61, 43, 107, 0.09);
+    }
+
+    .li-header-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 0;
+      gap: 20px;
+    }
+
+    .li-logo {
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+    }
+
+    .li-logo img {
+      height: 48px;
+      width: auto;
+    }
+
+    .li-logo-text {
+      font-family: var(--font-heading);
+      font-size: 1.7rem;
+      font-weight: 700;
+      color: var(--loom-primary);
+      letter-spacing: 0.02em;
+      line-height: 1;
+    }
+
+    .li-logo-text span {
+      color: var(--loom-accent);
+    }
+
+    /* Search */
+    .li-search-wrap {
+      flex: 1;
+      max-width: 540px;
+      display: flex;
+      align-items: center;
+      border: 1.5px solid var(--loom-border);
+      border-radius: 8px;
+      overflow: hidden;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      background: #fff;
+    }
+
+    .li-search-wrap:focus-within {
+      border-color: var(--loom-primary);
+      box-shadow: 0 0 0 3px rgba(61, 43, 107, 0.08);
+    }
+
+    .li-search-cat {
+      border: none;
+      background: var(--loom-bg-warm);
+      padding: 10px 12px;
+      font-size: 13px;
+      font-family: var(--font-body);
+      color: var(--loom-text);
+      cursor: pointer;
+      outline: none;
+      border-right: 1.5px solid var(--loom-border);
+      min-width: 90px;
+      max-width: 130px;
+    }
+
+    .li-search-input {
+      flex: 1;
+      border: none;
+      padding: 10px 14px;
+      font-size: 14px;
+      font-family: var(--font-body);
+      background: #fff;
+      outline: none;
+      color: var(--loom-text);
+    }
+
+    .li-search-input::placeholder {
+      color: var(--loom-text-muted);
+    }
+
+    .li-search-btn {
+      background: var(--loom-primary);
+      border: none;
+      color: #fff;
+      padding: 10px 20px;
+      cursor: pointer;
+      font-size: 18px;
+      transition: background 0.2s;
+      display: flex;
+      align-items: center;
+    }
+
+    .li-search-btn:hover {
+      background: var(--loom-primary-light);
+    }
+
+    /* Header actions */
+    .li-header-actions {
+      display: flex;
+      align-items: center;
+      gap: 2px;
+      flex-shrink: 0;
+    }
+
+    .li-action-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      padding: 7px 12px;
+      color: var(--loom-text);
+      border-radius: 8px;
+      transition: background 0.2s, color 0.2s;
+      position: relative;
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+    }
+
+    .li-action-btn:hover {
+      background: var(--loom-bg-warm);
+      color: var(--loom-primary);
+    }
+
+    .li-action-btn i {
+      font-size: 22px;
+      line-height: 1;
+    }
+
+    .li-badge {
+      position: absolute;
+      top: 4px;
+      right: 8px;
+      background: var(--loom-secondary);
+      color: #fff;
+      font-size: 9px;
+      font-weight: 700;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid #fff;
+    }
+
+    .li-btn-menu {
+      display: none;
+      background: none;
+      border: none;
+      font-size: 26px;
+      color: var(--loom-text);
+      cursor: pointer;
+      padding: 4px;
+    }
+
+    /* ── MEGA NAV ────────────────────────────────────── */
+    .li-nav-bar {
+      background: var(--loom-primary);
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      overflow: visible !important;
+    }
+
+    .li-nav-bar .container {
+      position: relative;
+    }
+
+    .li-nav-list {
+      display: flex;
+      list-style: none;
+      gap: 0;
+      flex-wrap: wrap;
+      overflow: visible !important;
+      margin-bottom: 0;
+    }
+
+    .li-nav-item {
+      position: relative;
+    }
+
+    .li-nav-item.mega-parent {
+      position: static;
+    }
+
+    .li-nav-item>a {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      padding: 13px 16px;
+      color: rgba(255, 255, 255, 0.88);
+      font-size: 13.5px;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+      transition: background 0.2s, color 0.2s;
+      position: relative;
+    }
+
+    /* Bridge to prevent hover loss between nav item and dropdown */
+    .li-nav-item>a::after {
+      content: '';
+      position: absolute;
+      top: 100%;
+      left: 0;
+      width: 100%;
+      height: 40px;
+      background: transparent;
+      z-index: 10;
+    }
+
+    .li-nav-item>a i {
+      font-size: 13px;
+      opacity: 0.7;
+      transition: transform 0.2s;
+    }
+
+    .li-nav-item:hover>a {
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+    }
+
+    .li-nav-item:hover>a i {
+      transform: rotate(180deg);
+      opacity: 1;
+    }
+
+    .li-nav-item>a.nav-accent {
+      color: var(--loom-accent-light);
+      font-weight: 700;
+    }
+
+    .li-nav-item>a.nav-sale {
+      color: #ff9a6c;
+      font-weight: 700;
+    }
+
+    /* Mega Menu */
+    .li-mega-wrapper {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      width: 100%;
+      background: #fff;
+      border-top: 3px solid var(--loom-accent);
+      box-shadow: 0 16px 48px rgba(0, 0, 0, 0.14);
+      border-radius: 0 0 14px 14px;
+      padding: 0;
+      display: none;
+      z-index: 9999;
+      flex-direction: row;
+    }
+
+    .li-mega-wrapper::before {
+      content: '';
+      position: absolute;
+      top: -20px;
+      left: 0;
+      right: 0;
+      height: 20px;
+      background: transparent;
+    }
+
+    .li-nav-item:hover .li-mega-wrapper {
+      display: flex;
+    }
+
+    /* Mega left sidebar (sub-category groups) */
+    .li-mega-sidebar {
+      width: 200px;
+      flex-shrink: 0;
+      background: var(--loom-bg-warm);
+      border-radius: 0 0 0 14px;
+      padding: 12px 0;
+      border-right: 1px solid var(--loom-border);
+    }
+
+    .li-mega-sidebar ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .li-mega-side-item {
+      padding: 10px 18px;
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--loom-text);
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s;
+      border-left: 3px solid transparent;
+    }
+
+    .li-mega-side-toggle {
+      width: 100%;
+      text-align: left;
+      background: none;
+      border: none;
+      font: inherit;
+      color: inherit;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+      padding: 0;
+    }
+
+    .li-mega-side-item:hover,
+    .li-mega-side-item.active {
+      background: #fff;
+      color: var(--loom-primary);
+      border-left-color: var(--loom-accent);
+    }
+
+    .li-mega-side-item i {
+      font-size: 12px;
+      opacity: 0.5;
+    }
+
+    /* Mega right panel */
+    .li-mega-panel {
+      flex: 1;
+      display: none;
+      padding: 24px 28px;
+      gap: 0;
+      animation: fadeInPanel 0.15s ease;
+    }
+
+    .li-mega-panel.active {
+      display: flex;
+      gap: 20px;
+    }
+
+    @keyframes fadeInPanel {
+      from {
+        opacity: 0;
+        transform: translateX(6px)
+      }
+
+      to {
+        opacity: 1;
+        transform: none
+      }
+    }
+
+    .li-mega-col {
+      flex: 1;
+      min-width: 140px;
+    }
+
+    .li-mega-col+.li-mega-col {
+      padding-left: 20px;
+      border-left: 1px solid var(--loom-border);
+    }
+
+    .li-mega-col-title {
+      font-family: var(--font-body);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--loom-accent);
+      margin-bottom: 14px;
+      padding-bottom: 8px;
+      border-bottom: 1.5px solid var(--loom-border);
+    }
+
+    .li-mega-col ul {
+      list-style: none;
+    }
+
+    .li-mega-col ul li a {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 0;
+      font-size: 13.5px;
+      color: var(--loom-text);
+      transition: color 0.2s, padding-left 0.2s;
+    }
+
+    .li-mega-col ul li a::before {
+      content: '';
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: var(--loom-border);
+      flex-shrink: 0;
+      transition: background 0.2s;
+    }
+
+    .li-mega-col ul li a:hover {
+      color: var(--loom-primary);
+      padding-left: 4px;
+    }
+
+    .li-mega-col ul li a:hover::before {
+      background: var(--loom-accent);
+    }
+
+    .li-mega-banner {
+      width: 160px;
+      flex-shrink: 0;
+      padding-left: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .li-mega-banner-img {
+      width: 100%;
+      aspect-ratio: 2/3;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .li-mega-banner-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .li-mega-banner p {
+      font-size: 12px;
+      color: var(--loom-text-muted);
+      line-height: 1.5;
+    }
+
+    .li-mega-banner a {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--loom-primary);
+      letter-spacing: 0.04em;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .li-mega-banner a:hover {
+      color: var(--loom-accent);
+    }
+
+    /* Simple dropdown */
+    .li-dropdown {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      min-width: 210px;
+      background: #fff;
+      border-top: 3px solid var(--loom-accent);
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.12);
+      border-radius: 0 0 12px 12px;
+      padding: 10px 0;
+      display: none;
+      z-index: 999;
+    }
+
+    .li-dropdown::before {
+      content: '';
+      position: absolute;
+      top: -20px;
+      left: 0;
+      right: 0;
+      height: 20px;
+      background: transparent;
+    }
+
+    .li-nav-item:hover .li-dropdown {
+      display: block;
+    }
+
+    .li-dropdown a {
+      display: block;
+      padding: 9px 20px;
+      font-size: 13.5px;
+      color: var(--loom-text);
+      transition: background 0.15s, color 0.15s, padding 0.15s;
+    }
+
+    .li-dropdown a:hover {
+      background: var(--loom-bg-warm);
+      color: var(--loom-primary);
+      padding-left: 26px;
+    }
+
+    /* Nav skeleton for loading state */
+    .li-nav-skeleton {
+      display: flex;
+      gap: 2px;
+      padding: 6px 0;
+    }
+
+    .li-nav-skel-item {
+      height: 30px;
+      border-radius: 4px;
+      background: rgba(255, 255, 255, 0.15);
+      animation: navShimmer 1.4s infinite;
+    }
+
+    @keyframes navShimmer {
+
+      0%,
+      100% {
+        opacity: 0.4
+      }
+
+      50% {
+        opacity: 0.9
+      }
+    }
+
+    /* ── HERO ────────────────────────────────────────── */
+    .li-hero {
+      position: relative;
+      height: 88vh;
+      min-height: 560px;
+      overflow: hidden;
+      background: var(--loom-primary-dark);
+    }
+
+    .li-hero-slide {
+      width: 100%;
+      height: 100%;
+      background-size: cover;
+      background-position: center top;
+      display: flex;
+      align-items: center;
+      transition: background-image 0.4s;
+    }
+
+    .li-hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(105deg,
+          rgba(20, 8, 40, 0.78) 0%,
+          rgba(20, 8, 40, 0.35) 55%,
+          rgba(20, 8, 40, 0.08) 100%);
+    }
+
+    /* Decorative textile border at bottom */
+    .li-hero-textile {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 6px;
+      background: repeating-linear-gradient(90deg,
+          var(--loom-accent) 0, var(--loom-accent) 30px,
+          var(--loom-primary) 30px, var(--loom-primary) 60px,
+          var(--loom-secondary) 60px, var(--loom-secondary) 90px,
+          var(--loom-accent-light) 90px, var(--loom-accent-light) 120px);
+      /* z-index: 5; */
+    }
+
+    .li-hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 600px;
+    }
+
+    .li-hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--loom-accent);
+      color: #1A1A2E;
+      padding: 5px 16px;
+      border-radius: 20px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      margin-bottom: 22px;
+    }
+
+    .li-hero-content h1 {
+      font-family: var(--font-heading);
+      font-size: clamp(3rem, 5.5vw, 5.2rem);
+      font-weight: 700;
+      color: #fff;
+      line-height: 1.06;
+      margin-bottom: 20px;
+    }
+
+    .li-hero-content h1 em {
+      font-style: italic;
+      color: var(--loom-accent-light);
+    }
+
+    .li-hero-desc {
+      font-size: 16px;
+      color: rgba(255, 255, 255, 0.82);
+      line-height: 1.75;
+      margin-bottom: 34px;
+      max-width: 480px;
+    }
+
+    .li-hero-btns {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    /* Hero thumbnails */
+    .li-hero-thumbs {
+      position: absolute;
+      bottom: 28px;
+      right: 48px;
+      /* z-index: 10; */
+      display: flex;
+      gap: 10px;
+    }
+
+    .li-hero-thumb {
+      width: 68px;
+      height: 68px;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 2.5px solid rgba(255, 255, 255, 0.3);
+      cursor: pointer;
+      transition: border-color 0.2s, transform 0.2s;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+    }
+
+    .li-hero-thumb.active,
+    .li-hero-thumb:hover {
+      border-color: var(--loom-accent);
+      transform: scale(1.08);
+    }
+
+    .li-hero-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* Scroll indicator */
+    .li-hero-scroll {
+      position: absolute;
+      bottom: 28px;
+      left: 50%;
+      transform: translateX(-50%);
+      /* z-index: 10; */
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      color: rgba(255, 255, 255, 0.5);
+      font-size: 10.5px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .li-scroll-line {
+      width: 1px;
+      height: 40px;
+      background: linear-gradient(to bottom, rgba(255, 255, 255, 0.5), transparent);
+      animation: scrollLine 1.5s ease-in-out infinite;
+    }
+
+    @keyframes scrollLine {
+      0% {
+        transform: scaleY(0);
+        transform-origin: top
+      }
+
+      50% {
+        transform: scaleY(1);
+        transform-origin: top
+      }
+
+      51% {
+        transform-origin: bottom
+      }
+
+      100% {
+        transform: scaleY(0);
+        transform-origin: bottom
+      }
+    }
+
+    /* ── BUTTONS ─────────────────────────────────────── */
+    .li-btn-primary {
+      background: var(--loom-accent);
+      color: #1A1A2E;
+      border: none;
+      padding: 13px 32px;
+      border-radius: 6px;
+      font-weight: 700;
+      font-size: 14px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.25s;
+      cursor: pointer;
+      letter-spacing: 0.02em;
+    }
+
+    .li-btn-primary:hover {
+      background: var(--loom-accent-light);
+      color: #1A1A2E;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(212, 160, 23, 0.35);
+    }
+
+    .li-btn-ghost {
+      background: transparent;
+      color: #fff;
+      border: 1.5px solid rgba(255, 255, 255, 0.65);
+      padding: 13px 32px;
+      border-radius: 6px;
+      font-weight: 500;
+      font-size: 14px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.25s;
+    }
+
+    .li-btn-ghost:hover {
+      background: rgba(255, 255, 255, 0.14);
+      color: #fff;
+      border-color: #fff;
+    }
+
+    .li-btn-outline {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border: 1.5px solid var(--loom-primary);
+      color: var(--loom-primary);
+      padding: 11px 28px;
+      border-radius: 6px;
+      font-weight: 600;
+      font-size: 13.5px;
+      transition: all 0.25s;
+      background: transparent;
+      cursor: pointer;
+    }
+
+    .li-btn-outline:hover {
+      background: var(--loom-primary);
+      color: #fff;
+    }
+
+    /* ── TRUST BAR ───────────────────────────────────── */
+    .trust-bar {
+      background: #fff;
+      border-bottom: 1px solid var(--loom-border);
+      padding: 0;
+    }
+
+    .trust-bar-inner {
+      display: flex;
+      justify-content: space-around;
+      flex-wrap: wrap;
+    }
+
+    .trust-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 16px 20px;
+      flex: 1;
+      min-width: 180px;
+      border-right: 1px solid var(--loom-border);
+    }
+
+    .trust-item:last-child {
+      border-right: none;
+    }
+
+    .trust-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: var(--loom-bg-warm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .trust-icon i {
+      font-size: 20px;
+      color: var(--loom-primary);
+    }
+
+    .trust-text strong {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--loom-text);
+      display: block;
+    }
+
+    .trust-text span {
+      font-size: 12px;
+      color: var(--loom-text-muted);
+    }
+
+    /* ── SECTION UTILS ───────────────────────────────── */
+    .li-section {
+      padding: 64px 0;
+    }
+
+    .li-section-sm {
+      padding: 44px 0;
+    }
+
+    .li-section-bg {
+      background: var(--loom-bg-warm);
+    }
+
+    .li-section-dark {
+      background: var(--loom-primary);
+    }
+
+    .li-heading {
+      text-align: center;
+      margin-bottom: 44px;
+    }
+
+    .li-heading .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--loom-accent);
+      margin-bottom: 12px;
+    }
+
+    .li-heading .eyebrow::before,
+    .li-heading .eyebrow::after {
+      content: '';
+      height: 1px;
+      width: 30px;
+      background: var(--loom-accent);
+      opacity: 0.5;
+    }
+
+    .li-heading h2 {
+      font-family: var(--font-heading);
+      font-size: clamp(2rem, 3.5vw, 3rem);
+      font-weight: 700;
+      color: var(--loom-text);
+      margin: 0;
+    }
+
+    .li-heading p {
+      margin-top: 12px;
+      font-size: 15px;
+      color: var(--loom-text-muted);
+      max-width: 500px;
+      margin-left: auto;
+      margin-right: auto;
+      line-height: 1.7;
+    }
+
+    /* ── CATEGORY SCROLL STRIP ───────────────────────── */
+    .li-cat-strip {
+      background: #fff;
+      border-bottom: 1px solid var(--loom-border);
+      padding: 24px 0;
+      overflow: hidden;
+    }
+
+    .li-cat-scroller {
+      display: flex;
+    align-items: center;
+    gap: 14px;
+
+    width: max-content;
+
+    white-space: nowrap;
+
+    animation: catMarquee 35s linear infinite
+    }
+    .li-cat-scroller:hover {
+    animation-play-state: paused;
+}
+
+    .li-cat-scroller::-webkit-scrollbar {
+      display: none;
+    }
+
+    .li-cat-pill {
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 9px;
+      color: var(--loom-text);
+      transition: transform 0.2s;
+    }
+
+    .li-cat-pill:hover {
+      transform: translateY(-3px);
+      color: var(--loom-primary);
+    }
+
+    @keyframes catMarquee {
+
+    from {
+        transform: translateX(0);
+    }
+
+    to {
+        transform: translateX(-50%);
+    }
+}
+    .li-cat-pill-img {
+      width: 74px;
+      height: 74px;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 2.5px solid var(--loom-border);
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .li-cat-pill:hover .li-cat-pill-img {
+      border-color: var(--loom-accent);
+      box-shadow: 0 4px 14px rgba(212, 160, 23, 0.25);
+    }
+
+    .li-cat-pill-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .li-cat-pill span {
+      font-size: 11.5px;
+      font-weight: 600;
+      white-space: nowrap;
+      letter-spacing: 0.01em;
+    }
+
+    /* Skeleton pill */
+    .li-cat-pill-skel .li-cat-pill-img {
+      background: var(--loom-border);
+      border: none;
+    }
+
+    .li-cat-pill-skel span {
+      background: var(--loom-border);
+      width: 50px;
+      height: 10px;
+      border-radius: 4px;
+    }
+
+    /* ── CATEGORY FEATURE GRID ───────────────────────── */
+    /* 5-tile mosaic: big left + 2x2 right */
+    .li-cat-mosaic {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr;
+      grid-template-rows: auto auto;
+      gap: 16px;
+    }
+
+    .li-cat-tile {
+      position: relative;
+      border-radius: 14px;
+      overflow: hidden;
+      cursor: pointer;
+      box-shadow: var(--shadow-sm);
+      transition: box-shadow 0.3s, transform 0.3s;
+    }
+
+    .li-cat-tile:hover {
+      box-shadow: var(--shadow-lg);
+      transform: translateY(-4px);
+    }
+
+    .li-cat-tile--hero {
+      grid-row: 1 / 3;
+      aspect-ratio: unset;
+      min-height: 500px;
+    }
+
+    .li-cat-tile--sm {
+      aspect-ratio: 4/3;
+    }
+
+    .li-cat-tile img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s;
+    }
+
+    .li-cat-tile:hover img {
+      transform: scale(1.05);
+    }
+
+    .li-cat-tile-overlay {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: linear-gradient(0deg, rgba(20, 8, 40, 0.85) 0%, rgba(20, 8, 40, 0) 60%);
+      padding: 22px 20px 20px;
+    }
+
+    .li-cat-tile-overlay h4 {
+      font-family: var(--font-heading);
+      font-size: 1.4rem;
+      color: #fff;
+      margin: 0 0 3px;
+      font-weight: 700;
+    }
+
+    .li-cat-tile-overlay span {
+      font-size: 11.5px;
+      color: rgba(255, 255, 255, 0.65);
+    }
+
+    .li-cat-tile-cta {
+      display: inline-block;
+      margin-top: 10px;
+      background: var(--loom-accent);
+      color: #1A1A2E;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 5px 14px;
+      border-radius: 20px;
+      opacity: 0;
+      transform: translateY(8px);
+      transition: all 0.3s;
+      white-space: nowrap;
+    }
+
+    .li-cat-tile:hover .li-cat-tile-cta {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ── PRODUCT SECTION TABS ────────────────────────── */
+    .li-tabs {
+      display: flex;
+      justify-content: center;
+      gap: 0;
+      margin-bottom: 40px;
+      border: 1.5px solid var(--loom-border);
+      border-radius: 8px;
+      overflow: hidden;
+      width: fit-content;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .li-tab {
+      padding: 10px 28px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--loom-text-muted);
+      cursor: pointer;
+      transition: all 0.2s;
+      letter-spacing: 0.02em;
+      background: transparent;
+      border: none;
+    }
+
+    .li-tab.active {
+      background: var(--loom-primary);
+      color: #fff;
+    }
+
+    .li-tab:hover:not(.active) {
+      background: var(--loom-bg-warm);
+      color: var(--loom-primary);
+    }
+
+    /* ── PRODUCT CARDS ───────────────────────────────── */
+    .li-products-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+
+    .li-product-card {
+      background: #fff;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      transition: all 0.3s;
+      position: relative;
+    }
+
+    .li-product-card:hover {
+      box-shadow: var(--shadow-lg);
+      transform: translateY(-5px);
+    }
+
+    .li-product-img {
+      position: relative;
+      overflow: hidden;
+      aspect-ratio: 3/4;
+      background: var(--loom-bg-warm);
+    }
+
+    .li-product-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+
+    .li-product-card:hover .li-product-img img {
+      transform: scale(1.07);
+    }
+
+    /* Badge */
+    .li-product-badge {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      padding: 3px 10px;
+      border-radius: 4px;
+      font-size: 9.5px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #fff;
+      z-index: 2;
+    }
+
+    .li-product-badge--new {
+      background: var(--loom-primary);
+    }
+
+    .li-product-badge--sale {
+      background: var(--loom-secondary);
+    }
+
+    .li-product-badge--hot {
+      background: var(--loom-accent);
+      color: #1A1A2E;
+    }
+
+    /* Actions */
+    .li-product-actions {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      opacity: 0;
+      transform: translateX(10px);
+      transition: all 0.3s;
+      z-index: 2;
+    }
+
+    .li-product-card:hover .li-product-actions {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    .li-icon-btn {
+      width: 34px;
+      height: 34px;
+      background: rgba(255, 255, 255, 0.95);
+      border: none;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+      cursor: pointer;
+      color: var(--loom-text);
+      font-size: 15px;
+      transition: all 0.2s;
+    }
+
+    .li-icon-btn:hover {
+      background: var(--loom-primary);
+      color: #fff;
+    }
+
+    /* Quick add */
+    .li-product-quick-add {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: var(--loom-primary);
+      color: #fff;
+      text-align: center;
+      padding: 11px;
+      font-size: 12.5px;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      cursor: pointer;
+      transform: translateY(100%);
+      transition: transform 0.3s;
+      z-index: 2;
+    }
+
+    .li-product-card:hover .li-product-quick-add {
+      transform: translateY(0);
+    }
+
+    /* Body */
+    .li-product-body {
+      padding: 14px 14px 16px;
+    }
+
+    .li-product-craft {
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--loom-accent);
+      margin-bottom: 5px;
+    }
+
+    .li-product-name {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--loom-text);
+      line-height: 1.45;
+      margin-bottom: 10px;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .li-product-price {
+      display: flex;
+      align-items: baseline;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+
+    .li-price {
+      font-size: 15.5px;
+      font-weight: 700;
+      color: var(--loom-primary);
+    }
+
+    .li-price-old {
+      font-size: 13px;
+      color: var(--loom-text-muted);
+      text-decoration: line-through;
+    }
+
+    .li-price-off {
+      font-size: 11px;
+      font-weight: 700;
+      color: #2a9b55;
+    }
+
+    .li-product-colors {
+      display: flex;
+      gap: 5px;
+      margin-top: 9px;
+    }
+
+    .li-color-dot {
+      width: 13px;
+      height: 13px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(0, 0, 0, 0.1);
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+
+    .li-color-dot:hover {
+      transform: scale(1.35);
+    }
+
+    .li-product-stars {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      margin-top: 7px;
+    }
+
+    .li-stars {
+      color: var(--loom-accent);
+      font-size: 11.5px;
+      letter-spacing: 1px;
+    }
+
+    .li-review-count {
+      font-size: 11px;
+      color: var(--loom-text-muted);
+    }
+
+    /* ── SKELETON ────────────────────────────────────── */
+    .li-skeleton {
+      background: linear-gradient(90deg,
+          #ede8e0 25%, #f5f0e8 50%, #ede8e0 75%);
+      background-size: 200% 100%;
+      animation: shimmer 1.5s infinite;
+      border-radius: 6px;
+    }
+
+    @keyframes shimmer {
+      0% {
+        background-position: 200% 0
+      }
+
+      100% {
+        background-position: -200% 0
+      }
+    }
+
+    /* ── VIEW ALL LINK ───────────────────────────────── */
+    .li-view-all {
+      text-align: center;
+      margin-top: 40px;
+    }
+
+    /* ── MARQUEE ─────────────────────────────────────── */
+    .li-marquee-wrap {
+      background: var(--loom-primary);
+      color: rgba(255, 255, 255, 0.7);
+      padding: 12px 0;
+      overflow: hidden;
+    }
+
+    .li-marquee-track {
+      display: flex;
+      gap: 0;
+      animation: marquee 30s linear infinite;
+      white-space: nowrap;
+    }
+
+    .li-marquee-track span {
+      font-size: 12.5px;
+      font-weight: 500;
+      letter-spacing: 0.05em;
+      padding: 0 24px;
+    }
+
+    .li-marquee-track .sep {
+      color: var(--loom-accent-light);
+      padding: 0 8px;
+    }
+
+    @keyframes marquee {
+      0% {
+        transform: translateX(0)
+      }
+
+      100% {
+        transform: translateX(-50%)
+      }
+    }
+
+    /* ── FEATURE TILES (Craft Story) ─────────────────── */
+    .li-craft-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.6fr 1fr;
+      gap: 16px;
+      align-items: start;
+    }
+
+    .li-feature-tile {
+      position: relative;
+      border-radius: 14px;
+      overflow: hidden;
+      cursor: pointer;
+      box-shadow: var(--shadow-sm);
+      transition: box-shadow 0.3s;
+    }
+
+    .li-feature-tile:hover {
+      box-shadow: var(--shadow-lg);
+    }
+
+    .li-feature-tile img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s;
+    }
+
+    .li-feature-tile:hover img {
+      transform: scale(1.04);
+    }
+
+    .li-craft-grid .li-feature-tile:nth-child(1),
+    .li-craft-grid .li-feature-tile:nth-child(3) {
+      height: 360px;
+    }
+
+    .li-craft-grid .li-feature-tile:nth-child(2) {
+      height: 550px;
+    }
+
+    .li-feature-content {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: linear-gradient(0deg, rgba(20, 8, 40, 0.88) 0%, transparent 65%);
+      padding: 28px 24px 22px;
+    }
+
+    .li-feature-content .eyebrow {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--loom-accent-light);
+      margin-bottom: 8px;
+    }
+
+    .li-feature-content h3 {
+      font-family: var(--font-heading);
+      font-size: 1.8rem;
+      color: #fff;
+      margin: 0 0 8px;
+      font-weight: 700;
+    }
+
+    .li-feature-content p {
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.72);
+      margin-bottom: 14px;
+    }
+
+    .li-feature-content a {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: rgba(255, 255, 255, 0.95);
+      color: var(--loom-primary);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 7px 18px;
+      border-radius: 20px;
+      transition: all 0.2s;
+    }
+
+    .li-feature-content a:hover {
+      background: var(--loom-accent);
+      color: #1A1A2E;
+    }
+
+     /* ── Featured Collections dynamic grid ───────────────── */
+  .li-fc-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 20px;
+  }
+ 
+  /* Each collection card */
+  .li-fc-card {
+    position: relative;
+    border-radius: 16px;
+    overflow: hidden;
+    cursor: pointer;
+    height: 420px;
+    box-shadow: var(--shadow-sm);
+    transition: box-shadow 0.3s, transform 0.3s;
+    background: #1a0a2e;
+    text-decoration: none;
+    display: block;
+  }
+  .li-fc-card:hover {
+    box-shadow: var(--shadow-lg);
+    transform: translateY(-4px);
+  }
+ 
+  /* Slideshow container inside each card */
+  .li-fc-slides {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+  .li-fc-slide {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    transition: opacity 0.9s ease-in-out, transform 6s ease;
+    transform: scale(1.04);
+    will-change: opacity, transform;
+  }
+  .li-fc-slide.active {
+    opacity: 1;
+    transform: scale(1);
+  }
+ 
+  /* Dot indicators */
+  .li-fc-dots {
+    position: absolute;
+    bottom: 62px;
+    left: 24px;
+    display: flex;
+    gap: 6px;
+    z-index: 3;
+  }
+  .li-fc-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.45);
+    transition: background 0.3s, width 0.3s;
+    cursor: pointer;
+  }
+  .li-fc-dot.active {
+    background: #fff;
+    width: 18px;
+    border-radius: 3px;
+  }
+ 
+  /* Text overlay */
+  .li-fc-content {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    background: linear-gradient(0deg, rgba(20,8,40,0.92) 0%, transparent 70%);
+    padding: 28px 24px 22px;
+    z-index: 2;
+  }
+  .li-fc-content .eyebrow {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--loom-accent-light, #e8c97e);
+    margin-bottom: 7px;
+  }
+  .li-fc-content h3 {
+    font-family: var(--font-heading);
+    font-size: 1.65rem;
+    color: #fff;
+    margin: 0 0 7px;
+    font-weight: 700;
+  }
+  .li-fc-content p {
+    font-size: 13px;
+    color: rgba(255,255,255,0.72);
+    margin-bottom: 14px;
+  }
+  .li-fc-content .li-fc-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background: rgba(255,255,255,0.95);
+    color: var(--loom-primary, #3b0a6b);
+    font-size: 12px;
+    font-weight: 700;
+    padding: 7px 18px;
+    border-radius: 20px;
+    transition: all 0.2s;
+    text-decoration: none;
+  }
+  .li-fc-content .li-fc-btn:hover {
+    background: var(--loom-accent, #e8c97e);
+    color: #1A1A2E;
+  }
+ 
+  /* Skeleton for loading state */
+  .li-fc-card--skeleton {
+    background: transparent;
+    cursor: default;
+    pointer-events: none;
+  }
+  .li-fc-card--skeleton .li-fc-skel-img {
+    width: 100%;
+    height: 100%;
+    border-radius: 16px;
+  }
+ 
+  /* Empty / error state */
+  .li-fc-empty {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 60px 20px;
+    color: var(--text-muted, #9ca3af);
+    font-size: 14px;
+  }
+ 
+  /* Responsive: 2-col on tablets */
+  @media (max-width: 900px) {
+    .li-fc-grid { grid-template-columns: 1fr 1fr; }
+    .li-fc-card { height: 340px; }
+  }
+  @media (max-width: 560px) {
+    .li-fc-grid { grid-template-columns: 1fr; }
+    .li-fc-card { height: 300px; }
+  }
+
+
+
+    /* ── ARTISAN FEATURE ─────────────────────────────── */
+    .li-artisan {
+      background: var(--loom-primary);
+      border-radius: 18px;
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 1fr 1.3fr;
+    }
+
+    .li-artisan-img {
+      overflow: hidden;
+      min-height: 400px;
+    }
+
+    .li-artisan-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s;
+    }
+
+    .li-artisan:hover .li-artisan-img img {
+      transform: scale(1.04);
+    }
+
+    .li-artisan-content {
+      padding: 52px 50px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .li-artisan-content .eyebrow {
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      font-weight: 700;
+      color: var(--loom-accent-light);
+      margin-bottom: 16px;
+    }
+
+    .li-artisan-content h2 {
+      font-family: var(--font-heading);
+      font-size: clamp(1.9rem, 3vw, 2.8rem);
+      color: #fff;
+      margin-bottom: 18px;
+      line-height: 1.2;
+    }
+
+    .li-artisan-content p {
+      font-size: 15px;
+      color: rgba(255, 255, 255, 0.72);
+      line-height: 1.8;
+      margin-bottom: 30px;
+    }
+
+    .li-artisan-stats {
+      display: flex;
+      gap: 32px;
+      margin-bottom: 36px;
+    }
+
+    .li-artisan-stat strong {
+      font-family: var(--font-heading);
+      font-size: 2.4rem;
+      color: var(--loom-accent-light);
+      display: block;
+      line-height: 1;
+    }
+
+    .li-artisan-stat span {
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.55);
+      margin-top: 4px;
+      display: block;
+    }
+
+    /* ── NEWSLETTER ──────────────────────────────────── */
+    .li-newsletter {
+      background: linear-gradient(135deg,
+          var(--loom-primary-dark) 0%,
+          var(--loom-primary) 60%,
+          #4a3280 100%);
+      padding: 72px 0;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .li-newsletter::before {
+      content: '';
+      position: absolute;
+      top: -60px;
+      right: -60px;
+      width: 300px;
+      height: 300px;
+      border-radius: 50%;
+      background: rgba(212, 160, 23, 0.08);
+      pointer-events: none;
+    }
+
+    .li-newsletter-inner {
+      max-width: 640px;
+      margin: 0 auto;
+      text-align: center;
+      position: relative;
+    }
+
+    .li-newsletter-inner .eyebrow {
+      color: var(--loom-accent-light);
+    }
+
+    .li-newsletter-inner h2 {
+      font-family: var(--font-heading);
+      font-size: clamp(2rem, 3.5vw, 3rem);
+      color: #fff;
+      margin-bottom: 12px;
+    }
+
+    .li-newsletter-inner p {
+      font-size: 15px;
+      color: rgba(255, 255, 255, 0.72);
+      margin-bottom: 32px;
+    }
+
+    .li-newsletter-form {
+      display: flex;
+      gap: 0;
+      max-width: 500px;
+      margin: 0 auto;
+    }
+
+    .li-newsletter-form input {
+      flex: 1;
+      padding: 15px 22px;
+      border: none;
+      font-size: 14px;
+      font-family: var(--font-body);
+      border-radius: 8px 0 0 8px;
+      outline: none;
+    }
+
+    .li-newsletter-form button {
+      background: var(--loom-accent);
+      color: #1A1A2E;
+      border: none;
+      padding: 15px 28px;
+      font-weight: 700;
+      font-size: 14px;
+      border-radius: 0 8px 8px 0;
+      cursor: pointer;
+      transition: background 0.2s;
+      white-space: nowrap;
+    }
+
+    .li-newsletter-form button:hover {
+      background: var(--loom-accent-light);
+    }
+
+    .li-newsletter-note {
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.45);
+      margin-top: 14px;
+    }
+
+    /* ── TESTIMONIALS ────────────────────────────────── */
+    .li-testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .li-testimonial {
+      background: #fff;
+      border-radius: 12px;
+      padding: 28px;
+      box-shadow: var(--shadow-sm);
+      border-top: 3px solid transparent;
+      transition: border-color 0.3s, box-shadow 0.3s;
+    }
+
+    .li-testimonial:hover {
+      border-top-color: var(--loom-accent);
+      box-shadow: var(--shadow-md);
+    }
+
+    .li-testimonial-quote {
+      font-size: 42px;
+      color: var(--loom-accent);
+      line-height: 1;
+      font-family: Georgia, serif;
+      margin-bottom: 12px;
+    }
+
+    .li-testimonial p {
+      font-size: 14.5px;
+      color: var(--loom-text-muted);
+      line-height: 1.75;
+      font-style: italic;
+    }
+
+    .li-testimonial-author {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    .li-testimonial-author img {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+
+    .li-testimonial-author-info strong {
+      font-size: 14px;
+      color: var(--loom-text);
+      font-weight: 600;
+      display: block;
+    }
+
+    .li-testimonial-author-info span {
+      font-size: 12px;
+      color: var(--loom-text-muted);
+    }
+
+    .li-stars-lg {
+      color: var(--loom-accent);
+      font-size: 13px;
+      letter-spacing: 2px;
+      margin-bottom: 4px;
+    }
+
+    /* ── FOOTER ──────────────────────────────────────── */
+    .li-footer {
+      background: #140A28;
+      color: rgba(255, 255, 255, 0.72);
+    }
+
+    .li-footer-top {
+      padding: 60px 0 44px;
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr 1.4fr;
+      gap: 32px;
+    }
+
+    .li-footer-brand p {
+      font-size: 13.5px;
+      line-height: 1.8;
+      margin-top: 14px;
+      max-width: 250px;
+    }
+
+    .li-footer-logo {
+      font-family: var(--font-heading);
+      font-size: 1.5rem;
+      color: #fff;
+      font-weight: 700;
+    }
+
+    .li-footer-logo span {
+      color: var(--loom-accent);
+    }
+
+    .li-footer-social {
+      display: flex;
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    .li-social-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.07);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: rgba(255, 255, 255, 0.55);
+      font-size: 17px;
+      transition: all 0.2s;
+    }
+
+    .li-social-btn:hover {
+      background: var(--loom-accent);
+      color: #1A1A2E;
+    }
+
+    .li-footer-col h5 {
+      font-size: 12.5px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #fff;
+      margin-bottom: 20px;
+    }
+
+    .li-footer-col ul {
+      list-style: none;
+    }
+
+    .li-footer-col ul li {
+      margin-bottom: 10px;
+    }
+
+    .li-footer-col ul li a {
+      font-size: 13.5px;
+      color: rgba(255, 255, 255, 0.58);
+      transition: color 0.2s;
+    }
+
+    .li-footer-col ul li a:hover {
+      color: var(--loom-accent-light);
+    }
+
+    .li-footer-contact li {
+      font-size: 13.5px;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .li-footer-contact li i {
+      color: var(--loom-accent);
+      margin-top: 2px;
+      flex-shrink: 0;
+    }
+
+    .li-footer-divider {
+      border: none;
+      border-top: 1px solid rgba(255, 255, 255, 0.07);
+    }
+
+    .li-footer-bottom {
+      padding: 20px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 12.5px;
+      color: rgba(255, 255, 255, 0.38);
+    }
+
+    .li-footer-pay {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .li-pay-badge {
+      background: rgba(255, 255, 255, 0.07);
+      border-radius: 4px;
+      padding: 4px 10px;
+      font-size: 11px;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.55);
+    }
+
+    /* ── MOBILE NAV ──────────────────────────────────── */
+    .li-mobile-nav {
+      display: none;
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: #fff;
+      border-top: 1px solid var(--loom-border);
+      z-index: 1000;
+      padding: 6px 0;
+    }
+
+    .li-mobile-nav ul {
+      display: flex;
+      list-style: none;
+      justify-content: space-around;
+    }
+
+    .li-mobile-nav ul li a {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      font-size: 10px;
+      font-weight: 600;
+      color: var(--loom-text-muted);
+      padding: 4px 8px;
+    }
+
+    .li-mobile-nav ul li a.active {
+      color: var(--loom-primary);
+    }
+
+    .li-mobile-nav ul li a i {
+      font-size: 20px;
+    }
+
+    /* ── TOAST ───────────────────────────────────────── */
+    #loom-toast-container {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 9000;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    /* ── MOBILE DRAWER ───────────────────────────────── */
+    .li-mobile-drawer {
+      position: fixed;
+      top: 0;
+      left: -100%;
+      width: 320px;
+      height: 100vh;
+      background: #fff;
+      z-index: 10000;
+      overflow-y: auto;
+      transition: left 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+      box-shadow: 4px 0 32px rgba(0, 0, 0, 0.18);
+    }
+
+    .li-mobile-drawer.open {
+      left: 0;
+    }
+
+    .li-drawer-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.45);
+      z-index: 9999;
+    }
+
+    .li-drawer-overlay.open {
+      display: block;
+    }
+
+    .li-drawer-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--loom-border);
+      background: var(--loom-primary);
+    }
+
+    .li-drawer-header .li-logo-text {
+      color: #fff;
+    }
+
+    .li-drawer-header .li-logo-text span {
+      color: var(--loom-accent);
+    }
+
+    .li-drawer-close {
+      background: none;
+      border: none;
+      color: #fff;
+      font-size: 24px;
+      cursor: pointer;
+    }
+
+    .li-drawer-body {
+      padding: 16px 0;
+    }
+
+    .li-drawer-cat {
+      border-bottom: 1px solid var(--loom-border);
+    }
+
+    .li-drawer-cat-toggle {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 13px 20px;
+      font-size: 14.5px;
+      font-weight: 600;
+      color: var(--loom-text);
+      cursor: pointer;
+      background: none;
+      border: none;
+      width: 100%;
+      text-align: left;
+    }
+
+    .li-drawer-cat-toggle i {
+      font-size: 16px;
+      color: var(--loom-text-muted);
+      transition: transform 0.2s;
+    }
+
+    .li-drawer-cat-toggle.open i {
+      transform: rotate(180deg);
+      color: var(--loom-primary);
+    }
+
+    .li-drawer-sub {
+      display: none;
+      background: var(--loom-bg-warm);
+      padding: 8px 0;
+    }
+
+    .li-drawer-sub.open {
+      display: block;
+    }
+
+    .li-drawer-sub a {
+      display: block;
+      padding: 8px 32px;
+      font-size: 13.5px;
+      color: var(--loom-text-muted);
+      transition: color 0.15s;
+    }
+
+    .li-drawer-sub a:hover {
+      color: var(--loom-primary);
+    }
+
+    .li-drawer-sub .li-drawer-sub-title {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--loom-accent);
+      padding: 10px 20px 4px;
+      display: block;
+    }
+
+    .li-drawer-links {
+      padding: 12px 0;
+    }
+
+    .li-drawer-links a {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 20px;
+      font-size: 14px;
+      color: var(--loom-text);
+      transition: color 0.15s;
+    }
+
+    .li-drawer-links a:hover {
+      color: var(--loom-primary);
+    }
+
+    .li-drawer-links a i {
+      font-size: 18px;
+      color: var(--loom-text-muted);
+    }
+
+    /* ── RESPONSIVE ──────────────────────────────────── */
+    @media (max-width: 1100px) {
+      .li-products-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .li-testimonials-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .li-footer-top {
+        grid-template-columns: 1fr 1fr;
+        gap: 28px;
+      }
+    }
+
+    @media (max-width: 900px) {
+      .li-cat-mosaic {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .li-cat-tile--hero {
+        grid-row: auto;
+        min-height: 300px;
+        grid-column: 1 / -1;
+      }
+
+      .li-craft-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .li-craft-grid .li-feature-tile:nth-child(1),
+      .li-craft-grid .li-feature-tile:nth-child(2),
+      .li-craft-grid .li-feature-tile:nth-child(3) {
+        height: 260px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .li-btn-menu {
+        display: block;
+      }
+
+      .li-search-wrap {
+        display: none;
+      }
+
+      .li-nav-bar {
+        display: none;
+      }
+
+      .li-products-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+      }
+
+      .li-testimonials-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .li-artisan {
+        grid-template-columns: 1fr;
+      }
+
+      .li-artisan-img {
+        min-height: 260px;
+      }
+
+      .li-artisan-content {
+        padding: 32px 24px;
+      }
+
+      .li-footer-top {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .li-hero {
+        height: 72vh;
+      }
+
+      .li-hero-thumbs {
+        display: none;
+      }
+
+      .li-hero-scroll {
+        display: none;
+      }
+
+      .li-mobile-nav {
+        display: block;
+      }
+
+      body {
+        padding-bottom: 70px;
+      }
+
+      .li-newsletter-form {
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .li-newsletter-form input,
+      .li-newsletter-form button {
+        border-radius: 8px;
+      }
+
+      .li-action-label {
+        display: none;
+      }
+
+      .trust-item {
+        min-width: 50%;
+      }
+
+      .trust-item:nth-child(4),
+      .trust-item:nth-child(5) {
+        display: none;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .li-products-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+      }
+
+      .li-cat-mosaic {
+        grid-template-columns: 1fr;
+      }
+
+      .li-cat-tile--hero {
+        grid-column: auto;
+      }
+
+      .li-footer-top {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+
+
+
+<body>
+<!-- ── PAGE LOADER ── -->
+  <!-- <div class="page-loader" id="pageLoader">
+    <div class="li-loader">
+      <div class="li-loader-brand">Loom <span style="color:var(--loom-accent)">Indica</span></div>
+      <div class="li-loader-dots">
+        <span class="li-loader-dot"></span>
+        <span class="li-loader-dot"></span>
+        <span class="li-loader-dot"></span>
+      </div>
+    </div>
+  </div> -->
+ <div class="page-loader" id="pageLoader">
+  <div class="li-loader">
+    <div class="li-loader-brand"><span style="color:var(--loom-accent);font-size:35px">Loom </span>Indica</div>
+    <div class="li-loader-dots">
+      <span class="li-loader-dot"></span>
+      <span class="li-loader-dot"></span>
+      <span class="li-loader-dot"></span>
+    </div>
+  </div>
+</div> 
+
+  <!-- ── MOBILE DRAWER OVERLAY ── -->
+  <div class="li-drawer-overlay" id="drawerOverlay"></div>
+
+  <!-- ── MOBILE DRAWER ── -->
+  <aside class="li-mobile-drawer" id="mobileDrawer">
+    <div class="li-drawer-header">
+      <div class="li-logo-text">Loom <span>Indica</span></div>
+      <button class="li-drawer-close" id="drawerClose"><i class="ri-close-line"></i></button>
+    </div>
+    <div class="li-drawer-body">
+      <!-- Dynamically injected by JS -->
+      <div id="drawer-cats-loading" style="padding:20px;color:var(--loom-text-muted);font-size:14px;text-align:center">
+        Loading categories…
+      </div>
+      <div id="drawer-cats"></div>
+      <div class="li-drawer-links">
+        <a href="shop.html?sort=new"><i class="ri-star-line"></i> New Arrivals</a>
+        <a href="shop.html?sort=sale" style="color:var(--loom-secondary)"><i class="ri-fire-line"></i> Sale</a>
+        <a href="about-us.html"><i class="ri-team-line"></i> Our Story</a>
+        <a href="blog.html"><i class="ri-book-open-line"></i> Loom Journal</a>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ── PROMO BAR ── -->
+  <div class="promo-bar">
+    <div class="container">
+      <div class="promo-items">
+        <span>🎁 Free shipping on orders over ₹1500</span>
+        <span class="promo-sep">|</span>
+        <span>✨ New: Maheshwari Silk Collection</span>
+        <span class="promo-sep">|</span>
+        <span>Use <a href="shop.html">LOOM5</a> for 5% off your first order</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── HEADER ── -->
+  <header class="li-header">
+    <div class="container">
+      <div class="li-header-top">
+        <button class="li-btn-menu" id="liBtnMenu"><i class="ri-menu-line"></i></button>
+
+        <a href="index.html" class="li-logo">
+          <img src="../assets/images/logo/loom-logo.jpg" alt="Loom Indica"
+            onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+          <div class="li-logo-text" style="display:none">Loom <span>Indica</span></div>
+        </a>
+
+        <div class="li-search-wrap">
+          <select class="li-search-cat" id="searchCatFilter" aria-label="Category filter">
+            <option value="">All</option>
+            <!-- populated by JS from API -->
+          </select>
+          <input class="li-search-input" type="search" placeholder="Search sarees, fabrics, kurtis…"
+            aria-label="Search products">
+          <button class="li-search-btn" aria-label="Search"><i class="ri-search-line"></i></button>
+        </div>
+
+        <div class="li-header-actions">
+          <a href="wishlist.html" class="li-action-btn">
+            <i class="ri-heart-line"></i>
+            <span class="li-action-label">Wishlist</span>
+            <span class="li-badge loom-wishlist-count" style="display:none">0</span>
+          </a>
+          <a href="cart.html" class="li-action-btn">
+            <i class="ri-shopping-bag-line"></i>
+            <span class="li-action-label">Cart</span>
+            <span class="li-badge loom-cart-count" style="display:none">0</span>
+          </a>
+          <a href="user-dashboard.html" class="li-action-btn">
+            <i class="ri-user-line"></i>
+            <span class="li-action-label">Account</span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── MEGA NAV (dynamically built) ── -->
+    <nav class="li-nav-bar" aria-label="Main navigation">
+      <div class="container">
+        <!-- Skeleton while loading -->
+        <div class="li-nav-skeleton" id="navSkeleton">
+          <div class="li-nav-skel-item" style="width:60px"></div>
+          <div class="li-nav-skel-item" style="width:80px"></div>
+          <div class="li-nav-skel-item" style="width:100px"></div>
+          <div class="li-nav-skel-item" style="width:70px"></div>
+          <div class="li-nav-skel-item" style="width:90px"></div>
+          <div class="li-nav-skel-item" style="width:110px"></div>
+          <div class="li-nav-skel-item" style="width:80px"></div>
+          <div class="li-nav-skel-item" style="width:70px"></div>
+        </div>
+        <ul class="li-nav-list" id="mainNavList" style="display:none"></ul>
+      </div>
+    </nav>
+  </header>
+
+  <!-- ── HERO SECTION ── -->
+  <section class="li-hero" id="loom-hero-slider">
+    <div class="li-hero-slide">
+      <!-- style="background-image:url('https://images.unsplash.com/photo-1610030469983-98e550d6193c?w=1800&q=80')"> -->
+      <div class="li-hero-overlay"></div>
+      <div class="li-hero-textile"></div>
+      <div class="container">
+        <div class="li-hero-content">
+          <span class="li-hero-tag" id="heroTag">New Collection — Monsoon '26</span>
+          <h1 id="heroH1">The Art of<br><em>Handwoven</em><br>Heritage</h1>
+          <p class="li-hero-desc" id="heroDesc">Experience the timeless elegance of authentic Indian craftsmanship,
+            delivered from villages to your doorstep.</p>
+          <div class="li-hero-btns">
+            <a href="shop.html" class="li-btn-primary">Explore Collection <i class="ri-arrow-right-line"></i></a>
+            <a href="about-us.html" class="li-btn-ghost">Our Story</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="li-hero-thumbs" id="li-hero-thumbs">
+      <!-- <div class="li-hero-thumb active"><img
+          src="https://images.unsplash.com/photo-1610030469983-98e550d6193c?w=120&q=70" alt="Slide 1"></div>
+      <div class="li-hero-thumb"><img src="https://images.unsplash.com/photo-1583391733956-6c78276477e0?w=120&q=70"
+          alt="Slide 2"></div>
+      <div class="li-hero-thumb"><img src="https://images.unsplash.com/photo-1558769132-cb1aea458c5e?w=120&q=70"
+          alt="Slide 3"></div> -->
+    </div>
+    <div class="li-hero-scroll">
+      <div class="li-scroll-line"></div>
+      <span>Scroll</span>
+    </div>
+  </section>
+
+  <!-- ── TRUST BAR ── -->
+  <div class="trust-bar">
+    <div class="container">
+      <div class="trust-bar-inner">
+        <div class="trust-item">
+          <div class="trust-icon"><i class="ri-truck-line"></i></div>
+          <div class="trust-text"><strong>Free Shipping</strong><span>Orders above ₹1500</span></div>
+        </div>
+        <div class="trust-item">
+          <div class="trust-icon"><i class="ri-shield-check-line"></i></div>
+          <div class="trust-text"><strong>100% Authentic</strong><span>Certified handwoven</span></div>
+        </div>
+        <div class="trust-item">
+          <div class="trust-icon"><i class="ri-loop-left-line"></i></div>
+          <div class="trust-text"><strong>Easy Returns</strong><span>15-day hassle-free</span></div>
+        </div>
+        <div class="trust-item">
+          <div class="trust-icon"><i class="ri-customer-service-2-line"></i></div>
+          <div class="trust-text"><strong>Artisan Support</strong><span>500+ weaver families</span></div>
+        </div>
+        <div class="trust-item">
+          <div class="trust-icon"><i class="ri-secure-payment-line"></i></div>
+          <div class="trust-text"><strong>Secure Payments</strong><span>UPI, Cards, NetBanking</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── CATEGORY SCROLL PILLS ── -->
+  <div class="li-cat-strip">
+    <div class="container">
+      <div class="li-cat-scroller" id="loom-cat-pills">
+        <!-- Skeleton placeholders -->
+        <div class="li-cat-pill li-cat-pill-skel" aria-hidden="true">
+          <div class="li-cat-pill-img li-skeleton"></div>
+          <span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>
+        </div>
+        <div class="li-cat-pill li-cat-pill-skel" aria-hidden="true">
+          <div class="li-cat-pill-img li-skeleton"></div>
+          <span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>
+        </div>
+        <div class="li-cat-pill li-cat-pill-skel" aria-hidden="true">
+          <div class="li-cat-pill-img li-skeleton"></div>
+          <span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>
+        </div>
+        <div class="li-cat-pill li-cat-pill-skel" aria-hidden="true">
+          <div class="li-cat-pill-img li-skeleton"></div>
+          <span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>
+        </div>
+        <div class="li-cat-pill li-cat-pill-skel" aria-hidden="true">
+          <div class="li-cat-pill-img li-skeleton"></div>
+          <span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>
+        </div>
+        <div class="li-cat-pill li-cat-pill-skel" aria-hidden="true">
+          <div class="li-cat-pill-img li-skeleton"></div>
+          <span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+    <!-- ── FEATURED COLLECTION BANNERS ── -->
+  <!-- <section class="li-section li-section-bg">
+    <div class="container">
+      <div class="li-heading">
+        <span class="eyebrow">Curated For You</span>
+        <h2>Featured Collections</h2>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;" class="li-feature-banners">
+        <div class="li-feature-tile" style="height:420px">
+          <img src="https://loomindica.com/wp-content/uploads/2021/05/IMG_1235.jpg" alt="Sarees">
+          <div class="li-feature-content">
+            <div class="eyebrow">Handwoven</div>
+            <h3>Saree Edit</h3>
+            <p>120+ styles from handblock to handloom.</p>
+            <a href="shop.html?category=sarees">Shop Sarees <i class="ri-arrow-right-line"></i></a>
+          </div>
+        </div>
+        <div class="li-feature-tile" style="height:420px">
+          <img src="https://loomindica.com/wp-content/uploads/2021/05/IMG_1252.jpg" alt="Fabrics">
+          <div class="li-feature-content">
+            <div class="eyebrow">By The Metre</div>
+            <h3>Fabric Stories</h3>
+            <p>Straight from the loom — sold by the metre.</p>
+            <a href="shop.html?category=fabrics">Explore Fabrics <i class="ri-arrow-right-line"></i></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section> -->
+  <!-- ── FEATURED COLLECTION BANNERS ── -->
+<section class="li-section li-section-bg">
+  <div class="container">
+    <div class="li-heading">
+      <span class="eyebrow">Curated For You</span>
+      <h2>Featured Collections</h2>
+    </div>
+ 
+    <!-- Cards are injected here by loadFeaturedCollections() -->
+    <div class="li-fc-grid" id="loom-featured-collections">
+      <!-- Skeleton placeholders while loading -->
+      <div class="li-fc-card li-fc-card--skeleton">
+        <div class="li-fc-skel-img li-skeleton"></div>
+      </div>
+      <div class="li-fc-card li-fc-card--skeleton">
+        <div class="li-fc-skel-img li-skeleton"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+  <!-- ── SHOP BY CATEGORY (Mosaic) ── -->
+  <section class="li-section">
+    <div class="container">
+      <div class="li-heading">
+        <span class="eyebrow">Discover</span>
+        <h2>Shop by Category</h2>
+        <p>From handloomed silks to block-printed cottons — every fabric tells a story.</p>
+      </div>
+      <div class="li-cat-mosaic" id="loom-categories-grid">
+        <!-- Skeleton -->
+        <div class="li-cat-tile li-cat-tile--hero">
+          <div class="li-skeleton" style="width:100%;height:100%;border-radius:14px;min-height:500px"></div>
+        </div>
+        <div class="li-cat-tile li-cat-tile--sm">
+          <div class="li-skeleton" style="width:100%;height:100%;border-radius:14px;min-height:200px"></div>
+        </div>
+        <div class="li-cat-tile li-cat-tile--sm">
+          <div class="li-skeleton" style="width:100%;height:100%;border-radius:14px;min-height:200px"></div>
+        </div>
+        <div class="li-cat-tile li-cat-tile--sm">
+          <div class="li-skeleton" style="width:100%;height:100%;border-radius:14px;min-height:200px"></div>
+        </div>
+        <div class="li-cat-tile li-cat-tile--sm">
+          <div class="li-skeleton" style="width:100%;height:100%;border-radius:14px;min-height:200px"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── MARQUEE ── -->
+  <div class="li-marquee-wrap" aria-hidden="true">
+    <div class="li-marquee-track">
+      <span>Handblock Print</span><span class="sep">✦</span>
+      <span>Chanderi Silk</span><span class="sep">✦</span>
+      <span>Ikat Weaves</span><span class="sep">✦</span>
+      <span>Ajrakh</span><span class="sep">✦</span>
+      <span>Maheshwari</span><span class="sep">✦</span>
+      <span>Bagh Print</span><span class="sep">✦</span>
+      <span>Kota Doria</span><span class="sep">✦</span>
+      <span>Tussar Silk</span><span class="sep">✦</span>
+      <span>Sanganeri</span><span class="sep">✦</span>
+      <span>Sambalpuri</span><span class="sep">✦</span>
+      <span>Khadi</span><span class="sep">✦</span>
+      <span>Pintuck</span><span class="sep">✦</span>
+      <!-- duplicate for seamless loop -->
+      <span>Handblock Print</span><span class="sep">✦</span>
+      <span>Chanderi Silk</span><span class="sep">✦</span>
+      <span>Ikat Weaves</span><span class="sep">✦</span>
+      <span>Ajrakh</span><span class="sep">✦</span>
+      <span>Maheshwari</span><span class="sep">✦</span>
+      <span>Bagh Print</span><span class="sep">✦</span>
+      <span>Kota Doria</span><span class="sep">✦</span>
+      <span>Tussar Silk</span><span class="sep">✦</span>
+      <span>Sanganeri</span><span class="sep">✦</span>
+      <span>Sambalpuri</span><span class="sep">✦</span>
+      <span>Khadi</span><span class="sep">✦</span>
+      <span>Pintuck</span><span class="sep">✦</span>
+    </div>
+  </div>
+
+  <!-- ── PRODUCTS — TABBED (New Arrivals / Best Sellers / Sale) ── -->
+  <section class="li-section">
+    <div class="container">
+      <div class="li-heading">
+        <span class="eyebrow">Fresh Off the Loom</span>
+        <h2>Our Products</h2>
+      </div>
+
+      <!-- Tabs -->
+      <div class="li-tabs" role="tablist">
+        <button class="li-tab active" data-tab="new-arrivals" role="tab">New Arrivals</button>
+        <button class="li-tab" data-tab="best-sellers" role="tab">Best Sellers</button>
+        <button class="li-tab" data-tab="sale" role="tab">On Sale</button>
+      </div>
+
+      <!-- Tab Panels -->
+      <div id="tab-new-arrivals" class="li-tab-panel">
+        <div class="li-products-grid" id="loom-new-arrivals">
+          <!-- Skeleton cards -->
+          <div class="li-product-card" aria-hidden="true">
+            <div class="li-product-img li-skeleton" style="aspect-ratio:3/4"></div>
+            <div class="li-product-body">
+              <div class="li-skeleton" style="height:11px;width:50%;margin-bottom:9px"></div>
+              <div class="li-skeleton" style="height:13px;width:85%;margin-bottom:6px"></div>
+              <div class="li-skeleton" style="height:13px;width:65%"></div>
+            </div>
+          </div>
+          <div class="li-product-card" aria-hidden="true">
+            <div class="li-product-img li-skeleton" style="aspect-ratio:3/4"></div>
+            <div class="li-product-body">
+              <div class="li-skeleton" style="height:11px;width:50%;margin-bottom:9px"></div>
+              <div class="li-skeleton" style="height:13px;width:85%;margin-bottom:6px"></div>
+              <div class="li-skeleton" style="height:13px;width:65%"></div>
+            </div>
+          </div>
+          <div class="li-product-card" aria-hidden="true">
+            <div class="li-product-img li-skeleton" style="aspect-ratio:3/4"></div>
+            <div class="li-product-body">
+              <div class="li-skeleton" style="height:11px;width:50%;margin-bottom:9px"></div>
+              <div class="li-skeleton" style="height:13px;width:85%;margin-bottom:6px"></div>
+              <div class="li-skeleton" style="height:13px;width:65%"></div>
+            </div>
+          </div>
+          <div class="li-product-card" aria-hidden="true">
+            <div class="li-product-img li-skeleton" style="aspect-ratio:3/4"></div>
+            <div class="li-product-body">
+              <div class="li-skeleton" style="height:11px;width:50%;margin-bottom:9px"></div>
+              <div class="li-skeleton" style="height:13px;width:85%;margin-bottom:6px"></div>
+              <div class="li-skeleton" style="height:13px;width:65%"></div>
+            </div>
+          </div>
+        </div>
+        <div class="li-view-all">
+          <a href="shop.html?sort=newest" class="li-btn-outline">View All New Arrivals <i
+              class="ri-arrow-right-line"></i></a>
+        </div>
+      </div>
+
+      <div id="tab-best-sellers" class="li-tab-panel" style="display:none">
+        <div class="li-products-grid" id="loom-best-sellers">
+          <div class="li-product-card" aria-hidden="true">
+            <div class="li-product-img li-skeleton" style="aspect-ratio:3/4"></div>
+            <div class="li-product-body">
+              <div class="li-skeleton" style="height:11px;width:50%;margin-bottom:9px"></div>
+              <div class="li-skeleton" style="height:13px;width:85%;margin-bottom:6px"></div>
+              <div class="li-skeleton" style="height:13px;width:65%"></div>
+            </div>
+          </div>
+          <div class="li-product-card" aria-hidden="true">
+            <div class="li-product-img li-skeleton" style="aspect-ratio:3/4"></div>
+            <div class="li-product-body">
+              <div class="li-skeleton" style="height:11px;width:50%;margin-bottom:9px"></div>
+              <div class="li-skeleton" style="height:13px;width:85%;margin-bottom:6px"></div>
+              <div class="li-skeleton" style="height:13px;width:65%"></div>
+            </div>
+          </div>
+          <div class="li-product-card" aria-hidden="true">
+            <div class="li-product-img li-skeleton" style="aspect-ratio:3/4"></div>
+            <div class="li-product-body">
+              <div class="li-skeleton" style="height:11px;width:50%;margin-bottom:9px"></div>
+              <div class="li-skeleton" style="height:13px;width:85%;margin-bottom:6px"></div>
+              <div class="li-skeleton" style="height:13px;width:65%"></div>
+            </div>
+          </div>
+          <div class="li-product-card" aria-hidden="true">
+            <div class="li-product-img li-skeleton" style="aspect-ratio:3/4"></div>
+            <div class="li-product-body">
+              <div class="li-skeleton" style="height:11px;width:50%;margin-bottom:9px"></div>
+              <div class="li-skeleton" style="height:13px;width:85%;margin-bottom:6px"></div>
+              <div class="li-skeleton" style="height:13px;width:65%"></div>
+            </div>
+          </div>
+        </div>
+        <div class="li-view-all">
+          <a href="shop.html?sort=best-sellers" class="li-btn-outline">View All Best Sellers <i
+              class="ri-arrow-right-line"></i></a>
+        </div>
+      </div>
+
+      <div id="tab-sale" class="li-tab-panel" style="display:none">
+        <div class="li-products-grid" id="loom-sale">
+          <div class="li-product-card" aria-hidden="true">
+            <div class="li-product-img li-skeleton" style="aspect-ratio:3/4"></div>
+            <div class="li-product-body">
+              <div class="li-skeleton" style="height:11px;width:50%;margin-bottom:9px"></div>
+              <div class="li-skeleton" style="height:13px;width:85%;margin-bottom:6px"></div>
+              <div class="li-skeleton" style="height:13px;width:65%"></div>
+            </div>
+          </div>
+          <div class="li-product-card" aria-hidden="true">
+            <div class="li-product-img li-skeleton" style="aspect-ratio:3/4"></div>
+            <div class="li-product-body">
+              <div class="li-skeleton" style="height:11px;width:50%;margin-bottom:9px"></div>
+              <div class="li-skeleton" style="height:13px;width:85%;margin-bottom:6px"></div>
+              <div class="li-skeleton" style="height:13px;width:65%"></div>
+            </div>
+          </div>
+          <div class="li-product-card" aria-hidden="true">
+            <div class="li-product-img li-skeleton" style="aspect-ratio:3/4"></div>
+            <div class="li-product-body">
+              <div class="li-skeleton" style="height:11px;width:50%;margin-bottom:9px"></div>
+              <div class="li-skeleton" style="height:13px;width:85%;margin-bottom:6px"></div>
+              <div class="li-skeleton" style="height:13px;width:65%"></div>
+            </div>
+          </div>
+          <div class="li-product-card" aria-hidden="true">
+            <div class="li-product-img li-skeleton" style="aspect-ratio:3/4"></div>
+            <div class="li-product-body">
+              <div class="li-skeleton" style="height:11px;width:50%;margin-bottom:9px"></div>
+              <div class="li-skeleton" style="height:13px;width:85%;margin-bottom:6px"></div>
+              <div class="li-skeleton" style="height:13px;width:65%"></div>
+            </div>
+          </div>
+        </div>
+        <div class="li-view-all">
+          <a href="shop.html?sort=sale" class="li-btn-outline">View All Sale Items <i
+              class="ri-arrow-right-line"></i></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── CRAFT STORY FEATURE ── -->
+  <!-- <section class="li-section li-section-bg">
+    <div class="container">
+      <div class="li-heading">
+        <span class="eyebrow">From the Clusters</span>
+        <h2>Explore by Craft Heritage</h2>
+        <p>India's most treasured weaving traditions, brought directly to your doorstep.</p>
+      </div>
+      <div class="li-craft-grid">
+        <div class="li-feature-tile">
+          <img src="https://images.unsplash.com/photo-1524117074681-31bd4de22ad3?w=600&q=80" alt="Block Print">
+          <div class="li-feature-content">
+            <div class="eyebrow">Rajasthan</div>
+            <h3>Block Print</h3>
+            <a href="shop.html?craft=block-print">Explore <i class="ri-arrow-right-line"></i></a>
+          </div>
+        </div>
+        <div class="li-feature-tile">
+          <img src="https://images.unsplash.com/photo-1567013127542-490d757e6349?w=900&q=80" alt="Ikat">
+          <div class="li-feature-content">
+            <div class="eyebrow">Odisha · MP</div>
+            <h3>Ikat & Silk</h3>
+            <p>Centuries of woven artistry from the heartland of India.</p>
+            <a href="shop.html?craft=ikat">Shop Collection <i class="ri-arrow-right-line"></i></a>
+          </div>
+        </div>
+        <div class="li-feature-tile">
+          <img src="https://images.unsplash.com/photo-1503342394128-c104d54dba01?w=600&q=80" alt="Chanderi">
+          <div class="li-feature-content">
+            <div class="eyebrow">Madhya Pradesh</div>
+            <h3>Chanderi</h3>
+            <a href="shop.html?sub=chanderi">Explore <i class="ri-arrow-right-line"></i></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section> -->
+
+  <!-- ── ARTISAN FEATURE ── -->
+  <section class="li-section">
+    <div class="container">
+      <div class="li-artisan">
+        <div class="li-artisan-img">
+          <img src="https://images.unsplash.com/photo-1558769132-cb1aea458c5e?w=800&q=80" alt="Artisan at work">
+        </div>
+        <div class="li-artisan-content">
+          <div class="eyebrow">Behind the Fabric</div>
+          <h2>Supporting 500+ Weaving Families</h2>
+          <p>Every Loom Indica piece is made by master weavers from India's most treasured craft clusters — from
+            Chanderi's silk weavers to Rajasthan's block printers. We ensure fair wages, sustainable practices, and a
+            preserved heritage.</p>
+          <div class="li-artisan-stats">
+            <div class="li-artisan-stat"><strong>500+</strong><span>Weaver Families</span></div>
+            <div class="li-artisan-stat"><strong>18</strong><span>Craft Traditions</span></div>
+            <div class="li-artisan-stat"><strong>12</strong><span>States Covered</span></div>
+          </div>
+          <a href="about-us.html" class="li-btn-primary" style="align-self:flex-start">Read Our Story <i
+              class="ri-arrow-right-line"></i></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ── TESTIMONIALS ── -->
+  <section class="li-section">
+    <div class="container">
+      <div class="li-heading">
+        <span class="eyebrow">Customer Love</span>
+        <h2>What Our Wearers Say</h2>
+      </div>
+      <div class="li-testimonials-grid">
+        <div class="li-testimonial">
+          <div class="li-stars-lg">★★★★★</div>
+          <div class="li-testimonial-quote">"</div>
+          <p>The Ajrakh saree I ordered is absolutely stunning. The craftsmanship is visible in every tiny detail. Will
+            definitely be ordering more!</p>
+          <div class="li-testimonial-author">
+            <img src="https://i.pravatar.cc/80?img=5" alt="Priya">
+            <div class="li-testimonial-author-info">
+              <strong>Priya Sharma</strong>
+              <span>Mumbai</span>
+            </div>
+          </div>
+        </div>
+        <div class="li-testimonial">
+          <div class="li-stars-lg">★★★★★</div>
+          <div class="li-testimonial-quote">"</div>
+          <p>Ordered a Chanderi silk dupatta and it arrived beautifully packaged. The quality is unmatched, and I love
+            knowing the artisans are paid fairly.</p>
+          <div class="li-testimonial-author">
+            <img src="https://i.pravatar.cc/80?img=9" alt="Nandini">
+            <div class="li-testimonial-author-info">
+              <strong>Nandini Rao</strong>
+              <span>Bangalore</span>
+            </div>
+          </div>
+        </div>
+        <div class="li-testimonial">
+          <div class="li-stars-lg">★★★★★</div>
+          <div class="li-testimonial-quote">"</div>
+          <p>Loom Indica is my go-to for authentic Indian fabrics. The block print collection is truly from another
+            world — pure artisan magic.</p>
+          <div class="li-testimonial-author">
+            <img src="https://i.pravatar.cc/80?img=47" alt="Kavita">
+            <div class="li-testimonial-author-info">
+              <strong>Kavita Mehta</strong>
+              <span>Delhi</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── NEWSLETTER ── -->
+  <section class="li-newsletter">
+    <div class="container">
+      <div class="li-newsletter-inner">
+        <div class="eyebrow"
+          style="display:inline-flex;align-items:center;gap:8px;color:var(--loom-accent-light);font-size:11px;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;margin-bottom:14px">
+          ✦ Stay Connected ✦
+        </div>
+        <h2>The Loom Letter</h2>
+        <p>Stories from the loom, new arrivals, craft heritage guides, and exclusive subscriber discounts — delivered to
+          your inbox.</p>
+        <form class="li-newsletter-form" id="loom-newsletter-form">
+          <input type="email" placeholder="Your email address" required>
+          <button type="submit">Subscribe</button>
+        </form>
+        <div class="li-newsletter-note">No spam. Unsubscribe anytime. We respect your inbox.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── FOOTER ── -->
+  <div id="footer-container"></div>
+
+  <!-- ── MOBILE NAV ── -->
+  <!-- <nav class="li-mobile-nav" aria-label="Mobile navigation">
+    <ul>
+      <li><a href="index.html" class="active"><i class="ri-home-line"></i>Home</a></li>
+      <li><a href="shop.html"><i class="ri-store-line"></i>Shop</a></li>
+      <li><a href="wishlist.html"><i class="ri-heart-line"></i>Wishlist</a></li>
+      <li><a href="cart.html"><i class="ri-shopping-bag-line"></i>Cart</a></li>
+      <li><a href="user-dashboard.html"><i class="ri-user-line"></i>Account</a></li>
+    </ul>
+  </nav> -->
+  <nav class="li-mobile-nav">
+    <ul>
+        <!-- <li><a href="index.html"><i class="ri-home-line"></i>Home</a></li> -->
+         <a href="index.html" class="li-action-btn">
+            <i class="ri-home-line"></i>
+            <span class="li-action-label">Home</span>
+          </a>
+        <!-- <li><a href="shop.html"><i class="ri-store-line"></i>Shop</a></li> -->
+         <a href="shop.html" class="li-action-btn">
+            <i class="ri-store-line"></i>
+            <span class="li-action-label">Account</span>
+          </a>
+        <!-- <li><a href="wishlist.html"><i class="ri-heart-line"></i>Wishlist</a></li> -->
+         <a href="wishlist.html" class="li-action-btn">
+            <i class="ri-heart-line"></i>
+            <span class="li-action-label">Wishlist</span>
+            <span class="li-badge loom-wishlist-count" style="display:none">0</span>
+          </a>
+        <!-- <li><a href="cart.html"><i class="ri-shopping-bag-line"></i>Cart</a></li> -->
+          <a href="cart.html" class="li-action-btn">
+            <i class="ri-shopping-bag-line"></i>
+            <span class="li-action-label">Cart</span>
+            <span class="li-badge loom-cart-count" style="display:none">0</span>
+          </a>
+        <!-- <li><a href="user-dashboard.html"><i class="ri-user-line"></i>Account</a></li> -->
+         <a href="user-dashboard.html" class="li-action-btn">
+            <i class="ri-user-line"></i>
+            <span class="li-action-label">Account</span>
+          </a>
+    </ul>
+    <!-- <div class="li-header-actions">
+          <a href="wishlist.html" class="li-action-btn">
+            <i class="ri-heart-line"></i>
+            <span class="li-action-label">Wishlist</span>
+            <span class="li-badge loom-wishlist-count" style="display:none">0</span>
+          </a>
+          <a href="cart.html" class="li-action-btn">
+            <i class="ri-shopping-bag-line"></i>
+            <span class="li-action-label">Cart</span>
+            <span class="li-badge loom-cart-count" style="display:none">0</span>
+          </a>
+          <a href="user-dashboard.html" class="li-action-btn">
+            <i class="ri-user-line"></i>
+            <span class="li-action-label">Account</span>
+          </a>
+        </div> -->
+</nav>
+
+
+
+  <!-- ── TOAST CONTAINER ── -->
+  <div id="loom-toast-container" aria-live="polite"></div>
+
+  <!-- ── SCRIPTS ── -->
+  <script src="../assets/js/vendors/bootstrap/bootstrap.bundle.js"></script>
+  <script src="../assets/js/vendors/swiper-slider/swiper-bundle.js"></script>
+  <script src="../assets/js/script.js"></script>
+  <script src="../assets/js/loom-cache.js"></script>
+  <script src="../assets/js/loom-utils.js"></script>
+  <script src="../assets/js/loom-api.js"></script>
+  <script src="../assets/js/loom-store.js"></script>
+  <script src="../assets/js/loom-auth.js"></script>
+  <script src="../assets/js/loom-nav-fix.js"></script>
+  <script src="../assets/js/loom-nav.js"></script>
+  <script src="../assets/js/loom-cart.js"></script>
+  <script src="../assets/js/loom-wishlist.js"></script>
+  <script src="../assets/js/loom-scratch-coupon.js"></script>
+  <!-- <script src="../assets/js/loom-home.js"></script> -->
+
+  <script>
+    fetch('footer.html')
+  .then(res => res.text())
+  .then(data => {
+    document.getElementById('footer-container').innerHTML = data;
+  });
+
+    menuBtn && menuBtn.addEventListener('click', openDrawer);
+    closeBtn && closeBtn.addEventListener('click', closeDrawer);
+    overlay && overlay.addEventListener('click', closeDrawer);
+
+    document.addEventListener('DOMContentLoaded', () => {
+
+        const scroller = document.querySelector('.li-cat-scroller');
+
+        if (!scroller) return;
+
+        // Store original items
+        const originalContent = scroller.innerHTML;
+
+        // Duplicate once
+        scroller.innerHTML += originalContent;
+
+        let paused = false;
+
+        // Width of ORIGINAL content only
+        const originalWidth = scroller.scrollWidth / 2;
+
+        function autoScroll() {
+
+            if (!paused) {
+
+                scroller.scrollLeft += 0.7;
+
+                // Reset smoothly before actual end
+                if (scroller.scrollLeft >= originalWidth) {
+                    scroller.scrollLeft -= originalWidth;
+                }
+            }
+
+            requestAnimationFrame(autoScroll);
+        }
+
+        // Pause on hover
+        scroller.addEventListener('mouseenter', () => {
+            paused = true;
+        });
+
+        // Resume on leave
+        scroller.addEventListener('mouseleave', () => {
+            paused = false;
+        });
+
+        autoScroll();
+    });
+
+    /* ═══════════════════════════════════════════════════════════════════════════
+       NEWSLETTER
+    ═══════════════════════════════════════════════════════════════════════════ */
+    document.getElementById('loom-newsletter-form')?.addEventListener('submit', async function (e) {
+      e.preventDefault();
+      const email = this.querySelector('input[type=email]').value;
+      const btn = this.querySelector('button');
+      btn.textContent = 'Subscribing…';
+      try {
+        if (window.LoomAPI) await LoomAPI.Newsletter.subscribe(email);
+        btn.textContent = '✓ Subscribed!';
+        btn.style.background = '#2a9b55';
+        this.querySelector('input').value = '';
+      } catch {
+        btn.textContent = 'Subscribe';
+        btn.style.background = 'var(--loom-secondary)';
+      }
+    });
+
+    
+
+    
+    async function initHomepage() {
+      // 0. Load banners
+      if (typeof loadHeroBanners === 'function') {
+        await loadHeroBanners();
+      }
+
+      // 1. Load categories (nav + pills + grid)
+      let categories = [];
+      try {
+        if (window.LoomAPI) {
+          const data = await LoomAPI.Categories.all();
+          categories = data?.results || data?.data || data || [];
+          console.log("the categories are ", categories);
+        }
+        if (!categories || !categories.length) throw new Error('empty');
+      } catch {
+        categories = MOCK_CATS;
+      }
+
+      await buildNav(categories);
+      buildDrawer(categories);
+      await loadFeaturedCollections();
+      renderCategoryGrid(categories);
+      renderCatPills(categories);
+
+      startCategoryAutoScroll();
+      const pageSel    = document.getElementById('searchCatFilter');
+      const overlaySel = document.getElementById('soCatSel');
+      if (pageSel && overlaySel && pageSel.options.length > 1) {
+        overlaySel.innerHTML = pageSel.innerHTML;
+      }
+
+
+      // 2. Load default tab products
+      await loadTabProducts('new-arrivals');
+    }
+
+    function startCategoryAutoScroll() {
+
+        const scroller = document.querySelector('.li-cat-scroller');
+
+        if (!scroller) return;
+
+        // Prevent duplicate cloning
+        if (scroller.dataset.cloned) return;
+
+        scroller.dataset.cloned = "true";
+
+        // Duplicate current rendered categories
+        scroller.innerHTML += scroller.innerHTML;
+
+        let paused = false;
+
+        // Width of original items only
+        const originalWidth = scroller.scrollWidth / 2;
+
+        function autoScroll() {
+
+            if (!paused) {
+
+                scroller.scrollLeft += 0.7;
+
+                // seamless infinite reset
+                if (scroller.scrollLeft >= originalWidth) {
+                    scroller.scrollLeft -= originalWidth;
+                }
+            }
+
+            requestAnimationFrame(autoScroll);
+        }
+
+        // Pause on hover
+        scroller.addEventListener('mouseenter', () => {
+            paused = true;
+        });
+
+        // Resume on leave
+        scroller.addEventListener('mouseleave', () => {
+            paused = false;
+        });
+
+        autoScroll();
+    }
+
+    /* ── Page loader ── */
+    window.addEventListener('load', () => {
+      setTimeout(() => {
+        const l = document.getElementById('pageLoader');
+        if (l) l.classList.add('hidden');
+      }, 600);
+    });
+
+    initHomepage().catch(console.error);
+  </script>
+</body>
+
+</html>

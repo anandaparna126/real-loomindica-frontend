@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="My Account — Loom Indica. Manage orders, addresses and profile.">
+  <title>My Account — Loom Indica</title>
+  <link rel="icon" href="../assets/images/logo/loom-logo.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com/"><link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500;600;700&display=swap">
+  <link id="bootstrap-style" rel="stylesheet" href="../assets/css/vendors/bootstrap/bootstrap.css">
+  <link rel="stylesheet" href="../assets/css/fontawesome.css">
+  <link rel="stylesheet" href="../assets/css/vendors/iconsax.css">
+  <link rel="stylesheet" href="../assets/css/remixicon.css">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="../assets/css/loom-indica.css">
+  <style>
+    .dash-sidebar{background:#fff;border-radius:16px;padding:24px;box-shadow:var(--shadow-sm)}
+    .user-avatar{width:72px;height:72px;border-radius:50%;object-fit:cover;border:3px solid var(--loom-primary)}
+    .user-avatar-placeholder{width:72px;height:72px;border-radius:50%;background:linear-gradient(135deg,var(--loom-primary),var(--loom-accent));display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:700;color:#fff;flex-shrink:0}
+    .dash-nav .nav-link{display:flex;align-items:center;gap:10px;padding:12px 16px;border-radius:10px;font-size:14px;font-weight:500;color:var(--loom-text-muted);transition:all .2s;margin-bottom:4px}
+    .dash-nav .nav-link:hover,.dash-nav .nav-link.active{background:rgba(61,43,107,.08);color:var(--loom-primary);font-weight:600}
+    .dash-nav .nav-link i{font-size:18px}
+    .dash-card{background:#fff;border-radius:16px;padding:28px;box-shadow:var(--shadow-sm)}
+    .stat-box{background:var(--loom-bg);border-radius:12px;padding:20px;text-align:center;border:1.5px solid var(--loom-border)}
+    .stat-box strong{display:block;font-size:1.8rem;font-family:var(--font-heading);color:var(--loom-primary)}
+    .stat-box span{font-size:12px;color:var(--loom-text-muted);font-weight:600;letter-spacing:.05em;text-transform:uppercase}
+    .order-card{border:1.5px solid var(--loom-border);border-radius:12px;padding:18px;margin-bottom:12px;transition:box-shadow .2s}
+    .order-card:hover{box-shadow:var(--shadow-sm)}
+    .order-status{display:inline-block;padding:4px 12px;border-radius:20px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em}
+    .status-delivered{background:#DCFCE7;color:#15803D}
+    .status-processing{background:#FEF9C3;color:#A16207}
+    .status-shipped{background:#DBEAFE;color:#1D4ED8}
+    .status-cancelled{background:#FEE2E2;color:#DC2626}
+    .status-pending{background:#F3E8FF;color:#7C3AED}
+    .addr-card{border:1.5px solid var(--loom-border);border-radius:12px;padding:18px;position:relative;transition:border-color .2s}
+    .addr-card.default{border-color:var(--loom-primary)}
+    .addr-default-badge{position:absolute;top:10px;right:10px;background:var(--loom-primary);color:#fff;font-size:10px;font-weight:700;padding:3px 8px;border-radius:20px}
+    .profile-input{border:1.5px solid var(--loom-border);border-radius:8px;padding:11px 14px;font-size:14px;font-family:var(--font-body);width:100%;transition:border-color .2s}
+    .profile-input:focus{outline:none;border-color:var(--loom-primary)}
+    .btn-save{background:var(--loom-primary);color:#fff;border:none;border-radius:10px;padding:11px 28px;font-weight:700;font-size:14px;cursor:pointer;transition:all .2s}
+    .btn-save:hover{background:var(--loom-primary-light)}
+    .section-header{font-family:var(--font-heading);font-size:1.5rem;color:var(--loom-text);margin-bottom:20px;padding-bottom:12px;border-bottom:2px solid var(--loom-border)}
+    .tab-content-area{display:none}.tab-content-area.active{display:block}
+  </style>
+</head>
+<body class="color-5">
+<div class="page-loader" id="pageLoader"><div class="custom-loader"></div></div>
+
+<header class="header-5">
+  <div class="container"><div class="header-wrapper">
+    <a href="index.html" class="logo"><img class="img-fluid" src="../assets/images/logo/loom-logo.jpg" alt="Loom Indica"></a>
+    <ul class="header-option ms-auto">
+      <li><a href="shop.html" style="font-size:13px;font-weight:600;color:var(--loom-text-muted);text-decoration:none"><i class="ri-shopping-bag-line me-1"></i>Shop</a></li>
+      <li class="cart-option" style="position:relative"><a href="cart.html"><i class="iconsax" data-icon="shopping-cart"></i><span class="loom-cart-count" style="display:none">0</span></a></li>
+      <li><button class="loom-logout-btn" style="background:none;border:1.5px solid var(--loom-border);border-radius:8px;padding:6px 14px;font-size:13px;font-weight:600;cursor:pointer;color:var(--loom-text-muted);display:none"><i class="ri-logout-box-line me-1"></i>Logout</button></li>
+    </ul>
+  </div></div>
+</header>
+
+<section class="section-t-space section-b-space">
+  <div class="container">
+    <div class="row g-4">
+      <!-- Sidebar -->
+      <div class="col-lg-3">
+        <div class="dash-sidebar">
+          <div class="d-flex align-items-center gap-3 mb-4 pb-4" style="border-bottom:1px solid var(--loom-border)">
+            <div class="user-avatar-placeholder" id="dash-avatar-initial">U</div>
+            <div>
+              <strong id="dash-user-name" style="font-size:15px;display:block"></strong>
+              <span id="dash-user-email" style="font-size:12px;color:var(--loom-text-muted)"></span>
+            </div>
+          </div>
+          <nav class="dash-nav">
+            <a href="#" class="nav-link active" data-tab="overview"><i class="ri-dashboard-line"></i>Overview</a>
+            <a href="#" class="nav-link" data-tab="orders"><i class="ri-shopping-bag-line"></i>My Orders</a>
+            <a href="#" class="nav-link" data-tab="wishlist"><i class="ri-heart-line"></i>Wishlist</a>
+            <a href="#" class="nav-link" data-tab="addresses"><i class="ri-map-pin-line"></i>Addresses</a>
+            <a href="#" class="nav-link" data-tab="profile"><i class="ri-user-line"></i>Profile</a>
+            <a href="#" class="nav-link" data-tab="password"><i class="ri-lock-line"></i>Change Password</a>
+            <a href="#" class="nav-link loom-logout-btn" style="color:var(--loom-error)"><i class="ri-logout-box-line"></i>Sign Out</a>
+          </nav>
+        </div>
+      </div>
+
+      <!-- Main Content -->
+      <div class="col-lg-9">
+
+        <!-- OVERVIEW -->
+        <div id="tab-overview" class="tab-content-area active">
+          <div class="dash-card">
+            <h2 class="section-header">Welcome back, <span id="dash-welcome-name"></span>!</h2>
+            <div class="row g-3 mb-4">
+              <div class="col-4"><div class="stat-box"><strong id="dash-total-orders">—</strong><span>Orders</span></div></div>
+              <div class="col-4"><div class="stat-box"><strong id="dash-wishlist-count">—</strong><span>Wishlist</span></div></div>
+              <div class="col-4"><div class="stat-box"><strong id="dash-addresses-count">—</strong><span>Addresses</span></div></div>
+            </div>
+            <h5 style="font-family:var(--font-heading);margin-bottom:14px">Recent Orders</h5>
+            <div id="dash-recent-orders"></div>
+            <a href="#" data-tab="orders" class="nav-link-tab" style="font-size:13px;color:var(--loom-primary);font-weight:600;text-decoration:none">View all orders →</a>
+          </div>
+        </div>
+
+        <!-- ORDERS -->
+        <div id="tab-orders" class="tab-content-area">
+          <div class="dash-card">
+            <h2 class="section-header">My Orders</h2>
+            <div id="dash-orders-list"><div class="skeleton-line pulse" style="height:100px;border-radius:12px;margin-bottom:12px"></div><div class="skeleton-line pulse" style="height:100px;border-radius:12px"></div></div>
+          </div>
+        </div>
+
+        <!-- WISHLIST -->
+        <div id="tab-wishlist" class="tab-content-area">
+          <div class="dash-card">
+            <h2 class="section-header">My Wishlist</h2>
+            <div class="row g-3" id="dash-wishlist-grid"><div class="col-12"><div class="loom-empty-state"><i class="ri-heart-line"></i><p>Your wishlist is empty</p></div></div></div>
+          </div>
+        </div>
+
+        <!-- ADDRESSES -->
+        <div id="tab-addresses" class="tab-content-area">
+          <div class="dash-card">
+            <div class="d-flex justify-content-between align-items-center mb-4" style="border-bottom:2px solid var(--loom-border);padding-bottom:14px">
+              <h2 class="section-header mb-0">Saved Addresses</h2>
+              <button class="btn btn-sm btn-outline-primary" data-bs-toggle="modal" data-bs-target="#addAddrModal"><i class="ri-add-line me-1"></i>Add New</button>
+            </div>
+            <div class="row g-3" id="dash-addr-list"></div>
+          </div>
+        </div>
+
+        <!-- PROFILE -->
+        <div id="tab-profile" class="tab-content-area">
+          <div class="dash-card">
+            <h2 class="section-header">Edit Profile</h2>
+            <form id="dash-profile-form">
+              <div class="row g-3">
+                <div class="col-sm-6"><label style="font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--loom-text-muted);margin-bottom:6px;display:block">First Name</label><input name="first_name" type="text" class="profile-input" id="pf-fname"></div>
+                <div class="col-sm-6"><label style="font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--loom-text-muted);margin-bottom:6px;display:block">Last Name</label><input name="last_name" type="text" class="profile-input" id="pf-lname"></div>
+                <div class="col-sm-6"><label style="font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--loom-text-muted);margin-bottom:6px;display:block">Email (read-only)</label><input type="email" class="profile-input" id="pf-email" readonly style="background:var(--loom-bg)"></div>
+                <div class="col-sm-6"><label style="font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--loom-text-muted);margin-bottom:6px;display:block">Phone</label><input name="phone" type="tel" class="profile-input" id="pf-phone"></div>
+                <div class="col-12 mt-2"><button type="submit" class="btn-save">Save Changes</button></div>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <!-- CHANGE PASSWORD -->
+        <div id="tab-password" class="tab-content-area">
+          <div class="dash-card">
+            <h2 class="section-header">Change Password</h2>
+            <form id="dash-pwd-form" style="max-width:440px">
+              <div class="mb-3"><label style="font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--loom-text-muted);margin-bottom:6px;display:block">Current Password</label><input name="old_password" type="password" class="profile-input" placeholder="Enter current password"></div>
+              <div class="mb-3"><label style="font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--loom-text-muted);margin-bottom:6px;display:block">New Password</label><input name="new_password" type="password" class="profile-input" placeholder="At least 8 characters"></div>
+              <div class="mb-4"><label style="font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--loom-text-muted);margin-bottom:6px;display:block">Confirm New Password</label><input name="confirm_password" type="password" class="profile-input" placeholder="Repeat new password"></div>
+              <button type="submit" class="btn-save">Update Password</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Add Address Modal -->
+<div class="modal fade" id="addAddrModal" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content" style="border-radius:16px">
+      <div class="modal-header border-0"><h5 class="modal-title" style="font-family:var(--font-heading)">Add Address</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+      <div class="modal-body">
+        <form id="dash-add-addr-form">
+          <div class="row g-3">
+            <div class="col-6"><label style="font-size:11px;font-weight:700;text-transform:uppercase;color:var(--loom-text-muted);margin-bottom:4px;display:block">Name</label><input name="name" type="text" class="profile-input" required></div>
+            <div class="col-6"><label style="font-size:11px;font-weight:700;text-transform:uppercase;color:var(--loom-text-muted);margin-bottom:4px;display:block">Phone</label><input name="phone" type="tel" class="profile-input" required></div>
+            <div class="col-12"><label style="font-size:11px;font-weight:700;text-transform:uppercase;color:var(--loom-text-muted);margin-bottom:4px;display:block">Line 1</label><input name="line1" type="text" class="profile-input" required placeholder="House No., Street"></div>
+            <div class="col-12"><label style="font-size:11px;font-weight:700;text-transform:uppercase;color:var(--loom-text-muted);margin-bottom:4px;display:block">Line 2</label><input name="line2" type="text" class="profile-input" placeholder="Area, Landmark (optional)"></div>
+            <div class="col-4"><label style="font-size:11px;font-weight:700;text-transform:uppercase;color:var(--loom-text-muted);margin-bottom:4px;display:block">City</label><input name="city" type="text" class="profile-input" required></div>
+            <div class="col-4"><label style="font-size:11px;font-weight:700;text-transform:uppercase;color:var(--loom-text-muted);margin-bottom:4px;display:block">State</label><input name="state" type="text" class="profile-input" required></div>
+            <div class="col-4"><label style="font-size:11px;font-weight:700;text-transform:uppercase;color:var(--loom-text-muted);margin-bottom:4px;display:block">Pincode</label><input name="pincode" type="text" class="profile-input" required></div>
+            <div class="col-12 d-flex gap-2 align-items-center"><input name="is_default" type="checkbox" id="da-default" style="accent-color:var(--loom-primary);width:15px;height:15px"><label for="da-default" style="font-size:13px;cursor:pointer">Set as default</label></div>
+          </div>
+          <button type="submit" class="btn-save w-100 mt-3">Save Address</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="../assets/js/vendors/bootstrap/bootstrap.bundle.js"></script>
+<script src="../assets/js/vendors/iconsax.js"></script>
+<script src="../assets/js/script.js"></script>
+<script src="../assets/js/loom-cache.js"></script>
+<script src="../assets/js/loom-utils.js"></script>
+<script src="../assets/js/loom-api.js"></script>
+<script src="../assets/js/loom-auth.js"></script>
+<script src="../assets/js/loom-cart.js"></script>
+<script src="../assets/js/loom-wishlist.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', async () => {
+  if (!LoomAuth.requireAuth('user-dashboard.html')) return;
+
+  const user = LoomAuth.getUser();
+  if (user) {
+    setEl('dash-user-name', `${user.first_name||''} ${user.last_name||''}`.trim() || user.name);
+    setEl('dash-user-email', user.email);
+    setEl('dash-welcome-name', user.first_name || 'there');
+    const init = (user.first_name||user.name||'U')[0].toUpperCase();
+    setEl('dash-avatar-initial', init);
+    // Pre-fill profile form
+    document.getElementById('pf-fname').value  = user.first_name || '';
+    document.getElementById('pf-lname').value  = user.last_name  || '';
+    document.getElementById('pf-email').value  = user.email      || '';
+    document.getElementById('pf-phone').value  = user.phone      || '';
+  }
+
+  // Load data
+  const [orders, wishlist, addresses] = await Promise.allSettled([
+    LoomAPI.Orders.list(),
+    LoomAPI.Wishlist.get(),
+    LoomAPI.Checkout.getAddresses(),
+  ]);
+
+  const orderList = orders.value || [];
+  const wishItems = wishlist.value?.items || [];
+  const addrList  = addresses.value || [];
+
+  // Stats
+  setEl('dash-total-orders', orderList.length);
+  setEl('dash-wishlist-count', wishItems.length);
+  setEl('dash-addresses-count', addrList.length);
+
+  // Recent orders (overview)
+  renderOrders(orderList.slice(0,3), 'dash-recent-orders');
+  renderOrders(orderList, 'dash-orders-list');
+
+  // Wishlist tab
+  const wgrid = document.getElementById('dash-wishlist-grid');
+  if (wishItems.length) {
+    wgrid.innerHTML = wishItems.slice(0,8).map(w => `
+      <div class="col-6 col-md-3">${LoomUtils.buildProductCard(w.product||w)}</div>`).join('');
+    LoomCart.attachAddToCartButtons(wgrid);
+    LoomWishlist.attachWishlistButtons(wgrid);
+  }
+
+  // Addresses
+  renderAddresses(addrList);
+
+  // Tab navigation
+  document.querySelectorAll('[data-tab]').forEach(link => {
+    link.addEventListener('click', e => { e.preventDefault(); switchTab(link.dataset.tab); });
+  });
+  document.querySelectorAll('.nav-link-tab').forEach(l => l.addEventListener('click', e => { e.preventDefault(); switchTab(l.dataset.tab||'orders'); }));
+
+  // Profile form
+  document.getElementById('dash-profile-form')?.addEventListener('submit', async e => {
+    e.preventDefault();
+    const fd = new FormData(e.target);
+    try {
+      const updated = await LoomAPI.Auth.updateProfile(Object.fromEntries(fd));
+      LoomAuth.saveSession(LoomAuth.getToken(), {...user,...updated});
+      LoomUtils.showToast('Profile updated!', 'success');
+    } catch { LoomUtils.showToast('Update failed', 'error'); }
+  });
+
+  // Password form
+  document.getElementById('dash-pwd-form')?.addEventListener('submit', async e => {
+    e.preventDefault();
+    const fd = new FormData(e.target);
+    const np = fd.get('new_password'), cp = fd.get('confirm_password');
+    if (np !== cp) { LoomUtils.showToast('Passwords do not match', 'warning'); return; }
+    try {
+      await LoomAPI.Auth.changePassword({ old_password: fd.get('old_password'), new_password: np });
+      LoomUtils.showToast('Password changed!', 'success'); e.target.reset();
+    } catch { LoomUtils.showToast('Failed to change password', 'error'); }
+  });
+
+  // Add address form
+  document.getElementById('dash-add-addr-form')?.addEventListener('submit', async e => {
+    e.preventDefault();
+    const fd = new FormData(e.target), data = Object.fromEntries(fd);
+    data.is_default = !!e.target.querySelector('[name="is_default"]').checked;
+    try {
+      const addr = await LoomAPI.Checkout.addAddress(data);
+      addrList.push(addr); renderAddresses(addrList);
+      bootstrap.Modal.getInstance(document.getElementById('addAddrModal'))?.hide();
+      LoomUtils.showToast('Address saved!', 'success'); e.target.reset();
+    } catch { LoomUtils.showToast('Failed to save address', 'error'); }
+  });
+});
+
+function renderOrders(list, containerId) {
+  const el = document.getElementById(containerId); if (!el) return;
+  if (!list.length) { el.innerHTML = '<div class="loom-empty-state"><i class="ri-shopping-bag-line"></i><p>No orders yet</p><a href="shop.html" class="btn btn-cart btn-sm mt-2">Start Shopping</a></div>'; return; }
+  const statusMap = { delivered:'status-delivered', processing:'status-processing', shipped:'status-shipped', cancelled:'status-cancelled', pending:'status-pending' };
+  el.innerHTML = list.map(o => `
+    <div class="order-card">
+      <div class="d-flex justify-content-between align-items-start flex-wrap gap-2">
+        <div>
+          <p class="mb-1" style="font-size:13px;color:var(--loom-text-muted)">Order #<strong style="color:var(--loom-text)">${o.id}</strong></p>
+          <p class="mb-1" style="font-size:13px">${LoomUtils.formatDate(o.created_at)} · <strong>${LoomUtils.formatPrice(o.total)}</strong></p>
+          <p class="mb-0" style="font-size:13px;color:var(--loom-text-muted)">${o.items_count||''} item${(o.items_count||1)!==1?'s':''}</p>
+        </div>
+        <div class="d-flex flex-column gap-2 align-items-end">
+          <span class="order-status ${statusMap[o.status?.toLowerCase()]||'status-pending'}">${o.status||'Pending'}</span>
+          <a href="order-tracking.html?order_id=${o.id}" class="btn btn-sm btn-outline-primary" style="font-size:12px;border-radius:8px"><i class="ri-map-pin-line me-1"></i>Track</a>
+        </div>
+      </div>
+    </div>`).join('');
+}
+
+function renderAddresses(list) {
+  const el = document.getElementById('dash-addr-list'); if (!el) return;
+  if (!list.length) { el.innerHTML = '<div class="col-12"><p class="text-muted" style="font-size:14px">No addresses saved yet.</p></div>'; return; }
+  el.innerHTML = list.map(a => `
+    <div class="col-md-6">
+      <div class="addr-card ${a.is_default?'default':''}">
+        ${a.is_default?'<span class="addr-default-badge">Default</span>':''}
+        <strong style="font-size:14px">${a.name}</strong>
+        <p class="mb-1 mt-2" style="font-size:13px;color:var(--loom-text-muted)">${a.line1}${a.line2?', '+a.line2:''}<br>${a.city}, ${a.state} — ${a.pincode}<br>📱 ${a.phone}</p>
+        <button onclick="deleteAddress(${a.id})" style="background:none;border:none;color:var(--loom-error);font-size:12px;cursor:pointer;padding:0;font-weight:600"><i class="ri-delete-bin-line me-1"></i>Delete</button>
+      </div>
+    </div>`).join('');
+}
+
+async function deleteAddress(id) {
+  if (!confirm('Delete this address?')) return;
+  try { await LoomAPI.Checkout.deleteAddress(id); LoomUtils.showToast('Address deleted', 'info'); location.reload(); }
+  catch { LoomUtils.showToast('Failed to delete', 'error'); }
+}
+
+function switchTab(tab) {
+  document.querySelectorAll('.tab-content-area').forEach(el => el.classList.remove('active'));
+  document.querySelectorAll('.dash-nav .nav-link').forEach(l => l.classList.remove('active'));
+  const target = document.getElementById('tab-' + tab);
+  if (target) target.classList.add('active');
+  document.querySelector(`.dash-nav [data-tab="${tab}"]`)?.classList.add('active');
+}
+
+function setEl(id, val) { const el=document.getElementById(id); if(el) el.textContent=val; }
+</script>
+</body>
+</html>
+
+

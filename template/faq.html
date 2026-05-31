@@ -1,0 +1,2266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Frequently Asked Questions — Loom Indica. Get answers about orders, shipping, returns, payments, and our handwoven products.">
+  <meta name="theme-color" content="#3D2B6B">
+  <link rel="icon" href="../assets/images/favicon/favicon.ico">
+  <title>FAQ | Loom Indica</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,600&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/4.2.0/remixicon.min.css">
+  <link id="bootstrap-style" rel="stylesheet" href="../assets/css/vendors/bootstrap/bootstrap.css">
+  <link rel="stylesheet" href="../assets/css/fontawesome.css">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="../assets/css/loom-indica.css">
+  <link rel="stylesheet" href="../assets/css/loom-nav.css">
+  <link rel="stylesheet" href="../assets/css/loom-nav-fix.css">
+
+<style>
+/* ══════════════════════════════════════════════════════════════════════
+   LOOM INDICA — FAQ PAGE
+   Tone: Refined editorial · warm Indian craft luxury · deeply helpful
+   Memorable detail: handwoven textile stripe motif throughout
+══════════════════════════════════════════════════════════════════════ */
+:root {
+  --lp: #3D2B6B;   --lp-l: #5A4090;  --lp-d: #291B4A;
+  --la: #D4A017;   --la-l: #F0BF3A;
+  --ls: #B85C38;   --lg: #2a9b55;    --le: #e05252;
+  --bg: #FAF7F2;   --bgw: #F3EDE1;
+  --tx: #1A1A2E;   --txm: #6C6C80;   --bd: #E8E2D8;
+  --fh: 'Cormorant Garamond', serif;
+  --fb: 'DM Sans', sans-serif;
+  --sh1: 0 2px 8px rgba(61,43,107,.08);
+  --sh2: 0 4px 20px rgba(61,43,107,.12);
+  --sh3: 0 8px 40px rgba(61,43,107,.18);
+  --tr: .28s cubic-bezier(.4,0,.2,1);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--fb);background:var(--bg);color:var(--tx);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{max-width:100%;display:block} a{text-decoration:none;color:inherit}
+
+/* ── PAGE LOADER ── */
+.page-loader{position:fixed;inset:0;background:var(--bg);display:flex;align-items:center;justify-content:center;z-index:9999;transition:opacity .6s,visibility .6s}
+.page-loader.hidden{opacity:0;visibility:hidden;pointer-events:none}
+.pl-inner{text-align:center}
+.pl-logo{font-family:var(--fh);font-size:2.2rem;color:var(--lp);letter-spacing:.06em;margin-bottom:20px}
+.pl-logo span{color:var(--la)}
+.pl-dots{display:flex;gap:8px;justify-content:center}
+.pl-dot{width:10px;height:10px;border-radius:50%;animation:plb 1.2s ease-in-out infinite both}
+.pl-dot:nth-child(1){background:var(--lp)} .pl-dot:nth-child(2){background:var(--la);animation-delay:.2s} .pl-dot:nth-child(3){background:var(--ls);animation-delay:.4s}
+@keyframes plb{0%,80%,100%{transform:scale(0)}40%{transform:scale(1)}}
+
+/* ── PROMO BAR ── */
+.promo-bar{background:var(--lp);color:rgba(255,255,255,.88);font-size:12.5px;padding:8px 0;text-align:center;letter-spacing:.04em}
+.promo-bar a{color:var(--la-l);font-weight:600}
+
+
+/* ── MOBILE DRAWER ───────────────────────────────── */
+    .li-mobile-drawer {
+      position: fixed;
+      top: 0;
+      left: -100%;
+      width: 320px;
+      height: 100vh;
+      background: #fff;
+      z-index: 10000;
+      overflow-y: auto;
+      transition: left 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+      box-shadow: 4px 0 32px rgba(0, 0, 0, 0.18);
+    }
+
+    .li-mobile-drawer.open {
+      left: 0;
+    }
+
+    .li-drawer-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.45);
+      z-index: 9999;
+    }
+
+    .li-drawer-overlay.open {
+      display: block;
+    }
+
+    .li-drawer-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--loom-border);
+      background: var(--loom-primary);
+    }
+
+    .li-drawer-header .li-logo-text {
+      color: #fff;
+    }
+
+    .li-drawer-header .li-logo-text span {
+      color: var(--loom-accent);
+    }
+
+    .li-drawer-close {
+      background: none;
+      border: none;
+      color: #fff;
+      font-size: 24px;
+      cursor: pointer;
+    }
+
+    .li-drawer-body {
+      padding: 16px 0;
+    }
+
+    .li-drawer-cat {
+      border-bottom: 1px solid var(--loom-border);
+    }
+
+    .li-drawer-cat-toggle {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 13px 20px;
+      font-size: 14.5px;
+      font-weight: 600;
+      color: var(--loom-text);
+      cursor: pointer;
+      background: none;
+      border: none;
+      width: 100%;
+      text-align: left;
+    }
+
+    .li-drawer-cat-toggle i {
+      font-size: 16px;
+      color: var(--loom-text-muted);
+      transition: transform 0.2s;
+    }
+
+    .li-drawer-cat-toggle.open i {
+      transform: rotate(180deg);
+      color: var(--loom-primary);
+    }
+
+    .li-drawer-sub {
+      display: none;
+      background: var(--loom-bg-warm);
+      padding: 8px 0;
+    }
+
+    .li-drawer-sub.open {
+      display: block;
+    }
+
+    .li-drawer-sub a {
+      display: block;
+      padding: 8px 32px;
+      font-size: 13.5px;
+      color: var(--loom-text-muted);
+      transition: color 0.15s;
+    }
+
+    .li-drawer-sub a:hover {
+      color: var(--loom-primary);
+    }
+
+    .li-drawer-sub .li-drawer-sub-title {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--loom-accent);
+      padding: 10px 20px 4px;
+      display: block;
+    }
+
+    .li-drawer-links {
+      padding: 12px 0;
+    }
+
+    .li-drawer-links a {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 20px;
+      font-size: 14px;
+      color: var(--loom-text);
+      transition: color 0.15s;
+    }
+
+    .li-drawer-links a:hover {
+      color: var(--loom-primary);
+    }
+
+    .li-drawer-links a i {
+      font-size: 18px;
+      color: var(--loom-text-muted);
+    }
+
+
+  /* Drawer */
+  .li-drawer-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:9999}
+  .li-drawer-overlay.open{display:block}
+  .li-mobile-drawer{position:fixed;top:0;left:-100%;width:320px;height:100vh;background:#fff;z-index:10000;overflow-y:auto;transition:left .35s cubic-bezier(.4,0,.2,1);box-shadow:4px 0 32px rgba(0,0,0,.18)}
+  .li-mobile-drawer.open{left:0}
+  .li-drawer-header{display:flex;align-items:center;justify-content:space-between;padding:16px 20px;background:var(--loom-primary)}
+  .li-drawer-logo{font-family:var(--font-heading);font-size:1.5rem;font-weight:700;color:#fff}
+  .li-drawer-logo span{color:var(--loom-accent)}
+  .li-drawer-close{background:none;border:none;color:#fff;font-size:24px;cursor:pointer}
+  .li-drawer-body{padding:8px 0}
+  .li-drawer-link{display:flex;align-items:center;justify-content:space-between;padding:14px 20px;font-size:14px;color:var(--loom-text);border-bottom:1px solid var(--loom-border);cursor:pointer;background:none;border-left:none;border-right:none;border-top:none;width:100%;font-family:var(--font-body);text-align:left;transition:color .2s,background .2s}
+  .li-drawer-link:hover{color:var(--loom-primary);background:var(--loom-bg-warm)}
+
+/* ── HEADER ── */
+.li-header {
+      background: #fff;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 2px 16px rgba(61, 43, 107, 0.09);
+    }
+
+    .li-header-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 0;
+      gap: 20px;
+    }
+
+    .li-logo {
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+    }
+
+    .li-logo img {
+      height: 48px;
+      width: auto;
+    }
+
+    .li-logo-text {
+      font-family: var(--font-heading);
+      font-size: 1.7rem;
+      font-weight: 700;
+      color: var(--loom-primary);
+      letter-spacing: 0.02em;
+      line-height: 1;
+    }
+
+    .li-logo-text span {
+      color: var(--loom-accent);
+    }
+
+    /* Search */
+    .li-search-wrap {
+      flex: 1;
+      max-width: 540px;
+      display: flex;
+      align-items: center;
+      border: 1.5px solid var(--loom-border);
+      border-radius: 8px;
+      overflow: hidden;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      background: #fff;
+    }
+
+    .li-search-wrap:focus-within {
+      border-color: var(--loom-primary);
+      box-shadow: 0 0 0 3px rgba(61, 43, 107, 0.08);
+    }
+
+    .li-search-cat {
+      border: none;
+      background: var(--loom-bg-warm);
+      padding: 10px 12px;
+      font-size: 13px;
+      font-family: var(--font-body);
+      color: var(--loom-text);
+      cursor: pointer;
+      outline: none;
+      border-right: 1.5px solid var(--loom-border);
+      min-width: 90px;
+      max-width: 130px;
+    }
+
+    .li-search-input {
+      flex: 1;
+      border: none;
+      padding: 10px 14px;
+      font-size: 14px;
+      font-family: var(--font-body);
+      background: #fff;
+      outline: none;
+      color: var(--loom-text);
+    }
+
+    .li-search-input::placeholder {
+      color: var(--loom-text-muted);
+    }
+
+    .li-search-btn {
+      background: var(--loom-primary);
+      border: none;
+      color: #fff;
+      padding: 10px 20px;
+      cursor: pointer;
+      font-size: 18px;
+      transition: background 0.2s;
+      display: flex;
+      align-items: center;
+    }
+
+    .li-search-btn:hover {
+      background: var(--loom-primary-light);
+    }
+
+    /* Header actions */
+    .li-header-actions {
+      display: flex;
+      align-items: center;
+      gap: 2px;
+      flex-shrink: 0;
+    }
+
+    .li-action-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      padding: 7px 12px;
+      color: var(--loom-text);
+      border-radius: 8px;
+      transition: background 0.2s, color 0.2s;
+      position: relative;
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+    }
+
+    .li-action-btn:hover {
+      background: var(--loom-bg-warm);
+      color: var(--loom-primary);
+    }
+
+    .li-action-btn i {
+      font-size: 22px;
+      line-height: 1;
+    }
+
+    .li-badge {
+      position: absolute;
+      top: 4px;
+      right: 8px;
+      background: var(--loom-secondary);
+      color: #fff;
+      font-size: 9px;
+      font-weight: 700;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid #fff;
+    }
+
+    .li-btn-menu {
+      display: none;
+      background: none;
+      border: none;
+      font-size: 26px;
+      color: var(--loom-text);
+      cursor: pointer;
+      padding: 4px;
+    }
+
+    /* ── MEGA NAV ────────────────────────────────────── */
+    .li-nav-bar {
+      background: var(--loom-primary);
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      overflow: visible !important;
+    }
+
+    .li-nav-bar .container {
+      position: relative;
+    }
+
+    .li-nav-list {
+      display: flex;
+      list-style: none;
+      gap: 0;
+      flex-wrap: wrap;
+      overflow: visible !important;
+      margin-bottom: 0;
+    }
+
+    .li-nav-item {
+      position: relative;
+    }
+
+    .li-nav-item.mega-parent {
+      position: static;
+    }
+
+    .li-nav-item>a {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      padding: 13px 16px;
+      color: rgba(255, 255, 255, 0.88);
+      font-size: 13.5px;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+      transition: background 0.2s, color 0.2s;
+      position: relative;
+    }
+
+    /* Bridge to prevent hover loss between nav item and dropdown */
+    .li-nav-item>a::after {
+      content: '';
+      position: absolute;
+      top: 100%;
+      left: 0;
+      width: 100%;
+      height: 40px;
+      background: transparent;
+      z-index: 10;
+    }
+
+    .li-nav-item>a i {
+      font-size: 13px;
+      opacity: 0.7;
+      transition: transform 0.2s;
+    }
+
+    .li-nav-item:hover>a {
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+    }
+
+    .li-nav-item:hover>a i {
+      transform: rotate(180deg);
+      opacity: 1;
+    }
+
+    .li-nav-item>a.nav-accent {
+      color: var(--loom-accent-light);
+      font-weight: 700;
+    }
+
+    .li-nav-item>a.nav-sale {
+      color: #ff9a6c;
+      font-weight: 700;
+    }
+
+    /* Mega Menu */
+    .li-mega-wrapper {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      width: 100%;
+      background: #fff;
+      border-top: 3px solid var(--loom-accent);
+      box-shadow: 0 16px 48px rgba(0, 0, 0, 0.14);
+      border-radius: 0 0 14px 14px;
+      padding: 0;
+      display: none;
+      z-index: 9999;
+      flex-direction: row;
+    }
+
+    .li-mega-wrapper::before {
+      content: '';
+      position: absolute;
+      top: -20px;
+      left: 0;
+      right: 0;
+      height: 20px;
+      background: transparent;
+    }
+
+    .li-nav-item:hover .li-mega-wrapper {
+      display: flex;
+    }
+
+    /* Mega left sidebar (sub-category groups) */
+    .li-mega-sidebar {
+      width: 200px;
+      flex-shrink: 0;
+      background: var(--loom-bg-warm);
+      border-radius: 0 0 0 14px;
+      padding: 12px 0;
+      border-right: 1px solid var(--loom-border);
+    }
+
+    .li-mega-sidebar ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .li-mega-side-item {
+      padding: 10px 18px;
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--loom-text);
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s;
+      border-left: 3px solid transparent;
+    }
+
+    .li-mega-side-toggle {
+      width: 100%;
+      text-align: left;
+      background: none;
+      border: none;
+      font: inherit;
+      color: inherit;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+      padding: 0;
+    }
+
+    .li-mega-side-item:hover,
+    .li-mega-side-item.active {
+      background: #fff;
+      color: var(--loom-primary);
+      border-left-color: var(--loom-accent);
+    }
+
+    .li-mega-side-item i {
+      font-size: 12px;
+      opacity: 0.5;
+    }
+
+    /* Mega right panel */
+    .li-mega-panel {
+      flex: 1;
+      display: none;
+      padding: 24px 28px;
+      gap: 0;
+      animation: fadeInPanel 0.15s ease;
+    }
+
+    .li-mega-panel.active {
+      display: flex;
+      gap: 20px;
+    }
+
+    @keyframes fadeInPanel {
+      from {
+        opacity: 0;
+        transform: translateX(6px)
+      }
+
+      to {
+        opacity: 1;
+        transform: none
+      }
+    }
+
+    .li-mega-col {
+      flex: 1;
+      min-width: 140px;
+    }
+
+    .li-mega-col+.li-mega-col {
+      padding-left: 20px;
+      border-left: 1px solid var(--loom-border);
+    }
+
+    .li-mega-col-title {
+      font-family: var(--font-body);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--loom-accent);
+      margin-bottom: 14px;
+      padding-bottom: 8px;
+      border-bottom: 1.5px solid var(--loom-border);
+    }
+
+    .li-mega-col ul {
+      list-style: none;
+    }
+
+    .li-mega-col ul li a {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 0;
+      font-size: 13.5px;
+      color: var(--loom-text);
+      transition: color 0.2s, padding-left 0.2s;
+    }
+
+    .li-mega-col ul li a::before {
+      content: '';
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: var(--loom-border);
+      flex-shrink: 0;
+      transition: background 0.2s;
+    }
+
+    .li-mega-col ul li a:hover {
+      color: var(--loom-primary);
+      padding-left: 4px;
+    }
+
+    .li-mega-col ul li a:hover::before {
+      background: var(--loom-accent);
+    }
+
+    .li-mega-banner {
+      width: 160px;
+      flex-shrink: 0;
+      padding-left: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .li-mega-banner-img {
+      width: 100%;
+      aspect-ratio: 2/3;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .li-mega-banner-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .li-mega-banner p {
+      font-size: 12px;
+      color: var(--loom-text-muted);
+      line-height: 1.5;
+    }
+
+    .li-mega-banner a {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--loom-primary);
+      letter-spacing: 0.04em;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .li-mega-banner a:hover {
+      color: var(--loom-accent);
+    }
+
+    /* Simple dropdown */
+    .li-dropdown {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      min-width: 210px;
+      background: #fff;
+      border-top: 3px solid var(--loom-accent);
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.12);
+      border-radius: 0 0 12px 12px;
+      padding: 10px 0;
+      display: none;
+      z-index: 999;
+    }
+
+    .li-dropdown::before {
+      content: '';
+      position: absolute;
+      top: -20px;
+      left: 0;
+      right: 0;
+      height: 20px;
+      background: transparent;
+    }
+
+    .li-nav-item:hover .li-dropdown {
+      display: block;
+    }
+
+    .li-dropdown a {
+      display: block;
+      padding: 9px 20px;
+      font-size: 13.5px;
+      color: var(--loom-text);
+      transition: background 0.15s, color 0.15s, padding 0.15s;
+    }
+
+    .li-dropdown a:hover {
+      background: var(--loom-bg-warm);
+      color: var(--loom-primary);
+      padding-left: 26px;
+    }
+
+    /* Nav skeleton for loading state */
+    .li-nav-skeleton {
+      display: flex;
+      gap: 2px;
+      padding: 6px 0;
+    }
+
+    .li-nav-skel-item {
+      height: 30px;
+      border-radius: 4px;
+      background: rgba(255, 255, 255, 0.15);
+      animation: navShimmer 1.4s infinite;
+    }
+
+    @keyframes navShimmer {
+
+      0%,
+      100% {
+        opacity: 0.4
+      }
+
+      50% {
+        opacity: 0.9
+      }
+    }
+
+/* ── BREADCRUMB ── */
+.li-breadcrumb{padding:12px 0;border-bottom:1px solid var(--bd);background:#fff}
+.li-breadcrumb ol{display:flex;align-items:center;gap:6px;list-style:none;flex-wrap:wrap;font-size:12.5px}
+.li-breadcrumb li{display:flex;align-items:center;gap:6px;color:var(--txm)}
+.li-breadcrumb li a{color:var(--lp);transition:color .2s}
+.li-breadcrumb li a:hover{color:var(--la)}
+.li-breadcrumb li::after{content:'/';color:var(--bd);margin-left:6px}
+.li-breadcrumb li:last-child::after,.li-breadcrumb li:last-child{color:var(--tx);font-weight:500}
+.li-breadcrumb li:last-child::after{display:none}
+
+/* ══════════════════════════════════════════════════════════════════════
+   HERO — woven grid pattern + editorial headline
+══════════════════════════════════════════════════════════════════════ */
+.faq-hero{
+  position:relative;overflow:hidden;
+  background:var(--lp-d);
+  padding:72px 0 60px;
+  isolation:isolate;
+}
+/* Woven grid texture */
+.faq-hero::before{
+  content:'';position:absolute;inset:0;z-index:0;
+  background-image:
+    repeating-linear-gradient(0deg,   rgba(212,160,23,.07) 0, rgba(212,160,23,.07) 1px, transparent 1px, transparent 40px),
+    repeating-linear-gradient(90deg,  rgba(212,160,23,.07) 0, rgba(212,160,23,.07) 1px, transparent 1px, transparent 40px);
+  background-size:40px 40px;
+}
+/* Radial glow */
+.faq-hero::after{
+  content:'';position:absolute;inset:0;z-index:0;
+  background:radial-gradient(ellipse 60% 80% at 50% 50%, rgba(61,43,107,.0) 0%, rgba(26,10,50,.65) 100%);
+}
+/* Craft stripe at bottom */
+.faq-hero-stripe{
+  position:absolute;bottom:0;left:0;right:0;height:5px;z-index:2;
+  background:repeating-linear-gradient(90deg,
+    var(--la) 0,var(--la) 24px,
+    var(--lp-l) 24px,var(--lp-l) 48px,
+    var(--ls) 48px,var(--ls) 72px,
+    var(--la-l) 72px,var(--la-l) 96px);
+}
+.faq-hero-content{position:relative;z-index:1;display:flex;align-items:center;gap:56px;flex-wrap:wrap}
+.faq-hero-text{flex:1;min-width:280px}
+.faq-hero-eyebrow{
+  display:inline-flex;align-items:center;gap:8px;
+  font-size:10.5px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;
+  color:var(--la-l);margin-bottom:14px;
+}
+.faq-hero-eyebrow::before,.faq-hero-eyebrow::after{content:'';width:20px;height:1.5px;background:var(--la);opacity:.7}
+.faq-hero h1{
+  font-family:var(--fh);font-size:clamp(2.4rem,5vw,4rem);
+  font-weight:700;color:#fff;line-height:1.1;margin-bottom:16px;
+}
+.faq-hero h1 em{font-style:italic;color:var(--la-l)}
+.faq-hero-sub{font-size:15px;color:rgba(255,255,255,.72);line-height:1.75;max-width:480px;margin-bottom:28px}
+
+/* Hero search box */
+.faq-search{
+  display:flex;background:#fff;border-radius:12px;
+  box-shadow:0 8px 32px rgba(0,0,0,.2);overflow:hidden;
+  max-width:500px;
+}
+.faq-search input{
+  flex:1;border:none;padding:14px 20px;font-size:15px;
+  font-family:var(--fb);outline:none;color:var(--tx);
+}
+.faq-search input::placeholder{color:#A0A0B0}
+.faq-search button{
+  background:var(--la);border:none;padding:14px 22px;
+  cursor:pointer;font-size:20px;color:#1A1A2E;
+  transition:background .2s;display:flex;align-items:center;
+  font-family:var(--fb);font-weight:700;gap:7px;font-size:14px;
+}
+.faq-search button:hover{background:var(--la-l)}
+.faq-search-hint{font-size:12px;color:rgba(255,255,255,.45);margin-top:10px}
+.faq-search-hint span{color:rgba(255,255,255,.65);font-weight:600}
+
+/* Hero stats */
+.faq-hero-stats{display:flex;flex-direction:column;gap:16px;flex-shrink:0}
+.faq-stat{
+  background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);
+  border-radius:14px;padding:18px 24px;text-align:center;
+  backdrop-filter:blur(8px);min-width:130px;
+  transition:background .2s;
+}
+.faq-stat:hover{background:rgba(255,255,255,.14)}
+.faq-stat-num{
+  font-family:var(--fh);font-size:2.4rem;font-weight:700;
+  color:var(--la-l);line-height:1;display:block;
+}
+.faq-stat-label{font-size:11.5px;color:rgba(255,255,255,.6);margin-top:5px;letter-spacing:.05em}
+
+/* ══════════════════════════════════════════════════════════════════════
+   CATEGORY TABS + SEARCH RESULTS STRIP
+══════════════════════════════════════════════════════════════════════ */
+.faq-tabs-bar{
+  background:#fff;border-bottom:2px solid var(--bd);
+  position:sticky;top:76px;z-index:100;
+}
+.faq-tabs-inner{
+  display:flex;gap:0;overflow-x:auto;scrollbar-width:none;
+  align-items:stretch;
+}
+.faq-tabs-inner::-webkit-scrollbar{display:none}
+.faq-tab{
+  display:flex;align-items:center;gap:7px;
+  padding:14px 22px;font-size:13.5px;font-weight:600;
+  color:var(--txm);cursor:pointer;background:none;border:none;
+  border-bottom:3px solid transparent;margin-bottom:-2px;
+  white-space:nowrap;transition:all .2s;font-family:var(--fb);
+  letter-spacing:.01em;
+}
+.faq-tab i{font-size:16px}
+.faq-tab:hover{color:var(--lp);background:var(--bgw)}
+.faq-tab.active{color:var(--lp);border-bottom-color:var(--la);background:rgba(212,160,23,.04)}
+.faq-tab-count{
+  background:var(--bgw);border-radius:20px;
+  padding:1px 8px;font-size:11px;font-weight:700;
+  color:var(--txm);transition:background .2s,color .2s;
+}
+.faq-tab.active .faq-tab-count{background:var(--la);color:#1A1A2E}
+
+/* Search results info strip */
+.faq-search-info{
+  display:none;padding:10px 0 0;
+  font-size:13.5px;color:var(--txm);
+}
+.faq-search-info strong{color:var(--lp);font-weight:700}
+.faq-search-info .clear-btn{
+  background:none;border:none;color:var(--ls);font-size:12px;font-weight:600;
+  cursor:pointer;margin-left:10px;font-family:var(--fb);
+  display:inline-flex;align-items:center;gap:4px;
+}
+
+/* ══════════════════════════════════════════════════════════════════════
+   MAIN FAQ LAYOUT
+══════════════════════════════════════════════════════════════════════ */
+.faq-main{padding:52px 0 80px}
+.faq-grid{display:grid;grid-template-columns:220px 1fr;gap:36px;align-items:start}
+
+/* ── MINI NAV (left) ── */
+.faq-sidenav{position:sticky;top:140px}
+.faq-sidenav-card{background:#fff;border-radius:14px;box-shadow:var(--sh1);overflow:hidden}
+.faq-sidenav-header{
+  background:var(--lp);padding:16px 20px;
+  display:flex;align-items:center;gap:10px;
+}
+.faq-sidenav-header h3{font-family:var(--fh);font-size:1.15rem;color:#fff;margin:0}
+.faq-sidenav-header i{font-size:18px;color:rgba(255,255,255,.8)}
+.faq-sidenav-list{list-style:none;padding:10px 0}
+.faq-sidenav-list a{
+  display:flex;align-items:center;gap:9px;padding:10px 20px;
+  font-size:13px;color:var(--txm);transition:all .18s;
+  border-left:3px solid transparent;
+}
+.faq-sidenav-list a:hover,.faq-sidenav-list a.active{
+  color:var(--lp);background:var(--bgw);
+  border-left-color:var(--la);padding-left:24px;
+}
+.faq-sidenav-list a i{font-size:15px;flex-shrink:0}
+/* Popular questions card */
+.faq-popular{
+  background:#fff;border-radius:14px;box-shadow:var(--sh1);
+  padding:0;margin-top:18px;overflow:hidden;
+}
+.faq-popular-header{
+  background:var(--la);padding:14px 20px;
+  font-size:10.5px;font-weight:700;letter-spacing:.14em;
+  text-transform:uppercase;color:#1A1A2E;
+  display:flex;align-items:center;gap:7px;
+}
+.faq-popular-header i{font-size:16px}
+.faq-popular-list{list-style:none}
+.faq-popular-list li a{
+  display:flex;align-items:flex-start;gap:8px;padding:11px 18px;
+  font-size:13px;color:var(--txm);border-bottom:1px solid var(--bd);
+  transition:all .18s;line-height:1.4;
+}
+.faq-popular-list li:last-child a{border-bottom:none}
+.faq-popular-list li a:hover{color:var(--lp);background:var(--bgw)}
+.faq-popular-list li a i{font-size:13px;flex-shrink:0;margin-top:1px;color:var(--la)}
+
+/* ── ACCORDION AREA (right) ── */
+.faq-content{}
+.faq-section{margin-bottom:36px;scroll-margin-top:160px}
+.faq-section-head{
+  display:flex;align-items:center;gap:14px;margin-bottom:18px;
+  padding-bottom:14px;border-bottom:2px solid var(--bd);
+}
+.faq-section-icon{
+  width:44px;height:44px;border-radius:12px;
+  display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0;
+}
+.faq-section-title-wrap h2{
+  font-family:var(--fh);font-size:1.5rem;font-weight:700;color:var(--tx);margin:0;
+}
+.faq-section-title-wrap .count{
+  font-size:12px;color:var(--txm);margin-top:2px;font-family:var(--fb);
+}
+/* Craft stripe accent before each section */
+.faq-section::before{
+  content:'';display:block;height:3px;width:64px;
+  background:linear-gradient(90deg,var(--la),var(--ls));
+  border-radius:2px;margin-bottom:14px;
+}
+
+/* Accordion item */
+.faq-item{
+  background:#fff;border-radius:12px;box-shadow:var(--sh1);
+  margin-bottom:10px;overflow:hidden;
+  transition:box-shadow .2s;
+}
+.faq-item:hover{box-shadow:var(--sh2)}
+.faq-item.open{box-shadow:0 4px 24px rgba(61,43,107,.14)}
+.faq-q{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:18px 22px;cursor:pointer;gap:14px;user-select:none;
+  transition:background var(--tr);
+}
+.faq-q:hover{background:rgba(212,160,23,.04)}
+.faq-item.open .faq-q{background:rgba(61,43,107,.03);border-bottom:1.5px solid var(--bd)}
+.faq-q-text{font-size:15px;font-weight:600;color:var(--tx);line-height:1.4;flex:1}
+.faq-item.open .faq-q-text{color:var(--lp)}
+.faq-q-icon{
+  width:30px;height:30px;border-radius:50%;background:var(--bgw);
+  display:flex;align-items:center;justify-content:center;
+  flex-shrink:0;font-size:17px;color:var(--txm);
+  transition:background var(--tr),transform var(--tr),color var(--tr);
+}
+.faq-item.open .faq-q-icon{
+  background:var(--lp);color:#fff;transform:rotate(45deg);
+}
+.faq-a{
+  display:none;padding:0 22px 22px;
+  animation:faqIn .25s ease;
+}
+.faq-a.open{display:block}
+@keyframes faqIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+.faq-a p{
+  font-size:14.5px;color:var(--txm);line-height:1.85;margin-bottom:12px;
+}
+.faq-a p:last-child{margin-bottom:0}
+.faq-a a{color:var(--lp);font-weight:500}
+.faq-a a:hover{color:var(--la)}
+.faq-a strong{color:var(--tx);font-weight:600}
+/* Helpful tag inside answer */
+.faq-tag{
+  display:inline-flex;align-items:center;gap:5px;
+  background:var(--bgw);border:1px solid var(--bd);
+  border-radius:5px;padding:3px 10px;font-size:12px;
+  font-weight:600;color:var(--txm);margin:8px 0;
+}
+.faq-tag i{color:var(--la);font-size:13px}
+.faq-a-link{
+  display:inline-flex;align-items:center;gap:6px;margin-top:10px;
+  background:var(--lp);color:#fff;padding:8px 18px;
+  border-radius:7px;font-size:13px;font-weight:600;
+  transition:all .2s;
+}
+.faq-a-link:hover{background:var(--lp-l);color:#fff;transform:translateY(-1px)}
+.faq-a-link i{font-size:15px}
+/* Helpful feedback buttons */
+.faq-helpful{
+  display:flex;align-items:center;gap:10px;
+  margin-top:16px;padding-top:14px;border-top:1px solid var(--bd);
+  font-size:12.5px;color:var(--txm);
+}
+.faq-helpful-btn{
+  display:flex;align-items:center;gap:5px;background:var(--bgw);
+  border:1.5px solid var(--bd);border-radius:6px;padding:5px 12px;
+  font-size:12px;font-weight:600;cursor:pointer;font-family:var(--fb);
+  color:var(--txm);transition:all .2s;
+}
+.faq-helpful-btn:hover{border-color:var(--lp);color:var(--lp)}
+.faq-helpful-btn.yes:hover{border-color:var(--lg);color:var(--lg);background:rgba(42,155,85,.06)}
+.faq-helpful-btn.no:hover{border-color:var(--le);color:var(--le);background:rgba(224,82,82,.06)}
+.faq-helpful-btn.voted{pointer-events:none;opacity:.6}
+/* No results state */
+.faq-no-results{
+  text-align:center;padding:60px 20px;
+  background:#fff;border-radius:14px;box-shadow:var(--sh1);display:none;
+}
+.faq-no-results i{font-size:52px;color:var(--bd);margin-bottom:16px;display:block}
+.faq-no-results h3{font-family:var(--fh);font-size:1.8rem;color:var(--tx);margin-bottom:8px}
+.faq-no-results p{font-size:14.5px;color:var(--txm);max-width:340px;margin:0 auto 22px}
+.faq-no-results a{
+  display:inline-flex;align-items:center;gap:8px;background:var(--lp);
+  color:#fff;padding:11px 26px;border-radius:8px;font-weight:600;font-size:13.5px;
+  transition:background .2s;
+}
+.faq-no-results a:hover{background:var(--lp-l)}
+
+/* ══════════════════════════════════════════════════════════════════════
+   STILL NEED HELP — full-width editorial banner
+══════════════════════════════════════════════════════════════════════ */
+.faq-help-strip{
+  background:var(--lp);position:relative;overflow:hidden;padding:60px 0;
+}
+.faq-help-strip::before{
+  content:'';position:absolute;inset:0;
+  background:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+}
+.faq-help-stripe{
+  position:absolute;top:0;left:0;right:0;height:4px;
+  background:repeating-linear-gradient(90deg,var(--la) 0,var(--la) 24px,var(--lp-l) 24px,var(--lp-l) 48px,var(--ls) 48px,var(--ls) 72px,var(--la-l) 72px,var(--la-l) 96px);
+}
+.faq-help-inner{
+  position:relative;z-index:1;
+  display:grid;grid-template-columns:repeat(3,1fr);gap:24px;
+}
+.faq-help-card{
+  background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);
+  border-radius:16px;padding:28px 24px;text-align:center;
+  transition:background .2s,transform .2s;
+  backdrop-filter:blur(6px);
+}
+.faq-help-card:hover{background:rgba(255,255,255,.14);transform:translateY(-4px)}
+.faq-help-card-icon{
+  width:60px;height:60px;border-radius:50%;margin:0 auto 18px;
+  display:flex;align-items:center;justify-content:center;font-size:26px;
+}
+.faq-help-card h3{font-family:var(--fh);font-size:1.4rem;color:#fff;margin-bottom:8px}
+.faq-help-card p{font-size:13.5px;color:rgba(255,255,255,.68);line-height:1.65;margin-bottom:20px}
+.faq-help-card a{
+  display:inline-flex;align-items:center;justify-content:center;gap:7px;
+  padding:10px 22px;border-radius:8px;font-weight:700;font-size:13px;
+  transition:all .2s;
+}
+.faq-hc-1 .faq-help-card-icon{background:rgba(212,160,23,.2);color:var(--la-l)}
+.faq-hc-1 a{background:#fff;color:var(--lp)}
+.faq-hc-1 a:hover{background:var(--bgw)}
+.faq-hc-2 .faq-help-card-icon{background:rgba(42,155,85,.2);color:#6ee7a0}
+.faq-hc-2 a{background:rgba(255,255,255,.12);color:#fff;border:1.5px solid rgba(255,255,255,.25)}
+.faq-hc-2 a:hover{background:rgba(255,255,255,.22)}
+.faq-hc-3 .faq-help-card-icon{background:rgba(184,92,56,.25);color:#f4b08a}
+.faq-hc-3 a{background:rgba(255,255,255,.12);color:#fff;border:1.5px solid rgba(255,255,255,.25)}
+.faq-hc-3 a:hover{background:rgba(255,255,255,.22)}
+
+/* ══════════════════════════════════════════════════════════════════════
+   FOOTER
+══════════════════════════════════════════════════════════════════════ */
+.li-footer{background:#150e22;color:rgba(255,255,255,.72)}
+.li-footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr 1.4fr;gap:32px;padding:54px 0 40px}
+.li-footer-logo img{height:38px;filter:brightness(10);margin-bottom:14px}
+.li-footer-desc{font-size:13px;line-height:1.8;max-width:260px;margin-top:12px}
+.li-footer-socials{display:flex;gap:8px;margin-top:18px}
+.li-social{width:36px;height:36px;border-radius:8px;background:rgba(255,255,255,.08);display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.6);font-size:17px;transition:all .2s}
+.li-social:hover{background:var(--la);color:#fff}
+.li-footer-col h5{font-size:11.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#fff;margin-bottom:18px;font-family:var(--fb)}
+.li-footer-col ul{list-style:none}
+.li-footer-col ul li{margin-bottom:9px}
+.li-footer-col ul li a{font-size:13px;color:rgba(255,255,255,.6);transition:color .2s}
+.li-footer-col ul li a:hover{color:var(--la-l)}
+.li-footer-contact-list li{display:flex;align-items:flex-start;gap:8px;font-size:13px;color:rgba(255,255,255,.6);margin-bottom:10px}
+.li-footer-contact-list li i{color:var(--la);flex-shrink:0;margin-top:2px}
+.li-footer-divider{border:none;border-top:1px solid rgba(255,255,255,.08);margin:0}
+.li-footer-bottom{padding:18px 0;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;font-size:12px;color:rgba(255,255,255,.35)}
+.li-footer-pay{display:flex;gap:7px;flex-wrap:wrap}
+.li-pay-badge{background:rgba(255,255,255,.07);border-radius:4px;padding:3px 10px;font-size:10.5px;font-weight:600;color:rgba(255,255,255,.5)}
+.li-mobile-nav{display:none;position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--bd);z-index:900;padding:5px 0 4px}
+.li-mobile-nav ul{display:flex;list-style:none;justify-content:space-around}
+.li-mobile-nav ul li a{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:10px;font-weight:600;color:var(--txm);padding:4px 10px}
+.li-mobile-nav ul li a i{font-size:20px}
+
+/* ══════════════════════════════════════════════════════════════════════
+   ANIMATIONS
+══════════════════════════════════════════════════════════════════════ */
+.faq-section{opacity:0;transform:translateY(20px);transition:opacity .5s ease,transform .5s ease}
+.faq-section.visible{opacity:1;transform:none}
+.faq-item{opacity:0;transform:translateY(12px);transition:opacity .4s ease,transform .4s ease,box-shadow .2s}
+.faq-item.visible{opacity:1;transform:none}
+
+/* ══════════════════════════════════════════════════════════════════════
+   RESPONSIVE
+══════════════════════════════════════════════════════════════════════ */
+@media(max-width:1024px){.faq-grid{grid-template-columns:1fr}.faq-sidenav{display:none}.faq-help-inner{grid-template-columns:1fr 1fr}}
+@media(max-width:900px){
+  .li-btn-menu{display:block}.li-search-wrap{display:none}
+  .li-nav-bar{display:none}.li-mobile-nav{display:block}
+  body{padding-bottom:64px}
+  .faq-hero-stats{flex-direction:row;flex-wrap:wrap}
+  .faq-stat{min-width:100px;flex:1}
+  .li-footer-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:600px){
+  .faq-hero{padding:50px 0 44px}
+  .faq-help-inner{grid-template-columns:1fr}
+  .li-footer-grid{grid-template-columns:1fr}
+  .faq-q{padding:15px 16px}
+  .faq-a{padding:0 16px 18px}
+  .li-action-label{display:none}
+}
+</style>
+</head>
+<body>
+
+<!-- PAGE LOADER -->
+<div class="page-loader" id="pageLoader">
+  <div class="pl-inner">
+    <div class="pl-logo">Loom <span>Indica</span></div>
+    <div class="pl-dots">
+      <span class="pl-dot"></span><span class="pl-dot"></span><span class="pl-dot"></span>
+    </div>
+  </div>
+</div>
+
+<!-- PROMO BAR -->
+<div class="promo-bar">
+  <div class="container">
+    🎁 Free shipping on orders above ₹1500 &nbsp;·&nbsp; Use <a href="shop.html">LOOM5</a> for 5% off your first order
+  </div>
+</div>
+
+ <!-- ── MOBILE DRAWER OVERLAY ── -->
+  <div class="li-drawer-overlay" id="drawerOverlay"></div>
+
+  <!-- ── MOBILE DRAWER ── -->
+  <aside class="li-mobile-drawer" id="mobileDrawer">
+    <div class="li-drawer-header">
+      <div class="li-logo-text">Loom <span>Indica</span></div>
+      <button class="li-drawer-close" id="drawerClose"><i class="ri-close-line"></i></button>
+    </div>
+    <div class="li-drawer-body">
+      <!-- Dynamically injected by JS -->
+      <div id="drawer-cats-loading" style="padding:20px;color:var(--loom-text-muted);font-size:14px;text-align:center">
+        Loading categories…
+      </div>
+      <div id="drawer-cats"></div>
+      <div class="li-drawer-links">
+        <a href="shop.html?sort=new"><i class="ri-star-line"></i> New Arrivals</a>
+        <a href="shop.html?sort=sale" style="color:var(--loom-secondary)"><i class="ri-fire-line"></i> Sale</a>
+        <a href="about-us.html"><i class="ri-team-line"></i> Our Story</a>
+        <a href="blog.html"><i class="ri-book-open-line"></i> Loom Journal</a>
+      </div>
+    </div>
+  </aside>
+
+
+<!-- HEADER -->
+<header class="li-header">
+  <div class="container">
+    <div class="li-header-top">
+      <button class="li-btn-menu" id="liBtnMenu"><i class="ri-menu-line"></i></button>
+      <a href="index.html" class="li-logo">
+        <img src="../assets/images/logo/loom-logo.jpg" alt="Loom Indica"
+          onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+        <div class="li-logo-text" style="display:none">Loom <span>Indica</span></div>
+      </a>
+      <div class="li-search-wrap">
+        <select class="li-search-cat" id="searchCatFilter" aria-label="Category filter">
+          <option value="">All</option>
+        </select>
+        <input class="li-search-input" type="search" placeholder="Search sarees, fabrics, kurtis…"
+          onkeydown="if(event.key==='Enter')window.location.href='shop.html?search='+this.value">
+        <button class="li-search-btn" onclick="window.location.href='shop.html?search='+document.querySelector('.li-search-input').value" aria-label="Search">
+          <i class="ri-search-line"></i>
+        </button>
+      </div>
+      <div class="li-header-actions">
+        <a href="wishlist.html" class="li-action-btn">
+          <i class="ri-heart-line"></i><span class="li-action-label">Wishlist</span>
+          <span class="li-badge loom-wishlist-count" style="display:none">0</span>
+        </a>
+        <a href="cart.html" class="li-action-btn">
+          <i class="ri-shopping-bag-line"></i><span class="li-action-label">Cart</span>
+          <span class="li-badge loom-cart-count" style="display:none">0</span>
+        </a>
+        <a href="user-dashboard.html" class="li-action-btn">
+          <i class="ri-user-line"></i><span class="li-action-label">Account</span>
+        </a>
+      </div>
+    </div>
+  </div>
+  <nav class="li-nav-bar" aria-label="Main navigation">
+    <div class="container">
+      <div class="li-nav-skeleton" id="navSkeleton">
+        <div class="li-nav-skel-item" style="width:60px"></div>
+        <div class="li-nav-skel-item" style="width:80px"></div>
+        <div class="li-nav-skel-item" style="width:100px"></div>
+        <div class="li-nav-skel-item" style="width:70px"></div>
+        <div class="li-nav-skel-item" style="width:90px"></div>
+      </div>
+      <ul class="li-nav-list" id="mainNavList" style="display:none"></ul>
+    </div>
+  </nav>
+</header>
+
+<!-- BREADCRUMB -->
+<div class="li-breadcrumb">
+  <div class="container">
+    <ol>
+      <li><a href="index.html">Home</a></li>
+      <li>FAQs</li>
+    </ol>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════
+     HERO
+══════════════════════════════════════════════════════════ -->
+<section class="faq-hero">
+  <div class="faq-hero-stripe"></div>
+  <div class="container">
+    <div class="faq-hero-content">
+      <div class="faq-hero-text">
+        <div class="faq-hero-eyebrow">Help Centre</div>
+        <h1>How can we<br><em>help you today?</em></h1>
+        <p class="faq-hero-sub">Find answers to all your questions about our handwoven products, ordering, shipping, returns, and more — all in one place.</p>
+        <div class="faq-search">
+          <input type="search" id="faqSearchHero" placeholder="Search FAQs… e.g. 'track order', 'return policy'" autocomplete="off">
+          <button onclick="doFaqSearch()"><i class="ri-search-line"></i> Search</button>
+        </div>
+        <p class="faq-search-hint">Popular: <span onclick="doFaqSearch('track order')" style="cursor:pointer">Track my order</span> · <span onclick="doFaqSearch('return')" style="cursor:pointer">Return policy</span> · <span onclick="doFaqSearch('payment')" style="cursor:pointer">Payment methods</span></p>
+      </div>
+      <div class="faq-hero-stats">
+        <div class="faq-stat"><span class="faq-stat-num">32</span><div class="faq-stat-label">Questions Answered</div></div>
+        <div class="faq-stat"><span class="faq-stat-num">8</span><div class="faq-stat-label">Categories</div></div>
+        <div class="faq-stat"><span class="faq-stat-num">48h</span><div class="faq-stat-label">Return Window</div></div>
+        <div class="faq-stat"><span class="faq-stat-num">24/7</span><div class="faq-stat-label">Email Support</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CATEGORY TABS -->
+<div class="faq-tabs-bar">
+  <div class="container">
+    <div class="faq-tabs-inner" id="faqTabs" role="tablist">
+      <button class="faq-tab active" data-cat="all" role="tab">
+        <i class="ri-apps-line"></i> All <span class="faq-tab-count">32</span>
+      </button>
+      <button class="faq-tab" data-cat="orders" role="tab">
+        <i class="ri-shopping-bag-line"></i> Orders <span class="faq-tab-count">6</span>
+      </button>
+      <button class="faq-tab" data-cat="shipping" role="tab">
+        <i class="ri-truck-line"></i> Shipping <span class="faq-tab-count">5</span>
+      </button>
+      <button class="faq-tab" data-cat="returns" role="tab">
+        <i class="ri-arrow-left-right-line"></i> Returns <span class="faq-tab-count">5</span>
+      </button>
+      <button class="faq-tab" data-cat="payment" role="tab">
+        <i class="ri-bank-card-line"></i> Payments <span class="faq-tab-count">5</span>
+      </button>
+      <button class="faq-tab" data-cat="products" role="tab">
+        <i class="ri-shirt-line"></i> Products <span class="faq-tab-count">5</span>
+      </button>
+      <button class="faq-tab" data-cat="account" role="tab">
+        <i class="ri-user-line"></i> Account <span class="faq-tab-count">3</span>
+      </button>
+      <button class="faq-tab" data-cat="artisans" role="tab">
+        <i class="ri-hand-heart-line"></i> Our Artisans <span class="faq-tab-count">3</span>
+      </button>
+    </div>
+    <div class="faq-search-info" id="faqSearchInfo">
+      Showing <strong id="faqSearchCount">0</strong> results for "<strong id="faqSearchTerm"></strong>"
+      <button class="clear-btn" onclick="clearFaqSearch()"><i class="ri-close-line"></i> Clear</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════
+     MAIN CONTENT
+══════════════════════════════════════════════════════════ -->
+<div class="faq-main">
+  <div class="container">
+    <div class="faq-grid">
+
+      <!-- ── SIDE NAV ── -->
+      <aside class="faq-sidenav">
+        <div class="faq-sidenav-card">
+          <div class="faq-sidenav-header"><i class="ri-map-2-line"></i><h3>Browse Topics</h3></div>
+          <ul class="faq-sidenav-list">
+            <li><a href="#sec-orders"   class="sidenav-link"><i class="ri-shopping-bag-line"></i>Orders &amp; Tracking</a></li>
+            <li><a href="#sec-shipping" class="sidenav-link"><i class="ri-truck-line"></i>Shipping</a></li>
+            <li><a href="#sec-returns"  class="sidenav-link"><i class="ri-arrow-left-right-line"></i>Returns &amp; Refunds</a></li>
+            <li><a href="#sec-payment"  class="sidenav-link"><i class="ri-bank-card-line"></i>Payments</a></li>
+            <li><a href="#sec-products" class="sidenav-link"><i class="ri-shirt-line"></i>Products &amp; Fabrics</a></li>
+            <li><a href="#sec-account"  class="sidenav-link"><i class="ri-user-line"></i>My Account</a></li>
+            <li><a href="#sec-artisans" class="sidenav-link"><i class="ri-hand-heart-line"></i>Our Artisans</a></li>
+          </ul>
+        </div>
+        <div class="faq-popular">
+          <div class="faq-popular-header"><i class="ri-fire-line"></i>Most Asked</div>
+          <ul class="faq-popular-list">
+            <li><a href="#" onclick="expandQ('q-track'); return false"><i class="ri-arrow-right-s-line"></i>How do I track my order?</a></li>
+            <li><a href="#" onclick="expandQ('q-cancel'); return false"><i class="ri-arrow-right-s-line"></i>Can I cancel my order?</a></li>
+            <li><a href="#" onclick="expandQ('q-return'); return false"><i class="ri-arrow-right-s-line"></i>How to return a product?</a></li>
+            <li><a href="#" onclick="expandQ('q-cod'); return false"><i class="ri-arrow-right-s-line"></i>Is Cash on Delivery available?</a></li>
+            <li><a href="#" onclick="expandQ('q-authentic'); return false"><i class="ri-arrow-right-s-line"></i>Are products handwoven?</a></li>
+          </ul>
+        </div>
+      </aside>
+
+      <!-- ── ACCORDION ── -->
+      <div class="faq-content" id="faqContent">
+
+        <!-- No results -->
+        <div class="faq-no-results" id="faqNoResults">
+          <i class="ri-search-line"></i>
+          <h3>No results found</h3>
+          <p>We couldn't find any FAQs matching your search. Try different keywords or browse by category.</p>
+          <a href="#" onclick="clearFaqSearch();return false"><i class="ri-refresh-line"></i>Show All FAQs</a>
+        </div>
+
+        <!-- ─────────────────── ORDERS ─────────────────── -->
+        <div class="faq-section" id="sec-orders" data-cat="orders">
+          <div class="faq-section-head">
+            <div class="faq-section-icon" style="background:rgba(61,43,107,.1);color:var(--lp)"><i class="ri-shopping-bag-line"></i></div>
+            <div class="faq-section-title-wrap"><h2>Orders &amp; Tracking</h2><div class="count">6 questions</div></div>
+          </div>
+
+          <div class="faq-item" id="q-track" data-q="how do I track my order tracking status where is my order">
+            <div class="faq-q" onclick="toggleFaq(this)">
+              <span class="faq-q-text">How do I track my order?</span>
+              <span class="faq-q-icon"><i class="ri-add-line"></i></span>
+            </div>
+            <div class="faq-a">
+              <p>Once your order is dispatched, you will receive an <strong>email and SMS</strong> with your tracking number and courier partner's name. You can use this to track your shipment on the courier's website.</p>
+              <p>You can also track your order by logging into your <strong>Loom Indica account</strong> → My Orders → Order Details. The tracking link will be available there.</p>
+              <a href="user-dashboard.html" class="faq-a-link"><i class="ri-map-pin-line"></i>Track My Order</a>
+              <div class="faq-helpful">
+                <span>Was this helpful?</span>
+                <button class="faq-helpful-btn yes" onclick="markHelpful(this, true)"><i class="ri-thumb-up-line"></i> Yes</button>
+                <button class="faq-helpful-btn no" onclick="markHelpful(this, false)"><i class="ri-thumb-down-line"></i> No</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item" id="q-cancel" data-q="cancel order cancellation how to cancel">
+            <div class="faq-q" onclick="toggleFaq(this)">
+              <span class="faq-q-text">Can I cancel or modify my order after placing it?</span>
+              <span class="faq-q-icon"><i class="ri-add-line"></i></span>
+            </div>
+            <div class="faq-a">
+              <p>You can cancel your order <strong>before it is dispatched</strong>. To cancel, please email us at <a href="mailto:support@loomindica.com">support@loomindica.com</a> with your Order ID in the subject line as "ORDER CANCELLATION — #[Order ID]".</p>
+              <p>Once dispatched, the order cannot be cancelled. You may initiate a return within 48 hours of delivery.</p>
+              <span class="faq-tag"><i class="ri-information-line"></i> Cancellations before dispatch = full refund in 5–7 business days</span>
+              <div class="faq-helpful">
+                <span>Was this helpful?</span>
+                <button class="faq-helpful-btn yes" onclick="markHelpful(this, true)"><i class="ri-thumb-up-line"></i> Yes</button>
+                <button class="faq-helpful-btn no" onclick="markHelpful(this, false)"><i class="ri-thumb-down-line"></i> No</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item" data-q="minimum order how many pieces bulk">
+            <div class="faq-q" onclick="toggleFaq(this)">
+              <span class="faq-q-text">Is there a minimum order quantity?</span>
+              <span class="faq-q-icon"><i class="ri-add-line"></i></span>
+            </div>
+            <div class="faq-a">
+              <p>There is <strong>no minimum order requirement</strong>. You can order even a single saree, dupatta, or fabric piece. For bulk or wholesale enquiries, please contact us directly at <a href="mailto:support@loomindica.com">support@loomindica.com</a>.</p>
+              <div class="faq-helpful"><span>Was this helpful?</span>
+                <button class="faq-helpful-btn yes" onclick="markHelpful(this, true)"><i class="ri-thumb-up-line"></i> Yes</button>
+                <button class="faq-helpful-btn no" onclick="markHelpful(this, false)"><i class="ri-thumb-down-line"></i> No</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item" data-q="order confirmation email not received invoice">
+            <div class="faq-q" onclick="toggleFaq(this)">
+              <span class="faq-q-text">I haven't received my order confirmation email. What should I do?</span>
+              <span class="faq-q-icon"><i class="ri-add-line"></i></span>
+            </div>
+            <div class="faq-a">
+              <p>Please check your <strong>Spam or Promotions folder</strong> first. If you still can't find it, log into your account and visit My Orders — you'll see the confirmation and invoice there.</p>
+              <p>If the order doesn't appear at all, please write to us at <a href="mailto:support@loomindica.com">support@loomindica.com</a> with your registered email and payment reference number.</p>
+              <div class="faq-helpful"><span>Was this helpful?</span>
+                <button class="faq-helpful-btn yes" onclick="markHelpful(this, true)"><i class="ri-thumb-up-line"></i> Yes</button>
+                <button class="faq-helpful-btn no" onclick="markHelpful(this, false)"><i class="ri-thumb-down-line"></i> No</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item" data-q="gift wrapping packaging special order gift">
+            <div class="faq-q" onclick="toggleFaq(this)">
+              <span class="faq-q-text">Do you offer gift wrapping or personalised notes?</span>
+              <span class="faq-q-icon"><i class="ri-add-line"></i></span>
+            </div>
+            <div class="faq-a">
+              <p>Yes! We offer <strong>complimentary gift wrapping</strong> with a personalised handwritten note on request. Simply mention "Gift Wrapping" and your note text in the Order Notes section at checkout, or email us after placing your order.</p>
+              <p>All Loom Indica orders come in our signature recycled kraft packaging — eco-friendly and beautiful.</p>
+              <div class="faq-helpful"><span>Was this helpful?</span>
+                <button class="faq-helpful-btn yes" onclick="markHelpful(this, true)"><i class="ri-thumb-up-line"></i> Yes</button>
+                <button class="faq-helpful-btn no" onclick="markHelpful(this, false)"><i class="ri-thumb-down-line"></i> No</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item" data-q="invoice GST bill tax receipt">
+            <div class="faq-q" onclick="toggleFaq(this)">
+              <span class="faq-q-text">Can I get a GST invoice for my order?</span>
+              <span class="faq-q-icon"><i class="ri-add-line"></i></span>
+            </div>
+            <div class="faq-a">
+              <p>Yes, a <strong>GST-compliant invoice</strong> is automatically generated for every order and emailed to you. You can also download it from your account dashboard under My Orders → Invoice.</p>
+              <p>If you need a specific business name or GSTIN on the invoice, please provide these details during checkout in the billing information section.</p>
+              <div class="faq-helpful"><span>Was this helpful?</span>
+                <button class="faq-helpful-btn yes" onclick="markHelpful(this, true)"><i class="ri-thumb-up-line"></i> Yes</button>
+                <button class="faq-helpful-btn no" onclick="markHelpful(this, false)"><i class="ri-thumb-down-line"></i> No</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ─────────────────── SHIPPING ─────────────────── -->
+        <div class="faq-section" id="sec-shipping" data-cat="shipping">
+          <div class="faq-section-head">
+            <div class="faq-section-icon" style="background:rgba(42,155,85,.1);color:var(--lg)"><i class="ri-truck-line"></i></div>
+            <div class="faq-section-title-wrap"><h2>Shipping &amp; Delivery</h2><div class="count">5 questions</div></div>
+          </div>
+
+          <div class="faq-item" data-q="free shipping when qualify conditions">
+            <div class="faq-q" onclick="toggleFaq(this)">
+              <span class="faq-q-text">When do I qualify for free shipping?</span>
+              <span class="faq-q-icon"><i class="ri-add-line"></i></span>
+            </div>
+            <div class="faq-a">
+              <p>All orders above <strong>₹1500</strong> qualify for <strong>free standard shipping</strong> across India. For orders below ₹1500, a nominal shipping fee of ₹79 applies.</p>
+              <span class="faq-tag"><i class="ri-truck-line"></i>Free shipping on all orders above ₹1500 pan-India</span>
+              <div class="faq-helpful"><span>Was this helpful?</span>
+                <button class="faq-helpful-btn yes" onclick="markHelpful(this, true)"><i class="ri-thumb-up-line"></i> Yes</button>
+                <button class="faq-helpful-btn no" onclick="markHelpful(this, false)"><i class="ri-thumb-down-line"></i> No</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item" data-q="delivery time how long days dispatch">
+            <div class="faq-q" onclick="toggleFaq(this)">
+              <span class="faq-q-text">How long will delivery take after placing an order?</span>
+              <span class="faq-q-icon"><i class="ri-add-line"></i></span>
+            </div>
+            <div class="faq-a">
+              <p>Orders are typically processed and dispatched within <strong>1–2 business days</strong>. After dispatch:</p>
+              <p>• <strong>Metro cities</strong> (Mumbai, Delhi, Bangalore, Chennai, Hyderabad, Kolkata): 3–5 business days<br>
+                 • <strong>Other cities &amp; towns</strong>: 5–7 business days<br>
+                 • <strong>Remote areas</strong>: 7–10 business days</p>
+              <p>You will receive a tracking number once dispatched. Delivery timelines may vary during peak seasons or public holidays.</p>
+              <div class="faq-helpful"><span>Was this helpful?</span>
+                <button class="faq-helpful-btn yes" onclick="markHelpful(this, true)"><i class="ri-thumb-up-line"></i> Yes</button>
+                <button class="faq-helpful-btn no" onclick="markHelpful(this, false)"><i class="ri-thumb-down-line"></i> No</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item" data-q="international shipping outside india abroad">
+            <div class="faq-q" onclick="toggleFaq(this)">
+              <span class="faq-q-text">Do you ship internationally?</span>
+              <span class="faq-q-icon"><i class="ri-add-line"></i></span>
+            </div>
+            <div class="faq-a">
+              <p>Currently, <strong>Loom Indica ships only within India</strong>. We are working on expanding our international shipping services. If you are based abroad and wish to place a large order, please write to us at <a href="mailto:support@loomindica.com">support@loomindica.com</a> and we will explore options for you.</p>
+              <div class="faq-helpful"><span>Was this helpful?</span>
+                <button class="faq-helpful-btn yes" onclick="markHelpful(this, true)"><i class="ri-thumb-up-line"></i> Yes</button>
+                <button class="faq-helpful-btn no" onclick="markHelpful(this, false)"><i class="ri-thumb-down-line"></i> No</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item" data-q="delivery failed missed not delivered attempt">
+            <div class="faq-q" onclick="toggleFaq(this)">
+              <span class="faq-q-text">What happens if the delivery attempt fails?</span>
+              <span class="faq-q-icon"><i class="ri-add-line"></i></span>
+            </div>
+            <div class="faq-a">
+              <p>If delivery fails, the courier will make <strong>up to 3 delivery attempts</strong>. You will be notified by SMS or call before each attempt. After 3 failed attempts, the package is returned to our warehouse.</p>
+              <p>In case of a return to origin, we will contact you to arrange re-delivery. <strong>Re-delivery charges may apply</strong> if the original address is incorrect or delivery was refused.</p>
+              <div class="faq-helpful"><span>Was this helpful?</span>
+                <button class="faq-helpful-btn yes" onclick="markHelpful(this, true)"><i class="ri-thumb-up-line"></i> Yes</button>
+                <button class="faq-helpful-btn no" onclick="markHelpful(this, false)"><i class="ri-thumb-down-line"></i> No</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item" data-q="change address delivery after placing order">
+            <div class="faq-q" onclick="toggleFaq(this)">
+              <span class="faq-q-text">Can I change my delivery address after placing an order?</span>
+              <span class="faq-q-icon"><i class="ri-add-line"></i></span>
+            </div>
+            <div class="faq-a">
+              <p>Address changes are possible <strong>only before the order is dispatched</strong>. Please email us immediately at <a href="mailto:support@loomindica.com">support@loomindica.com</a> with your Order ID and the corrected address. Once dispatched, address changes are not possible.</p>
+              <div class="faq-helpful"><span>Was this helpful?</span>
+                <button class="faq-helpful-btn yes" onclick="markHelpful(this, true)"><i class="ri-thumb-up-line"></i> Yes</button>
+                <button class="faq-helpful-btn no" onclick="markHelpful(this, false)"><i class="ri-thumb-down-line"></i> No</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ─────────────────── RETURNS ─────────────────── -->
+        <div class="faq-section" id="sec-returns" data-cat="returns">
+          <div class="faq-section-head">
+            <div class="faq-section-icon" style="background:rgba(184,92,56,.1);color:var(--ls)"><i class="ri-arrow-left-right-line"></i></div>
+            <div class="faq-section-title-wrap"><h2>Returns, Exchanges &amp; Refunds</h2><div class="count">5 questions</div></div>
+          </div>
+
+          <div class="faq-item" id="q-return" data-q="how to return a product exchange refund request">
+            <div class="faq-q" onclick="toggleFaq(this)">
+              <span class="faq-q-text">How do I initiate a return or exchange?</span>
+              <span class="faq-q-icon"><i class="ri-add-line"></i></span>
+            </div>
+            <div class="faq-a">
+              <p>Email us at <a href="mailto:support@loomindica.com">support@loomindica.com</a> OR you can initiate a return from your account within <strong>48 hours of delivery</strong> with your Order ID, photos of the item, <strong>Unboxing Video is Mandatory</strong>, and the reason for return. Our team will review your request within 2–3 business days.</p>
+              <p>Once approved, pack the item in its <strong>original packaging with tags intact</strong> and ship it to the address we provide. Share the tracking number with us after dispatch.</p>
+              <a href="return-policy.html" class="faq-a-link"><i class="ri-file-text-line"></i>Read Full Returns Policy</a>
+              <div class="faq-helpful"><span>Was this helpful?</span>
+                <button class="faq-helpful-btn yes" onclick="markHelpful(this, true)"><i class="ri-thumb-up-line"></i> Yes</button>
+                <button class="faq-helpful-btn no" onclick="markHelpful(this, false)"><i class="ri-thumb-down-line"></i> No</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item" data-q="refund time days when will I get money back">
+            <div class="faq-q" onclick="toggleFaq(this)">
+              <span class="faq-q-text">When will I receive my refund?</span>
+              <span class="faq-q-icon"><i class="ri-add-line"></i></span>
+            </div>
+            <div class="faq-a">
+              <p>Refunds are processed within <strong>7–10 business days</strong> after we receive and inspect your returned item. The refund is credited to your original payment method:</p>
+              <p>• UPI / PhonePe / GPay: 3–5 days<br>
+                 • Credit / Debit card: 5–7 days<br>
+                 • Net Banking: 5–7 days<br>
+                 • Cash on Delivery: NEFT to bank account in 7–10 days</p>
+              <div class="faq-helpful"><span>Was this helpful?</span>
+                <button class="faq-helpful-btn yes" onclick="markHelpful(this, true)"><i class="ri-thumb-up-line"></i> Yes</button>
+                <button class="faq-helpful-btn no" onclick="markHelpful(this, false)"><i class="ri-thumb-down-line"></i> No</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item" data-q="damaged defective wrong item received broken incorrect">
+            <div class="faq-q" onclick="toggleFaq(this)">
+              <span class="faq-q-text">I received a damaged or wrong item. What do I do?</span>
+              <span class="faq-q-icon"><i class="ri-add-line"></i></span>
+            </div>
+            <div class="faq-a">
+              <p>We sincerely apologise for this. Please email us at <a href="mailto:support@loomindica.com">support@loomindica.com</a> within <strong>48 hours of delivery</strong> with clear photographs of the damage or the incorrect item received, <strong>Unboxing Video is Mandatory</strong>, along with your Order ID.</p>
+              <p>In such cases, <strong>we bear the full reverse pickup cost</strong> and will arrange a replacement or full refund at no additional charge to you.</p>
+              <div class="faq-helpful"><span>Was this helpful?</span>
+                <button class="faq-helpful-btn yes" onclick="markHelpful(this, true)"><i class="ri-thumb-up-line"></i> Yes</button>
+                <button class="faq-helpful-btn no" onclick="markHelpful(this, false)"><i class="ri-thumb-down-line"></i> No</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item" data-q="colour different photos variation natural dye not same">
+            <div class="faq-q" onclick="toggleFaq(this)">
+              <span class="faq-q-text">The colour of my product looks different from the website. Is this a defect?</span>
+              <span class="faq-q-icon"><i class="ri-add-line"></i></span>
+            </div>
+            <div class="faq-a">
+              <p>Minor colour variations are inherent to <strong>handblock-printed and naturally-dyed fabrics</strong>. The dyeing process uses plant and mineral-based colours that vary slightly between batches — this is a mark of authenticity, not a defect.</p>
+              <p>However, if the colour is <strong>significantly different</strong> from the product image, please share photographs and we will assess your case individually.</p>
+              <span class="faq-tag"><i class="ri-palette-line"></i>Natural dye variations are a hallmark of authentic Indian craft</span>
+              <div class="faq-helpful"><span>Was this helpful?</span>
+                <button class="faq-helpful-btn yes" onclick="markHelpful(this, true)"><i class="ri-thumb-up-line"></i> Yes</button>
+                <button class="faq-helpful-btn no" onclick="markHelpful(this, false)"><i class="ri-thumb-down-line"></i> No</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item" data-q="return shipping cost who pays reverse pickup">
+            <div class="faq-q" onclick="toggleFaq(this)">
+              <span class="faq-q-text">Who pays for return shipping?</span>
+              <span class="faq-q-icon"><i class="ri-add-line"></i></span>
+            </div>
+            <div class="faq-a">
+              <p><strong>Customer-initiated returns</strong> (e.g. change of mind, wrong size): the customer bears the return shipping cost. We recommend using a trackable courier service.</p>
+              <p><strong>Our error</strong> (wrong item, damaged in transit, defective product): we arrange and pay for the reverse pickup. No extra cost to you.</p>
+              <div class="faq-helpful"><span>Was this helpful?</span>
+                <button class="faq-helpful-btn yes" onclick="markHelpful(this, true)"><i class="ri-thumb-up-line"></i> Yes</button>
+                <button class="faq-helpful-btn no" onclick="markHelpful(this, false)"><i class="ri-thumb-down-line"></i> No</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ─────────────────── PAYMENT ─────────────────── -->
+        <div class="faq-section" id="sec-payment" data-cat="payment">
+          <div class="faq-section-head">
+            <div class="faq-section-icon" style="background:rgba(212,160,23,.12);color:var(--la)"><i class="ri-bank-card-line"></i></div>
+            <div class="faq-section-title-wrap"><h2>Payments &amp; Security</h2><div class="count">5 questions</div></div>
+          </div>
+
+          <div class="faq-item" id="q-cod" data-q="cash on delivery COD available payment options">
+            <div class="faq-q" onclick="toggleFaq(this)">
+              <span class="faq-q-text">Is Cash on Delivery (COD) available?</span>
+              <span class="faq-q-icon"><i class="ri-add-line"></i></span>
+            </div>
+            <div class="faq-a">
+              <p>Yes! <strong>Cash on Delivery is available</strong> on eligible orders across most pin codes in India. COD may not be available for very remote areas or orders above a certain value. A small handling fee may apply for COD orders.</p>
+              <div class="faq-helpful"><span>Was this helpful?</span>
+                <button class="faq-helpful-btn yes" onclick="markHelpful(this, true)"><i class="ri-thumb-up-line"></i> Yes</button>
+                <button class="faq-helpful-btn no" onclick="markHelpful(this, false)"><i class="ri-thumb-down-line"></i> No</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item" data-q="payment methods accepted UPI credit card debit net banking">
+            <div class="faq-q" onclick="toggleFaq(this)">
+              <span class="faq-q-text">What payment methods do you accept?</span>
+              <span class="faq-q-icon"><i class="ri-add-line"></i></span>
+            </div>
+            <div class="faq-a">
+              <p>We accept a wide range of payment options via <strong>Razorpay</strong>, India's most trusted payment gateway:</p>
+              <p>✓ UPI (PhonePe, Google Pay, Paytm, BHIM)<br>
+                 ✓ Credit Cards (Visa, Mastercard, Rupay, Amex)<br>
+                 ✓ Debit Cards<br>
+                 ✓ Net Banking (all major Indian banks)<br>
+                 ✓ EMI (on select cards)<br>
+                 ✓ Cash on Delivery</p>
+              <div class="faq-helpful"><span>Was this helpful?</span>
+                <button class="faq-helpful-btn yes" onclick="markHelpful(this, true)"><i class="ri-thumb-up-line"></i> Yes</button>
+                <button class="faq-helpful-btn no" onclick="markHelpful(this, false)"><i class="ri-thumb-down-line"></i> No</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item" data-q="EMI option easy monthly installments pay later">
+            <div class="faq-q" onclick="toggleFaq(this)">
+              <span class="faq-q-text">Do you offer EMI payment options?</span>
+              <span class="faq-q-icon"><i class="ri-add-line"></i></span>
+            </div>
+            <div class="faq-a">
+              <p>Yes, <strong>No-Cost EMI</strong> is available on select credit cards (HDFC, ICICI, SBI, Axis, Kotak, and more) via Razorpay. You'll see EMI options at checkout if your card is eligible. EMI availability depends on the order amount and your bank's policies.</p>
+              <div class="faq-helpful"><span>Was this helpful?</span>
+                <button class="faq-helpful-btn yes" onclick="markHelpful(this, true)"><i class="ri-thumb-up-line"></i> Yes</button>
+                <button class="faq-helpful-btn no" onclick="markHelpful(this, false)"><i class="ri-thumb-down-line"></i> No</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item" data-q="secure payment safe SSL data protection">
+            <div class="faq-q" onclick="toggleFaq(this)">
+              <span class="faq-q-text">Is it safe to make payments on Loom Indica?</span>
+              <span class="faq-q-icon"><i class="ri-add-line"></i></span>
+            </div>
+            <div class="faq-a">
+              <p>Absolutely. All payments on Loom Indica are processed through <strong>Razorpay</strong>, which is PCI-DSS Level 1 compliant and uses <strong>256-bit SSL encryption</strong>. We never store your card details on our servers. Your financial data is completely safe.</p>
+              <span class="faq-tag"><i class="ri-shield-check-line"></i>256-bit SSL encryption on all transactions</span>
+              <div class="faq-helpful"><span>Was this helpful?</span>
+                <button class="faq-helpful-btn yes" onclick="markHelpful(this, true)"><i class="ri-thumb-up-line"></i> Yes</button>
+                <button class="faq-helpful-btn no" onclick="markHelpful(this, false)"><i class="ri-thumb-down-line"></i> No</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item" data-q="payment failed charged twice double deducted">
+            <div class="faq-q" onclick="toggleFaq(this)">
+              <span class="faq-q-text">My payment failed but money was deducted. What happens?</span>
+              <span class="faq-q-icon"><i class="ri-add-line"></i></span>
+            </div>
+            <div class="faq-a">
+              <p>If your payment was deducted but the order was not placed, <strong>the amount will be automatically refunded</strong> to your original payment source within 5–7 business days by Razorpay and your bank.</p>
+              <p>If you haven't received the refund within 7 business days, please email us at <a href="mailto:support@loomindica.com">support@loomindica.com</a> with your transaction reference number and we will investigate immediately.</p>
+              <div class="faq-helpful"><span>Was this helpful?</span>
+                <button class="faq-helpful-btn yes" onclick="markHelpful(this, true)"><i class="ri-thumb-up-line"></i> Yes</button>
+                <button class="faq-helpful-btn no" onclick="markHelpful(this, false)"><i class="ri-thumb-down-line"></i> No</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ─────────────────── PRODUCTS ─────────────────── -->
+        <div class="faq-section" id="sec-products" data-cat="products">
+          <div class="faq-section-head">
+            <div class="faq-section-icon" style="background:rgba(61,43,107,.1);color:var(--lp)"><i class="ri-shirt-line"></i></div>
+            <div class="faq-section-title-wrap"><h2>Products, Fabrics &amp; Care</h2><div class="count">5 questions</div></div>
+          </div>
+
+          <div class="faq-item" id="q-authentic" data-q="handwoven authentic genuine real original handblock fabric verify">
+            <div class="faq-q" onclick="toggleFaq(this)">
+              <span class="faq-q-text">Are all products genuinely handwoven or handblock printed?</span>
+              <span class="faq-q-icon"><i class="ri-add-line"></i></span>
+            </div>
+            <div class="faq-a">
+              <p>Yes, absolutely. Every product on Loom Indica is <strong>100% handcrafted</strong> — either handblock printed, handwoven on traditional looms, or both. We source directly from artisan clusters across India: Ajrakh from Kutch, Bagru prints from Rajasthan, Ikat from Odisha, Maheshwari silk from Madhya Pradesh, and more.</p>
+              <p>Because each piece is made by hand, there may be <strong>minor variations in print placement, weave density, or colour tone</strong> — these are marks of authenticity, not defects.</p>
+              <span class="faq-tag"><i class="ri-award-line"></i>Every piece includes a card about the artisan who made it</span>
+              <div class="faq-helpful"><span>Was this helpful?</span>
+                <button class="faq-helpful-btn yes" onclick="markHelpful(this, true)"><i class="ri-thumb-up-line"></i> Yes</button>
+                <button class="faq-helpful-btn no" onclick="markHelpful(this, false)"><i class="ri-thumb-down-line"></i> No</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item" data-q="size guide measurements how to choose saree kurti length">
+            <div class="faq-q" onclick="toggleFaq(this)">
+              <span class="faq-q-text">How do I choose the right size or fabric length?</span>
+              <span class="faq-q-icon"><i class="ri-add-line"></i></span>
+            </div>
+            <div class="faq-a">
+              <p>Each product page includes <strong>detailed measurements and a size guide</strong>. For fabrics sold by the metre, you can select your desired quantity (0.5m increments) directly on the product page, and the price updates accordingly.</p>
+              <p>A standard saree is 5.5 metres with a 0.8m blouse piece. If you're unsure, feel free to email us at <a href="mailto:support@loomindica.com">support@loomindica.com</a> and we'll help you choose.</p>
+              <div class="faq-helpful"><span>Was this helpful?</span>
+                <button class="faq-helpful-btn yes" onclick="markHelpful(this, true)"><i class="ri-thumb-up-line"></i> Yes</button>
+                <button class="faq-helpful-btn no" onclick="markHelpful(this, false)"><i class="ri-thumb-down-line"></i> No</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item" data-q="care instructions wash how to clean maintain fabric saree">
+            <div class="faq-q" onclick="toggleFaq(this)">
+              <span class="faq-q-text">How should I wash and care for my handwoven fabric?</span>
+              <span class="faq-q-icon"><i class="ri-add-line"></i></span>
+            </div>
+            <div class="faq-a">
+              <p>For most handblock-printed and handwoven fabrics, we recommend:</p>
+              <p>• <strong>First wash:</strong> Wash separately in cold water — colours may bleed slightly on the first wash.<br>
+                 • <strong>Regular wash:</strong> Gentle hand wash or machine wash on delicate mode with mild detergent.<br>
+                 • <strong>Drying:</strong> Dry in shade; avoid direct sunlight to prevent colour fading.<br>
+                 • <strong>Ironing:</strong> Iron on low heat from the reverse side.<br>
+                 • <strong>Storage:</strong> Store folded in a muslin cloth. Avoid plastic bags.</p>
+              <p>Specific care instructions are printed on every product's tag and listed on the product detail page.</p>
+              <div class="faq-helpful"><span>Was this helpful?</span>
+                <button class="faq-helpful-btn yes" onclick="markHelpful(this, true)"><i class="ri-thumb-up-line"></i> Yes</button>
+                <button class="faq-helpful-btn no" onclick="markHelpful(this, false)"><i class="ri-thumb-down-line"></i> No</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item" data-q="customisation custom order made to order personal design">
+            <div class="faq-q" onclick="toggleFaq(this)">
+              <span class="faq-q-text">Do you take custom or personalised orders?</span>
+              <span class="faq-q-icon"><i class="ri-add-line"></i></span>
+            </div>
+            <div class="faq-a">
+              <p>Yes, we accept <strong>custom orders</strong> for specific fabrics, colours, or bulk quantities. Please email us at <a href="mailto:support@loomindica.com">support@loomindica.com</a> with your requirements. Timelines for custom pieces range from 2–6 weeks depending on the craft and quantity.</p>
+              <p>Please note that custom-made pieces are <strong>non-returnable</strong> unless they arrive defective.</p>
+              <div class="faq-helpful"><span>Was this helpful?</span>
+                <button class="faq-helpful-btn yes" onclick="markHelpful(this, true)"><i class="ri-thumb-up-line"></i> Yes</button>
+                <button class="faq-helpful-btn no" onclick="markHelpful(this, false)"><i class="ri-thumb-down-line"></i> No</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item" data-q="out of stock notify me restock available again">
+            <div class="faq-q" onclick="toggleFaq(this)">
+              <span class="faq-q-text">Can I be notified when an out-of-stock product is back?</span>
+              <span class="faq-q-icon"><i class="ri-add-line"></i></span>
+            </div>
+            <div class="faq-a">
+              <p>Yes. On the product page of any out-of-stock item, you can click <strong>"Notify Me"</strong> and enter your email address. We will send you an email as soon as it's back in stock. Alternatively, write to us at <a href="mailto:support@loomindica.com">support@loomindica.com</a> and mention the specific product.</p>
+              <div class="faq-helpful"><span>Was this helpful?</span>
+                <button class="faq-helpful-btn yes" onclick="markHelpful(this, true)"><i class="ri-thumb-up-line"></i> Yes</button>
+                <button class="faq-helpful-btn no" onclick="markHelpful(this, false)"><i class="ri-thumb-down-line"></i> No</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ─────────────────── ACCOUNT ─────────────────── -->
+        <div class="faq-section" id="sec-account" data-cat="account">
+          <div class="faq-section-head">
+            <div class="faq-section-icon" style="background:rgba(42,155,85,.1);color:var(--lg)"><i class="ri-user-line"></i></div>
+            <div class="faq-section-title-wrap"><h2>My Account</h2><div class="count">3 questions</div></div>
+          </div>
+
+          <div class="faq-item" data-q="forgot password reset login cannot access account">
+            <div class="faq-q" onclick="toggleFaq(this)">
+              <span class="faq-q-text">I forgot my password. How do I reset it?</span>
+              <span class="faq-q-icon"><i class="ri-add-line"></i></span>
+            </div>
+            <div class="faq-a">
+              <p>Click <a href="sign-in.html">Sign In</a>, then select <strong>"Forgot Password"</strong>. Enter your registered email address, and we will send a password reset link. The link is valid for 24 hours. If you don't receive it, please check your spam folder or contact us.</p>
+              <div class="faq-helpful"><span>Was this helpful?</span>
+                <button class="faq-helpful-btn yes" onclick="markHelpful(this, true)"><i class="ri-thumb-up-line"></i> Yes</button>
+                <button class="faq-helpful-btn no" onclick="markHelpful(this, false)"><i class="ri-thumb-down-line"></i> No</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item" data-q="delete account close deactivate remove my data">
+            <div class="faq-q" onclick="toggleFaq(this)">
+              <span class="faq-q-text">How do I delete my account?</span>
+              <span class="faq-q-icon"><i class="ri-add-line"></i></span>
+            </div>
+            <div class="faq-a">
+              <p>To delete your Loom Indica account and all associated data, please email us at <a href="mailto:support@loomindica.com">support@loomindica.com</a> from your registered email with the subject "Account Deletion Request". We will process your request within 7 business days in compliance with applicable data protection laws.</p>
+              <div class="faq-helpful"><span>Was this helpful?</span>
+                <button class="faq-helpful-btn yes" onclick="markHelpful(this, true)"><i class="ri-thumb-up-line"></i> Yes</button>
+                <button class="faq-helpful-btn no" onclick="markHelpful(this, false)"><i class="ri-thumb-down-line"></i> No</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item" data-q="wishlist save products later favourite">
+            <div class="faq-q" onclick="toggleFaq(this)">
+              <span class="faq-q-text">How does the Wishlist work?</span>
+              <span class="faq-q-icon"><i class="ri-add-line"></i></span>
+            </div>
+            <div class="faq-a">
+              <p>Click the <strong>heart icon ♥</strong> on any product to save it to your Wishlist. If you're not logged in, items are saved locally to your browser. When you log in, your wishlist automatically syncs to your account so you can access it on any device.</p>
+              <p>From the Wishlist page you can add items to cart, share the list, or remove items.</p>
+              <a href="wishlist.html" class="faq-a-link"><i class="ri-heart-line"></i>View My Wishlist</a>
+              <div class="faq-helpful"><span>Was this helpful?</span>
+                <button class="faq-helpful-btn yes" onclick="markHelpful(this, true)"><i class="ri-thumb-up-line"></i> Yes</button>
+                <button class="faq-helpful-btn no" onclick="markHelpful(this, false)"><i class="ri-thumb-down-line"></i> No</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ─────────────────── ARTISANS ─────────────────── -->
+        <div class="faq-section" id="sec-artisans" data-cat="artisans">
+          <div class="faq-section-head">
+            <div class="faq-section-icon" style="background:rgba(212,160,23,.12);color:var(--la)"><i class="ri-hand-heart-line"></i></div>
+            <div class="faq-section-title-wrap"><h2>Our Artisans &amp; Mission</h2><div class="count">3 questions</div></div>
+          </div>
+
+          <div class="faq-item" data-q="artisans fair wage community support sustainable ethical">
+            <div class="faq-q" onclick="toggleFaq(this)">
+              <span class="faq-q-text">How does Loom Indica support its artisan community?</span>
+              <span class="faq-q-icon"><i class="ri-add-line"></i></span>
+            </div>
+            <div class="faq-a">
+              <p>We source directly from artisan families across India, ensuring they receive <strong>fair wages — well above market rates</strong>. We do not work through middlemen. Every purchase from Loom Indica directly benefits the weaver or block-printer who made your product.</p>
+              <p>We currently work with <strong>500+ artisan families</strong> from 18 craft traditions across 12 states. A card included in every order tells you about the artisan and their craft heritage.</p>
+              <div class="faq-helpful"><span>Was this helpful?</span>
+                <button class="faq-helpful-btn yes" onclick="markHelpful(this, true)"><i class="ri-thumb-up-line"></i> Yes</button>
+                <button class="faq-helpful-btn no" onclick="markHelpful(this, false)"><i class="ri-thumb-down-line"></i> No</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item" data-q="sustainability eco friendly packaging recycled environment">
+            <div class="faq-q" onclick="toggleFaq(this)">
+              <span class="faq-q-text">Is Loom Indica environmentally sustainable?</span>
+              <span class="faq-q-icon"><i class="ri-add-line"></i></span>
+            </div>
+            <div class="faq-a">
+              <p>Sustainability is at the heart of what we do. Our products use <strong>natural dyes, organic cotton, and hand-powered looms</strong> — all low-energy and low-carbon processes. Our packaging is made from <strong>recycled kraft paper and biodegradable materials</strong>. We do not use plastic packaging.</p>
+              <p>We are actively working towards carbon-neutral shipping partnerships and support artisans in transitioning to fully organic dye processes.</p>
+              <div class="faq-helpful"><span>Was this helpful?</span>
+                <button class="faq-helpful-btn yes" onclick="markHelpful(this, true)"><i class="ri-thumb-up-line"></i> Yes</button>
+                <button class="faq-helpful-btn no" onclick="markHelpful(this, false)"><i class="ri-thumb-down-line"></i> No</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item" data-q="collaborate partner artisan NGO CSR wholesale bulk">
+            <div class="faq-q" onclick="toggleFaq(this)">
+              <span class="faq-q-text">How can I collaborate with or support Loom Indica?</span>
+              <span class="faq-q-icon"><i class="ri-add-line"></i></span>
+            </div>
+            <div class="faq-a">
+              <p>We welcome collaborations with <strong>NGOs, CSR programmes, stylists, boutiques, and bulk buyers</strong>. If you're interested in stocking Loom Indica products, becoming an ambassador, or supporting our artisan community, please reach out at <a href="mailto:support@loomindica.com">support@loomindica.com</a>.</p>
+              <a href="contact-us.html" class="faq-a-link"><i class="ri-mail-send-line"></i>Get in Touch</a>
+              <div class="faq-helpful"><span>Was this helpful?</span>
+                <button class="faq-helpful-btn yes" onclick="markHelpful(this, true)"><i class="ri-thumb-up-line"></i> Yes</button>
+                <button class="faq-helpful-btn no" onclick="markHelpful(this, false)"><i class="ri-thumb-down-line"></i> No</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div><!-- /faq-content -->
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════
+     STILL NEED HELP
+══════════════════════════════════════════════════════════ -->
+<section class="faq-help-strip">
+  <div class="faq-help-stripe"></div>
+  <div class="container">
+    <div style="text-align:center;margin-bottom:40px;position:relative;z-index:1">
+      <div style="font-size:10.5px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--la-l);margin-bottom:12px">We're Here For You</div>
+      <h2 style="font-family:var(--fh);font-size:clamp(2rem,4vw,3rem);color:#fff;margin:0">Still have a question?</h2>
+      <p style="font-size:15px;color:rgba(255,255,255,.68);max-width:440px;margin:12px auto 0;line-height:1.7">Our friendly team is always ready to help. Reach out through any of the channels below.</p>
+    </div>
+    <div class="faq-help-inner">
+      <div class="faq-help-card faq-hc-1">
+        <div class="faq-help-card-icon"><i class="ri-mail-send-line"></i></div>
+        <h3>Email Us</h3>
+        <p>Write to us anytime. We respond to every email within 24 business hours.</p>
+        <a href="mailto:support@loomindica.com"><i class="ri-mail-line"></i>support@loomindica.com</a>
+      </div>
+      <div class="faq-help-card faq-hc-2">
+        <div class="faq-help-card-icon"><i class="ri-whatsapp-line"></i></div>
+        <h3>WhatsApp</h3>
+        <p>Chat with us on WhatsApp for quick answers, Monday to Saturday, 10am–6pm IST.</p>
+        <a href="https://wa.me/918010666345" target="_blank"><i class="ri-whatsapp-line"></i>Chat on WhatsApp</a>
+      </div>
+      <div class="faq-help-card faq-hc-3">
+        <div class="faq-help-card-icon"><i class="ri-customer-service-2-line"></i></div>
+        <h3>Contact Form</h3>
+        <p>Use our contact form to send a detailed enquiry — we'll get back to you quickly.</p>
+        <a href="contact-us.html"><i class="ri-arrow-right-line"></i>Go to Contact Page</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<!-- <footer class="li-footer">
+  <div class="container">
+    <div class="li-footer-grid">
+      <div>
+        <div class="li-footer-logo"><img src="../assets/images/logo/loom-logo.jpg" alt="Loom Indica" onerror="this.style.display='none'"></div>
+        <p class="li-footer-desc">Loom Indica celebrates India's weaving heritage — handwoven textiles from master artisans delivered to your door.</p>
+        <div class="li-footer-socials">
+          <a href="https://www.instagram.com/loomindica/" class="li-social" target="_blank"><i class="ri-instagram-line"></i></a>
+          <a href="https://www.facebook.com/Loomindicacom-103826158414314/" class="li-social" target="_blank"><i class="ri-facebook-box-line"></i></a>
+          <a href="https://in.pinterest.com/LoomIndica/_saved/" class="li-social" target="_blank"><i class="ri-pinterest-line"></i></a>
+          <a href="https://www.youtube.com/channel/UCdUDmDih9f21SIwk2RV291Q" class="li-social" target="_blank"><i class="ri-youtube-line"></i></a>
+        </div>
+      </div>
+      <div class="li-footer-col">
+        <h5>Shop</h5>
+        <ul>
+          <li><a href="shop.html?category=saree">Sarees</a></li>
+          <li><a href="shop.html?category=fabrics">Fabrics</a></li>
+          <li><a href="shop.html?category=dupatta--stole">Dupattas</a></li>
+          <li><a href="shop.html?sort=new">New Arrivals</a></li>
+          <li><a href="shop.html?sort=sale">Sale</a></li>
+        </ul>
+      </div>
+      <div class="li-footer-col">
+        <h5>Company</h5>
+        <ul>
+          <li><a href="about-us.html">About Us</a></li>
+          <li><a href="blog.html">Loom Journal</a></li>
+          <li><a href="contact-us.html">Contact Us</a></li>
+          <li><a href="artisans.html">Our Artisans</a></li>
+          <li><a href="faq.html" style="color:var(--la-l)!important">FAQs</a></li>
+        </ul>
+      </div>
+      <div class="li-footer-col">
+        <h5>Policies</h5>
+        <ul>
+          <li><a href="terms.html">Terms &amp; Conditions</a></li>
+          <li><a href="returns.html">Returns Policy</a></li>
+          <li><a href="shipping.html">Shipping</a></li>
+          <li><a href="privacy.html">Privacy Policy</a></li>
+        </ul>
+      </div>
+      <div class="li-footer-col">
+        <h5>Contact</h5>
+        <ul class="li-footer-contact-list">
+          <li><i class="ri-mail-line"></i><span>support@loomindica.com</span></li>
+          <li><i class="ri-phone-line"></i><span>+91 80106 66345</span></li>
+          <li><i class="ri-map-pin-line"></i><span>Lucknow, Uttar Pradesh, India</span></li>
+          <li><i class="ri-time-line"></i><span>Mon–Sat, 10am–6pm IST</span></li>
+        </ul>
+      </div>
+    </div>
+    <hr class="li-footer-divider">
+    <div class="li-footer-bottom">
+      <span>© 2026 Loom Indica. All rights reserved.</span>
+      <div class="li-footer-pay">
+        <span class="li-pay-badge">UPI</span><span class="li-pay-badge">Visa</span>
+        <span class="li-pay-badge">Mastercard</span><span class="li-pay-badge">Razorpay</span>
+        <span class="li-pay-badge">COD</span>
+      </div>
+    </div>
+  </div>
+</footer> -->
+
+<div id="footer-container"></div>
+
+<!-- MOBILE NAV -->
+<nav class="li-mobile-nav">
+    <ul>
+        <!-- <li><a href="index.html"><i class="ri-home-line"></i>Home</a></li> -->
+         <a href="index.html" class="li-action-btn">
+            <i class="ri-home-line"></i>
+            <span class="li-action-label">Home</span>
+          </a>
+        <!-- <li><a href="shop.html"><i class="ri-store-line"></i>Shop</a></li> -->
+         <a href="shop.html" class="li-action-btn">
+            <i class="ri-store-line"></i>
+            <span class="li-action-label">Account</span>
+          </a>
+        <!-- <li><a href="wishlist.html"><i class="ri-heart-line"></i>Wishlist</a></li> -->
+         <a href="wishlist.html" class="li-action-btn">
+            <i class="ri-heart-line"></i>
+            <span class="li-action-label">Wishlist</span>
+            <span class="li-badge loom-wishlist-count" style="display:none">0</span>
+          </a>
+        <!-- <li><a href="cart.html"><i class="ri-shopping-bag-line"></i>Cart</a></li> -->
+          <a href="cart.html" class="li-action-btn">
+            <i class="ri-shopping-bag-line"></i>
+            <span class="li-action-label">Cart</span>
+            <span class="li-badge loom-cart-count" style="display:none">0</span>
+          </a>
+        <!-- <li><a href="user-dashboard.html"><i class="ri-user-line"></i>Account</a></li> -->
+         <a href="user-dashboard.html" class="li-action-btn">
+            <i class="ri-user-line"></i>
+            <span class="li-action-label">Account</span>
+          </a>
+    </ul>
+    <!-- <div class="li-header-actions">
+          <a href="wishlist.html" class="li-action-btn">
+            <i class="ri-heart-line"></i>
+            <span class="li-action-label">Wishlist</span>
+            <span class="li-badge loom-wishlist-count" style="display:none">0</span>
+          </a>
+          <a href="cart.html" class="li-action-btn">
+            <i class="ri-shopping-bag-line"></i>
+            <span class="li-action-label">Cart</span>
+            <span class="li-badge loom-cart-count" style="display:none">0</span>
+          </a>
+          <a href="user-dashboard.html" class="li-action-btn">
+            <i class="ri-user-line"></i>
+            <span class="li-action-label">Account</span>
+          </a>
+        </div> -->
+</nav>
+
+<div id="loom-toast-container" aria-live="polite" style="position:fixed;bottom:80px;right:20px;z-index:9000;display:flex;flex-direction:column;gap:8px"></div>
+
+<!-- SCRIPTS -->
+<script src="../assets/js/vendors/bootstrap/bootstrap.bundle.js"></script>
+<script src="../assets/js/script.js"></script>
+<script src="../assets/js/loom-cache.js"></script>
+<script src="../assets/js/loom-utils.js"></script>
+<script src="../assets/js/loom-api.js"></script>
+<script src="../assets/js/loom-store.js"></script>
+<script src="../assets/js/loom-auth.js"></script>
+<script src="../assets/js/loom-nav-fix.js"></script>
+<script src="../assets/js/loom-nav.js"></script>
+<script src="../assets/js/loom-cart.js"></script>
+<script src="../assets/js/loom-wishlist.js"></script>
+
+<script>
+    fetch('footer.html')
+  .then(res => res.text())
+  .then(data => {
+    document.getElementById('footer-container').innerHTML = data;
+  });
+
+/* ── Accordion ── */
+function toggleFaq(qEl) {
+  const item = qEl.parentElement;
+  const aEl  = qEl.nextElementSibling;
+  const isOpen = item.classList.contains('open');
+  // Close all in same section
+  item.closest('.faq-section')?.querySelectorAll('.faq-item.open').forEach(i => {
+    i.classList.remove('open');
+    i.querySelector('.faq-a')?.classList.remove('open');
+  });
+  if (!isOpen) {
+    item.classList.add('open');
+    aEl?.classList.add('open');
+    item.scrollIntoView({ behavior:'smooth', block:'nearest' });
+  }
+}
+
+/* Expand by ID (for popular links) */
+function expandQ(id) {
+  const item = document.getElementById(id);
+  if (!item) return;
+  const q = item.querySelector('.faq-q');
+  if (!item.classList.contains('open')) toggleFaq(q);
+  setTimeout(() => item.scrollIntoView({ behavior:'smooth', block:'center' }), 100);
+}
+
+/* ── Category Tabs ── */
+document.querySelectorAll('.faq-tab').forEach(tab => {
+  tab.addEventListener('click', () => {
+    document.querySelectorAll('.faq-tab').forEach(t => t.classList.remove('active'));
+    tab.classList.add('active');
+    clearFaqSearch();
+    const cat = tab.dataset.cat;
+    filterByCat(cat);
+    if (cat !== 'all') {
+      const sec = document.getElementById('sec-' + cat);
+      if (sec) setTimeout(() => sec.scrollIntoView({ behavior:'smooth', block:'start' }), 100);
+    }
+  });
+});
+
+function filterByCat(cat) {
+  document.querySelectorAll('.faq-section').forEach(sec => {
+    if (cat === 'all' || sec.dataset.cat === cat) {
+      sec.style.display = 'block';
+    } else {
+      sec.style.display = 'none';
+    }
+  });
+}
+
+/* ── Search ── */
+let searchActive = false;
+const searchInfo = document.getElementById('faqSearchInfo');
+
+document.getElementById('faqSearchHero').addEventListener('keydown', e => {
+  if (e.key === 'Enter') doFaqSearch();
+});
+
+function doFaqSearch(forceTerm) {
+  const q = (forceTerm || document.getElementById('faqSearchHero').value || '').trim().toLowerCase();
+  if (!q) { clearFaqSearch(); return; }
+  searchActive = true;
+
+  // Reset all tabs
+  document.querySelectorAll('.faq-tab').forEach(t => t.classList.remove('active'));
+  document.querySelector('[data-cat="all"]')?.classList.add('active');
+  document.querySelectorAll('.faq-section').forEach(s => s.style.display = 'block');
+
+  // Search
+  let count = 0;
+  document.querySelectorAll('.faq-item').forEach(item => {
+    const text = (item.dataset.q || '') + ' ' + (item.querySelector('.faq-q-text')?.textContent || '') + ' ' + (item.querySelector('.faq-a')?.textContent || '');
+    const match = text.toLowerCase().includes(q);
+    item.style.display = match ? 'block' : 'none';
+    if (match) count++;
+  });
+
+  // Hide empty sections
+  document.querySelectorAll('.faq-section').forEach(sec => {
+    const visible = [...sec.querySelectorAll('.faq-item')].some(i => i.style.display !== 'none');
+    sec.style.display = visible ? 'block' : 'none';
+  });
+
+  // No results
+  document.getElementById('faqNoResults').style.display = count === 0 ? 'block' : 'none';
+
+  // Show info strip
+  document.getElementById('faqSearchCount').textContent = count;
+  document.getElementById('faqSearchTerm').textContent  = q;
+  searchInfo.style.display = 'flex';
+
+  // Scroll to content
+  document.querySelector('.faq-main')?.scrollIntoView({ behavior:'smooth', block:'start' });
+
+  // Update hero input
+  document.getElementById('faqSearchHero').value = q;
+}
+
+function clearFaqSearch() {
+  searchActive = false;
+  document.querySelectorAll('.faq-item').forEach(i => i.style.display = 'block');
+  document.querySelectorAll('.faq-section').forEach(s => s.style.display = 'block');
+  document.getElementById('faqNoResults').style.display = 'none';
+  searchInfo.style.display = 'none';
+  document.getElementById('faqSearchHero').value = '';
+}
+
+/* ── Helpful votes ── */
+function markHelpful(btn, isYes) {
+  const wrap = btn.closest('.faq-helpful');
+  wrap.querySelectorAll('.faq-helpful-btn').forEach(b => b.classList.add('voted'));
+  wrap.innerHTML = `<span style="font-size:13px;color:var(--lg);font-weight:600">
+    <i class="ri-check-circle-fill"></i>
+    ${isYes ? 'Thanks for your feedback!' : 'We\'ll improve this answer. Thanks!'}
+  </span>`;
+}
+
+/* ── Scroll-reveal animations ── */
+const revealObs = new IntersectionObserver(entries => {
+  entries.forEach((e, i) => {
+    if (e.isIntersecting) {
+      e.target.classList.add('visible');
+      revealObs.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+document.querySelectorAll('.faq-section').forEach((s, i) => {
+  revealObs.observe(s);
+});
+
+// Stagger items within each section
+const itemObs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      const section = e.target.closest('.faq-section');
+      const items   = section?.querySelectorAll('.faq-item') || [];
+      items.forEach((item, idx) => {
+        setTimeout(() => item.classList.add('visible'), idx * 60);
+      });
+      itemObs.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.15 });
+
+document.querySelectorAll('.faq-section').forEach(s => itemObs.observe(s));
+
+/* ── Sidebar active on scroll ── */
+const sideLinks = document.querySelectorAll('.sidenav-link');
+const sections  = document.querySelectorAll('.faq-section[id]');
+const scrollObs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      const id = e.target.id;
+      sideLinks.forEach(l => l.classList.toggle('active', l.getAttribute('href') === '#' + id));
+    }
+  });
+}, { threshold: 0.4, rootMargin: '-140px 0px -55% 0px' });
+sections.forEach(s => scrollObs.observe(s));
+
+sideLinks.forEach(l => l.addEventListener('click', e => {
+  e.preventDefault();
+  const t = document.querySelector(l.getAttribute('href'));
+  t?.scrollIntoView({ behavior:'smooth', block:'start' });
+}));
+
+/* ── Nav + page loader ── */
+menuBtn  && menuBtn.addEventListener('click',  openDrawer);
+closeBtn && closeBtn.addEventListener('click', closeDrawer);
+overlay  && overlay.addEventListener('click',  closeDrawer);
+
+window.addEventListener('load', () => {
+  setTimeout(() => document.getElementById('pageLoader')?.classList.add('hidden'), 500);
+});
+
+async function initPage() {
+  let categories = [];
+  try {
+    if (window.LoomAPI) {
+      const data = await LoomAPI.Categories.all();
+      categories = data?.results || data?.data || data || [];
+    }
+    if (!categories.length) throw new Error('empty');
+  } catch {
+    categories = typeof MOCK_CATS !== 'undefined' ? MOCK_CATS : [];
+  }
+  if (window.buildNav)    await buildNav(categories);
+  if (window.buildDrawer) buildDrawer(categories);
+}
+initPage().catch(console.error);
+</script>
+</body>
+</html>

@@ -1,0 +1,2284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Loom Indica Care Guide — How to wash, dry and store your handwoven sarees, silks, cottons and kurtas to keep them beautiful for years.">
+  <meta name="theme-color" content="#3D2B6B">
+  <title>Care Instructions — Loom Indica</title>
+  <link rel="icon" href="../assets/images/favicon/icon-192x192.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,600&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/4.2.0/remixicon.min.css">
+
+  <!-- Project CSS (same as index.html) -->
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="../assets/css/loom-indica.css">
+  <link rel="stylesheet" href="../assets/css/loom-nav.css">
+  <link rel="stylesheet" href="../assets/css/loom-nav-fix.css">
+
+  <style>
+    /* ═══════════════════════════════════════════════════════════
+       DESIGN TOKENS — exact match to index.html :root
+    ═══════════════════════════════════════════════════════════ */
+    :root {
+      --loom-primary:       #3D2B6B;
+      --loom-primary-light: #5A4090;
+      --loom-primary-dark:  #291B4A;
+      --loom-accent:        #D4A017;
+      --loom-accent-light:  #F0BF3A;
+      --loom-secondary:     #B85C38;
+      --loom-bg:            #FAF7F2;
+      --loom-bg-warm:       #F3EDE1;
+      --loom-bg-card:       #FFFFFF;
+      --loom-text:          #1A1A2E;
+      --loom-text-muted:    #6C6C80;
+      --loom-border:        #E8E2D8;
+      --font-heading: 'Cormorant Garamond','Playfair Display', serif;
+      --font-body:    'DM Sans', sans-serif;
+      --shadow-sm:    0 2px 8px  rgba(61,43,107,.08);
+      --shadow-md:    0 4px 20px rgba(61,43,107,.12);
+      --shadow-lg:    0 8px 40px rgba(61,43,107,.18);
+      --transition:   0.28s cubic-bezier(0.4,0,0.2,1);
+      --radius:       14px;
+      --radius-sm:    8px;
+    }
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{font-family:var(--font-body);background:var(--loom-bg);color:var(--loom-text);-webkit-font-smoothing:antialiased}
+    img{max-width:100%;display:block}
+    a{text-decoration:none;color:inherit}
+    .container{max-width:1200px;margin:0 auto;padding:0 24px}
+
+    /* ── PAGE LOADER ─────────────────────── */
+    .page-loader{position:fixed;inset:0;background:var(--loom-bg);display:flex;align-items:center;justify-content:center;z-index:9999;transition:opacity .5s,visibility .5s}
+    .page-loader.hidden{opacity:0;visibility:hidden;pointer-events:none}
+    .li-loader{display:flex;flex-direction:column;align-items:center;gap:18px}
+    .li-loader-brand{font-family:var(--font-heading);font-size:1.8rem;color:var(--loom-primary);letter-spacing:.05em}
+    .li-loader-dots{display:flex;gap:8px}
+    .li-loader-dot{width:10px;height:10px;border-radius:50%;animation:dot-bounce 1.2s infinite ease-in-out both}
+    .li-loader-dot:nth-child(1){background:var(--loom-primary)}
+    .li-loader-dot:nth-child(2){background:var(--loom-accent);animation-delay:.2s}
+    .li-loader-dot:nth-child(3){background:var(--loom-secondary);animation-delay:.4s}
+    @keyframes dot-bounce{0%,80%,100%{transform:scale(0)}40%{transform:scale(1)}}
+
+    /* ── PROMO BAR ───────────────────────── */
+    .promo-bar{background:var(--loom-primary);color:rgba(255,255,255,.88);font-size:12.5px;letter-spacing:.05em;padding:9px 0;text-align:center;font-family:var(--font-body)}
+    .promo-items{display:flex;justify-content:center;gap:36px;flex-wrap:wrap;align-items:center}
+    .promo-items span{display:flex;align-items:center;gap:6px}
+    .promo-items a{color:var(--loom-accent-light);font-weight:600}
+    .promo-sep{color:rgba(255,255,255,.25);font-size:16px}
+
+    /* ── MOBILE DRAWER ───────────────────── */
+    .li-mobile-drawer{position:fixed;top:0;left:-100%;width:320px;height:100vh;background:#fff;z-index:10000;overflow-y:auto;transition:left .35s cubic-bezier(.4,0,.2,1);box-shadow:4px 0 32px rgba(0,0,0,.18)}
+    .li-mobile-drawer.open{left:0}
+    .li-drawer-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:9999}
+    .li-drawer-overlay.open{display:block}
+    .li-drawer-header{display:flex;align-items:center;justify-content:space-between;padding:16px 20px;border-bottom:1px solid var(--loom-border);background:var(--loom-primary)}
+    .li-drawer-header .li-logo-text{color:#fff;font-family:var(--font-heading);font-size:1.4rem;font-weight:700}
+    .li-drawer-header .li-logo-text span{color:var(--loom-accent)}
+    .li-drawer-close{background:none;border:none;color:#fff;font-size:24px;cursor:pointer}
+    .li-drawer-body{padding:16px 0}
+    .li-drawer-links a{display:flex;align-items:center;gap:10px;padding:12px 20px;font-size:14px;color:var(--loom-text);transition:color .15s}
+    .li-drawer-links a:hover{color:var(--loom-primary)}
+    .li-drawer-links a i{font-size:18px;color:var(--loom-text-muted)}
+    .li-drawer-cat-toggle{display:flex;align-items:center;justify-content:space-between;padding:13px 20px;font-size:14.5px;font-weight:600;color:var(--loom-text);cursor:pointer;background:none;border:none;border-bottom:1px solid var(--loom-border);width:100%;text-align:left}
+    .li-drawer-cat-toggle i{font-size:16px;color:var(--loom-text-muted);transition:transform .2s}
+    .li-drawer-cat-toggle.open i{transform:rotate(180deg);color:var(--loom-primary)}
+    .li-drawer-sub{display:none;background:var(--loom-bg-warm);padding:8px 0}
+    .li-drawer-sub.open{display:block}
+    .li-drawer-sub a{display:block;padding:8px 32px;font-size:13.5px;color:var(--loom-text-muted);transition:color .15s}
+    .li-drawer-sub a:hover{color:var(--loom-primary)}
+
+    .li-header {
+      background: #fff;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 2px 16px rgba(61, 43, 107, 0.09);
+    }
+
+    .li-header-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 0;
+      gap: 20px;
+    }
+
+    .li-logo {
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+    }
+
+    .li-logo img {
+      height: 48px;
+      width: auto;
+    }
+
+    .li-logo-text {
+      font-family: var(--font-heading);
+      font-size: 1.7rem;
+      font-weight: 700;
+      color: var(--loom-primary);
+      letter-spacing: 0.02em;
+      line-height: 1;
+    }
+
+    .li-logo-text span {
+      color: var(--loom-accent);
+    }
+
+    /* Search */
+    .li-search-wrap {
+      flex: 1;
+      max-width: 540px;
+      display: flex;
+      align-items: center;
+      border: 1.5px solid var(--loom-border);
+      border-radius: 8px;
+      overflow: hidden;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      background: #fff;
+    }
+
+    .li-search-wrap:focus-within {
+      border-color: var(--loom-primary);
+      box-shadow: 0 0 0 3px rgba(61, 43, 107, 0.08);
+    }
+
+    .li-search-cat {
+      border: none;
+      background: var(--loom-bg-warm);
+      padding: 10px 12px;
+      font-size: 13px;
+      font-family: var(--font-body);
+      color: var(--loom-text);
+      cursor: pointer;
+      outline: none;
+      border-right: 1.5px solid var(--loom-border);
+      min-width: 90px;
+      max-width: 130px;
+    }
+
+    .li-search-input {
+      flex: 1;
+      border: none;
+      padding: 10px 14px;
+      font-size: 14px;
+      font-family: var(--font-body);
+      background: #fff;
+      outline: none;
+      color: var(--loom-text);
+    }
+
+    .li-search-input::placeholder {
+      color: var(--loom-text-muted);
+    }
+
+    .li-search-btn {
+      background: var(--loom-primary);
+      border: none;
+      color: #fff;
+      padding: 10px 20px;
+      cursor: pointer;
+      font-size: 18px;
+      transition: background 0.2s;
+      display: flex;
+      align-items: center;
+    }
+
+    .li-search-btn:hover {
+      background: var(--loom-primary-light);
+    }
+
+    /* Header actions */
+    .li-header-actions {
+      display: flex;
+      align-items: center;
+      gap: 2px;
+      flex-shrink: 0;
+    }
+
+    .li-action-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      padding: 7px 12px;
+      color: var(--loom-text);
+      border-radius: 8px;
+      transition: background 0.2s, color 0.2s;
+      position: relative;
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+    }
+
+    .li-action-btn:hover {
+      background: var(--loom-bg-warm);
+      color: var(--loom-primary);
+    }
+
+    .li-action-btn i {
+      font-size: 22px;
+      line-height: 1;
+    }
+
+    .li-badge {
+      position: absolute;
+      top: 4px;
+      right: 8px;
+      background: var(--loom-secondary);
+      color: #fff;
+      font-size: 9px;
+      font-weight: 700;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid #fff;
+    }
+
+    .li-btn-menu {
+      display: none;
+      background: none;
+      border: none;
+      font-size: 26px;
+      color: var(--loom-text);
+      cursor: pointer;
+      padding: 4px;
+    }
+
+    /* ── MEGA NAV ────────────────────────────────────── */
+    .li-nav-bar {
+      background: var(--loom-primary);
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      overflow: visible !important;
+    }
+
+    .li-nav-bar .container {
+      position: relative;
+    }
+
+    .li-nav-list {
+      display: flex;
+      list-style: none;
+      gap: 0;
+      flex-wrap: wrap;
+      overflow: visible !important;
+      margin-bottom: 0;
+    }
+
+    .li-nav-item {
+      position: relative;
+    }
+
+    .li-nav-item.mega-parent {
+      position: static;
+    }
+
+    .li-nav-item>a {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      padding: 13px 16px;
+      color: rgba(255, 255, 255, 0.88);
+      font-size: 13.5px;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+      transition: background 0.2s, color 0.2s;
+      position: relative;
+    }
+
+    /* Bridge to prevent hover loss between nav item and dropdown */
+    .li-nav-item>a::after {
+      content: '';
+      position: absolute;
+      top: 100%;
+      left: 0;
+      width: 100%;
+      height: 40px;
+      background: transparent;
+      z-index: 10;
+    }
+
+    .li-nav-item>a i {
+      font-size: 13px;
+      opacity: 0.7;
+      transition: transform 0.2s;
+    }
+
+    .li-nav-item:hover>a {
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+    }
+
+    .li-nav-item:hover>a i {
+      transform: rotate(180deg);
+      opacity: 1;
+    }
+
+    .li-nav-item>a.nav-accent {
+      color: var(--loom-accent-light);
+      font-weight: 700;
+    }
+
+    .li-nav-item>a.nav-sale {
+      color: #ff9a6c;
+      font-weight: 700;
+    }
+
+    /* Mega Menu */
+    .li-mega-wrapper {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      width: 100%;
+      background: #fff;
+      border-top: 3px solid var(--loom-accent);
+      box-shadow: 0 16px 48px rgba(0, 0, 0, 0.14);
+      border-radius: 0 0 14px 14px;
+      padding: 0;
+      display: none;
+      z-index: 9999;
+      flex-direction: row;
+    }
+
+    .li-mega-wrapper::before {
+      content: '';
+      position: absolute;
+      top: -20px;
+      left: 0;
+      right: 0;
+      height: 20px;
+      background: transparent;
+    }
+
+    .li-nav-item:hover .li-mega-wrapper {
+      display: flex;
+    }
+
+    /* Mega left sidebar (sub-category groups) */
+    .li-mega-sidebar {
+      width: 200px;
+      flex-shrink: 0;
+      background: var(--loom-bg-warm);
+      border-radius: 0 0 0 14px;
+      padding: 12px 0;
+      border-right: 1px solid var(--loom-border);
+    }
+
+    .li-mega-sidebar ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .li-mega-side-item {
+      padding: 10px 18px;
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--loom-text);
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s;
+      border-left: 3px solid transparent;
+    }
+
+    .li-mega-side-toggle {
+      width: 100%;
+      text-align: left;
+      background: none;
+      border: none;
+      font: inherit;
+      color: inherit;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+      padding: 0;
+    }
+
+    .li-mega-side-item:hover,
+    .li-mega-side-item.active {
+      background: #fff;
+      color: var(--loom-primary);
+      border-left-color: var(--loom-accent);
+    }
+
+    .li-mega-side-item i {
+      font-size: 12px;
+      opacity: 0.5;
+    }
+
+    /* Mega right panel */
+    .li-mega-panel {
+      flex: 1;
+      display: none;
+      padding: 24px 28px;
+      gap: 0;
+      animation: fadeInPanel 0.15s ease;
+    }
+
+    .li-mega-panel.active {
+      display: flex;
+      gap: 20px;
+    }
+
+    @keyframes fadeInPanel {
+      from {
+        opacity: 0;
+        transform: translateX(6px)
+      }
+
+      to {
+        opacity: 1;
+        transform: none
+      }
+    }
+
+    .li-mega-col {
+      flex: 1;
+      min-width: 140px;
+    }
+
+    .li-mega-col+.li-mega-col {
+      padding-left: 20px;
+      border-left: 1px solid var(--loom-border);
+    }
+
+    .li-mega-col-title {
+      font-family: var(--font-body);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--loom-accent);
+      margin-bottom: 14px;
+      padding-bottom: 8px;
+      border-bottom: 1.5px solid var(--loom-border);
+    }
+
+    .li-mega-col ul {
+      list-style: none;
+    }
+
+    .li-mega-col ul li a {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 0;
+      font-size: 13.5px;
+      color: var(--loom-text);
+      transition: color 0.2s, padding-left 0.2s;
+    }
+
+    .li-mega-col ul li a::before {
+      content: '';
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: var(--loom-border);
+      flex-shrink: 0;
+      transition: background 0.2s;
+    }
+
+    .li-mega-col ul li a:hover {
+      color: var(--loom-primary);
+      padding-left: 4px;
+    }
+
+    .li-mega-col ul li a:hover::before {
+      background: var(--loom-accent);
+    }
+
+    .li-mega-banner {
+      width: 160px;
+      flex-shrink: 0;
+      padding-left: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .li-mega-banner-img {
+      width: 100%;
+      aspect-ratio: 2/3;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .li-mega-banner-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .li-mega-banner p {
+      font-size: 12px;
+      color: var(--loom-text-muted);
+      line-height: 1.5;
+    }
+
+    .li-mega-banner a {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--loom-primary);
+      letter-spacing: 0.04em;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .li-mega-banner a:hover {
+      color: var(--loom-accent);
+    }
+
+    /* Simple dropdown */
+    .li-dropdown {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      min-width: 210px;
+      background: #fff;
+      border-top: 3px solid var(--loom-accent);
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.12);
+      border-radius: 0 0 12px 12px;
+      padding: 10px 0;
+      display: none;
+      z-index: 999;
+    }
+
+    .li-dropdown::before {
+      content: '';
+      position: absolute;
+      top: -20px;
+      left: 0;
+      right: 0;
+      height: 20px;
+      background: transparent;
+    }
+
+    .li-nav-item:hover .li-dropdown {
+      display: block;
+    }
+
+    .li-dropdown a {
+      display: block;
+      padding: 9px 20px;
+      font-size: 13.5px;
+      color: var(--loom-text);
+      transition: background 0.15s, color 0.15s, padding 0.15s;
+    }
+
+    .li-dropdown a:hover {
+      background: var(--loom-bg-warm);
+      color: var(--loom-primary);
+      padding-left: 26px;
+    }
+
+    /* Nav skeleton for loading state */
+    .li-nav-skeleton {
+      display: flex;
+      gap: 2px;
+      padding: 6px 0;
+    }
+
+    .li-nav-skel-item {
+      height: 30px;
+      border-radius: 4px;
+      background: rgba(255, 255, 255, 0.15);
+      animation: navShimmer 1.4s infinite;
+    }
+
+    @keyframes navShimmer {
+
+      0%,
+      100% {
+        opacity: 0.4
+      }
+
+      50% {
+        opacity: 0.9
+      }
+    }
+
+
+    /* ── BREADCRUMB ──────────────────────── */
+    .li-breadcrumb{background:var(--loom-bg-warm);border-bottom:1px solid var(--loom-border);padding:12px 0}
+    .li-breadcrumb ol{display:flex;align-items:center;gap:6px;list-style:none;font-size:12.5px;color:var(--loom-text-muted);flex-wrap:wrap}
+    .li-breadcrumb ol li a{color:var(--loom-text-muted);transition:color .2s}
+    .li-breadcrumb ol li a:hover{color:var(--loom-primary)}
+    .li-breadcrumb .sep::before{content:'/';color:var(--loom-border)}
+    .li-breadcrumb ol li:last-child{color:var(--loom-text);font-weight:600}
+
+    /* ── MOBILE NAV ──────────────────────── */
+    .li-mobile-nav{display:none;position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--loom-border);z-index:1000;padding:6px 0}
+    .li-mobile-nav ul{display:flex;list-style:none;justify-content:space-around}
+    .li-mobile-nav ul li a{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10px;font-weight:600;color:var(--loom-text-muted);padding:4px 8px}
+    .li-mobile-nav ul li a i{font-size:20px}
+
+    /* ── NEWSLETTER ──────────────────────── */
+    .li-newsletter{background:linear-gradient(135deg,var(--loom-primary-dark) 0%,var(--loom-primary) 60%,#4a3280 100%);padding:64px 0;position:relative;overflow:hidden}
+    .li-newsletter::before{content:'';position:absolute;top:-60px;right:-60px;width:300px;height:300px;border-radius:50%;background:rgba(212,160,23,.08);pointer-events:none}
+    .li-newsletter-inner{max-width:600px;margin:0 auto;text-align:center;position:relative}
+    .li-newsletter-inner h2{font-family:var(--font-heading);font-size:clamp(1.8rem,3vw,2.6rem);color:#fff;margin-bottom:10px}
+    .li-newsletter-inner p{font-size:14.5px;color:rgba(255,255,255,.72);margin-bottom:28px}
+    .li-newsletter-form{display:flex;gap:0;max-width:480px;margin:0 auto}
+    .li-newsletter-form input{flex:1;padding:14px 20px;border:none;font-size:14px;font-family:var(--font-body);border-radius:8px 0 0 8px;outline:none}
+    .li-newsletter-form button{background:var(--loom-accent);color:#1A1A2E;border:none;padding:14px 26px;font-weight:700;font-size:14px;border-radius:0 8px 8px 0;cursor:pointer;white-space:nowrap;transition:background .2s}
+    .li-newsletter-form button:hover{background:var(--loom-accent-light)}
+    .li-newsletter-note{font-size:12px;color:rgba(255,255,255,.42);margin-top:12px}
+
+    /* ── FOOTER ──────────────────────────── */
+    .li-footer{background:#140A28;color:rgba(255,255,255,.72)}
+    .li-footer-top{padding:56px 0 40px;display:grid;grid-template-columns:2fr 1fr 1fr 1fr 1.4fr;gap:32px}
+    .li-footer-brand p{font-size:13.5px;line-height:1.8;margin-top:14px;max-width:250px}
+    .li-footer-logo{font-family:var(--font-heading);font-size:1.5rem;color:#fff;font-weight:700}
+    .li-footer-logo span{color:var(--loom-accent)}
+    .li-footer-social{display:flex;gap:10px;margin-top:18px}
+    .li-social-btn{width:36px;height:36px;border-radius:8px;background:rgba(255,255,255,.07);display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.55);font-size:17px;transition:all .2s}
+    .li-social-btn:hover{background:var(--loom-accent);color:#1A1A2E}
+    .li-footer-col h5{font-size:12.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#fff;margin-bottom:18px}
+    .li-footer-col ul{list-style:none}
+    .li-footer-col ul li{margin-bottom:10px}
+    .li-footer-col ul li a{font-size:13.5px;color:rgba(255,255,255,.58);transition:color .2s}
+    .li-footer-col ul li a:hover{color:var(--loom-accent-light)}
+    .li-footer-contact li{font-size:13.5px;display:flex;align-items:flex-start;gap:10px;margin-bottom:12px}
+    .li-footer-contact li i{color:var(--loom-accent);margin-top:2px;flex-shrink:0}
+    .li-footer-divider{border:none;border-top:1px solid rgba(255,255,255,.07)}
+    .li-footer-bottom{padding:20px 0;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;font-size:12.5px;color:rgba(255,255,255,.38)}
+    .li-footer-pay{display:flex;gap:8px;align-items:center}
+    .li-pay-badge{background:rgba(255,255,255,.07);border-radius:4px;padding:4px 10px;font-size:11px;font-weight:600;color:rgba(255,255,255,.55)}
+
+    /* ════════════════════════════════════════════════════════
+       PAGE HERO — dramatic & atmospheric
+    ════════════════════════════════════════════════════════ */
+    .care-hero {
+      background: linear-gradient(160deg, var(--loom-primary-dark) 0%, var(--loom-primary) 55%, #5c3d8f 100%);
+      position: relative; overflow: hidden;
+      padding: 80px 0 72px;
+    }
+    /* Woven texture overlay */
+    .care-hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M0 0h20v20H0V0zm20 20h20v20H20V20z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+      pointer-events: none;
+    }
+    /* Decorative circle blobs */
+    .care-hero::after {
+      content: ''; position: absolute;
+      top: -120px; right: -120px;
+      width: 500px; height: 500px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(212,160,23,.12), transparent 70%);
+      pointer-events: none;
+    }
+    .care-hero-blob2 {
+      position: absolute; bottom: -80px; left: -80px;
+      width: 360px; height: 360px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(184,92,56,.1), transparent 70%);
+      pointer-events: none;
+    }
+    /* Bottom weave stripe */
+    .care-hero-stripe {
+      position: absolute; bottom: 0; left: 0; right: 0; height: 5px;
+      background: repeating-linear-gradient(90deg,
+        var(--loom-accent)       0, var(--loom-accent)       30px,
+        var(--loom-primary-light) 30px, var(--loom-primary-light) 60px,
+        var(--loom-secondary)    60px, var(--loom-secondary)    90px,
+        var(--loom-accent-light)  90px, var(--loom-accent-light)  120px);
+    }
+
+    .care-hero-inner {
+      position: relative; z-index: 1;
+      display: grid; grid-template-columns: 1fr auto;
+      align-items: center; gap: 40px;
+    }
+    .care-hero-eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      color: var(--loom-accent-light); font-size: 11px; font-weight: 700;
+      letter-spacing: .2em; text-transform: uppercase; margin-bottom: 16px;
+    }
+    .care-hero h1 {
+      font-family: var(--font-heading);
+      font-size: clamp(2.4rem, 5vw, 4rem);
+      font-weight: 700; color: #fff; line-height: 1.08;
+      margin-bottom: 18px;
+    }
+    .care-hero h1 em { color: var(--loom-accent-light); font-style: italic; }
+    .care-hero-desc {
+      font-size: 16px; color: rgba(255,255,255,.72);
+      max-width: 560px; line-height: 1.8; margin-bottom: 28px;
+    }
+    .care-hero-cta {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--loom-accent); color: #1A1A2E;
+      padding: 13px 28px; border-radius: 8px;
+      font-weight: 700; font-size: 14px; transition: var(--transition);
+      border: none; cursor: pointer;
+    }
+    .care-hero-cta:hover { background: var(--loom-accent-light); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(212,160,23,.35); }
+
+    /* Floating symbol graphic */
+    .care-hero-symbols {
+      display: flex; flex-direction: column; gap: 12px;
+      flex-shrink: 0;
+    }
+    .sym-row { display: flex; gap: 12px; }
+    .sym-chip {
+      width: 68px; height: 68px;
+      background: rgba(255,255,255,.1); backdrop-filter: blur(8px);
+      border: 1px solid rgba(255,255,255,.18); border-radius: 14px;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 4px; transition: var(--transition);
+    }
+    .sym-chip:hover { background: rgba(255,255,255,.18); transform: translateY(-3px); }
+    .sym-chip .sym-icon { font-size: 26px; line-height: 1; }
+    .sym-chip .sym-label { font-size: 9px; font-weight: 700; color: rgba(255,255,255,.7); letter-spacing: .06em; text-transform: uppercase; text-align: center; }
+
+    /* ════════════════════════════════════════════════════════
+       QUICK-SYMBOL LEGEND BAR
+    ════════════════════════════════════════════════════════ */
+    .symbol-bar {
+      background: #fff;
+      border-bottom: 1px solid var(--loom-border);
+      padding: 0;
+      overflow: hidden;
+    }
+    .symbol-bar-inner {
+      display: flex; align-items: stretch; overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+    .symbol-bar-inner::-webkit-scrollbar { display: none; }
+    .sym-bar-item {
+      display: flex; flex-direction: column; align-items: center;
+      gap: 6px; padding: 20px 20px; min-width: 80px;
+      flex-shrink: 0; border-right: 1px solid var(--loom-border);
+      transition: var(--transition); cursor: default;
+    }
+    .sym-bar-item:last-child { border-right: none; }
+    .sym-bar-item:hover { background: var(--loom-bg-warm); }
+    .sym-bar-item .sbi { font-size: 28px; line-height: 1; }
+    .sym-bar-item .sbl { font-size: 11px; font-weight: 600; color: var(--loom-text-muted); text-align: center; white-space: nowrap; }
+    .sym-bar-item .sbm { font-size: 10px; color: var(--loom-text-muted); opacity: .6; text-align: center; white-space: nowrap; }
+
+    /* ════════════════════════════════════════════════════════
+       MAIN LAYOUT
+    ════════════════════════════════════════════════════════ */
+    .care-layout {
+      display: grid;
+      grid-template-columns: 240px 1fr;
+      gap: 40px;
+      padding: 52px 0 80px;
+      align-items: start;
+    }
+
+    /* ── STICKY SIDEBAR TOC ──────────────── */
+    .care-sidebar { position: sticky; top: 88px; }
+    .care-toc {
+      background: #fff;
+      border: 1px solid var(--loom-border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+    }
+    .care-toc-header {
+      background: var(--loom-primary); color: #fff;
+      padding: 14px 18px;
+      font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase;
+      display: flex; align-items: center; gap: 8px;
+    }
+    .care-toc-list { list-style: none; padding: 6px 0; }
+    .care-toc-list li a {
+      display: flex; align-items: center; gap: 10px;
+      padding: 10px 18px; font-size: 13px; color: var(--loom-text-muted);
+      border-left: 3px solid transparent; transition: var(--transition);
+    }
+    .care-toc-list li a:hover,
+    .care-toc-list li a.active {
+      color: var(--loom-primary); background: var(--loom-bg-warm);
+      border-left-color: var(--loom-accent);
+    }
+    .care-toc-list li a i { font-size: 15px; }
+
+    .care-contact-box {
+      margin-top: 20px; background: linear-gradient(135deg, var(--loom-primary-dark), var(--loom-primary));
+      border-radius: var(--radius); padding: 22px 18px; text-align: center;
+    }
+    .care-contact-box h4 { font-family: var(--font-heading); font-size: 1.2rem; color: #fff; margin-bottom: 8px; }
+    .care-contact-box p  { font-size: 12.5px; color: rgba(255,255,255,.65); line-height: 1.65; margin-bottom: 14px; }
+    .care-contact-box a  { display: inline-flex; align-items: center; gap: 6px; background: var(--loom-accent); color: #1A1A2E; padding: 9px 18px; border-radius: 6px; font-size: 13px; font-weight: 700; transition: var(--transition); }
+    .care-contact-box a:hover { background: var(--loom-accent-light); }
+
+    /* ── MAIN CONTENT ────────────────────── */
+    .care-content { min-width: 0; }
+    .care-section  { margin-bottom: 60px; scroll-margin-top: 96px; }
+
+    .care-section-header {
+      display: flex; align-items: center; gap: 16px;
+      margin-bottom: 28px; padding-bottom: 16px;
+      border-bottom: 2px solid var(--loom-border);
+      position: relative;
+    }
+    .care-section-header::after {
+      content: ''; position: absolute; bottom: -2px; left: 0;
+      width: 60px; height: 2px; background: var(--loom-accent);
+    }
+    .care-section-icon {
+      width: 52px; height: 52px; border-radius: 13px;
+      background: var(--loom-primary); color: #fff;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 26px; flex-shrink: 0;
+    }
+    .care-section h2 {
+      font-family: var(--font-heading);
+      font-size: clamp(1.5rem, 2.5vw, 2rem);
+      font-weight: 700; color: var(--loom-text); line-height: 1.2;
+    }
+    .care-section h2 small { display: block; font-family: var(--font-body); font-size: .55em; color: var(--loom-text-muted); font-weight: 400; margin-top: 4px; }
+
+    /* ════════════════════════════════════════════════════════
+       GENERAL SYMBOLS GRID (universal care)
+    ════════════════════════════════════════════════════════ */
+    .symbol-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+      gap: 14px; margin-bottom: 24px;
+    }
+    .symbol-card {
+      background: #fff; border: 1.5px solid var(--loom-border);
+      border-radius: var(--radius); padding: 20px 14px;
+      text-align: center; transition: var(--transition);
+      position: relative; overflow: hidden;
+    }
+    .symbol-card::before {
+      content: ''; position: absolute;
+      top: 0; left: 0; right: 0; height: 3px;
+      background: var(--loom-accent); transform: scaleX(0);
+      transition: transform .3s;
+    }
+    .symbol-card:hover { box-shadow: var(--shadow-md); transform: translateY(-4px); border-color: var(--loom-accent); }
+    .symbol-card:hover::before { transform: scaleX(1); }
+    .symbol-card .sc-icon { font-size: 36px; margin-bottom: 10px; line-height: 1; }
+    .symbol-card .sc-label { font-size: 13px; font-weight: 700; color: var(--loom-text); margin-bottom: 5px; }
+    .symbol-card .sc-desc  { font-size: 11.5px; color: var(--loom-text-muted); line-height: 1.6; }
+    .symbol-card.do   { border-color: #86efac; }
+    .symbol-card.do   .sc-icon-wrap { background: #f0fdf4; border-radius: 50%; width: 56px; height: 56px; display: flex; align-items: center; justify-content: center; margin: 0 auto 10px; }
+    .symbol-card.dont { border-color: #fca5a5; }
+    .symbol-card.dont .sc-icon-wrap { background: #fff1f2; border-radius: 50%; width: 56px; height: 56px; display: flex; align-items: center; justify-content: center; margin: 0 auto 10px; }
+
+    /* ════════════════════════════════════════════════════════
+       FABRIC CARE CARDS — the hero feature
+    ════════════════════════════════════════════════════════ */
+    .fabric-card {
+      background: #fff; border: 1px solid var(--loom-border);
+      border-radius: var(--radius); overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 24px;
+      transition: var(--transition);
+    }
+    .fabric-card:hover { box-shadow: var(--shadow-md); }
+
+    .fabric-card-header {
+      display: flex; align-items: center; gap: 20px;
+      padding: 24px 28px;
+      background: linear-gradient(135deg, var(--loom-bg-warm), #fff);
+      border-bottom: 1px solid var(--loom-border);
+    }
+    .fabric-card-icon {
+      width: 68px; height: 68px; border-radius: 16px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 34px; flex-shrink: 0;
+    }
+    .fabric-card-title { flex: 1; }
+    .fabric-card-title h3 {
+      font-family: var(--font-heading); font-size: 1.4rem;
+      font-weight: 700; color: var(--loom-text); margin-bottom: 4px;
+    }
+    .fabric-card-title p { font-size: 13px; color: var(--loom-text-muted); line-height: 1.55; }
+    .fabric-badge {
+      display: inline-flex; align-items: center; gap: 5px;
+      font-size: 11px; font-weight: 700; padding: 4px 12px;
+      border-radius: 20px; letter-spacing: .04em;
+    }
+
+    .fabric-card-body {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 0;
+    }
+    .fabric-col { padding: 24px 28px; }
+    .fabric-col + .fabric-col { border-left: 1px solid var(--loom-border); }
+    .fabric-col-title {
+      font-size: 11px; font-weight: 700; letter-spacing: .12em;
+      text-transform: uppercase; margin-bottom: 16px;
+      display: flex; align-items: center; gap: 7px;
+    }
+    .fabric-col-title.do   { color: #16a34a; }
+    .fabric-col-title.dont { color: #dc2626; }
+
+    .fabric-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .fabric-col ul li {
+      display: flex; align-items: flex-start; gap: 10px;
+      font-size: 13.5px; color: var(--loom-text); line-height: 1.6;
+    }
+    .fabric-col ul li .li-dot {
+      width: 20px; height: 20px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 11px; flex-shrink: 0; margin-top: 2px;
+    }
+    .fabric-col.dos  ul li .li-dot { background: #dcfce7; color: #16a34a; }
+    .fabric-col.donts ul li .li-dot { background: #fee2e2; color: #dc2626; }
+
+    .fabric-card-footer {
+      padding: 16px 28px;
+      background: var(--loom-bg-warm);
+      border-top: 1px solid var(--loom-border);
+      display: flex; align-items: flex-start; gap: 12px;
+      font-size: 13px; color: var(--loom-text-muted); line-height: 1.7;
+    }
+    .fabric-card-footer i { font-size: 18px; color: var(--loom-accent); flex-shrink: 0; margin-top: 1px; }
+    .fabric-card-footer strong { color: var(--loom-text); }
+
+    /* ════════════════════════════════════════════════════════
+       WASH GUIDE STEPS
+    ════════════════════════════════════════════════════════ */
+    .wash-steps {
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      gap: 16px; margin-bottom: 20px;
+    }
+    .wash-step {
+      background: #fff; border: 1px solid var(--loom-border);
+      border-radius: var(--radius); padding: 22px 16px;
+      text-align: center; position: relative;
+      transition: var(--transition); overflow: hidden;
+    }
+    .wash-step::after {
+      content: ''; position: absolute; inset: 0;
+      background: linear-gradient(135deg, transparent 60%, rgba(61,43,107,.03));
+      pointer-events: none;
+    }
+    .wash-step:hover { box-shadow: var(--shadow-md); transform: translateY(-3px); }
+    .wash-step-num {
+      width: 28px; height: 28px; border-radius: 50%;
+      background: var(--loom-primary); color: #fff;
+      font-size: 12px; font-weight: 800;
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 14px;
+    }
+    .wash-step-icon { font-size: 36px; margin-bottom: 12px; line-height: 1; }
+    .wash-step h4   { font-size: 14px; font-weight: 700; margin-bottom: 7px; color: var(--loom-text); }
+    .wash-step p    { font-size: 12.5px; color: var(--loom-text-muted); line-height: 1.65; }
+
+    /* ════════════════════════════════════════════════════════
+       STORAGE TIPS — icon list cards
+    ════════════════════════════════════════════════════════ */
+    .storage-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+    .storage-card {
+      background: #fff; border: 1px solid var(--loom-border);
+      border-radius: var(--radius); padding: 24px 20px;
+      transition: var(--transition);
+    }
+    .storage-card:hover { box-shadow: var(--shadow-md); transform: translateY(-3px); }
+    .storage-card-icon {
+      width: 52px; height: 52px; border-radius: 12px;
+      background: var(--loom-bg-warm);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 26px; margin-bottom: 14px;
+    }
+    .storage-card h4 { font-size: 15px; font-weight: 700; margin-bottom: 8px; color: var(--loom-text); }
+    .storage-card p  { font-size: 13px; color: var(--loom-text-muted); line-height: 1.7; }
+
+    /* ════════════════════════════════════════════════════════
+       HIGHLIGHT / NOTE / WARNING BOXES
+    ════════════════════════════════════════════════════════ */
+    .care-highlight {
+      display: flex; align-items: flex-start; gap: 14px;
+      padding: 18px 22px; border-radius: var(--radius);
+      margin-bottom: 18px;
+    }
+    .care-highlight.gold { background: linear-gradient(135deg,#fef9e7,#fffdf0); border: 1.5px solid #f6d860; }
+    .care-highlight.blue { background: #eff6ff; border: 1.5px solid #bfdbfe; }
+    .care-highlight.red  { background: #fff1f2; border: 1.5px solid #fecdd3; }
+    .care-highlight.green{ background: #f0fdf4; border: 1.5px solid #86efac; }
+    .care-highlight i  { font-size: 22px; flex-shrink: 0; margin-top: 1px; }
+    .care-highlight.gold i { color: var(--loom-accent); }
+    .care-highlight.blue i { color: #3b82f6; }
+    .care-highlight.red  i { color: #ef4444; }
+    .care-highlight.green i{ color: #22c55e; }
+    .care-highlight p { font-size: 14px; color: var(--loom-text); line-height: 1.75; }
+    .care-highlight strong { color: var(--loom-primary); }
+
+    /* ════════════════════════════════════════════════════════
+       TEMPERATURE CHART
+    ════════════════════════════════════════════════════════ */
+    .temp-table-wrap { overflow-x: auto; border-radius: var(--radius); border: 1px solid var(--loom-border); margin-bottom: 20px; }
+    .temp-table { width: 100%; border-collapse: collapse; min-width: 520px; }
+    .temp-table thead { background: var(--loom-primary); }
+    .temp-table thead th { padding: 12px 18px; text-align: left; font-size: 11.5px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: rgba(255,255,255,.9); }
+    .temp-table tbody tr { border-bottom: 1px solid var(--loom-border); transition: background .15s; }
+    .temp-table tbody tr:last-child { border-bottom: none; }
+    .temp-table tbody tr:hover { background: var(--loom-bg-warm); }
+    .temp-table td { padding: 12px 18px; font-size: 13.5px; color: var(--loom-text); }
+    .temp-table td:first-child { font-weight: 700; }
+    .temp-badge { display: inline-flex; align-items: center; gap: 4px; font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 20px; }
+    .temp-cold    { background: #dbeafe; color: #1e40af; }
+    .temp-cool    { background: #ede9fe; color: #5b21b6; }
+    .temp-warm    { background: #fef3c7; color: #92400e; }
+    .temp-dry     { background: #dcfce7; color: #166534; }
+    .temp-avoid   { background: #fee2e2; color: #991b1b; }
+
+    /* ════════════════════════════════════════════════════════
+       PRODUCT CARE LABEL DECODER
+    ════════════════════════════════════════════════════════ */
+    .label-decoder {
+      display: grid; grid-template-columns: repeat(5, 1fr);
+      gap: 12px; margin-bottom: 20px;
+    }
+    .label-item {
+      background: #fff; border: 1px solid var(--loom-border);
+      border-radius: var(--radius-sm); padding: 16px 10px;
+      text-align: center; transition: var(--transition);
+    }
+    .label-item:hover { box-shadow: var(--shadow-sm); border-color: var(--loom-primary); }
+    .label-symbol {
+      width: 44px; height: 44px; margin: 0 auto 10px;
+      background: var(--loom-bg-warm); border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 24px; border: 1.5px solid var(--loom-border);
+    }
+    .label-item .li-name { font-size: 12px; font-weight: 700; color: var(--loom-text); margin-bottom: 4px; }
+    .label-item .li-desc { font-size: 11px; color: var(--loom-text-muted); line-height: 1.5; }
+
+    /* ════════════════════════════════════════════════════════
+       SEASONAL TIPS — beautiful cards
+    ════════════════════════════════════════════════════════ */
+    .season-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .season-card { border-radius: var(--radius); padding: 28px 24px; position: relative; overflow: hidden; }
+    .season-card::before { content: ''; position: absolute; top: -40px; right: -40px; width: 140px; height: 140px; border-radius: 50%; opacity: .08; }
+    .season-card.monsoon { background: linear-gradient(135deg,#1e3a5f,#1d4ed8); color: #fff; }
+    .season-card.monsoon::before { background: #93c5fd; }
+    .season-card.summer  { background: linear-gradient(135deg,#78350f,#d97706); color: #fff; }
+    .season-card.summer::before  { background: #fcd34d; }
+    .season-card.winter  { background: linear-gradient(135deg,#1e3a5f,#0369a1); color: #fff; }
+    .season-card.winter::before  { background: #bae6fd; }
+    .season-card.festive { background: linear-gradient(135deg,#4a1942,#7e22ce); color: #fff; }
+    .season-card.festive::before { background: #c4b5fd; }
+    .season-card-icon { font-size: 32px; margin-bottom: 12px; }
+    .season-card h4   { font-family: var(--font-heading); font-size: 1.3rem; font-weight: 700; margin-bottom: 10px; }
+    .season-card ul   { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+    .season-card ul li{ display: flex; align-items: flex-start; gap: 8px; font-size: 13px; color: rgba(255,255,255,.85); line-height: 1.55; }
+    .season-card ul li::before { content: '✦'; color: rgba(255,255,255,.5); flex-shrink: 0; margin-top: 1px; font-size: 10px; }
+
+    /* ════════════════════════════════════════════════════════
+       FAQ ACCORDION
+    ════════════════════════════════════════════════════════ */
+    .faq-item {
+      border: 1px solid var(--loom-border); border-radius: var(--radius);
+      background: #fff; margin-bottom: 10px; overflow: hidden;
+      transition: var(--transition);
+    }
+    .faq-item:hover { border-color: var(--loom-primary); }
+    .faq-item.open  { border-color: var(--loom-primary); box-shadow: var(--shadow-sm); }
+    .faq-q {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 18px 22px; cursor: pointer;
+      font-size: 14.5px; font-weight: 700; color: var(--loom-text);
+      user-select: none;
+    }
+    .faq-q:hover { color: var(--loom-primary); }
+    .faq-q .faq-icon { font-size: 18px; color: var(--loom-text-muted); transition: transform .25s; flex-shrink: 0; }
+    .faq-item.open .faq-q .faq-icon { transform: rotate(45deg); color: var(--loom-primary); }
+    .faq-a {
+      max-height: 0; overflow: hidden;
+      transition: max-height .35s cubic-bezier(.4,0,.2,1), padding .35s;
+      padding: 0 22px;
+    }
+    .faq-item.open .faq-a { max-height: 400px; padding: 0 22px 18px; }
+    .faq-a p { font-size: 13.5px; color: var(--loom-text-muted); line-height: 1.8; }
+
+    /* ════════════════════════════════════════════════════════
+       RESPONSIVE
+    ════════════════════════════════════════════════════════ */
+    @media (max-width: 1024px) {
+      .care-layout  { grid-template-columns: 1fr; }
+      .care-sidebar { display: none; }
+      .wash-steps   { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 900px) {
+      .fabric-card-body    { grid-template-columns: 1fr; }
+      .fabric-col + .fabric-col { border-left: none; border-top: 1px solid var(--loom-border); }
+      .storage-grid  { grid-template-columns: 1fr 1fr; }
+      .season-grid   { grid-template-columns: 1fr; }
+      .label-decoder { grid-template-columns: repeat(3, 1fr); }
+    }
+    @media (max-width: 768px) {
+      .li-btn-menu { display: block; }
+      .li-search-wrap { display: none; }
+      .li-nav-bar  { display: none; }
+      .li-mobile-nav { display: block; }
+      body { padding-bottom: 70px; }
+      .care-hero-symbols { display: none; }
+      .care-hero-inner { grid-template-columns: 1fr; }
+      .li-footer-top { grid-template-columns: 1fr 1fr; }
+      .li-newsletter-form { flex-direction: column; gap: 10px; }
+      .li-newsletter-form input, .li-newsletter-form button { border-radius: 8px; }
+      .promo-items span:not(:first-child) { display: none; }
+    }
+    @media (max-width: 600px) {
+      .wash-steps    { grid-template-columns: 1fr 1fr; }
+      .symbol-grid   { grid-template-columns: repeat(2, 1fr); }
+      .storage-grid  { grid-template-columns: 1fr; }
+      .label-decoder { grid-template-columns: repeat(2, 1fr); }
+      .care-hero { padding: 52px 0 44px; }
+      .fabric-card-header { flex-direction: column; align-items: flex-start; gap: 14px; }
+    }
+    @media (max-width: 480px) {
+      .wash-steps { grid-template-columns: 1fr; }
+      .li-footer-top { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- PAGE LOADER -->
+<div class="page-loader" id="pageLoader">
+  <div class="li-loader">
+    <div class="li-loader-brand">Loom <span style="color:var(--loom-accent)">Indica</span></div>
+    <div class="li-loader-dots">
+      <span class="li-loader-dot"></span>
+      <span class="li-loader-dot"></span>
+      <span class="li-loader-dot"></span>
+    </div>
+  </div>
+</div>
+
+<!-- MOBILE DRAWER OVERLAY -->
+<div class="li-drawer-overlay" id="drawerOverlay"></div>
+
+<!-- MOBILE DRAWER -->
+<aside class="li-mobile-drawer" id="mobileDrawer">
+  <div class="li-drawer-header">
+    <div class="li-logo-text">Loom <span>Indica</span></div>
+    <button class="li-drawer-close" id="drawerClose"><i class="ri-close-line"></i></button>
+  </div>
+  <div class="li-drawer-body">
+    <div id="drawer-cats"></div>
+    <div class="li-drawer-links">
+      <a href="shop.html?sort=new"><i class="ri-star-line"></i> New Arrivals</a>
+      <a href="shop.html?sort=sale" style="color:var(--loom-secondary)"><i class="ri-fire-line"></i> Sale</a>
+      <a href="about-us.html"><i class="ri-team-line"></i> Our Story</a>
+      <a href="blog.html"><i class="ri-book-open-line"></i> Loom Journal</a>
+      <a href="shipping.html"><i class="ri-truck-line"></i> Shipping</a>
+      <a href="care-guide.html" style="color:var(--loom-primary);font-weight:600"><i class="ri-leaf-line"></i> Care Guide</a>
+      <a href="faq.html"><i class="ri-question-line"></i> FAQs</a>
+    </div>
+  </div>
+</aside>
+
+<!-- PROMO BAR -->
+<div class="promo-bar">
+  <div class="container">
+    <div class="promo-items">
+      <span>🎁 Free shipping on orders over ₹1500</span>
+      <span class="promo-sep">|</span>
+      <span>✨ New: Maheshwari Silk Collection</span>
+      <span class="promo-sep">|</span>
+      <span>Use <a href="shop.html">LOOM5</a> for 5% off your first order</span>
+    </div>
+  </div>
+</div>
+
+<!-- ── MOBILE DRAWER OVERLAY ── -->
+  <div class="li-drawer-overlay" id="drawerOverlay"></div>
+
+  <!-- ── MOBILE DRAWER ── -->
+  <aside class="li-mobile-drawer" id="mobileDrawer">
+    <div class="li-drawer-header">
+      <div class="li-logo-text">Loom <span>Indica</span></div>
+      <button class="li-drawer-close" id="drawerClose"><i class="ri-close-line"></i></button>
+    </div>
+    <div class="li-drawer-body">
+      <!-- Dynamically injected by JS -->
+      <div id="drawer-cats-loading" style="padding:20px;color:var(--loom-text-muted);font-size:14px;text-align:center">
+        Loading categories…
+      </div>
+      <div id="drawer-cats"></div>
+      <div class="li-drawer-links">
+        <a href="shop.html?sort=new"><i class="ri-star-line"></i> New Arrivals</a>
+        <a href="shop.html?sort=sale" style="color:var(--loom-secondary)"><i class="ri-fire-line"></i> Sale</a>
+        <a href="about-us.html"><i class="ri-team-line"></i> Our Story</a>
+        <a href="blog.html"><i class="ri-book-open-line"></i> Loom Journal</a>
+      </div>
+    </div>
+  </aside>
+
+
+
+<!-- HEADER -->
+<header class="li-header">
+  <div class="container">
+    <div class="li-header-top">
+      <button class="li-btn-menu" id="liBtnMenu"><i class="ri-menu-line"></i></button>
+      <a href="index.html" class="li-logo">
+        <img src="../assets/images/logo/loom-logo.jpg" alt="Loom Indica"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+        <div class="li-logo-text" style="display:none">Loom <span>Indica</span></div>
+      </a>
+      <div class="li-search-wrap">
+        <select class="li-search-cat" id="searchCatFilter" aria-label="Category filter">
+          <option value="">All</option>
+        </select>
+        <input class="li-search-input" type="search" id="header-search"
+               placeholder="Search sarees, fabrics, kurtis…" aria-label="Search products">
+        <button class="li-search-btn" aria-label="Search"><i class="ri-search-line"></i></button>
+      </div>
+      <div class="li-header-actions">
+        <a href="wishlist.html" class="li-action-btn">
+          <i class="ri-heart-line"></i>
+          <span class="li-action-label">Wishlist</span>
+          <span class="li-badge loom-wishlist-count" style="display:none">0</span>
+        </a>
+        <a href="cart.html" class="li-action-btn">
+          <i class="ri-shopping-bag-line"></i>
+          <span class="li-action-label">Cart</span>
+          <span class="li-badge loom-cart-count" style="display:none">0</span>
+        </a>
+        <a href="user-dashboard.html" class="li-action-btn">
+          <i class="ri-user-line"></i>
+          <span class="li-action-label">Account</span>
+        </a>
+      </div>
+    </div>
+  </div>
+  <!-- MEGA NAV -->
+  <nav class="li-nav-bar" aria-label="Main navigation">
+    <div class="container">
+      <div class="li-nav-skeleton" id="navSkeleton">
+        <div class="li-nav-skel-item" style="width:60px"></div>
+        <div class="li-nav-skel-item" style="width:80px"></div>
+        <div class="li-nav-skel-item" style="width:100px"></div>
+        <div class="li-nav-skel-item" style="width:70px"></div>
+        <div class="li-nav-skel-item" style="width:90px"></div>
+        <div class="li-nav-skel-item" style="width:80px"></div>
+      </div>
+      <ul class="li-nav-list" id="mainNavList" style="display:none"></ul>
+    </div>
+  </nav>
+</header>
+
+<!-- BREADCRUMB -->
+<div class="li-breadcrumb">
+  <div class="container">
+    <ol>
+      <li><a href="index.html">Home</a></li>
+      <li class="sep"></li>
+      <li>Care Instructions</li>
+    </ol>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════
+     HERO
+══════════════════════════════════════════════════════════ -->
+<section class="care-hero">
+  <div class="care-hero-blob2"></div>
+  <div class="care-hero-stripe"></div>
+  <div class="container">
+    <div class="care-hero-inner">
+      <div>
+        <div class="care-hero-eyebrow">
+          <i class="ri-leaf-line"></i> Heritage Fabric Care ✦
+        </div>
+        <h1>Cherish Every<br><em>Thread &amp; Weave</em></h1>
+        <p class="care-hero-desc">
+          Each piece from Loom Indica is handcrafted by skilled artisans — a living legacy woven into fabric.
+          With the right care, your handwoven treasures become heirlooms passed down through generations.
+        </p>
+        <a href="#fabric-care" class="care-hero-cta">
+          <i class="ri-leaf-line"></i> Explore Care Guide
+        </a>
+      </div>
+
+      <!-- Floating care symbol chips -->
+      <div class="care-hero-symbols" aria-hidden="true">
+        <div class="sym-row">
+          <div class="sym-chip">
+            <div class="sym-icon">🌊</div>
+            <div class="sym-label">Cold Wash</div>
+          </div>
+          <div class="sym-chip">
+            <div class="sym-icon">🌿</div>
+            <div class="sym-label">Natural Dry</div>
+          </div>
+        </div>
+        <div class="sym-row">
+          <div class="sym-chip">
+            <div class="sym-icon">🧴</div>
+            <div class="sym-label">Mild Soap</div>
+          </div>
+          <div class="sym-chip">
+            <div class="sym-icon">👗</div>
+            <div class="sym-label">Store Folded</div>
+          </div>
+        </div>
+        <div class="sym-row">
+          <div class="sym-chip">
+            <div class="sym-icon">🌡️</div>
+            <div class="sym-label">Cool Iron</div>
+          </div>
+          <div class="sym-chip">
+            <div class="sym-icon">✋</div>
+            <div class="sym-label">Hand Wash</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SYMBOL QUICK-REFERENCE BAR -->
+<div class="symbol-bar">
+  <div class="container">
+    <div class="symbol-bar-inner" role="list" aria-label="Care symbol quick reference">
+      <div class="sym-bar-item" role="listitem">
+        <span class="sbi">✋</span>
+        <span class="sbl">Hand Wash</span>
+        <span class="sbm">Preferred</span>
+      </div>
+      <div class="sym-bar-item" role="listitem">
+        <span class="sbi">🌊</span>
+        <span class="sbl">Cold Water</span>
+        <span class="sbm">≤30°C</span>
+      </div>
+      <div class="sym-bar-item" role="listitem">
+        <span class="sbi">🚿</span>
+        <span class="sbl">Rinse Gently</span>
+        <span class="sbm">No Wringing</span>
+      </div>
+      <div class="sym-bar-item" role="listitem">
+        <span class="sbi">🌿</span>
+        <span class="sbl">Dry in Shade</span>
+        <span class="sbm">No Direct Sun</span>
+      </div>
+      <div class="sym-bar-item" role="listitem">
+        <span class="sbi">🌡️</span>
+        <span class="sbl">Cool Iron</span>
+        <span class="sbm">Low Heat</span>
+      </div>
+      <div class="sym-bar-item" role="listitem">
+        <span class="sbi">🧴</span>
+        <span class="sbl">Mild Detergent</span>
+        <span class="sbm">pH Neutral</span>
+      </div>
+      <div class="sym-bar-item" role="listitem">
+        <span class="sbi">❌</span>
+        <span class="sbl">No Bleach</span>
+        <span class="sbm">Avoid Harsh</span>
+      </div>
+      <div class="sym-bar-item" role="listitem">
+        <span class="sbi">🧺</span>
+        <span class="sbl">No Machine</span>
+        <span class="sbm">Unless Stated</span>
+      </div>
+      <div class="sym-bar-item" role="listitem">
+        <span class="sbi">👗</span>
+        <span class="sbl">Fold to Store</span>
+        <span class="sbm">Use Muslin</span>
+      </div>
+      <div class="sym-bar-item" role="listitem">
+        <span class="sbi">🔵</span>
+        <span class="sbl">Test Colour</span>
+        <span class="sbm">Before Wash</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════
+     MAIN CONTENT
+══════════════════════════════════════════════════════════ -->
+<div class="container">
+  <div class="care-layout">
+
+    <!-- SIDEBAR TOC -->
+    <aside class="care-sidebar" aria-label="Table of contents">
+      <div class="care-toc">
+        <div class="care-toc-header"><i class="ri-booklet-line"></i> Jump To</div>
+        <ul class="care-toc-list">
+          <li><a href="#general-rules" class="active"><i class="ri-list-check-2"></i>General Rules</a></li>
+          <li><a href="#washing-guide"><i class="ri-droplet-line"></i>Washing Guide</a></li>
+          <li><a href="#fabric-care"><i class="ri-shirt-line"></i>By Fabric Type</a></li>
+          <li><a href="#ironing"><i class="ri-sun-line"></i>Ironing &amp; Drying</a></li>
+          <li><a href="#storage"><i class="ri-archive-drawer-line"></i>Storage Tips</a></li>
+          <li><a href="#seasonal"><i class="ri-calendar-line"></i>Seasonal Care</a></li>
+          <li><a href="#label-decoder"><i class="ri-price-tag-2-line"></i>Label Decoder</a></li>
+          <li><a href="#care-faq"><i class="ri-question-line"></i>FAQs</a></li>
+        </ul>
+      </div>
+
+      <div class="care-contact-box">
+        <h4>Need Help?</h4>
+        <p>Not sure about caring for a specific piece? Our team is happy to guide you.</p>
+        <a href="contact-us.html"><i class="ri-whatsapp-line"></i> WhatsApp Us</a>
+      </div>
+    </aside>
+
+    <!-- CONTENT -->
+    <main class="care-content">
+
+      <!-- ═══ 1. GENERAL RULES ═══ -->
+      <section class="care-section" id="general-rules">
+        <div class="care-section-header">
+          <div class="care-section-icon"><i class="ri-list-check-2"></i></div>
+          <h2>The Golden Rules of Handwoven Care<small>Follow these across all fabrics</small></h2>
+        </div>
+
+        <div class="care-highlight gold" style="margin-bottom:24px;">
+          <i class="ri-star-fill"></i>
+          <p><strong>Handwoven fabrics are living textiles.</strong> Unlike machine-made garments, they carry the natural oils of the artisan's hands, the mineral-rich dyes of the region, and the organic tension of the loom. Treat them with the gentleness you would give to a delicate heirloom.</p>
+        </div>
+
+        <div class="symbol-grid">
+          <div class="symbol-card do">
+            <div class="sc-icon-wrap"><span class="sc-icon">✋</span></div>
+            <div class="sc-label">Always Hand Wash</div>
+            <div class="sc-desc">Gentle hand washing preserves fibres and prevents snagging of woven threads</div>
+          </div>
+          <div class="symbol-card do">
+            <div class="sc-icon-wrap"><span class="sc-icon">🌊</span></div>
+            <div class="sc-label">Use Cold Water</div>
+            <div class="sc-desc">Cold water (≤30°C) prevents shrinkage and colour bleeding in natural dyes</div>
+          </div>
+          <div class="symbol-card do">
+            <div class="sc-icon-wrap"><span class="sc-icon">🧴</span></div>
+            <div class="sc-label">Mild Detergent</div>
+            <div class="sc-desc">Use a pH-neutral, gentle detergent. Baby shampoo works beautifully for silks</div>
+          </div>
+          <div class="symbol-card do">
+            <div class="sc-icon-wrap"><span class="sc-icon">🌿</span></div>
+            <div class="sc-label">Dry in Shade</div>
+            <div class="sc-desc">Dry flat or hang in shade. Direct sunlight fades natural and mineral dyes</div>
+          </div>
+          <div class="symbol-card dont">
+            <div class="sc-icon-wrap"><span class="sc-icon">❌</span></div>
+            <div class="sc-label">No Bleach Ever</div>
+            <div class="sc-desc">Bleach destroys natural fibres and permanently strips handcraft dyes</div>
+          </div>
+          <div class="symbol-card dont">
+            <div class="sc-icon-wrap"><span class="sc-icon">🧺</span></div>
+            <div class="sc-label">Avoid Machine Wash</div>
+            <div class="sc-desc">Agitation cycles break woven threads and distort the fabric's structure</div>
+          </div>
+          <div class="symbol-card dont">
+            <div class="sc-icon-wrap"><span class="sc-icon">💧</span></div>
+            <div class="sc-label">Don't Wring or Twist</div>
+            <div class="sc-desc">Press out water gently between two towels — never twist or wring wet fabric</div>
+          </div>
+          <div class="symbol-card dont">
+            <div class="sc-icon-wrap"><span class="sc-icon">🔥</span></div>
+            <div class="sc-label">No High Heat</div>
+            <div class="sc-desc">High heat from irons or dryers causes shrinkage and fibre damage</div>
+          </div>
+        </div>
+
+        <div class="care-highlight blue">
+          <i class="ri-information-line"></i>
+          <p><strong>First Wash Colour Test:</strong> For dark or deeply dyed pieces — Ajrakh, Indigo, Gond Art — dip a corner in cold water for 2 minutes. If colour runs significantly, opt for dry cleaning for the first wash, then hand wash thereafter.</p>
+        </div>
+      </section>
+
+      <!-- ═══ 2. WASHING GUIDE ═══ -->
+      <section class="care-section" id="washing-guide">
+        <div class="care-section-header">
+          <div class="care-section-icon"><i class="ri-droplet-line"></i></div>
+          <h2>Step-by-Step Washing Guide<small>The right way to wash your handwoven piece</small></h2>
+        </div>
+
+        <div class="wash-steps">
+          <div class="wash-step">
+            <div class="wash-step-num">1</div>
+            <div class="wash-step-icon">🪣</div>
+            <h4>Fill with Cold Water</h4>
+            <p>Fill a clean basin with cold water (≤30°C). Never use hot water for handwovens — it causes shrinkage and colour loss.</p>
+          </div>
+          <div class="wash-step">
+            <div class="wash-step-num">2</div>
+            <div class="wash-step-icon">🧴</div>
+            <h4>Add Mild Detergent</h4>
+            <p>Add 1–2 teaspoons of pH-neutral liquid detergent. For silks, use baby shampoo or a dedicated silk wash. Stir gently.</p>
+          </div>
+          <div class="wash-step">
+            <div class="wash-step-num">3</div>
+            <div class="wash-step-icon">✋</div>
+            <h4>Submerge &amp; Soak</h4>
+            <p>Turn the garment inside out. Submerge and gently swish for 2–3 minutes. Soak for no more than 5 minutes. Never scrub.</p>
+          </div>
+          <div class="wash-step">
+            <div class="wash-step-num">4</div>
+            <div class="wash-step-icon">🌊</div>
+            <h4>Rinse Thoroughly</h4>
+            <p>Rinse 2–3 times in fresh cold water until all soap is removed. Incomplete rinsing dulls the fabric's lustre over time.</p>
+          </div>
+          <div class="wash-step">
+            <div class="wash-step-num">5</div>
+            <div class="wash-step-icon">🧻</div>
+            <h4>Remove Excess Water</h4>
+            <p>Lay the garment flat on a clean dry towel. Roll the towel and press gently. Never wring or twist the fabric.</p>
+          </div>
+          <div class="wash-step">
+            <div class="wash-step-num">6</div>
+            <div class="wash-step-icon">🌿</div>
+            <h4>Dry in Shade</h4>
+            <p>Hang on a padded hanger or dry flat in a well-ventilated shaded area. Keep away from direct sunlight and heat sources.</p>
+          </div>
+          <div class="wash-step">
+            <div class="wash-step-num">7</div>
+            <div class="wash-step-icon">🌡️</div>
+            <h4>Iron While Damp</h4>
+            <p>Iron on low heat with a press cloth between iron and fabric. Iron on the wrong side for prints and embroidery.</p>
+          </div>
+          <div class="wash-step">
+            <div class="wash-step-num">8</div>
+            <div class="wash-step-icon">👗</div>
+            <h4>Fold &amp; Store</h4>
+            <p>Store folded in clean muslin or cotton cloth. Add neem leaves or a cedar block to deter insects naturally.</p>
+          </div>
+        </div>
+
+        <div class="care-highlight green">
+          <i class="ri-eco-line"></i>
+          <p><strong>Eco Tip:</strong> For lightly worn garments, air them out for a few hours rather than washing every time. Handwoven fabrics breathe naturally and often only need washing after 3–4 wears unless visibly soiled.</p>
+        </div>
+      </section>
+
+      <!-- ═══ 3. FABRIC-SPECIFIC CARE ═══ -->
+      <section class="care-section" id="fabric-care">
+        <div class="care-section-header">
+          <div class="care-section-icon"><i class="ri-shirt-line"></i></div>
+          <h2>Care by Fabric Type<small>Every weave has its own story and needs</small></h2>
+        </div>
+
+        <div class="care-highlight gold" style="margin-bottom:28px;">
+          <i class="ri-bookmark-line"></i>
+          <p>Find your fabric on the product label or in the product description page on our website. When in doubt, opt for dry cleaning for your first wash.</p>
+        </div>
+
+        <!-- CHANDERI SILK -->
+        <div class="fabric-card">
+          <div class="fabric-card-header">
+            <div class="fabric-card-icon" style="background:linear-gradient(135deg,#e9d5ff,#c4b5fd);">🪡</div>
+            <div class="fabric-card-title">
+              <div style="display:flex;align-items:center;gap:10px;margin-bottom:6px;">
+                <h3>Chanderi Silk</h3>
+                <span class="fabric-badge" style="background:#ede9fe;color:#6d28d9;">Premium Silk</span>
+              </div>
+              <p>The royal fabric of Madhya Pradesh — sheer, gossamer, woven with real gold or silver zari. Chanderi demands the most delicate care of all your collection.</p>
+            </div>
+          </div>
+          <div class="fabric-card-body">
+            <div class="fabric-col dos">
+              <div class="fabric-col-title do"><i class="ri-checkbox-circle-line"></i> Do This</div>
+              <ul>
+                <li><span class="li-dot">✓</span>Dry clean for first wash — always safest</li>
+                <li><span class="li-dot">✓</span>Hand wash in cold water with a capful of baby shampoo</li>
+                <li><span class="li-dot">✓</span>Submerge and gently press — no rubbing at all</li>
+                <li><span class="li-dot">✓</span>Dry flat on a clean white towel in shade</li>
+                <li><span class="li-dot">✓</span>Iron on the reverse side with a dry cloth in between</li>
+                <li><span class="li-dot">✓</span>Store in a cotton or muslin bag — never plastic</li>
+                <li><span class="li-dot">✓</span>Use mild steam iron on lowest silk setting</li>
+              </ul>
+            </div>
+            <div class="fabric-col donts">
+              <div class="fabric-col-title dont"><i class="ri-close-circle-line"></i> Never Do This</div>
+              <ul>
+                <li><span class="li-dot">✗</span>Machine wash — even on delicate cycle</li>
+                <li><span class="li-dot">✗</span>Wring or twist the wet fabric</li>
+                <li><span class="li-dot">✗</span>Soak for more than 5 minutes</li>
+                <li><span class="li-dot">✗</span>Use any bleach or brightening agent</li>
+                <li><span class="li-dot">✗</span>Dry in direct sunlight — it yellows the silk</li>
+                <li><span class="li-dot">✗</span>Iron directly on the right side of zari work</li>
+                <li><span class="li-dot">✗</span>Spray perfume directly onto silk</li>
+              </ul>
+            </div>
+          </div>
+          <div class="fabric-card-footer">
+            <i class="ri-lightbulb-line"></i>
+            <p><strong>Pro tip:</strong> To revive Chanderi's natural lustre, add a few drops of white vinegar to the final rinse water. It neutralises detergent residue and brings back the sheen. Rinse once more with plain water after.</p>
+          </div>
+        </div>
+
+        <!-- COTTON -->
+        <div class="fabric-card">
+          <div class="fabric-card-header">
+            <div class="fabric-card-icon" style="background:linear-gradient(135deg,#d1fae5,#6ee7b7);">🌱</div>
+            <div class="fabric-card-title">
+              <div style="display:flex;align-items:center;gap:10px;margin-bottom:6px;">
+                <h3>Cotton (Handblock &amp; Plain)</h3>
+                <span class="fabric-badge" style="background:#d1fae5;color:#065f46;">Easiest to Wash</span>
+              </div>
+              <p>Breathable, durable, and forgiving — handwoven cotton from Bagh, Bagru, Ajrakh and Kalamkari traditions. The most accessible fabric for regular care.</p>
+            </div>
+          </div>
+          <div class="fabric-card-body">
+            <div class="fabric-col dos">
+              <div class="fabric-col-title do"><i class="ri-checkbox-circle-line"></i> Do This</div>
+              <ul>
+                <li><span class="li-dot">✓</span>Hand wash or gentle machine cycle in a mesh bag</li>
+                <li><span class="li-dot">✓</span>Cold or lukewarm water (30–40°C) works well</li>
+                <li><span class="li-dot">✓</span>Mild detergent — liquid preferred over powder</li>
+                <li><span class="li-dot">✓</span>First wash: add a tablespoon of salt to cold water to set dye</li>
+                <li><span class="li-dot">✓</span>Iron while slightly damp at medium heat — cotton loves it</li>
+                <li><span class="li-dot">✓</span>Dry flat or on a hanger in shade or gentle sun</li>
+              </ul>
+            </div>
+            <div class="fabric-col donts">
+              <div class="fabric-col-title dont"><i class="ri-close-circle-line"></i> Never Do This</div>
+              <ul>
+                <li><span class="li-dot">✗</span>Hot water washes — causes significant shrinkage in handwovens</li>
+                <li><span class="li-dot">✗</span>Bleach or strong detergents on block-printed fabrics</li>
+                <li><span class="li-dot">✗</span>Extended soaking (more than 15 minutes)</li>
+                <li><span class="li-dot">✗</span>Tumble dry — it causes pilling in handwoven cotton</li>
+                <li><span class="li-dot">✗</span>Wash separately — always wash dark colours alone first time</li>
+              </ul>
+            </div>
+          </div>
+          <div class="fabric-card-footer">
+            <i class="ri-lightbulb-line"></i>
+            <p><strong>Pro tip:</strong> Bagh and Bagru printed cottons contain natural mineral dyes. Wash with 2 teaspoons of <strong>salt added to the first wash water</strong> — this locks the dye into the fibres permanently and prevents bleeding in future washes.</p>
+          </div>
+        </div>
+
+        <!-- MAHESHWARI SILK -->
+        <div class="fabric-card">
+          <div class="fabric-card-header">
+            <div class="fabric-card-icon" style="background:linear-gradient(135deg,#fef3c7,#fde68a);">✨</div>
+            <div class="fabric-card-title">
+              <div style="display:flex;align-items:center;gap:10px;margin-bottom:6px;">
+                <h3>Maheshwari Silk</h3>
+                <span class="fabric-badge" style="background:#fef3c7;color:#92400e;">GI-Tagged Heritage</span>
+              </div>
+              <p>Woven on the banks of the Narmada in Maheshwar, MP — lighter than Chanderi but richer in texture. A silk-cotton blend that balances elegance with wearability.</p>
+            </div>
+          </div>
+          <div class="fabric-card-body">
+            <div class="fabric-col dos">
+              <div class="fabric-col-title do"><i class="ri-checkbox-circle-line"></i> Do This</div>
+              <ul>
+                <li><span class="li-dot">✓</span>Dry clean recommended for GI-tagged pieces</li>
+                <li><span class="li-dot">✓</span>Hand wash with silk-specific detergent if needed</li>
+                <li><span class="li-dot">✓</span>Cold water only — silk threads shrink in warm water</li>
+                <li><span class="li-dot">✓</span>Press out water gently — never wring</li>
+                <li><span class="li-dot">✓</span>Dry on a muslin cloth in the shade</li>
+                <li><span class="li-dot">✓</span>Store with silica gel packets to prevent moisture damage</li>
+              </ul>
+            </div>
+            <div class="fabric-col donts">
+              <div class="fabric-col-title dont"><i class="ri-close-circle-line"></i> Never Do This</div>
+              <ul>
+                <li><span class="li-dot">✗</span>Machine wash under any settings</li>
+                <li><span class="li-dot">✗</span>Use enzyme-based detergents — they digest silk proteins</li>
+                <li><span class="li-dot">✗</span>Store in plastic bags — silk needs to breathe</li>
+                <li><span class="li-dot">✗</span>Fold on the same crease repeatedly — it weakens fibres</li>
+                <li><span class="li-dot">✗</span>Hang heavily bordered sarees — drape weight distorts selvage</li>
+              </ul>
+            </div>
+          </div>
+          <div class="fabric-card-footer">
+            <i class="ri-lightbulb-line"></i>
+            <p><strong>Pro tip:</strong> <strong>Refold sarees differently each time</strong> you store them. Folding on the same crease repeatedly weakens the silk threads at that point. Change the fold direction every 2–3 months.</p>
+          </div>
+        </div>
+
+        <!-- MODAL SILK -->
+        <div class="fabric-card">
+          <div class="fabric-card-header">
+            <div class="fabric-card-icon" style="background:linear-gradient(135deg,#fce7f3,#f9a8d4);">🌸</div>
+            <div class="fabric-card-title">
+              <div style="display:flex;align-items:center;gap:10px;margin-bottom:6px;">
+                <h3>Modal &amp; Tussar Silk</h3>
+                <span class="fabric-badge" style="background:#fce7f3;color:#9d174d;">Natural Fibre</span>
+              </div>
+              <p>Tussar is the wild silk of the forest, with a textured, earthy natural beauty. Modal is regenerated from beech wood — incredibly soft, drapes like water.</p>
+            </div>
+          </div>
+          <div class="fabric-card-body">
+            <div class="fabric-col dos">
+              <div class="fabric-col-title do"><i class="ri-checkbox-circle-line"></i> Do This</div>
+              <ul>
+                <li><span class="li-dot">✓</span>Hand wash in cool water with mild liquid soap</li>
+                <li><span class="li-dot">✓</span>Modal can handle a gentle machine cycle in a mesh bag</li>
+                <li><span class="li-dot">✓</span>Dry flat to maintain shape — Tussar distorts on hangers</li>
+                <li><span class="li-dot">✓</span>Iron Tussar on medium — it softens beautifully with heat</li>
+                <li><span class="li-dot">✓</span>Modal — low iron setting, it's heat-sensitive</li>
+              </ul>
+            </div>
+            <div class="fabric-col donts">
+              <div class="fabric-col-title dont"><i class="ri-close-circle-line"></i> Never Do This</div>
+              <ul>
+                <li><span class="li-dot">✗</span>Tussar is NOT machine washable — handwash only</li>
+                <li><span class="li-dot">✗</span>Use hot iron on Modal — it melts synthetic blends</li>
+                <li><span class="li-dot">✗</span>Hang Tussar sarees — the weight elongates the fabric</li>
+                <li><span class="li-dot">✗</span>Bleach or brightening agents on natural-coloured Tussar</li>
+              </ul>
+            </div>
+          </div>
+          <div class="fabric-card-footer">
+            <i class="ri-lightbulb-line"></i>
+            <p><strong>Pro tip:</strong> Tussar silk has a naturally matte, textured finish. This is a feature, not a flaw. <strong>Do not attempt to increase its sheen</strong> with harsh conditioners or chemical treatments — they strip the natural fibre character.</p>
+          </div>
+        </div>
+
+        <!-- TEMPERATURE CHART -->
+        <div class="temp-table-wrap">
+          <table class="temp-table">
+            <thead>
+              <tr>
+                <th>Fabric</th>
+                <th>Wash Temp</th>
+                <th>Method</th>
+                <th>Dry Method</th>
+                <th>Iron Setting</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Chanderi Silk</td>
+                <td><span class="temp-badge temp-cold">Cold ≤25°C</span></td>
+                <td>Hand wash / Dry clean</td>
+                <td>Flat in shade</td>
+                <td><span class="temp-badge temp-cold">Low / Silk</span></td>
+              </tr>
+              <tr>
+                <td>Maheshwari Silk</td>
+                <td><span class="temp-badge temp-cold">Cold ≤25°C</span></td>
+                <td>Dry clean preferred</td>
+                <td>Flat in shade</td>
+                <td><span class="temp-badge temp-cold">Low / Silk</span></td>
+              </tr>
+              <tr>
+                <td>Cotton (Handblock)</td>
+                <td><span class="temp-badge temp-cool">30–40°C</span></td>
+                <td>Hand wash</td>
+                <td>Shade / Gentle sun</td>
+                <td><span class="temp-badge temp-warm">Medium</span></td>
+              </tr>
+              <tr>
+                <td>Modal Silk</td>
+                <td><span class="temp-badge temp-cold">Cold ≤30°C</span></td>
+                <td>Hand wash</td>
+                <td>Flat in shade</td>
+                <td><span class="temp-badge temp-cold">Low</span></td>
+              </tr>
+              <tr>
+                <td>Tussar Silk</td>
+                <td><span class="temp-badge temp-cold">Cold ≤25°C</span></td>
+                <td>Hand wash only</td>
+                <td>Flat in shade</td>
+                <td><span class="temp-badge temp-cool">Medium</span></td>
+              </tr>
+              <tr>
+                <td>Linen</td>
+                <td><span class="temp-badge temp-cool">30°C</span></td>
+                <td>Hand or gentle machine</td>
+                <td>Shade</td>
+                <td><span class="temp-badge temp-warm">Medium-High</span></td>
+              </tr>
+              <tr>
+                <td>Kota Doria</td>
+                <td><span class="temp-badge temp-cold">Cold ≤25°C</span></td>
+                <td>Hand wash only</td>
+                <td>Flat in shade</td>
+                <td><span class="temp-badge temp-cold">Low</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ═══ 4. IRONING & DRYING ═══ -->
+      <section class="care-section" id="ironing">
+        <div class="care-section-header">
+          <div class="care-section-icon"><i class="ri-sun-line"></i></div>
+          <h2>Ironing &amp; Drying<small>Get the perfect drape every time</small></h2>
+        </div>
+
+        <div class="policy-grid" style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:20px;">
+          <div style="background:#fff;border:1px solid var(--loom-border);border-radius:var(--radius);padding:24px;">
+            <div style="font-size:28px;margin-bottom:12px;">🌡️</div>
+            <h4 style="font-size:16px;font-weight:700;margin-bottom:10px;">Ironing Do's</h4>
+            <ul style="list-style:none;display:flex;flex-direction:column;gap:10px;">
+              <li style="display:flex;gap:10px;font-size:13.5px;color:var(--loom-text-muted);">
+                <span style="color:#16a34a;font-size:16px;flex-shrink:0;">✓</span> Always iron on the reverse (wrong) side
+              </li>
+              <li style="display:flex;gap:10px;font-size:13.5px;color:var(--loom-text-muted);">
+                <span style="color:#16a34a;font-size:16px;flex-shrink:0;">✓</span> Use a pressing cloth between iron and fabric
+              </li>
+              <li style="display:flex;gap:10px;font-size:13.5px;color:var(--loom-text-muted);">
+                <span style="color:#16a34a;font-size:16px;flex-shrink:0;">✓</span> Iron silks while slightly damp for best results
+              </li>
+              <li style="display:flex;gap:10px;font-size:13.5px;color:var(--loom-text-muted);">
+                <span style="color:#16a34a;font-size:16px;flex-shrink:0;">✓</span> Use a steam iron on low setting for stubborn creases
+              </li>
+              <li style="display:flex;gap:10px;font-size:13.5px;color:var(--loom-text-muted);">
+                <span style="color:#16a34a;font-size:16px;flex-shrink:0;">✓</span> Iron embroidery and zari work face-down on a towel
+              </li>
+            </ul>
+          </div>
+          <div style="background:#fff;border:1px solid var(--loom-border);border-radius:var(--radius);padding:24px;">
+            <div style="font-size:28px;margin-bottom:12px;">🌿</div>
+            <h4 style="font-size:16px;font-weight:700;margin-bottom:10px;">Drying Do's</h4>
+            <ul style="list-style:none;display:flex;flex-direction:column;gap:10px;">
+              <li style="display:flex;gap:10px;font-size:13.5px;color:var(--loom-text-muted);">
+                <span style="color:#16a34a;font-size:16px;flex-shrink:0;">✓</span> Dry flat on a clean dry towel for delicate silks
+              </li>
+              <li style="display:flex;gap:10px;font-size:13.5px;color:var(--loom-text-muted);">
+                <span style="color:#16a34a;font-size:16px;flex-shrink:0;">✓</span> Hang cotton on a padded or wide hanger
+              </li>
+              <li style="display:flex;gap:10px;font-size:13.5px;color:var(--loom-text-muted);">
+                <span style="color:#16a34a;font-size:16px;flex-shrink:0;">✓</span> Keep in a well-ventilated, shaded area
+              </li>
+              <li style="display:flex;gap:10px;font-size:13.5px;color:var(--loom-text-muted);">
+                <span style="color:#16a34a;font-size:16px;flex-shrink:0;">✓</span> Turn garments inside-out while drying
+              </li>
+              <li style="display:flex;gap:10px;font-size:13.5px;color:var(--loom-text-muted);">
+                <span style="color:#16a34a;font-size:16px;flex-shrink:0;">✓</span> Ensure fabric is fully dry before storing to prevent mildew
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="care-highlight red">
+          <i class="ri-error-warning-line"></i>
+          <p><strong>Never dry-iron any handwoven silk directly.</strong> The concentrated heat scorches silk and creates permanent shiny patches that cannot be removed. Always use a damp pressing cloth or gentle steam.</p>
+        </div>
+      </section>
+
+      <!-- ═══ 5. STORAGE ═══ -->
+      <section class="care-section" id="storage">
+        <div class="care-section-header">
+          <div class="care-section-icon"><i class="ri-archive-drawer-line"></i></div>
+          <h2>Storage Tips<small>How to keep your pieces beautiful between wears</small></h2>
+        </div>
+
+        <div class="storage-grid">
+          <div class="storage-card">
+            <div class="storage-card-icon">🧻</div>
+            <h4>Wrap in Muslin</h4>
+            <p>Store each saree or garment individually wrapped in soft cotton muslin or a clean white cotton cloth. This protects against dust, moisture, and colour transfer between garments.</p>
+          </div>
+          <div class="storage-card">
+            <div class="storage-card-icon">🌿</div>
+            <h4>Use Natural Pest Repellents</h4>
+            <p>Place dried neem leaves, lavender sachets, or cedar wood blocks in your wardrobe. These repel moths and silverfish naturally without harsh chemicals that damage fabric.</p>
+          </div>
+          <div class="storage-card">
+            <div class="storage-card-icon">🔄</div>
+            <h4>Refold Periodically</h4>
+            <p>Every 2–3 months, take out your stored sarees and refold them differently. This prevents permanent crease lines forming at the same fold point, which weakens silk fibres over time.</p>
+          </div>
+          <div class="storage-card">
+            <div class="storage-card-icon">💧</div>
+            <h4>Control Humidity</h4>
+            <p>Add silica gel packets to your storage drawer. High humidity causes silk to yellow and cotton to develop mildew. Ideal storage humidity is 40–60% — avoid damp areas like basements.</p>
+          </div>
+          <div class="storage-card">
+            <div class="storage-card-icon">🌑</div>
+            <h4>Avoid Direct Light</h4>
+            <p>Store in dark drawers or cloth bags. Prolonged exposure to light (even artificial) causes natural dyes to fade. Keep sarees in a drawer or covered wardrobe, not on open shelves.</p>
+          </div>
+          <div class="storage-card">
+            <div class="storage-card-icon">🏷️</div>
+            <h4>Label Your Collection</h4>
+            <p>Attach a small cloth tag to each piece noting the fabric type and date of last wash. This helps you track care intervals and ensures you always use the right washing method for each piece.</p>
+          </div>
+        </div>
+
+        <div class="care-highlight gold" style="margin-top:24px;">
+          <i class="ri-gem-line"></i>
+          <p><strong>Heirloom Storage for Silk Sarees:</strong> Roll silk sarees loosely around a muslin-covered cardboard tube (acid-free), then wrap the whole roll in a cotton cloth. This is the museum-quality technique that preserves silk sarees for 50+ years without crease damage.</p>
+        </div>
+      </section>
+
+      <!-- ═══ 6. SEASONAL CARE ═══ -->
+      <section class="care-section" id="seasonal">
+        <div class="care-section-header">
+          <div class="care-section-icon"><i class="ri-calendar-line"></i></div>
+          <h2>Seasonal Care Calendar<small>India's seasons demand different care strategies</small></h2>
+        </div>
+
+        <div class="season-grid">
+          <div class="season-card monsoon">
+            <div class="season-card-icon">🌧️</div>
+            <h4>Monsoon (June – September)</h4>
+            <ul>
+              <li>Air out stored silks every 2 weeks to prevent mildew</li>
+              <li>Add extra silica gel packs to drawers during peak humidity</li>
+              <li>Dry garments with a fan — natural drying takes longer in humidity</li>
+              <li>Never store a slightly damp garment — mildew forms in 48 hrs</li>
+              <li>Lavender sachets work especially well against monsoon insects</li>
+            </ul>
+          </div>
+          <div class="season-card summer">
+            <div class="season-card-icon">☀️</div>
+            <h4>Summer (March – June)</h4>
+            <ul>
+              <li>Wash cotton more frequently due to perspiration — always cold wash</li>
+              <li>Do not dry silk in direct afternoon sun — it yellows rapidly</li>
+              <li>Iron in the early morning when fabric retains some cool moisture</li>
+              <li>Store silks in airtight cloth bags away from AC vents (very dry air)</li>
+              <li>Check stored sarees for fading every month</li>
+            </ul>
+          </div>
+          <div class="season-card winter">
+            <div class="season-card-icon">❄️</div>
+            <h4>Winter (November – February)</h4>
+            <ul>
+              <li>Increase drying time — silks dry slowly in cool dry air</li>
+              <li>Iron silks on slightly higher (but still low) setting in winter</li>
+              <li>Bring stored silk sarees out and air them for 2–3 hours in mild sun</li>
+              <li>Perfect season to re-examine your collection and repair fraying borders</li>
+              <li>Store lighter summer sarees with extra protection from dryness</li>
+            </ul>
+          </div>
+          <div class="season-card festive">
+            <div class="season-card-icon">✨</div>
+            <h4>Pre-Festive Prep</h4>
+            <ul>
+              <li>Air and lightly steam stored sarees 2 days before wearing</li>
+              <li>Spot-treat any storage crease with a damp pressing cloth</li>
+              <li>Apply an extremely diluted fabric conditioner rinse to restore drape</li>
+              <li>Do not wash new pieces just before an event — let the fabric settle</li>
+              <li>Hang the saree on a padded hanger overnight for creases to fall out</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- ═══ 7. LABEL DECODER ═══ -->
+      <section class="care-section" id="label-decoder">
+        <div class="care-section-header">
+          <div class="care-section-icon"><i class="ri-price-tag-2-line"></i></div>
+          <h2>Care Label Decoder<small>What those symbols actually mean</small></h2>
+        </div>
+
+        <p style="font-size:14px;color:var(--loom-text-muted);margin-bottom:20px;line-height:1.75;">
+          Every Loom Indica garment includes a care label with international symbols. Here's a guide to what each symbol means for your handwoven pieces.
+        </p>
+
+        <div class="label-decoder">
+          <div class="label-item">
+            <div class="label-symbol">🫧</div>
+            <div class="li-name">Hand Wash Only</div>
+            <div class="li-desc">Wash by hand in cold water only. No machine.</div>
+          </div>
+          <div class="label-item">
+            <div class="label-symbol">🌊</div>
+            <div class="li-name">Cold Wash 30°C</div>
+            <div class="li-desc">Maximum 30°C. Delicate or synthetic cycle.</div>
+          </div>
+          <div class="label-item">
+            <div class="label-symbol">🧪</div>
+            <div class="li-name">Dry Clean Only</div>
+            <div class="li-desc">Professional dry cleaning required. No water.</div>
+          </div>
+          <div class="label-item">
+            <div class="label-symbol">🌿</div>
+            <div class="li-name">Dry Flat</div>
+            <div class="li-desc">Lay flat to dry. Do not hang — prevents distortion.</div>
+          </div>
+          <div class="label-item">
+            <div class="label-symbol">🌡️</div>
+            <div class="li-name">Low Iron</div>
+            <div class="li-desc">Iron at low temperature. Use press cloth.</div>
+          </div>
+          <div class="label-item">
+            <div class="label-symbol">💨</div>
+            <div class="li-name">No Tumble Dry</div>
+            <div class="li-desc">Do not put in a clothes dryer. Damages fibres.</div>
+          </div>
+          <div class="label-item">
+            <div class="label-symbol">❌</div>
+            <div class="li-name">No Bleach</div>
+            <div class="li-desc">No bleaching agents of any kind. Destroys dyes.</div>
+          </div>
+          <div class="label-item">
+            <div class="label-symbol">♻️</div>
+            <div class="li-name">Natural Fibre</div>
+            <div class="li-desc">Made from natural fibres. Biodegradable. Handle gently.</div>
+          </div>
+          <div class="label-item">
+            <div class="label-symbol">☁️</div>
+            <div class="li-name">Line Dry</div>
+            <div class="li-desc">Hang on a line to dry in shade, away from direct sun.</div>
+          </div>
+          <div class="label-item">
+            <div class="label-symbol">💧</div>
+            <div class="li-name">Damp Cloth Only</div>
+            <div class="li-desc">Spot clean with a lightly damp cloth only.</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ═══ 8. FAQ ═══ -->
+      <section class="care-section" id="care-faq">
+        <div class="care-section-header">
+          <div class="care-section-icon"><i class="ri-question-line"></i></div>
+          <h2>Frequently Asked Questions<small>Answers to the most common care questions</small></h2>
+        </div>
+
+        <div id="faqList">
+          <div class="faq-item open">
+            <div class="faq-q" onclick="toggleFaq(this)">
+              <span>My saree's colour bled when I washed it for the first time. Is it defective?</span>
+              <i class="faq-icon ri-add-line"></i>
+            </div>
+            <div class="faq-a">
+              <p>Absolutely not — this is completely normal and expected for naturally dyed handwoven fabrics. Mineral dyes (used in Bagh, Ajrakh, Indigo Dabu) and some vegetable dyes have "excess dye" that releases in the first 1–2 washes. <strong>Wash the first time with 1 tablespoon of salt in cold water</strong>, then rinse with a small amount of white vinegar in the final rinse. Colour stabilises completely after 2–3 washes.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <div class="faq-q" onclick="toggleFaq(this)">
+              <span>Can I use a washing machine on "delicate" or "silk" cycle?</span>
+              <i class="faq-icon ri-add-line"></i>
+            </div>
+            <div class="faq-a">
+              <p>For plain handwoven cottons in a mesh laundry bag — yes, a delicate machine cycle (cold water, no spin) is acceptable. <strong>For any silk — Chanderi, Maheshwari, Tussar, Modal — absolutely never use a machine.</strong> The centrifugal force of even the gentlest spin cycle stretches and distorts silk threads permanently. Always hand wash silks.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <div class="faq-q" onclick="toggleFaq(this)">
+              <span>My Chanderi saree has a stain. How do I treat it without ruining the fabric?</span>
+              <i class="faq-icon ri-add-line"></i>
+            </div>
+            <div class="faq-a">
+              <p>Act immediately — the longer a stain sits, the harder it is to remove. <strong>Do not rub.</strong> For food stains: blot with a clean white cloth to absorb the stain, then apply a tiny amount of baby shampoo diluted in cold water using a soft brush. Work from the outer edge inward. Rinse with cold water. For grease: apply a tiny amount of cornstarch, let sit for 30 minutes, brush off gently, then wash normally. For stubborn stains on silk, always go to a professional dry cleaner who specialises in silk.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <div class="faq-q" onclick="toggleFaq(this)">
+              <span>How often should I wash handwoven sarees?</span>
+              <i class="faq-icon ri-add-line"></i>
+            </div>
+            <div class="faq-a">
+              <p>Far less often than you might think. Handwoven silk sarees worn for 3–4 hours at a function don't need to be washed — <strong>air them out overnight on a padded hanger</strong> and store. Reserve washing for when the saree is visibly soiled or has absorbed sweat/perfume. Over-washing is one of the most common ways sarees lose their lustre and texture. Cotton kurtas worn for daily wear can be washed after each use.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <div class="faq-q" onclick="toggleFaq(this)">
+              <span>What should I do if silverfish or moths have damaged my saree?</span>
+              <i class="faq-icon ri-add-line"></i>
+            </div>
+            <div class="faq-a">
+              <p>First, isolate the affected piece immediately to prevent spreading to other garments. For small holes or fraying caused by insects, take the saree to a specialist silk weaver for invisible mending — many sarees can be beautifully restored. To prevent future damage: place dried neem leaves, camphor blocks, or lavender sachets in your wardrobe, ensure proper ventilation, and never store sarees that haven't been fully dried and cleaned. Insects are attracted to residual starch and body oils.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <div class="faq-q" onclick="toggleFaq(this)">
+              <span>Can I have my saree dry-cleaned at any laundry?</span>
+              <i class="faq-icon ri-add-line"></i>
+            </div>
+            <div class="faq-a">
+              <p>Not all dry cleaners understand handwoven fabrics. We recommend finding a dry cleaner who <strong>specifically mentions experience with silk sarees or bridal wear</strong>. Show them the fabric type and any zari work before leaving the piece. Ask them explicitly: "Do you use perchloro-ethylene solvent?" — this is safe for most silks. Avoid laundries that use steam machines for silk — the pressure can crush zari. Always inspect the saree before accepting it back.</p>
+            </div>
+          </div>
+        </div>
+
+        <div style="margin-top:24px;background:#fff;border:1px solid var(--loom-border);border-radius:var(--radius);padding:24px;display:flex;align-items:center;gap:18px;flex-wrap:wrap;">
+          <div style="font-size:36px;flex-shrink:0;">💬</div>
+          <div style="flex:1;">
+            <h4 style="font-size:16px;font-weight:700;margin-bottom:5px;">Still have questions about your specific piece?</h4>
+            <p style="font-size:13.5px;color:var(--loom-text-muted);line-height:1.65;">Share the product name with us and our care experts will give you specific guidance — completely free.</p>
+          </div>
+          <a href="contact-us.html" style="display:inline-flex;align-items:center;gap:8px;background:var(--loom-primary);color:#fff;padding:11px 24px;border-radius:8px;font-weight:700;font-size:14px;flex-shrink:0;transition:var(--transition);"
+             onmouseover="this.style.background='var(--loom-primary-dark)'" onmouseout="this.style.background='var(--loom-primary)'">
+            <i class="ri-customer-service-line"></i> Ask Our Experts
+          </a>
+        </div>
+      </section>
+
+    </main><!-- /care-content -->
+  </div><!-- /care-layout -->
+</div><!-- /container -->
+
+<!-- NEWSLETTER -->
+<section class="li-newsletter">
+  <div class="container">
+    <div class="li-newsletter-inner">
+      <div style="display:inline-flex;align-items:center;gap:8px;color:var(--loom-accent-light);font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;margin-bottom:14px;">✦ Stay Connected ✦</div>
+      <h2>The Loom Letter</h2>
+      <p>Stories from the loom, care tips, new arrivals &amp; exclusive subscriber discounts — straight to your inbox.</p>
+      <form class="li-newsletter-form" id="loom-newsletter-form">
+        <input type="email" placeholder="Your email address" required>
+        <button type="submit">Subscribe</button>
+      </form>
+      <div class="li-newsletter-note">No spam. Unsubscribe anytime.</div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<div id="footer-container"></div>
+
+<!-- MOBILE NAV -->
+<nav class="li-mobile-nav">
+    <ul>
+        <!-- <li><a href="index.html"><i class="ri-home-line"></i>Home</a></li> -->
+         <a href="index.html" class="li-action-btn">
+            <i class="ri-home-line"></i>
+            <span class="li-action-label">Home</span>
+          </a>
+        <!-- <li><a href="shop.html"><i class="ri-store-line"></i>Shop</a></li> -->
+         <a href="shop.html" class="li-action-btn">
+            <i class="ri-store-line"></i>
+            <span class="li-action-label">Account</span>
+          </a>
+        <!-- <li><a href="wishlist.html"><i class="ri-heart-line"></i>Wishlist</a></li> -->
+         <a href="wishlist.html" class="li-action-btn">
+            <i class="ri-heart-line"></i>
+            <span class="li-action-label">Wishlist</span>
+            <span class="li-badge loom-wishlist-count" style="display:none">0</span>
+          </a>
+        <!-- <li><a href="cart.html"><i class="ri-shopping-bag-line"></i>Cart</a></li> -->
+          <a href="cart.html" class="li-action-btn">
+            <i class="ri-shopping-bag-line"></i>
+            <span class="li-action-label">Cart</span>
+            <span class="li-badge loom-cart-count" style="display:none">0</span>
+          </a>
+        <!-- <li><a href="user-dashboard.html"><i class="ri-user-line"></i>Account</a></li> -->
+         <a href="user-dashboard.html" class="li-action-btn">
+            <i class="ri-user-line"></i>
+            <span class="li-action-label">Account</span>
+          </a>
+    </ul>
+    <!-- <div class="li-header-actions">
+          <a href="wishlist.html" class="li-action-btn">
+            <i class="ri-heart-line"></i>
+            <span class="li-action-label">Wishlist</span>
+            <span class="li-badge loom-wishlist-count" style="display:none">0</span>
+          </a>
+          <a href="cart.html" class="li-action-btn">
+            <i class="ri-shopping-bag-line"></i>
+            <span class="li-action-label">Cart</span>
+            <span class="li-badge loom-cart-count" style="display:none">0</span>
+          </a>
+          <a href="user-dashboard.html" class="li-action-btn">
+            <i class="ri-user-line"></i>
+            <span class="li-action-label">Account</span>
+          </a>
+        </div> -->
+</nav>
+
+<div id="loom-toast-container" aria-live="polite"></div>
+
+<!-- SCRIPTS -->
+ 
+<script src="../assets/js/loom-api.js"></script>
+<script src="../assets/js/loom-store.js"></script>
+<script src="../assets/js/loom-nav.js"></script>
+<script src="../assets/js/loom-wishlist.js"></script>
+
+<script>
+  fetch('footer.html')
+  .then(res => res.text())
+  .then(data => {
+    document.getElementById('footer-container').innerHTML = data;
+  });
+/* ── Mobile Drawer ──────────────────────────────── */
+// const menuBtn    = document.getElementById('liBtnMenu');
+// const drawerEl   = document.getElementById('mobileDrawer');
+// const closeBtn   = document.getElementById('drawerClose');
+const overlayEl  = document.getElementById('drawerOverlay');
+const openDrwr   = () => { drawerEl.classList.add('open');   overlayEl.classList.add('open');   document.body.style.overflow = 'hidden'; };
+const closeDrwr  = () => { drawerEl.classList.remove('open'); overlayEl.classList.remove('open'); document.body.style.overflow = ''; };
+menuBtn?.addEventListener('click', openDrwr);
+closeBtn?.addEventListener('click', closeDrwr);
+overlayEl?.addEventListener('click', closeDrwr);
+
+/* ── FAQ Accordion ──────────────────────────────── */
+function toggleFaq(btn) {
+  const item = btn.closest('.faq-item');
+  const isOpen = item.classList.contains('open');
+  // Close all
+  document.querySelectorAll('.faq-item.open').forEach(el => el.classList.remove('open'));
+  // Open clicked unless it was already open
+  if (!isOpen) item.classList.add('open');
+}
+
+/* ── Sticky TOC Active State ────────────────────── */
+const tocLinks  = document.querySelectorAll('.care-toc-list a');
+const sections  = document.querySelectorAll('.care-section');
+function updateTOC() {
+  let current = '';
+  sections.forEach(s => { if (window.scrollY >= s.offsetTop - 120) current = s.id; });
+  tocLinks.forEach(link => link.classList.toggle('active', link.getAttribute('href') === '#' + current));
+}
+window.addEventListener('scroll', updateTOC, { passive: true });
+updateTOC();
+
+/* ── Header Search ──────────────────────────────── */
+document.getElementById('header-search')?.addEventListener('keydown', e => {
+  if (e.key === 'Enter') {
+    const q = e.target.value.trim();
+    if (q) window.location.href = `shop.html?q=${encodeURIComponent(q)}`;
+  }
+});
+
+/* ── Newsletter ─────────────────────────────────── */
+document.getElementById('loom-newsletter-form')?.addEventListener('submit', async e => {
+  e.preventDefault();
+  const email = e.target.querySelector('input[type=email]').value.trim();
+  const btn   = e.target.querySelector('button');
+  const orig  = btn.textContent;
+  btn.disabled = true; btn.textContent = 'Subscribing…';
+  try {
+    if (window.LoomAPI) await LoomAPI.Newsletter.subscribe(email);
+    btn.textContent = '✓ Subscribed!';
+    e.target.reset();
+  } catch { btn.textContent = 'Try again'; }
+  setTimeout(() => { btn.disabled = false; btn.textContent = orig; }, 3000);
+});
+
+/* ── Nav build ──────────────────────────────────── */
+document.addEventListener('DOMContentLoaded', async () => {
+  try {
+    if (window.LoomAPI) {
+      const data = await LoomAPI.Categories.all().catch(() => null);
+      const cats  = data?.results || data?.data || data || [];
+      if (cats.length && typeof buildNav === 'function') {
+        await buildNav(cats);
+        if (typeof buildDrawer === 'function') buildDrawer(cats);
+        const catSel = document.getElementById('searchCatFilter');
+        if (catSel) cats.forEach(c => {
+          const o = document.createElement('option');
+          o.value = c.slug || c.id; o.textContent = c.name;
+          catSel.appendChild(o);
+        });
+      }
+    }
+  } catch(e) { console.warn('[Nav]', e.message); }
+  window.LoomWishlist?.updateWishlistBadge?.();
+});
+
+/* ── Page Loader ────────────────────────────────── */
+setTimeout(() => document.getElementById('pageLoader')?.classList.add('hidden'), 600);
+window.addEventListener('load', () => setTimeout(() => document.getElementById('pageLoader')?.classList.add('hidden'), 300));
+</script>
+</body>
+</html>
