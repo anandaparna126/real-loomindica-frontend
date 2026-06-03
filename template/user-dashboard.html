@@ -3121,7 +3121,7 @@ a.order-item-img-wrap:hover img { opacity: .82; }
         <i class="ri-information-line"></i>
 
         <div>
-          Returns are accepted only within 24 hours of delivery.
+          Returns are accepted only within 48 hours of delivery.
           Products must be unused with original packaging and tags intact.
         </div>
 
@@ -3515,7 +3515,7 @@ function buildOrderActionButtons(order) {
 
             <p>
               Returns and exchanges are accepted only within
-              24 hours of delivery as per our handcrafted textile policy.
+              48 hours of delivery as per our handcrafted textile policy.
             </p>
 
             <p>
@@ -3699,7 +3699,7 @@ function isReturnEligible(deliveredAt) {
   const diffHours =
     (now - deliveredDate) / (1000 * 60 * 60);
 
-  return diffHours <= 24;
+  return diffHours <= 48;
 }
 
 

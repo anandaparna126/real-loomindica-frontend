@@ -1365,81 +1365,39 @@ img{max-width:100%;display:block} a{text-decoration:none}
 </div>
 
 <!-- FOOTER -->
-<footer class="li-footer">
-  <div class="container">
-    <div class="li-footer-grid">
-      <div>
-        <div class="li-footer-logo"><img src="../assets/images/logo/loom-logo.jpg" alt="Loom Indica" onerror="this.style.display='none'"></div>
-        <p class="li-footer-desc">Loom Indica celebrates India's weaving heritage — handwoven textiles from master artisans delivered to your door.</p>
-        <div class="li-footer-socials">
-          <a href="https://www.instagram.com/loomindica/" class="li-social" target="_blank"><i class="ri-instagram-line"></i></a>
-          <a href="https://www.facebook.com/Loomindicacom-103826158414314/" class="li-social" target="_blank"><i class="ri-facebook-box-line"></i></a>
-          <a href="https://in.pinterest.com/LoomIndica/_saved/" class="li-social" target="_blank"><i class="ri-pinterest-line"></i></a>
-          <a href="https://www.youtube.com/channel/UCdUDmDih9f21SIwk2RV291Q" class="li-social" target="_blank"><i class="ri-youtube-line"></i></a>
-        </div>
-      </div>
-      <div class="li-footer-col">
-        <h5>Shop</h5>
-        <ul>
-          <li><a href="shop.html?category=saree">Sarees</a></li>
-          <li><a href="shop.html?category=fabrics">Fabrics</a></li>
-          <li><a href="shop.html?category=dupatta--stole">Dupattas</a></li>
-          <li><a href="shop.html?sort=new">New Arrivals</a></li>
-          <li><a href="shop.html?sort=sale">Sale</a></li>
-        </ul>
-      </div>
-      <div class="li-footer-col">
-        <h5>Company</h5>
-        <ul>
-          <li><a href="about-us.html">About Us</a></li>
-          <li><a href="blog.html">Loom Journal</a></li>
-          <li><a href="contact-us.html">Contact Us</a></li>
-          <li><a href="artisans.html">Our Artisans</a></li>
-          <li><a href="faq.html">FAQs</a></li>
-        </ul>
-      </div>
-      <div class="li-footer-col">
-        <h5>Policies</h5>
-        <ul>
-          <li><a href="terms.html" style="color:var(--loom-accent-light)!important">Terms &amp; Conditions</a></li>
-          <li><a href="returns.html">Returns Policy</a></li>
-          <li><a href="shipping.html">Shipping</a></li>
-          <li><a href="privacy.html">Privacy Policy</a></li>
-        </ul>
-      </div>
-      <div class="li-footer-col">
-        <h5>Contact</h5>
-        <ul class="li-footer-contact-list">
-          <li><i class="ri-mail-line"></i><span>support@loomindica.com</span></li>
-          <li><i class="ri-phone-line"></i><span>+91 8010666345</span></li>
-          <li><i class="ri-map-pin-line"></i><span>Lucknow, Uttar Pradesh, India</span></li>
-          <li><i class="ri-time-line"></i><span>Mon–Sat, 10am–6pm IST</span></li>
-        </ul>
-      </div>
-    </div>
-    <hr class="li-footer-divider">
-    <div class="li-footer-bottom">
-      <span>© 2026 Loom Indica. All rights reserved.</span>
-      <div class="li-footer-pay">
-        <span class="li-pay-badge">UPI</span>
-        <span class="li-pay-badge">Visa</span>
-        <span class="li-pay-badge">Mastercard</span>
-        <span class="li-pay-badge">Razorpay</span>
-        <span class="li-pay-badge">COD</span>
-      </div>
-    </div>
-  </div>
-</footer>
+  <div id="footer-container"></div>
 
 <!-- MOBILE NAV -->
 <nav class="li-mobile-nav">
-  <ul>
-    <li><a href="index.html"><i class="ri-home-line"></i>Home</a></li>
-    <li><a href="shop.html"><i class="ri-store-line"></i>Shop</a></li>
-    <li><a href="wishlist.html"><i class="ri-heart-line"></i>Wishlist</a></li>
-    <li><a href="cart.html"><i class="ri-shopping-bag-line"></i>Cart</a></li>
-    <li><a href="user-dashboard.html"><i class="ri-user-line"></i>Account</a></li>
-  </ul>
+ <ul>
+        <!-- <li><a href="index.html"><i class="ri-home-line"></i>Home</a></li> -->
+         <a href="index.html" class="li-action-btn">
+            <i class="ri-home-line"></i>
+            <span class="li-action-label">Home</span>
+          </a>
+        <!-- <li><a href="shop.html"><i class="ri-store-line"></i>Shop</a></li> -->
+         <a href="shop.html" class="li-action-btn">
+            <i class="ri-store-line"></i>
+            <span class="li-action-label">Account</span>
+          </a>
+        <!-- <li><a href="wishlist.html"><i class="ri-heart-line"></i>Wishlist</a></li> -->
+         <a href="wishlist.html" class="li-action-btn">
+            <i class="ri-heart-line"></i>
+            <span class="li-action-label">Wishlist</span>
+            <span class="li-badge loom-wishlist-count" style="display:none">0</span>
+          </a>
+        <!-- <li><a href="cart.html"><i class="ri-shopping-bag-line"></i>Cart</a></li> -->
+          <a href="cart.html" class="li-action-btn">
+            <i class="ri-shopping-bag-line"></i>
+            <span class="li-action-label">Cart</span>
+            <span class="li-badge loom-cart-count" style="display:none">0</span>
+          </a>
+        <!-- <li><a href="user-dashboard.html"><i class="ri-user-line"></i>Account</a></li> -->
+         <a href="user-dashboard.html" class="li-action-btn">
+            <i class="ri-user-line"></i>
+            <span class="li-action-label">Account</span>
+          </a>
+    </ul>
 </nav>
 
 <div id="loom-toast-container" aria-live="polite"></div>
@@ -1457,6 +1415,12 @@ img{max-width:100%;display:block} a{text-decoration:none}
 <script src="../assets/js/loom-cart.js"></script>
 <script src="../assets/js/loom-wishlist.js"></script>
 <script>
+
+   fetch('footer.html')
+  .then(res => res.text())
+  .then(data => {
+    document.getElementById('footer-container').innerHTML = data;
+  });
 /* ── Accordion toggle ── */
 function toggleSection(header) {
   const body = header.nextElementSibling;

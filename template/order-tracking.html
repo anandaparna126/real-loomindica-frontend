@@ -809,6 +809,14 @@
               <span class="pv" id="payStatus">—</span>
             </div>
             <div class="payment-row">
+              <span class="pk"><i class="ri-checkbox-circle-line"></i>Advance Paid</span>
+              <span class="pv" id="payAdvancePaid">—</span>
+            </div>
+            <div class="payment-row">
+              <span class="pk"><i class="ri-currency-line"></i>Payment Due</span>
+              <span class="pv" id="payPaymentDue">—</span>
+            </div>
+            <div class="payment-row">
               <span class="pk"><i class="ri-currency-line"></i>Amount Paid</span>
               <span class="pv" id="payAmount">—</span>
             </div>
@@ -1173,10 +1181,19 @@ function renderHero(order, currentStatus) {
 function renderPayment(payment) {
   if (!payment) return;
   const gateway = (payment.gateway || '').toUpperCase();
-  const isPaid  = (payment.status || '').toLowerCase() === 'paid';
+  const isPaid  = (payment.status || '').toLowerCase() ;
+  const payAdvance = document.getElementById('payAdvancePaid');
+  const payDue = document.getElementById('payPaymentDue');
   setHtml('payGateway', `<span class="gateway-badge">${gateway || 'Online'}</span>`);
-  setHtml('payStatus',  `<span class="pv ${isPaid?'paid':'pending'}">${isPaid?'✅ Paid':'⏳ Pending'}</span>`);
+  setHtml('payStatus',  `<span class="pv ${isPaid}">${isPaid}</span>`);
   setText('payAmount', fmt(payment.amount));
+  if (payment.is_advance) {
+    setText('payAdvancePaid', fmt(payment.advance_paid));
+    setText('payPaymentDue', fmt(payment.amount - payment.advance_paid));
+  } else {
+    payAdvance.parentElement.style.display = 'none';
+      payDue.parentElement.style.display = 'none';
+  }
 }
 
 /* ── Main Loader ─────────────────────────────────────────────── */

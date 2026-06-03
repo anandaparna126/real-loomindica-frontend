@@ -411,7 +411,7 @@ async function buildNav(categories) {
         const sidebarHTML = l2items.map((l2, idx) => `
             <li class="li-mega-side-item ${idx === 0 ? 'active' : ''}">
                 <button class="li-mega-side-toggle" type="button" data-sub="${l2.slug}">
-                    <span>${l2.name}</span>
+                    <span style="color: black;font-size: 14px;line-height: 1.2;">${l2.name}</span>
                     <i class="ri-arrow-right-s-line"></i>
                 </button>
             </li>`).join('');
@@ -1096,6 +1096,7 @@ function renderCategoryGrid(categories) {
     const grid = document.getElementById('loom-categories-grid');
     if (!grid || !categories.length) return;
     const cats = categories.slice(0, 5);
+    console.log('Rendering category grid for', cats, categories);
     grid.innerHTML = cats.map((cat, i) => {
         const img = cat.image_url && !cat.image_url.includes('🗂') && !cat.image_url.includes('📁')
             ? cat.image_url
@@ -1147,6 +1148,13 @@ function renderCatPills(categories) {
             </div>
             <span>${item.name}</span>
         </a>`;
+        // return `
+        // <a href="${href}" class="li-cat-pill li-cat-pill-skel">
+        //     <div class="li-cat-pill-img li-skeleton">
+        //         <img src="${imgSrc}" alt="${item.name}" loading="lazy">
+        //     </div>
+        //     <span>${item.name}</span>
+        // </a>`;
     }).join('');
 }
 

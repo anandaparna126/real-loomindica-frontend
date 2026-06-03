@@ -1578,6 +1578,7 @@ function getUnitPrice(item) {
   if (isMeterItem(item)) {
     // unit_price is stored in the payload; fall back to price / qty
     if (item.price) return parseFloat(item.price);
+    // if (item.unit_price) return parseFloat(item.unit_price);
     const qty = parseFloat(item.quantity) || 1;
     return parseFloat(item.price || 0) / qty;
   }
