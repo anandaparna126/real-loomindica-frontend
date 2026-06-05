@@ -763,7 +763,7 @@
     overflow:hidden;background:var(--loom-primary-dark);
   }
   .contact-hero-bg{
-    position:absolute;inset:0;background-image:url('https://images.unsplash.com/photo-1558769132-cb1aea458c5e?w=1600&q=80');
+    position:absolute;inset:0;background-image:url('https://loom-indica-bucket-854559770300-us-east-1-an.s3.us-east-1.amazonaws.com/media/products/718/f08cb67e63b043dd95565062aa4a1dbf.webp');
     background-size:cover;background-position:center;opacity:.22;
   }
   /* Textile border bottom */
@@ -1164,7 +1164,7 @@
         </div>
       </div>
       <div class="contact-hero-img">
-        <img src="https://images.unsplash.com/photo-1558769132-cb1aea458c5e?w=720&q=80" alt="Loom Indica artisan weaving">
+        <img src="https://loom-indica-bucket-854559770300-us-east-1-an.s3.us-east-1.amazonaws.com/media/products/718/e1652370cc3e4beca3906f4f7ff0656a.webp" alt="Loom Indica artisan weaving">
       </div>
     </div>
   </div>
@@ -1180,7 +1180,7 @@
       <div>
         <div class="contact-card-label">Call Us</div>
         <div class="contact-card-value"><a href="tel:+918010666345">+91 8010666345</a></div>
-        <div class="contact-card-sub">Mon–Sat, 10am–7pm IST</div>
+        <div class="contact-card-sub">Mon–Fri, 10am–7pm IST</div>
       </div>
     </div>
     <div class="contact-card-item">
@@ -1614,7 +1614,7 @@ function updateBusinessHours() {
   const hr    = now.getHours();
   const badge = document.getElementById('cs-open-now');
   if (!badge) return;
-  // Open Mon–Fri 10-19, Sat 10-18, Sun closed
+  // Open Mon–Fri 10-19, Fri 10-18, Sun closed
   const isOpen =
     (day >= 1 && day <= 5 && hr >= 10 && hr < 19) ||
     (day === 6 && hr >= 10 && hr < 18);

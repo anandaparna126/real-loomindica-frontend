@@ -69,35 +69,35 @@ const LoomShop = (() => {
      MOCK DATA  (fallback when API is unreachable)
   ────────────────────────────────────────────────────────────────────────── */
   const MOCK_PRODUCTS = [
-    { id:1,  slug:'ajrakh-cotton-saree',    name:'Ajrakh Handblock Cotton Saree',      product_type:'Saree',  category:'Saree',  price:2499, mrp:3200, is_new:true,  is_sale:false, rating:4.8, review_count:24, thumbnail:'https://images.unsplash.com/photo-1610030469983-98e550d6193c?w=400&q=70' },
-    { id:2,  slug:'chanderi-silk-dupatta',  name:'Chanderi Silk Handwoven Dupatta',    product_type:'Fabric', category:'Fabric', price:1899, mrp:2400, is_new:false, is_sale:true,  rating:4.6, review_count:18, thumbnail:'https://images.unsplash.com/photo-1583391733956-6c78276477e0?w=400&q=70' },
-    { id:3,  slug:'maheshwari-silk-saree',  name:'Maheshwari Silk Handloom Saree',     product_type:'Saree',  category:'Saree',  price:4200, mrp:5500, is_new:true,  is_sale:false, rating:4.9, review_count:42, thumbnail:'https://images.unsplash.com/photo-1558769132-cb1aea458c5e?w=400&q=70' },
-    { id:4,  slug:'bagru-block-cotton',     name:'Bagru Block Printed Cotton Fabric',  product_type:'Fabric', category:'Fabric', price:890,  mrp:null, is_new:true,  is_sale:false, rating:4.5, review_count:11, thumbnail:'https://images.unsplash.com/photo-1595515106969-1ce5df4b82e0?w=400&q=70' },
-    { id:5,  slug:'ikat-cotton-saree',      name:'Ikkat Cotton Handwoven Saree',       product_type:'Saree',  category:'Saree',  price:3100, mrp:3800, is_new:false, is_sale:false, rating:4.7, review_count:33, thumbnail:'https://images.unsplash.com/photo-1503342394128-c104d54dba01?w=400&q=70' },
-    { id:6,  slug:'kota-doria-saree',       name:'Kota Doria Handblock Print Saree',   product_type:'Saree',  category:'Saree',  price:2800, mrp:null, is_new:false, is_sale:false, rating:4.4, review_count:9,  thumbnail:'https://images.unsplash.com/photo-1567013127542-490d757e6349?w=400&q=70' },
-    { id:7,  slug:'pintuck-fabric',         name:'Pintuck Cotton Craft Fabric',        product_type:'Fabric', category:'Fabric', price:650,  mrp:null, is_new:true,  is_sale:false, rating:4.3, review_count:7,  thumbnail:'https://images.unsplash.com/photo-1524117074681-31bd4de22ad3?w=400&q=70' },
-    { id:8,  slug:'ghicha-silk-saree',      name:'Ghicha Silk Handwoven Saree',        product_type:'Saree',  category:'Saree',  price:5600, mrp:7000, is_new:false, is_sale:true,  rating:4.9, review_count:56, thumbnail:'https://images.unsplash.com/photo-1582719471384-894fbb16e074?w=400&q=70' },
-    { id:9,  slug:'linen-fabric',           name:'Handloom Linen Fabric',              product_type:'Fabric', category:'Fabric', price:750,  mrp:950,  is_new:false, is_sale:true,  rating:4.4, review_count:14, thumbnail:'https://images.unsplash.com/photo-1598300042247-d088f8ab3a91?w=400&q=70' },
-    { id:10, slug:'bagh-print-saree',       name:'Bagh Block Print Cotton Saree',      product_type:'Saree',  category:'Saree',  price:2199, mrp:2800, is_new:false, is_sale:false, rating:4.6, review_count:21, thumbnail:'https://images.unsplash.com/photo-1524117074681-31bd4de22ad3?w=400&q=70' },
-    { id:11, slug:'khadi-cotton',           name:'Handspun Khadi Cotton Fabric',       product_type:'Fabric', category:'Fabric', price:580,  mrp:null, is_new:true,  is_sale:false, rating:4.2, review_count:5,  thumbnail:'https://images.unsplash.com/photo-1582719471384-894fbb16e074?w=400&q=70' },
-    { id:12, slug:'sanganeri-saree',        name:'Sanganeri Block Print Silk Saree',   product_type:'Saree',  category:'Saree',  price:3400, mrp:4200, is_new:false, is_sale:true,  rating:4.7, review_count:29, thumbnail:'https://images.unsplash.com/photo-1567013127542-490d757e6349?w=400&q=70' },
+    // { id:1,  slug:'ajrakh-cotton-saree',    name:'Ajrakh Handblock Cotton Saree',      product_type:'Saree',  category:'Saree',  price:2499, mrp:3200, is_new:true,  is_sale:false, rating:4.8, review_count:24, thumbnail:'https://images.unsplash.com/photo-1610030469983-98e550d6193c?w=400&q=70' },
+    // { id:2,  slug:'chanderi-silk-dupatta',  name:'Chanderi Silk Handwoven Dupatta',    product_type:'Fabric', category:'Fabric', price:1899, mrp:2400, is_new:false, is_sale:true,  rating:4.6, review_count:18, thumbnail:'https://images.unsplash.com/photo-1583391733956-6c78276477e0?w=400&q=70' },
+    // { id:3,  slug:'maheshwari-silk-saree',  name:'Maheshwari Silk Handloom Saree',     product_type:'Saree',  category:'Saree',  price:4200, mrp:5500, is_new:true,  is_sale:false, rating:4.9, review_count:42, thumbnail:'https://images.unsplash.com/photo-1558769132-cb1aea458c5e?w=400&q=70' },
+    // { id:4,  slug:'bagru-block-cotton',     name:'Bagru Block Printed Cotton Fabric',  product_type:'Fabric', category:'Fabric', price:890,  mrp:null, is_new:true,  is_sale:false, rating:4.5, review_count:11, thumbnail:'https://images.unsplash.com/photo-1595515106969-1ce5df4b82e0?w=400&q=70' },
+    // { id:5,  slug:'ikat-cotton-saree',      name:'Ikkat Cotton Handwoven Saree',       product_type:'Saree',  category:'Saree',  price:3100, mrp:3800, is_new:false, is_sale:false, rating:4.7, review_count:33, thumbnail:'https://images.unsplash.com/photo-1503342394128-c104d54dba01?w=400&q=70' },
+    // { id:6,  slug:'kota-doria-saree',       name:'Kota Doria Handblock Print Saree',   product_type:'Saree',  category:'Saree',  price:2800, mrp:null, is_new:false, is_sale:false, rating:4.4, review_count:9,  thumbnail:'https://images.unsplash.com/photo-1567013127542-490d757e6349?w=400&q=70' },
+    // { id:7,  slug:'pintuck-fabric',         name:'Pintuck Cotton Craft Fabric',        product_type:'Fabric', category:'Fabric', price:650,  mrp:null, is_new:true,  is_sale:false, rating:4.3, review_count:7,  thumbnail:'https://images.unsplash.com/photo-1524117074681-31bd4de22ad3?w=400&q=70' },
+    // { id:8,  slug:'ghicha-silk-saree',      name:'Ghicha Silk Handwoven Saree',        product_type:'Saree',  category:'Saree',  price:5600, mrp:7000, is_new:false, is_sale:true,  rating:4.9, review_count:56, thumbnail:'https://images.unsplash.com/photo-1582719471384-894fbb16e074?w=400&q=70' },
+    // { id:9,  slug:'linen-fabric',           name:'Handloom Linen Fabric',              product_type:'Fabric', category:'Fabric', price:750,  mrp:950,  is_new:false, is_sale:true,  rating:4.4, review_count:14, thumbnail:'https://images.unsplash.com/photo-1598300042247-d088f8ab3a91?w=400&q=70' },
+    // { id:10, slug:'bagh-print-saree',       name:'Bagh Block Print Cotton Saree',      product_type:'Saree',  category:'Saree',  price:2199, mrp:2800, is_new:false, is_sale:false, rating:4.6, review_count:21, thumbnail:'https://images.unsplash.com/photo-1524117074681-31bd4de22ad3?w=400&q=70' },
+    // { id:11, slug:'khadi-cotton',           name:'Handspun Khadi Cotton Fabric',       product_type:'Fabric', category:'Fabric', price:580,  mrp:null, is_new:true,  is_sale:false, rating:4.2, review_count:5,  thumbnail:'https://images.unsplash.com/photo-1582719471384-894fbb16e074?w=400&q=70' },
+    // { id:12, slug:'sanganeri-saree',        name:'Sanganeri Block Print Silk Saree',   product_type:'Saree',  category:'Saree',  price:3400, mrp:4200, is_new:false, is_sale:true,  rating:4.7, review_count:29, thumbnail:'https://images.unsplash.com/photo-1567013127542-490d757e6349?w=400&q=70' },
   ];
 
   const MOCK_CATS = [
-    { id:1, name:'Saree', slug:'saree', product_count:80,
-      subcategories:[
-        { name:'Handblock', slug:'handblock', children:[{name:'Ajrakh',slug:'ajrakh'},{name:'Bagh',slug:'bagh'},{name:'Batik',slug:'batik'},{name:'Sanganeri',slug:'sanganeri'}] },
-        { name:'Handloom', slug:'handloom-saree', children:[{name:'Chanderi Silk',slug:'chanderi-silk'},{name:'Maheshwari',slug:'maheshwari'},{name:'Ikkat',slug:'ikkat'},{name:'Ghicha Silk',slug:'ghicha-silk'}] },
-        { name:'HandCraft', slug:'handcraft', children:[{name:'Chanderi Applique',slug:'chanderi-applique'},{name:'Multicotton Handpair',slug:'multicotton-handpair'}] },
-      ]
-    },
-    { id:2, name:'Fabric', slug:'fabric', product_count:55,
-      subcategories:[
-        { name:'Block Print', slug:'block-print', children:[{name:'Ajrakh',slug:'ajrakh-fabric'},{name:'Bagh',slug:'bagh-fabric'},{name:'Bagru',slug:'bagru'},{name:'Sanganeri',slug:'sanganeri-fabric'}] },
-        { name:'Handloom', slug:'handloom-fabric', children:[{name:'Khadi',slug:'khadi'},{name:'Linen',slug:'linen'},{name:'Ikkat Cotton',slug:'ikkat-cotton'}] },
-        { name:'Craft', slug:'craft-fabric', children:[{name:'Pintuck',slug:'pintuck'},{name:'Embroidery',slug:'embroidery'},{name:'Hakoba',slug:'hakoba'}] },
-      ]
-    },
+    // { id:1, name:'Saree', slug:'saree', product_count:80,
+    //   subcategories:[
+    //     { name:'Handblock', slug:'handblock', children:[{name:'Ajrakh',slug:'ajrakh'},{name:'Bagh',slug:'bagh'},{name:'Batik',slug:'batik'},{name:'Sanganeri',slug:'sanganeri'}] },
+    //     { name:'Handloom', slug:'handloom-saree', children:[{name:'Chanderi Silk',slug:'chanderi-silk'},{name:'Maheshwari',slug:'maheshwari'},{name:'Ikkat',slug:'ikkat'},{name:'Ghicha Silk',slug:'ghicha-silk'}] },
+    //     { name:'HandCraft', slug:'handcraft', children:[{name:'Chanderi Applique',slug:'chanderi-applique'},{name:'Multicotton Handpair',slug:'multicotton-handpair'}] },
+    //   ]
+    // },
+    // { id:2, name:'Fabric', slug:'fabric', product_count:55,
+    //   subcategories:[
+    //     { name:'Block Print', slug:'block-print', children:[{name:'Ajrakh',slug:'ajrakh-fabric'},{name:'Bagh',slug:'bagh-fabric'},{name:'Bagru',slug:'bagru'},{name:'Sanganeri',slug:'sanganeri-fabric'}] },
+    //     { name:'Handloom', slug:'handloom-fabric', children:[{name:'Khadi',slug:'khadi'},{name:'Linen',slug:'linen'},{name:'Ikkat Cotton',slug:'ikkat-cotton'}] },
+    //     { name:'Craft', slug:'craft-fabric', children:[{name:'Pintuck',slug:'pintuck'},{name:'Embroidery',slug:'embroidery'},{name:'Hakoba',slug:'hakoba'}] },
+    //   ]
+    // },
   ];
 
   /* ──────────────────────────────────────────────────────────────────────────
@@ -133,7 +133,7 @@ const LoomShop = (() => {
     const f = state.filters;
     let title = 'All Products';
     let sub   = 'Authentic handwoven Indian clothing, direct from the artisan';
-
+    console.log("Updating headings with filters:", f);
     if (f.is_sale)      { title = 'Sale Items'; sub = 'Best deals on handwoven Indian clothing'; }
     else if (f.search)  { title = `"${f.search}"`; sub = `Search results for "${f.search}"`; }
     else if (f.sub)     { title = fmt(f.sub); sub = `Explore our ${fmt(f.sub)} collection`; }
@@ -306,35 +306,38 @@ const LoomShop = (() => {
         total      = data?.count   || products.length;
         hasMore    = !!(data?.next);
       }
-      if (!products.length) throw new Error('empty');
-    } catch {
+      if (!products.length) throw new Error('No products found');
+    } catch (e){
+      console.error(e);
+      // alert('Failed to load products. Please check your connection or try again later.');
+      // return;
       // Mock fallback — simple client-side filter
-      let filtered = MOCK_PRODUCTS.filter(p => {
-        if (state.filters.category && p.category?.toLowerCase() !== state.filters.category.toLowerCase()) return false;
-        if (state.filters.is_sale  && !p.is_sale)  return false;
-        if (state.filters.search) {
-          const q = state.filters.search.toLowerCase();
-          if (!p.name.toLowerCase().includes(q) && !(p.product_type||'').toLowerCase().includes(q)) return false;
-        }
-        if (state.filters.min_price && p.price < parseFloat(state.filters.min_price)) return false;
-        if (state.filters.max_price && p.price > parseFloat(state.filters.max_price)) return false;
-        return true;
-      });
-      // Sort
-      if (state.sort === 'price_asc')  filtered.sort((a,b) => a.price - b.price);
-      if (state.sort === 'price_desc') filtered.sort((a,b) => b.price - a.price);
-      if (state.sort === 'rating')     filtered.sort((a,b) => (b.rating||0) - (a.rating||0));
-      if (state.sort === 'discount')   filtered.sort((a,b) => {
-        const da = a.mrp ? Math.round((1-a.price/a.mrp)*100) : 0;
-        const db = b.mrp ? Math.round((1-b.price/b.mrp)*100) : 0;
-        return db - da;
-      });
+      // let filtered = MOCK_PRODUCTS.filter(p => {
+      //   if (state.filters.category && p.category?.toLowerCase() !== state.filters.category.toLowerCase()) return false;
+      //   if (state.filters.is_sale  && !p.is_sale)  return false;
+      //   if (state.filters.search) {
+      //     const q = state.filters.search.toLowerCase();
+      //     if (!p.name.toLowerCase().includes(q) && !(p.product_type||'').toLowerCase().includes(q)) return false;
+      //   }
+      //   if (state.filters.min_price && p.price < parseFloat(state.filters.min_price)) return false;
+      //   if (state.filters.max_price && p.price > parseFloat(state.filters.max_price)) return false;
+      //   return true;
+      // });
+      // // Sort
+      // if (state.sort === 'price_asc')  filtered.sort((a,b) => a.price - b.price);
+      // if (state.sort === 'price_desc') filtered.sort((a,b) => b.price - a.price);
+      // if (state.sort === 'rating')     filtered.sort((a,b) => (b.rating||0) - (a.rating||0));
+      // if (state.sort === 'discount')   filtered.sort((a,b) => {
+      //   const da = a.mrp ? Math.round((1-a.price/a.mrp)*100) : 0;
+      //   const db = b.mrp ? Math.round((1-b.price/b.mrp)*100) : 0;
+      //   return db - da;
+      // });
 
-      total    = filtered.length;
-      const start = (state.page - 1) * state.limit;
-      products  = filtered.slice(start, start + state.limit);
-      hasMore   = start + state.limit < filtered.length;
-    }
+      // total    = filtered.length;
+      // const start = (state.page - 1) * state.limit;
+      // products  = filtered.slice(start, start + state.limit);
+      // hasMore   = start + state.limit < filtered.length;
+}
 
     state.total   = total;
     state.hasMore = hasMore;
@@ -369,6 +372,7 @@ const LoomShop = (() => {
     if (moreBtn)  moreBtn.disabled = false;
 
     state.loading = false;
+  
   }
   // <button class="sp-quick-add loom-add-cart-btn"
   //               data-id="${p.id||''}"
@@ -505,7 +509,9 @@ const LoomShop = (() => {
       }
       if (!cats.length) throw new Error('empty');
     } catch {
-      cats = MOCK_CATS;
+      // cats = MOCK_CATS;
+      alert('Failed to load categories. Please check your connection or try again later.');
+      return;
     }
 
     _buildCatList('category-filter-list', cats);

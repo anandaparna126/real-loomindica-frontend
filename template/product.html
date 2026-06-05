@@ -1227,14 +1227,50 @@
     .li-pay-badges{display:flex;gap:7px;flex-wrap:wrap}
     .li-pay-badge{background:rgba(255,255,255,.07);border-radius:4px;padding:3px 10px;font-size:10.5px;font-weight:600;color:rgba(255,255,255,.5)}
 
-    /* ── MOBILE BOTTOM NAV ── */
-    .li-mobile-nav{display:none;position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--loom-border);z-index:1000;padding:6px 0}
-    .li-mobile-nav ul{display:flex;list-style:none;justify-content:space-around;margin:0;padding:0}
-    .li-mobile-nav ul li a{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10px;font-weight:600;color:var(--loom-text-muted);padding:4px 8px}
-     .li-mobile-nav ul li a.active {
-      color: var(--loom-primary);
+    /* ── OUT-OF-STOCK / DISABLED STATES ── */
+    .pd-qty-wrap button:disabled{opacity:.35;cursor:not-allowed;background:none}
+    .pd-qty-input:disabled{opacity:.5;cursor:not-allowed;background:var(--loom-bg-warm)}
+    .pd-sticky-qty button:disabled{opacity:.35;cursor:not-allowed;background:none}
+    .pd-sticky-qty-val:disabled{opacity:.5;cursor:not-allowed;background:var(--loom-bg-warm)}
+    .pd-btn-atc:disabled,.pd-btn-buy:disabled{
+        opacity:1!important;transform:none!important;box-shadow:none!important;cursor:not-allowed!important}
+    .pd-sticky-atc-btn:disabled,.pd-sticky-buy-btn:disabled{
+        transform:none!important;cursor:not-allowed!important}
+    /* Out-of-stock product wrapper: dim qty and meter rows, hide delivery */
+    [data-out-of-stock="true"] .pd-qty-wrap{opacity:.4;pointer-events:none}
+    [data-out-of-stock="true"] .pd-meter-section{opacity:.4;pointer-events:none}
+    [data-out-of-stock="true"] .pd-delivery{display:none!important}
+
+    /* ── MOBILE SEARCH BAR (shown below header on mobile) ── */
+    .li-mobile-search{
+        display:none;
+        background:#fff;
+        border-bottom:1px solid var(--loom-border);
+        padding:8px 14px;
+        gap:8px;
+        align-items:center;
     }
-    .li-mobile-nav ul li a i{font-size:20px}
+    .li-mobile-search input{
+        flex:1;border:1.5px solid var(--loom-border);border-radius:8px;
+        padding:9px 14px;font-size:14px;font-family:var(--font-body);
+        outline:none;color:var(--loom-text);background:#fff;
+        transition:border-color .2s;
+    }
+    .li-mobile-search input:focus{border-color:var(--loom-primary)}
+    .li-mobile-search button{
+        background:var(--loom-primary);border:none;color:#fff;
+        padding:9px 16px;border-radius:8px;font-size:17px;
+        cursor:pointer;display:flex;align-items:center;flex-shrink:0;
+        transition:background .2s;
+    }
+    .li-mobile-search button:hover{background:var(--loom-primary-light)}
+    .li-mobile-nav{display:none;position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--loom-border);z-index:1000;padding:4px 0 env(safe-area-inset-bottom,0)}
+    .li-mobile-nav ul{display:flex;list-style:none;justify-content:space-around;margin:0;padding:0}
+    .li-mobile-nav ul li{flex:1}
+    .li-mobile-nav ul li a,.li-mobile-nav ul li .li-action-btn{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10px;font-weight:600;color:var(--loom-text-muted);padding:5px 4px;width:100%;justify-content:center;border-radius:0}
+    .li-mobile-nav ul li a.active,.li-mobile-nav ul li .li-action-btn.active{color:var(--loom-primary)}
+    .li-mobile-nav ul li a i,.li-mobile-nav ul li .li-action-btn i{font-size:20px}
+    .li-mobile-nav .li-action-label{display:block!important}
 
     /* Lightbox */
     .pd-lightbox{position:fixed;inset:0;background:rgba(0,0,0,.92);z-index:9990;display:none;align-items:center;justify-content:center;flex-direction:column;gap:16px}
@@ -1247,37 +1283,334 @@
     .pd-lightbox-prev{left:20px}
     .pd-lightbox-next{right:20px}
 
-    /* ── RESPONSIVE ── */
+    /* ══════════════════════════════════════════════════════════
+       RESPONSIVE SYSTEM — Full breakpoint coverage
+       1280px → 1024px → 768px → 600px → 480px → 360px
+    ══════════════════════════════════════════════════════════ */
+
+    /* ── LARGE DESKTOP (≤1280px) ── */
+    @media(max-width:1280px){
+        .li-footer-grid{grid-template-columns:1.6fr 1fr 1fr 1fr 1.2fr;gap:24px}
+        .pd-sticky-inner{padding:10px 20px;gap:14px}
+    }
+
+    /* ── TABLET LANDSCAPE / SMALL DESKTOP (≤1024px) ── */
     @media(max-width:1024px){
+        /* Product layout: stack gallery + info */
         .pd-outer{grid-template-columns:1fr}
         .pd-gallery-col{position:static;height:auto;padding-right:0;overflow:visible}
-        .pd-info-col{padding-left:0}
+        .pd-info-col{padding-left:0;padding-top:28px}
+
+        /* Related products */
         .pd-products-grid{grid-template-columns:repeat(3,1fr)}
+
+        /* Footer: 2-column */
         .li-footer-grid{grid-template-columns:1fr 1fr;gap:24px}
+
+        /* Sticky bar: hide variants to save space */
         .pd-sticky-variants{display:none}
+
+        /* Gallery: side-by-side thumbs more visible */
+        .pd-thumb{width:80px;height:80px}
+
+        /* Header search: shrink slightly */
+        .li-search-wrap{max-width:400px}
     }
+
+    /* ── TABLET PORTRAIT (≤768px) ── */
     @media(max-width:768px){
+        /* Header */
         .li-btn-menu{display:block}
         .li-search-wrap{display:none}
         .li-nav-bar{display:none}
-        /* .li-mobile-nav{display:block} */
-        body{padding-bottom:72px}
-        .pd-products-grid{grid-template-columns:repeat(2,1fr)}
-        .pd-trust{grid-template-columns:1fr}
-        .pd-cta-row{flex-direction:column}
-        .pd-btn-atc,.pd-btn-buy{min-width:unset}
         .li-action-label{display:none}
-        .pd-sticky-bar{ bottom:50px}
-        /* .li-mobile-nav {display: block;} */
-        .pd-sticky-inner{padding:10px 14px;gap:10px}
+        .li-header-top{gap:10px}
+        .li-logo-text{font-size:1.4rem}
+
+        /* Body bottom padding for mobile nav */
+        body{padding-bottom:72px}
+
+        /* Mobile search bar – show below header */
+        .li-mobile-search{display:flex}
+
+        /* Promo bar */
+        .promo-bar{font-size:11.5px;padding:7px 0}
+
+        /* Breadcrumb: compact */
+        .li-breadcrumb ol{font-size:11.5px;gap:4px}
+
+        /* Prev/Next nav */
+        .pd-prev-next{padding:10px 0}
+        .pd-pn-btn{padding:6px 10px}
+        .pd-pn-img{width:38px;height:46px}
+        .pd-pn-name{max-width:120px;font-size:12px}
+        .pd-pn-divider{height:36px}
+
+        /* Product section */
+        .pd-section{padding:20px 0 0}
+
+        /* Gallery */
+        .pd-main-img{border-radius:12px}
+        .pd-thumb{width:64px;height:64px}
+        .pd-share{margin-top:12px}
+
+        /* Product info */
+        .pd-product-name{font-size:clamp(1.5rem,5vw,2rem)}
+        .pd-price{font-size:1.9rem}
+
+        /* Trust grid: single column */
+        .pd-trust{grid-template-columns:1fr}
+
+        /* CTA buttons: stack vertically */
+        .pd-cta-row{flex-direction:column;gap:10px}
+        .pd-btn-atc,.pd-btn-buy{min-width:unset;width:100%}
+        .pd-btn-wishlist{width:100%;border-radius:10px;height:48px}
+
+        /* Tabs */
+        .pd-tab-btn{padding:12px 18px;font-size:13px}
+
+        /* Reviews */
+        .pd-reviews-summary{gap:20px}
+        .pd-rating-big .num{font-size:3rem}
+
+        /* Related grid: 2 columns */
+        .pd-products-grid{grid-template-columns:repeat(2,1fr)}
+
+        /* Sticky bar */
+        .pd-sticky-bar{bottom:0}
+        .pd-sticky-inner{padding:10px 14px;gap:8px}
         .pd-sticky-details{display:none}
         .pd-sticky-mrp{display:none}
+        .pd-sticky-atc-btn{padding:10px 16px;font-size:13px}
+        .pd-sticky-buy-btn{padding:10px 14px;font-size:13px}
+        .pd-sticky-wl-btn{width:38px;height:38px}
+
+        /* Mobile bottom nav */
+        .li-mobile-nav{display:block}
+
+        /* Toast */
         #loom-toast-container{bottom:80px;right:12px}
-        .li-footer-grid{grid-template-columns:1fr}
-        .pd-pn-name{max-width:120px}
+
+        /* Footer */
+        .li-footer-grid{grid-template-columns:1fr 1fr;gap:20px}
+        .li-footer-desc{max-width:100%}
+        .li-footer-bottom{flex-direction:column;text-align:center;gap:8px}
+        .li-pay-badges{justify-content:center}
+
+        /* Spec table */
+        .pd-spec-table td:first-child{width:130px}
+
+        /* Care list */
+        .pd-care-list{grid-template-columns:1fr}
+
+        /* Qty wrap */
+        .pd-qty-wrap button{width:36px;height:40px}
+        .pd-qty-input{width:48px;height:40px}
+
+        /* Delivery strip */
+        .pd-delivery{flex-direction:row;gap:8px;padding:10px 14px}
     }
-    @media(max-width:480px){
+
+    /* ── LARGE PHONE (≤600px) ── */
+    @media(max-width:600px){
+        /* Container padding tighter */
+        .container{padding-left:14px;padding-right:14px}
+
+        /* Header: tighten spacing */
+        .li-header-top{padding:10px 0}
+        .li-action-btn{padding:6px 8px}
+
+        /* Gallery image larger on phones */
+        .pd-main-img{border-radius:10px}
+        .pd-thumb{width:58px;height:58px;border-radius:8px}
+
+        /* Product name size */
+        .pd-product-name{font-size:clamp(1.35rem,5.5vw,1.8rem)}
+
+        /* Price */
+        .pd-price{font-size:1.7rem}
+        .pd-price-block{gap:8px}
+
+        /* Rating row: wrap tighter */
+        .pd-rating-row{gap:8px}
+
+        /* Color swatches: bigger tap targets */
+        .pd-color-swatch{width:36px;height:36px}
+
+        /* Related grid: stay at 2 */
         .pd-products-grid{grid-template-columns:repeat(2,1fr);gap:10px}
+
+        /* Footer: single column */
+        .li-footer-grid{grid-template-columns:1fr;gap:28px}
+        .li-footer-grid>*:first-child{grid-column:1}
+
+        /* Sticky bar: show only one CTA button */
+        .pd-sticky-buy-btn{display:none}
+        .pd-sticky-atc-btn{flex:1;justify-content:center}
+
+        /* Prev/Next: hide product images */
+        .pd-pn-img{display:none}
+
+        /* Tabs: scrollable row */
+        .pd-tabs-nav{padding-bottom:2px}
+        .pd-tab-btn{padding:11px 14px;font-size:12.5px}
+
+        /* Meta rows: wrap */
+        .pd-meta-key{min-width:90px}
+
+        /* Section padding */
+        .pd-section{padding:16px 0 0}
+
+        /* Spec table: make both columns equal */
+        .pd-spec-table td:first-child{width:auto;min-width:100px}
+        .pd-spec-table td{padding:10px 12px;font-size:13px}
+
+        /* Reviews summary: stack */
+        .pd-reviews-summary{flex-direction:column;gap:16px;align-items:flex-start}
+    }
+
+    /* ── STANDARD PHONE (≤480px) ── */
+    @media(max-width:480px){
+        /* Container */
+        .container{padding-left:12px;padding-right:12px}
+
+        /* Promo bar: shorter */
+        .promo-bar{font-size:11px;padding:6px 0;line-height:1.5}
+
+        /* Product section spacing */
+        .pd-section{padding:12px 0 0}
+        .pd-info-col{padding-top:20px;padding-bottom:48px}
+
+        /* Gallery thumbnails */
+        .pd-thumbs{gap:6px}
+        .pd-thumb{width:54px;height:54px;border-radius:8px}
+
+        /* Product name */
+        .pd-product-name{font-size:clamp(1.25rem,5.8vw,1.7rem);margin-bottom:8px}
+
+        /* Price */
+        .pd-price{font-size:1.55rem}
+        .pd-mrp{font-size:1rem}
+        .pd-discount{font-size:12px;padding:2px 8px}
+
+        /* Category tag: smaller */
+        .pd-category-tag{font-size:10px;margin-bottom:8px}
+
+        /* CTA row */
+        .pd-cta-row{gap:8px;margin-bottom:18px}
+        .pd-btn-atc,.pd-btn-buy{padding:13px 20px;font-size:14px;border-radius:9px}
+
+        /* Trust items */
+        .pd-trust-item{font-size:12px;padding:10px 12px}
+        .pd-trust-item i{font-size:18px}
+
+        /* Delivery */
+        .pd-delivery{font-size:12.5px;padding:10px 12px}
+
+        /* Meta */
+        .pd-meta-row{flex-direction:column;gap:2px}
+        .pd-meta-key{min-width:unset;font-size:11px;letter-spacing:.04em;text-transform:uppercase}
+        .pd-meta-val{font-size:13px}
+
+        /* Tabs */
+        .pd-tab-btn{padding:10px 12px;font-size:12px}
+        .pd-tab-panel{padding:20px 0}
+
+        /* Related products: 2 columns tight */
+        .pd-products-grid{grid-template-columns:repeat(2,1fr);gap:8px}
+        .li-product-body{padding:10px 10px 12px}
+        .li-product-name{font-size:13px}
+        .li-price{font-size:14px}
+
+        /* Footer */
+        .li-footer-grid{padding:36px 0 28px}
+        .li-footer-col h5{margin-bottom:12px}
+        .li-footer-col ul li{margin-bottom:7px}
+
+        /* Breadcrumb: show only last 2 items */
+        .li-breadcrumb li:not(:nth-last-child(-n+2)):not(:first-child){display:none}
+        .li-breadcrumb li:not(:nth-last-child(-n+2)):not(:first-child)::after{display:none}
+
+        /* Review cards */
+        .pd-review-card{padding:14px}
+
+        /* Gallery nav: always show on touch */
+        .pd-img-nav{width:34px;height:34px;font-size:14px}
+        .pd-img-fullscreen{width:30px;height:30px;font-size:15px}
+
+        /* Meter buttons */
+        .pd-meter-btn{padding:6px 12px;font-size:12.5px;min-width:52px}
+
+        /* Sticky bar */
+        .pd-sticky-inner{padding:8px 12px;gap:6px}
+        .pd-sticky-img{width:44px;height:52px}
+        .pd-sticky-atc-btn{padding:9px 14px;font-size:13px}
+    }
+
+    /* ── SMALL PHONE (≤380px) ── */
+    @media(max-width:380px){
+        /* Logo */
+        .li-logo-text{font-size:1.25rem}
+
+        /* Header actions: fewer icons shown */
+        .li-header-actions .li-action-btn:nth-child(3){display:none}
+
+        /* Product name: clamp further */
+        .pd-product-name{font-size:clamp(1.2rem,6vw,1.5rem)}
+
+        /* Price block: vertical stack */
+        .pd-price-block{flex-direction:column;align-items:flex-start;gap:4px}
+
+        /* CTA: full width stack */
+        .pd-btn-atc,.pd-btn-buy{font-size:13.5px;padding:12px 16px}
+
+        /* Product grid: 1 column on very small screens if needed */
+        .pd-products-grid{grid-template-columns:repeat(2,1fr);gap:6px}
+        .li-product-body{padding:8px 8px 10px}
+        .li-product-name{font-size:12px}
+
+        /* Tabs: even tighter */
+        .pd-tab-btn{padding:9px 10px;font-size:11.5px}
+
+        /* Qty row: compact */
+        .pd-qty-wrap button{width:32px;height:38px;font-size:18px}
+        .pd-qty-input{width:42px;height:38px;font-size:14px}
+
+        /* Share row */
+        .pd-share{font-size:12px}
+        .pd-share a{width:28px;height:28px;font-size:13px}
+
+        /* Care items */
+        .pd-care-item{padding:10px 12px;font-size:12.5px}
+
+        /* Sticky bar: minimal */
+        .pd-sticky-inner{padding:8px 10px;gap:6px}
+        .pd-sticky-atc-btn{padding:8px 12px;font-size:12.5px;border-radius:8px}
+        .pd-sticky-wl-btn{width:36px;height:36px;font-size:16px}
+
+        /* Footer bottom: stack */
+        .li-footer-bottom{font-size:11px}
+    }
+
+    /* ── TOUCH DEVICE ENHANCEMENTS ── */
+    @media(hover:none) and (pointer:coarse){
+        /* Always show gallery nav arrows on touch */
+        .pd-img-prev,.pd-img-next{display:flex!important;opacity:.7}
+        /* Larger tap targets for qty */
+        .pd-qty-wrap button{min-width:44px}
+        /* Related product quick-add visible on tap */
+        .li-product-card .li-product-quick-add{transform:translateY(0);opacity:.85}
+        .li-product-card .li-product-actions{opacity:1;transform:translateX(0)}
+    }
+
+    /* ── PRINT ── */
+    @media print{
+        .li-header,.li-nav-bar,.li-mobile-nav,.pd-sticky-bar,
+        .promo-bar,.pd-prev-next,.pd-related,footer,
+        .li-footer,.pd-share,.pd-lightbox{display:none!important}
+        body{padding-bottom:0!important}
+        .pd-outer{grid-template-columns:1fr!important}
+        .pd-gallery-col{position:static!important}
     }
     </style>
 </head>
@@ -1338,29 +1671,6 @@
     </div>
 </div>
 
- <!-- ── MOBILE DRAWER OVERLAY ── -->
-  <div class="li-drawer-overlay" id="drawerOverlay"></div>
-
-  <!-- ── MOBILE DRAWER ── -->
-  <aside class="li-mobile-drawer" id="mobileDrawer">
-    <div class="li-drawer-header">
-      <div class="li-logo-text">Loom <span>Indica</span></div>
-      <button class="li-drawer-close" id="drawerClose"><i class="ri-close-line"></i></button>
-    </div>
-    <div class="li-drawer-body">
-      <!-- Dynamically injected by JS -->
-      <div id="drawer-cats-loading" style="padding:20px;color:var(--loom-text-muted);font-size:14px;text-align:center">
-        Loading categories…
-      </div>
-      <div id="drawer-cats"></div>
-      <div class="li-drawer-links">
-        <a href="shop.html?sort=new"><i class="ri-star-line"></i> New Arrivals</a>
-        <a href="shop.html?sort=sale" style="color:var(--loom-secondary)"><i class="ri-fire-line"></i> Sale</a>
-        <a href="about-us.html"><i class="ri-team-line"></i> Our Story</a>
-        <a href="blog.html"><i class="ri-book-open-line"></i> Loom Journal</a>
-      </div>
-    </div>
-  </aside>
 
 <!-- HEADER -->
 <!-- <header class="li-header">
@@ -1471,6 +1781,16 @@
       </div>
     </nav>
   </header>
+
+<!-- MOBILE SEARCH BAR (visible on ≤768px) -->
+<div class="li-mobile-search" id="li-mobile-search">
+    <input type="search" placeholder="Search sarees, fabrics…" aria-label="Search"
+        onkeydown="if(event.key==='Enter')window.location.href='shop.html?search='+this.value">
+    <button aria-label="Search"
+        onclick="window.location.href='shop.html?search='+document.querySelector('.li-mobile-search input').value">
+        <i class="ri-search-line"></i>
+    </button>
+</div>
 
 
 <!-- BREADCRUMB -->
@@ -1715,50 +2035,12 @@
 <!-- MOBILE BOTTOM NAV -->
 <nav class="li-mobile-nav">
     <ul>
-        <!-- <li><a href="index.html"><i class="ri-home-line"></i>Home</a></li> -->
-         <a href="index.html" class="li-action-btn">
-            <i class="ri-home-line"></i>
-            <span class="li-action-label">Home</span>
-          </a>
-        <!-- <li><a href="shop.html"><i class="ri-store-line"></i>Shop</a></li> -->
-         <a href="shop.html" class="li-action-btn">
-            <i class="ri-store-line"></i>
-            <span class="li-action-label">Account</span>
-          </a>
-        <!-- <li><a href="wishlist.html"><i class="ri-heart-line"></i>Wishlist</a></li> -->
-         <a href="wishlist.html" class="li-action-btn">
-            <i class="ri-heart-line"></i>
-            <span class="li-action-label">Wishlist</span>
-            <span class="li-badge loom-wishlist-count" style="display:none">0</span>
-          </a>
-        <!-- <li><a href="cart.html"><i class="ri-shopping-bag-line"></i>Cart</a></li> -->
-          <a href="cart.html" class="li-action-btn">
-            <i class="ri-shopping-bag-line"></i>
-            <span class="li-action-label">Cart</span>
-            <span class="li-badge loom-cart-count" style="display:none">0</span>
-          </a>
-        <!-- <li><a href="user-dashboard.html"><i class="ri-user-line"></i>Account</a></li> -->
-         <a href="user-dashboard.html" class="li-action-btn">
-            <i class="ri-user-line"></i>
-            <span class="li-action-label">Account</span>
-          </a>
+        <li><a href="index.html" class="li-action-btn"><i class="ri-home-line"></i><span class="li-action-label">Home</span></a></li>
+        <li><a href="shop.html" class="li-action-btn"><i class="ri-store-line"></i><span class="li-action-label">Shop</span></a></li>
+        <li><a href="wishlist.html" class="li-action-btn"><i class="ri-heart-line"></i><span class="li-action-label">Wishlist</span><span class="li-badge loom-wishlist-count" style="display:none">0</span></a></li>
+        <li><a href="cart.html" class="li-action-btn"><i class="ri-shopping-bag-line"></i><span class="li-action-label">Cart</span><span class="li-badge loom-cart-count" style="display:none">0</span></a></li>
+        <li><a href="user-dashboard.html" class="li-action-btn"><i class="ri-user-line"></i><span class="li-action-label">Account</span></a></li>
     </ul>
-    <!-- <div class="li-header-actions">
-          <a href="wishlist.html" class="li-action-btn">
-            <i class="ri-heart-line"></i>
-            <span class="li-action-label">Wishlist</span>
-            <span class="li-badge loom-wishlist-count" style="display:none">0</span>
-          </a>
-          <a href="cart.html" class="li-action-btn">
-            <i class="ri-shopping-bag-line"></i>
-            <span class="li-action-label">Cart</span>
-            <span class="li-badge loom-cart-count" style="display:none">0</span>
-          </a>
-          <a href="user-dashboard.html" class="li-action-btn">
-            <i class="ri-user-line"></i>
-            <span class="li-action-label">Account</span>
-          </a>
-        </div> -->
 </nav>
 
 <!-- FULLSCREEN STICKY ATC BAR (desktop + mobile) -->
@@ -1967,14 +2249,17 @@ function initVariants(product) {
     const variants = product.variants || [];
     const colors = [...new Set(variants.map(v => v.color).filter(Boolean))];
     const sizes  = [...new Set(variants.map(v => v.size).filter(Boolean))];
-
+    
+    // console.log('Available variants:', { colors, sizes, variants });
+    // const hexCode = product.colors[0].hex;
+    // console.log('Hex code for colors:', hexCode);
     // Colors
     if (colors.length) {
         $('pd-color-section').style.display = 'block';
         $('pd-color-options').innerHTML = colors.map(c =>
             `<button class="pd-color-swatch" data-color="${c}" title="${c}"
-                style="background:${isHex(c) ? c : '#cccccc'}"
-                ${!isHex(c) ? `data-label="${c}"` : ''}></button>`
+                
+               </button>`
         ).join('');
         $('pd-color-options').querySelectorAll('.pd-color-swatch').forEach(btn => {
             btn.addEventListener('click', () => {
@@ -2010,10 +2295,15 @@ function initVariants(product) {
 
     if (!colors.length && !sizes.length && variants.length) {
         selectedVariant = variants[0];
-        enableCTAs();
+        // Only enable if this variant has stock
+        const v0 = variants[0];
+        if (product.is_in_stock && v0.stock > 0) enableCTAs();
+        else disableCTAs();
     }
     if (!variants.length) {
-        enableCTAs();
+        // No variants — rely on product-level stock
+        if (product.is_in_stock && (product.stock_quantity == null || product.stock_quantity > 0)) enableCTAs();
+        else disableCTAs();
     }
 }
 
@@ -2063,7 +2353,9 @@ function updateSelectedVariant(product) {
         } else {
             $('pd-max-qty-note').textContent = '';
         }
-        enableCTAs();
+        // Only enable if this specific variant has stock
+        if (product.is_in_stock && selectedVariant.stock > 0) enableCTAs();
+        else disableCTAs();
     }
 }
 
@@ -2189,11 +2481,28 @@ function renderStock(qty, isInStock ,unitType = 'piece',totalStock = null) {
 }
 
 function enableCTAs() {
-    $('pd-btn-atc').disabled = false;
-    $('pd-btn-buy').disabled = false;
-    $('sticky-atc-btn').disabled = false;
-    // $('sticky-atc-btn-mb').disabled = false;
-    $('sticky-buy-btn').disabled = false;
+    const atc  = $('pd-btn-atc');
+    const buy  = $('pd-btn-buy');
+    const satc = $('sticky-atc-btn');
+    const sbuy = $('sticky-buy-btn');
+
+    if (atc)  { atc.disabled  = false; atc.innerHTML  = '<i class="ri-shopping-bag-line"></i> Add to Cart'; atc.style.background  = ''; atc.style.cursor = ''; }
+    if (buy)  { buy.disabled  = false; buy.innerHTML  = '<i class="ri-zap-line"></i> Buy Now';              buy.style.background  = ''; buy.style.color = ''; buy.style.cursor = ''; }
+    if (satc) { satc.disabled = false; satc.innerHTML = '<i class="ri-shopping-bag-line"></i> Add to Cart'; satc.style.background = ''; satc.style.cursor = ''; }
+    if (sbuy) { sbuy.disabled = false; sbuy.innerHTML = '<i class="ri-zap-line"></i> Buy Now';              sbuy.style.background = ''; sbuy.style.color = ''; sbuy.style.cursor = ''; }
+
+    // Re-enable qty controls
+    ['pd-qty-minus','pd-qty-plus','sticky-qty-minus','sticky-qty-plus'].forEach(id => {
+        const el = $(id); if (el) el.disabled = false;
+    });
+    const mainInput   = document.getElementById('pd-qty-input');
+    const stickyInput = document.getElementById('sticky-qty-val');
+    if (mainInput)   { mainInput.disabled = false; if (!mainInput.value || mainInput.value == 0) mainInput.value = 1; }
+    if (stickyInput) { stickyInput.disabled = false; if (!stickyInput.value || stickyInput.value == 0) stickyInput.value = 1; }
+
+    // Clear out-of-stock marker
+    document.getElementById('loom-product-wrap')?.removeAttribute('data-out-of-stock');
+
     $('pd-delivery').style.display = 'flex';
     // Delivery estimate (today + 3–7 days)
     const d = new Date(); d.setDate(d.getDate() + 5);
@@ -2201,10 +2510,27 @@ function enableCTAs() {
         new Date(d.getTime() + 2 * 86400000).toLocaleDateString('en-IN', { day:'numeric', month:'short' });
 }
 function disableCTAs() {
-    ['pd-btn-atc','pd-btn-buy','sticky-atc-btn','sticky-buy-btn'].forEach(id => {
-        const el = $(id);
-        if (el) { el.disabled = true; el.innerHTML = '<i class="ri-close-circle-line"></i> Out of Stock'; }
+    const atc  = $('pd-btn-atc');
+    const buy  = $('pd-btn-buy');
+    const satc = $('sticky-atc-btn');
+    const sbuy = $('sticky-buy-btn');
+
+    if (atc)  { atc.disabled  = true; atc.innerHTML  = '<i class="ri-close-circle-line"></i> Out of Stock'; atc.style.background  = '#9e9e9e'; atc.style.cursor = 'not-allowed'; }
+    if (buy)  { buy.disabled  = true; buy.innerHTML  = '<i class="ri-close-circle-line"></i> Unavailable';  buy.style.background  = '#bdbdbd'; buy.style.color = '#555'; buy.style.cursor = 'not-allowed'; }
+    if (satc) { satc.disabled = true; satc.innerHTML = '<i class="ri-close-circle-line"></i> Out of Stock'; satc.style.background = '#9e9e9e'; satc.style.cursor = 'not-allowed'; }
+    if (sbuy) { sbuy.disabled = true; sbuy.innerHTML = 'Unavailable'; sbuy.style.background = '#bdbdbd'; sbuy.style.color = '#555'; sbuy.style.cursor = 'not-allowed'; }
+
+    // Qty controls: disable and zero-out display
+    ['pd-qty-minus','pd-qty-plus','sticky-qty-minus','sticky-qty-plus'].forEach(id => {
+        const el = $(id); if (el) el.disabled = true;
     });
+    const mainInput   = document.getElementById('pd-qty-input');
+    const stickyInput = document.getElementById('sticky-qty-val');
+    if (mainInput)   { mainInput.value = 0;   mainInput.disabled = true; }
+    if (stickyInput) { stickyInput.value = 0; stickyInput.disabled = true; }
+
+    // Mark product wrapper so addToCart has a hard DOM guard too
+    document.getElementById('loom-product-wrap')?.setAttribute('data-out-of-stock', 'true');
 }
 
 /* ══════════════════════════════════════════════════════════════════════════
@@ -2319,12 +2645,17 @@ function setQty(val, max) {
         // For meter mode, currentMeterQty is the source of truth
         return;
     }
-    const maxQ  = parseInt(max || document.getElementById('pd-qty-input')?.max || 10);
+    // Cap at available stock so user can never set qty > stock
+    const stockCap = selectedVariant
+        ? (parseFloat(selectedVariant.stock) || 0)
+        : (parseFloat(currentProduct?.stock_quantity) || 0);
+    const hardMax = stockCap > 0 ? stockCap : 1;
+    const maxQ  = Math.min(parseInt(max || document.getElementById('pd-qty-input')?.max || 10), hardMax);
     currentQty  = Math.min(Math.max(1, parseInt(val) || 1), maxQ);
     const mainInput   = document.getElementById('pd-qty-input');
     const stickyInput = document.getElementById('sticky-qty-val');
-    if (mainInput)   mainInput.value   = currentQty;
-    if (stickyInput) stickyInput.value = currentQty;
+    if (mainInput)   { mainInput.value = currentQty; mainInput.max = maxQ; }
+    if (stickyInput) { stickyInput.value = currentQty; stickyInput.max = maxQ; }
 }
  
 // function bindQtyControls() {
@@ -2359,6 +2690,24 @@ function bindQtyControls() {
 // Updated addToCart that ALWAYS uses currentQty, never reads from DOM
 async function addToCart(buyNow = false) {
     if (!currentProduct) return;
+
+    // ── HARD STOCK GUARD ──────────────────────────────────────────────────
+    // Check both the product-level and variant-level stock.
+    // This prevents adding even if someone removes the `disabled` attribute.
+    const stockQty     = selectedVariant ? selectedVariant.stock : currentProduct.stock_quantity;
+    const isInStock    = currentProduct.is_in_stock;
+    const effectiveQty = parseFloat(stockQty);
+    if (!isInStock || effectiveQty <= 0) {
+        loomToast('Sorry, this product is currently out of stock.', 'error');
+        disableCTAs(); // re-enforce disabled state in case DOM was manipulated
+        return;
+    }
+    // Also block if DOM marker was set (belt-and-suspenders)
+    if (document.getElementById('loom-product-wrap')?.getAttribute('data-out-of-stock') === 'true') {
+        loomToast('Sorry, this product is currently out of stock.', 'error');
+        return;
+    }
+    // ─────────────────────────────────────────────────────────────────────
 
 
     const isMeter   = currentUnitType === 'meter';
@@ -2563,11 +2912,27 @@ $('pd-review-form')?.addEventListener('submit', async function(e) {
     const btn  = this.querySelector('button[type=submit]');
     btn.textContent = 'Submitting…';
     try {
-        if (window.LoomAPI) await LoomAPI.Reviews.submit(slug, data);
-        loomToast('Review submitted! Thank you.', 'success');
-        btn.textContent = '✓ Submitted'; btn.style.background = '#2a9b55';
-        this.reset(); reviewRating = 0; updateStars(0);
-    } catch {
+        if (window.LoomAPI) {
+            const res = await LoomAPI.Reviews.submit(slug, data);
+            console.log('Review submission response:', res);
+            if (!res.success) throw new Error(res.message || 'Failed to submit review');
+            if(res.success ) {
+                // If API returns the saved review, prepend it to the list immediately
+                const currentReviews = Array.from(document.querySelectorAll('.pd-review-card')).map(card => ({
+                    name: card.querySelector('.pd-review-name')?.textContent,
+                    date: card.querySelector('.pd-review-date')?.textContent,
+                    rating: card.querySelector('.pd-review-stars')?.textContent.replace(/[^★]/g, '').length || 0,
+                    comment: card.querySelector('.pd-review-text')?.textContent,
+                }));
+                renderReviews([res.review, ...currentReviews]);
+                loomToast('Review submitted! Thank you.', 'success');
+                btn.textContent = '✓ Submitted'; btn.style.background = '#2a9b55';
+                this.reset(); reviewRating = 0; updateStars(0);
+            }
+        }
+       
+    } catch (e) {
+        console.error(e);
         loomToast('Please log in to submit a review.', 'error');
         btn.textContent = 'Submit Review';
     }
@@ -2866,7 +3231,7 @@ function buildMeterSelector(product) {
     </div>
     <div class="pd-meter-grid" id="pd-meter-grid">
         ${METER_STEPS.map(m => {
-            const unavail = m > stockM && stockM > 0;
+            const unavail = m > stockM && stockM >= 0;
             return `<button class="pd-meter-btn ${m === currentMeterQty ? 'active' : ''} ${unavail ? 'unavail' : ''}"
                 data-m="${m}" ${unavail ? 'disabled title="Insufficient stock"' : ''}>
                 ${m}m
@@ -3247,37 +3612,37 @@ async function loadPrevNext(product) {
    MOCK DATA
 ══════════════════════════════════════════════════════════════════════════ */
 const MOCK_PRODUCT = {
-    id:50, slug:'ajrakh-handblock-cotton-saree', name:'Ajrakh Handblock Cotton Saree',
-    category:'Saree', category_slug:'saree', product_type:'Saree',
-    sku:'LI-SAR-AJR-001', fabric:'Pure Cotton', is_in_stock:true,
-    is_new:true, is_sale:false, is_trending:true,
-    price:2499, mrp:3200, sale_price:null, stock_quantity:12,
-    rating:4.7, review_count:24, reviews_summary:{ rating:4.7, count:24 },
-    description:'Handblock printed cotton saree featuring the ancient Ajrakh art of Kutch, Gujarat.\n\nThe Ajrakh print uses natural dyes derived from plants and minerals, following a 16-step process passed down through generations. Each saree takes 2–3 weeks to complete.\n\nBlouse piece included. Length: 5.5 metres + 0.8m blouse piece.',
-    care_instructions:'Dry clean or gentle hand wash in cold water. Use mild detergent. Dry in shade.',
-    images:[
-        'https://images.unsplash.com/photo-1610030469983-98e550d6193c?w=800&q=80',
-        'https://images.unsplash.com/photo-1583391733956-6c78276477e0?w=800&q=80',
-        'https://images.unsplash.com/photo-1558769132-cb1aea458c5e?w=800&q=80',
-        'https://images.unsplash.com/photo-1595515106969-1ce5df4b82e0?w=800&q=80',
-    ],
-    thumbnail:'https://images.unsplash.com/photo-1610030469983-98e550d6193c?w=400&q=70',
-    variants:[
-        { id:101, variant_name:'Rust Red',    color:'#8B4513', size:'', price:2499, stock:5, max_order_qty:5 },
-        { id:102, variant_name:'Deep Indigo', color:'#2F4F4F', size:'', price:2499, stock:4, max_order_qty:4 },
-        { id:103, variant_name:'Maroon',      color:'#800000', size:'', price:2499, stock:3, max_order_qty:3 },
-    ],
+    // id:50, slug:'ajrakh-handblock-cotton-saree', name:'Ajrakh Handblock Cotton Saree',
+    // category:'Saree', category_slug:'saree', product_type:'Saree',
+    // sku:'LI-SAR-AJR-001', fabric:'Pure Cotton', is_in_stock:true,
+    // is_new:true, is_sale:false, is_trending:true,
+    // price:2499, mrp:3200, sale_price:null, stock_quantity:12,
+    // rating:4.7, review_count:24, reviews_summary:{ rating:4.7, count:24 },
+    // description:'Handblock printed cotton saree featuring the ancient Ajrakh art of Kutch, Gujarat.\n\nThe Ajrakh print uses natural dyes derived from plants and minerals, following a 16-step process passed down through generations. Each saree takes 2–3 weeks to complete.\n\nBlouse piece included. Length: 5.5 metres + 0.8m blouse piece.',
+    // care_instructions:'Dry clean or gentle hand wash in cold water. Use mild detergent. Dry in shade.',
+    // images:[
+    //     'https://images.unsplash.com/photo-1610030469983-98e550d6193c?w=800&q=80',
+    //     'https://images.unsplash.com/photo-1583391733956-6c78276477e0?w=800&q=80',
+    //     'https://images.unsplash.com/photo-1558769132-cb1aea458c5e?w=800&q=80',
+    //     'https://images.unsplash.com/photo-1595515106969-1ce5df4b82e0?w=800&q=80',
+    // ],
+    // thumbnail:'https://images.unsplash.com/photo-1610030469983-98e550d6193c?w=400&q=70',
+    // variants:[
+    //     { id:101, variant_name:'Rust Red',    color:'#8B4513', size:'', price:2499, stock:5, max_order_qty:5 },
+    //     { id:102, variant_name:'Deep Indigo', color:'#2F4F4F', size:'', price:2499, stock:4, max_order_qty:4 },
+    //     { id:103, variant_name:'Maroon',      color:'#800000', size:'', price:2499, stock:3, max_order_qty:3 },
+    // ],
 };
 const MOCK_REVIEWS = [
-    { rating:5, name:'Priya Sharma',  date:'2025-12-10', comment:'The Ajrakh work is stunning! Each block print is perfectly placed. Very happy.',       verified:true },
-    { rating:5, name:'Nandini Rao',   date:'2025-11-22', comment:'Beautiful saree, exactly as shown. The natural dyes give such a rich, earthy tone.',   verified:true },
-    { rating:4, name:'Kavita Mehta',  date:'2025-10-05', comment:'Lovely craftsmanship. Colours slightly different from photos but still gorgeous.',       verified:false },
+    // { rating:5, name:'Priya Sharma',  date:'2025-12-10', comment:'The Ajrakh work is stunning! Each block print is perfectly placed. Very happy.',       verified:true },
+    // { rating:5, name:'Nandini Rao',   date:'2025-11-22', comment:'Beautiful saree, exactly as shown. The natural dyes give such a rich, earthy tone.',   verified:true },
+    // { rating:4, name:'Kavita Mehta',  date:'2025-10-05', comment:'Lovely craftsmanship. Colours slightly different from photos but still gorgeous.',       verified:false },
 ];
 const MOCK_RELATED = [
-    { id:2, slug:'bagh-cotton-saree',    name:'Bagh Print Cotton Saree',       product_type:'Saree', price:2199, mrp:2800, thumbnail:'https://images.unsplash.com/photo-1583391733956-6c78276477e0?w=400&q=70' },
-    { id:3, slug:'chanderi-silk-saree',  name:'Chanderi Silk Saree',           product_type:'Saree', price:4200, mrp:5500, is_new:true, thumbnail:'https://images.unsplash.com/photo-1558769132-cb1aea458c5e?w=400&q=70' },
-    { id:4, slug:'bagru-block-fabric',   name:'Bagru Block Printed Fabric',    product_type:'Fabric', price:890, thumbnail:'https://images.unsplash.com/photo-1595515106969-1ce5df4b82e0?w=400&q=70' },
-    { id:5, slug:'ikat-cotton-saree',    name:'Ikat Cotton Handwoven Saree',   product_type:'Saree', price:3100, mrp:3800, thumbnail:'https://images.unsplash.com/photo-1503342394128-c104d54dba01?w=400&q=70' },
+    // { id:2, slug:'bagh-cotton-saree',    name:'Bagh Print Cotton Saree',       product_type:'Saree', price:2199, mrp:2800, thumbnail:'https://images.unsplash.com/photo-1583391733956-6c78276477e0?w=400&q=70' },
+    // { id:3, slug:'chanderi-silk-saree',  name:'Chanderi Silk Saree',           product_type:'Saree', price:4200, mrp:5500, is_new:true, thumbnail:'https://images.unsplash.com/photo-1558769132-cb1aea458c5e?w=400&q=70' },
+    // { id:4, slug:'bagru-block-fabric',   name:'Bagru Block Printed Fabric',    product_type:'Fabric', price:890, thumbnail:'https://images.unsplash.com/photo-1595515106969-1ce5df4b82e0?w=400&q=70' },
+    // { id:5, slug:'ikat-cotton-saree',    name:'Ikat Cotton Handwoven Saree',   product_type:'Saree', price:3100, mrp:3800, thumbnail:'https://images.unsplash.com/photo-1503342394128-c104d54dba01?w=400&q=70' },
 ];
 
 /* ══════════════════════════════════════════════════════════════════════════
@@ -3298,7 +3663,9 @@ async function initProductPage() {
         }
         if (!productData) throw new Error('no data');
     } catch {
-        productData = MOCK_PRODUCT;
+        // productData = MOCK_PRODUCT;
+        alert('Failed to load product data. Please check your connection or try again later.');
+        return;
     }
     renderProduct(productData);
 
@@ -3316,6 +3683,8 @@ async function initProductPage() {
         if (!categories || !categories.length) throw new Error('empty');
       } catch {
         categories = MOCK_CATS;
+        // alert('Failed to load categories. Please check your connection or try again later.');
+        // return;
       }
 
       await buildNav(categories);
@@ -3336,19 +3705,23 @@ async function initProductPage() {
     try {
         let reviews = null;
         if (window.LoomAPI && slug) reviews = await LoomAPI.Reviews.forProduct(slug);
+        console.log('Reviews data', reviews);
         renderReviews(
             reviews?.results || reviews || MOCK_REVIEWS,
             productData.reviews_summary || { rating: productData.rating, count: productData.review_count }
         );
-    } catch {
-        renderReviews(MOCK_REVIEWS, { rating:4.7, count:24 });
+    } catch (e) {
+        console.error('Error loading reviews:', e);
+        alert('Failed to load reviews. Please check your connection or try again later.');
+        // renderReviews(MOCK_REVIEWS, { rating:4.7, count:24 });
+        return;
     }
 
     /* ── Load related products ── */
     try {
         let related = null;
         if (window.LoomAPI && slug) related = await LoomAPI.Products.related(slug);
-        const items = related?.data.results || related.data || MOCK_RELATED;
+        const items = related?.data.results || related.data;
         console.log('Related products', items);
         if (items && items.length) {
             $('pd-related-grid').innerHTML = items.slice(0, 4).map(productCard).join('');
@@ -3357,7 +3730,9 @@ async function initProductPage() {
             $('pd-related-section').style.display = 'none';
         }
     } catch {
-        $('pd-related-grid').innerHTML = MOCK_RELATED.map(productCard).join('');
+        alert('Failed to load related products. Please check your connection or try again later.');
+        // $('pd-related-grid').innerHTML = MOCK_RELATED.map(productCard).join('');
+        return;
     }
 }
 

@@ -458,7 +458,7 @@ async function buildNav(categories) {
     /* ── Static links ── */
     navParts.push(`
         <li class="li-nav-item"><a href="shop.html?sort=new" class="nav-accent"><i class="ri-sparkling-line"></i> New Arrivals</a></li>
-        <li class="li-nav-item"><a href="shop.html?sort=sale" class="nav-sale"><i class="ri-price-tag-3-line"></i> Sale</a></li>
+        <li class="li-nav-item"><a href="shop.html?is_sale=true" class="nav-sale"><i class="ri-price-tag-3-line"></i> Sale</a></li>
         <li class="li-nav-item"><a href="about-us.html">Our Story</a></li>
         <li class="li-nav-item"><a href="blog.html">Loom Journal</a></li>
     `);
